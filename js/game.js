@@ -1105,7 +1105,7 @@ function option(k) {
 }
 function history() {
   modal(
-    "<h2>Run History</h2>" +
+    "<h2>Chronicles of the Fallen</h2>" +
       (M.history.length
         ? M.history
             .map(
@@ -15592,3 +15592,242 @@ newTurn = function () {
   window.tsRarityTable = T;
 })();
 /* ── end ts-rarity-v2 ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-ui-woodcut-v1 — "Woodcut & Ink" menus and screens (display only)
+   ════════════════════════════════════════════════════════════════════
+   Reshapes labels after each render: the top bar, the main menu, road
+   encounter choices (costs in red, gains in green), the captain detail
+   panel and the card reward wording. Every button keeps its own onclick;
+   no game state is read for anything but labels. Styles: the
+   ts-ui-woodcut-v1 block at the end of css/styles.css (classes tsu-). */
+(function () {
+  const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const ICON = {
+    hp: '<svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M6 11 C2 8 1 6 1 4.2 C1 2.5 2.4 1.5 3.7 1.5 C4.8 1.5 5.6 2.2 6 3 C6.4 2.2 7.2 1.5 8.3 1.5 C9.6 1.5 11 2.5 11 4.2 C11 6 10 8 6 11 Z" fill="#a3322a"/></svg>',
+    gold: '<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#c39a45" stroke-width="1.4"/><circle cx="7" cy="7" r="2" fill="#c39a45"/></svg>',
+    mark: '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1 L15 8 L8 15 L1 8 Z M8 5 L11 8 L8 11 L5 8 Z" fill="none" stroke="#c9b48a" stroke-width="1.2"/></svg>',
+    diamond: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 0 L12 6 L6 12 L0 6 Z" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>',
+    arrow: '<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M4 9 H14 M10 5 L14 9 L10 13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  };
+  const run = () => (typeof R !== "undefined" && R && !R.over ? R : null);
+
+  function headerBar() {
+    const h = document.querySelector("body > header");
+    if (!h) return;
+    const brand = h.querySelector(".brand");
+    if (brand && !brand.querySelector(".tsu-title"))
+      brand.innerHTML = '<span class="tsu-mark">' + ICON.mark + '</span><span class="tsu-title">Tales of Tsaragor</span>';
+    const st = h.querySelector("#stats");
+    const r = run();
+    if (st && r) {
+      const sig = [r.company, r.captain, r.hp, r.max, r.gold, r.act].join("/");
+      if (st.dataset.tsu !== sig || !st.querySelector(".tsu-who")) {
+        st.dataset.tsu = sig;
+        st.innerHTML =
+          '<span class="tsu-who">' + esc(CO[r.company].name) + " · " + esc(CO[r.company].caps[r.captain][0]) + "</span>" +
+          '<span class="tsu-stats"><span class="tsu-stat" title="Health">' + ICON.hp + r.hp + "<i>/" + r.max + "</i></span>" +
+          '<span class="tsu-stat" title="Gold">' + ICON.gold + r.gold + "</span>" +
+          '<span class="tsu-stat tsu-act">Act ' + ROMAN[r.act] + "</span></span>";
+      }
+    } else if (st && st.dataset.tsu) {
+      delete st.dataset.tsu;
+    }
+    const nav = h.querySelector("nav");
+    if (nav) {
+      const names = { requestMenu: "Menu", showDeck: "Deck", journal: "Journal", help: "Guide" };
+      nav.querySelectorAll("button").forEach((b) => {
+        const fn = (b.getAttribute("onclick") || "").replace(/\(.*$/, "");
+        if (names[fn] && b.textContent !== names[fn]) b.textContent = names[fn];
+        if (fn) b.dataset.tsuNav = fn;
+      });
+      let t = nav.querySelector(".tsu-trinkets");
+      if (!t) {
+        t = document.createElement("button");
+        t.className = "tsu-trinkets";
+        t.type = "button";
+        t.dataset.tsuNav = "showTrinkets";
+        t.onclick = () => typeof showTrinkets === "function" && showTrinkets();
+        nav.insertBefore(t, nav.querySelector('[data-tsu-nav="help"]') || null);
+      }
+      const label = r ? "Trinkets · " + (r.trinkets || []).length : "Trinkets";
+      if (t.textContent !== label) t.textContent = label;
+      t.hidden = !r;
+    }
+  }
+
+  function mainMenu() {
+    const box = document.querySelector(".main-menu .menu-buttons");
+    if (!box) return;
+    const art = box.closest("article");
+    if (art && !art.dataset.tsu) {
+      art.dataset.tsu = "1";
+      const small = art.querySelector(":scope > small");
+      if (small) small.textContent = "A dark fantasy mercenary chronicle";
+      const h1 = art.querySelector("h1");
+      if (h1) {
+        h1.innerHTML = "<span>Tales of</span><span>Tsaragor</span>";
+        const rule = document.createElement("div");
+        rule.className = "tsu-rule";
+        rule.setAttribute("aria-hidden", "true");
+        rule.innerHTML = "<i></i>" + ICON.diamond + "<i></i>";
+        h1.after(rule);
+      }
+      const cap = art.querySelector(".menu-caption");
+      if (cap) cap.textContent = cap.innerHTML.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      const foot = art.querySelector(".menu-foot");
+      if (foot) foot.textContent = "Four companies · twelve captains · three acts";
+    }
+    const r = run();
+    const label = (b) => {
+      const fn = (b.getAttribute("onclick") || "").replace(/\(.*$/, "");
+      if (fn === "resume") return ["Continue the contract", r ? CO[r.company].name + " · Act " + ROMAN[r.act] + ", " + ACTS[r.act].name + " · " + r.hp + " health" : ""];
+      if (fn === "newGame") return ["New contract", r ? "replaces your run" : "choose a company"];
+      if (fn === "codex") return ["Codex", ""];
+      if (fn === "options") return ["Options", ""];
+      if (fn === "history") return ["Chronicles of the Fallen", ""];
+      if (fn === "endGame") return ["Leave the road", ""];
+      if (b.classList.contains("ts-profile-menu-button")) return ["Profile", ""];
+      return [b.textContent.replace(/\s*[IVX]+\s*→\s*$/, "").replace(/→/g, "").trim(), ""];
+    };
+    [...box.querySelectorAll(":scope > button")].forEach((b, i) => {
+      if (!b.dataset.tsu) {
+        const [name, hint] = label(b);
+        b.dataset.tsu = "1";
+        b.classList.add("tsu-item");
+        b.innerHTML = '<span class="tsu-num"></span><span class="tsu-nm-wrap"><span class="tsu-nm">' + esc(name) + "</span>" + (hint ? '<span class="tsu-hint">' + esc(hint) + "</span>" : "") + "</span>";
+      }
+      const num = b.querySelector(".tsu-num");
+      const want = i === 0 ? '<span class="tsu-seal">' + ROMAN[i] + "</span>" : ROMAN[i] || "";
+      if (num && num.innerHTML !== want) num.innerHTML = want;
+      b.classList.toggle("tsu-first", i === 0);
+    });
+  }
+
+  // "Burn the ledger · gain 20 gold, lose 4 health" -> title + inked costs and gains
+  function parseChoice(text) {
+    const t = text.replace(/\s+/g, " ").replace(/\s*→\s*$/, "").trim();
+    const cut = t.indexOf(" · ");
+    const title = cut > 0 ? t.slice(0, cut) : t;
+    const rest = cut > 0 ? t.slice(cut + 3) : "";
+    const tags = rest
+      ? rest.split(/,\s*(?![^()]*\))|\s+and\s+(?=(?:gain|lose|pay|heal|draw|add)\b)|\s·\s/i).map((x) => x.trim()).filter(Boolean)
+      : [];
+    return {
+      title,
+      tags: tags.map((x) => {
+        const bareGold = /^\d+\s*gold$/i.test(x);
+        const cost = /^(lose|pay|spend|costs?|sacrifice|give up|−|-)\b/i.test(x) || (bareGold && /^(buy|pay|hire|bribe|purchase|donate|tithe|ransom|bid)\b/i.test(title));
+        const shown = cost && bareGold ? "− " + x : x.replace(/^gain\s+/i, "+ ").replace(/^(lose|pay|spend)\s+/i, "− ");
+        return { cost, text: shown };
+      }),
+    };
+  }
+  function choices() {
+    document.querySelectorAll("#app .journey-stop .actions").forEach((box) => {
+      const art = box.closest("article");
+      if (art && !art.querySelector(".tsu-divider")) {
+        const d = document.createElement("div");
+        d.className = "tsu-divider";
+        d.setAttribute("aria-hidden", "true");
+        d.innerHTML = "<i></i><span>Choose one</span><i></i>";
+        box.before(d);
+      }
+      [...box.querySelectorAll(":scope > button")].forEach((b, i) => {
+        if (b.dataset.tsu) return;
+        b.dataset.tsu = "1";
+        const { title, tags } = parseChoice(b.textContent);
+        b.classList.add("tsu-choice");
+        b.setAttribute("aria-label", b.textContent.trim());
+        b.innerHTML =
+          '<span class="tsu-ring">' + (ROMAN[i] || i + 1) + '</span><span class="tsu-ct">' + esc(title) + "</span>" +
+          (tags.length ? '<span class="tsu-tags">' + tags.map((g) => '<span class="' + (g.cost ? "tsu-cost" : "tsu-gain") + '">' + esc(g.text) + "</span>").join("") + "</span>" : "<span></span>");
+      });
+    });
+  }
+
+  function captainPanel() {
+    const panel = document.querySelector("#app .captain-panel");
+    if (!panel || panel.dataset.tsu) return;
+    panel.dataset.tsu = "1";
+    const sel = panel.querySelector(".captain-tile.selected-company") || panel.querySelector(".captain-tile");
+    const left = document.createElement("div");
+    left.className = "tsu-cap-left";
+    const aside = document.createElement("aside");
+    aside.className = "tsu-cap-detail";
+    const kids = [...panel.children];
+    const deckHead = kids.find((k) => k.tagName === "H3" && /starting deck/i.test(k.textContent));
+    const deckIdx = deckHead ? kids.indexOf(deckHead) : kids.length;
+    kids.slice(0, deckIdx).forEach((k) => left.appendChild(k));
+    if (sel) {
+      const name = sel.querySelector("h3")?.textContent || "";
+      const text = sel.querySelector("p:not(.captain-lore)")?.textContent || "";
+      const lore = sel.querySelector(".captain-lore")?.textContent || "";
+      const paras = text
+        .split(/\s+(?=Active:)|(?<=[.)])\s+(?=[A-Z][\w’' ]{2,24}:)/)
+        .map((p) => esc(p).replace(/^((?:Active:\s*)?[A-Z][\w’' ]{2,24}:)/, '<span class="tsu-ab">$1</span>'));
+      aside.innerHTML = "<h2>" + esc(name) + "</h2>" + paras.map((p) => "<p>" + p + "</p>").join("") + (lore ? '<p class="tsu-lore">' + esc(lore) + "</p>" : "");
+    }
+    const deckP = deckHead?.nextElementSibling?.tagName === "P" ? deckHead.nextElementSibling : null;
+    if (deckP) {
+      const counts = new Map();
+      deckP.textContent.split("·").map((x) => x.trim()).filter(Boolean).forEach((n) => counts.set(n, (counts.get(n) || 0) + 1));
+      const total = [...counts.values()].reduce((a, b) => a + b, 0);
+      const lbl = document.createElement("span");
+      lbl.className = "tsu-lbl";
+      lbl.textContent = "Starting deck · " + total + " cards";
+      const grid = document.createElement("div");
+      grid.className = "tsu-deck";
+      grid.innerHTML = [...counts].map(([n, c]) => "<span><b>" + c + "×</b>" + esc(n) + "</span>").join("");
+      aside.append(lbl, grid);
+      deckHead.remove();
+      deckP.remove();
+    }
+    const actions = panel.querySelector(".actions");
+    if (actions) {
+      const go = actions.querySelector(".primary");
+      if (go && !go.querySelector(".tsu-seal")) go.innerHTML = '<span>Accept the contract</span><span class="tsu-seal">' + ICON.arrow + "</span>";
+      const back = [...actions.querySelectorAll("button")].find((b) => /menu\(\)/.test(b.getAttribute("onclick") || ""));
+      if (back) back.textContent = "‹ Back";
+      aside.appendChild(actions);
+    }
+    panel.append(left, aside);
+  }
+
+  function rewards() {
+    document.querySelectorAll("#app section.selection").forEach((sec) => {
+      if (sec.dataset.tsu) return;
+      const skip = [...sec.querySelectorAll(".actions button")].find((b) => /chooseReward\(null\)/.test(b.getAttribute("onclick") || ""));
+      if (!skip) return;
+      sec.dataset.tsu = "1";
+      sec.classList.add("tsu-spoils");
+      const h1 = sec.querySelector("h1");
+      if (h1 && /strengthen your company/i.test(h1.textContent)) h1.textContent = "Spoils of the road";
+      if (/skip card/i.test(skip.textContent)) skip.innerHTML = "<span>Leave them and march on</span>" + ICON.arrow;
+    });
+  }
+
+  let pending = false;
+  function apply() {
+    pending = false;
+    try {
+      headerBar();
+      mainMenu();
+      choices();
+      captainPanel();
+      rewards();
+    } catch (e) {
+      console.warn("ts-ui-woodcut", e);
+    }
+  }
+  const schedule = () => {
+    if (!pending) {
+      pending = true;
+      Promise.resolve().then(apply);
+    }
+  };
+  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+  apply();
+})();
+/* ── end ts-ui-woodcut-v1 ── */
