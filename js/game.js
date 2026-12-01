@@ -14602,7 +14602,15 @@ newTurn = function () {
     "medic-combat": "assets/f4ac8581c6b7.webp",
     "medic-surgeon": "assets/b5ac6f37f416.webp",
     "warder-ironwarder": "assets/c789c3cd5fc9.webp",
-    "warder-shieldwarden": "assets/bb010660715a.webp"
+    "warder-shieldwarden": "assets/bb010660715a.webp",
+    "bastion-bulwark": "assets/0eb69c571701.webp",
+    "bastion-light": "assets/ee4429d4509a.webp",
+    "blade-balanced": "assets/66ffeac90cb4.webp",
+    "blade-masterwork": "assets/c0490c8287a4.webp",
+    "plate-heavy": "assets/1e0d5511ede0.webp",
+    "plate-repairs": "assets/79d324570ad4.webp",
+    "resolve-second": "assets/d08092c4aec9.webp",
+    "resolve-unyielding": "assets/a258174921d5.webp"
   };
   for (const [k, src] of Object.entries(ART)) {
     const cut = k.lastIndexOf("-"), base = k.slice(0, cut), key = k.slice(cut + 1);
