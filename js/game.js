@@ -2469,7 +2469,7 @@ function loreCardBase(id, extra = "", u = null) {
       : "Tactic";
   const badges = tsKeywordBadges({ ...c, guard });
   const description = tsCardDescription({ ...c, guard }, id);
-  return `<div class="card ${extra} ${c.rare ? "rare-card" : ""}"><span class="cost">${c.cost}</span><h3>${c.name}</h3><img class="${id === "veska_thorn" ? "veska-face-framing" : ""}" src="${CARD_ART[id] || EMBEDDED_ASSETS[c.img]}" alt=""><div class="type">${typeLabel}${c.rare ? " · Rare" : ""}</div>${tsCardInfo(c, badges, description)}<div class="power">${c.type === "unit" ? `⚔ ${u ? effectiveAttack(u, extra.includes("enemy-card")) : c.atk} · ♥ ${u ? u.hp + "/" + u.max : unitMaxHealth(id)}` : "✣"}</div></div>`;
+  return `<div class="card ${extra} ${c.rare ? "rare-card" : ""}"><span class="cost">${c.cost}</span><h3>${c.name}</h3><img class="${id === "veska_thorn" ? "veska-face-framing" : ""}" src="${CARD_ART[id] || EMBEDDED_ASSETS[c.img]}" alt=""><div class="type">${typeLabel}${tsRarityText(c)}</div>${tsCardInfo(c, badges, description)}<div class="power">${c.type === "unit" ? `⚔ ${u ? effectiveAttack(u, extra.includes("enemy-card")) : c.atk} · ♥ ${u ? u.hp + "/" + u.max : unitMaxHealth(id)}` : "✣"}</div></div>`;
 }
 function formationSlots(units, allied) {
   if (allied) {
@@ -2517,7 +2517,7 @@ function cardChoices(rare = false) {
   let pool = REWARDS[R.company].filter((id) => (!rare || C[id].rare) && !tsNamedOwned(id));
   if (!rare)
     pool = pool
-      .filter((id) => !C[id].rare || Math.random() < 0.18)
+      .filter((id) => (C[id].rare ? Math.random() < 0.18 : C[id].uncommon ? Math.random() < 0.6 : true))
       .concat(["mend", "brace", "strike", "supplies", "rethink", "recon", "fielddressing", "rations"]);
   return shuffle([...new Set(pool.filter((id) => !tsNamedOwned(id)))]).slice(0, 3);
 }
@@ -2594,6 +2594,13 @@ function chooseTrinket(id) {
   }
   finishReward();
 }
+function cardPrice(id) {
+  return C[id]?.rare ? 28 : C[id]?.uncommon ? 23 : 18;
+}
+function tsRarityText(c) {
+  const r = c.rarity || (c.rare ? "rare" : c.uncommon ? "uncommon" : "");
+  return r && r !== "common" && r !== "normal" ? " · " + r.charAt(0).toUpperCase() + r.slice(1) : "";
+}
 function shopCost(base) {
   return base - (hasT("purse") ? 5 : 0);
 }
@@ -2608,7 +2615,7 @@ function shop() {
   }
   const stock = R.active.stock;
   $("#app").innerHTML =
-    `<section class="road-stop-scene road-stop-merchant act-${R.act + 1}"><div class="selection"><small>TRAVELING MERCHANT · ACT ${R.act + 1}</small><h1>Pay before the next battle.</h1><p>◈ ${R.gold} gold. Cards and trinkets are kept for this run.</p><div class="grid">${stock.map((id) => `<div>${card(id)}<button onclick="buy('${id}')" ${R.gold < shopCost(C[id].rare ? 28 : 18) ? "disabled" : ""}>Buy · ${shopCost(C[id].rare ? 28 : 18)} gold</button></div>`).join("")}</div><h2>Trinkets</h2><div class="trinket-grid">${
+    `<section class="road-stop-scene road-stop-merchant act-${R.act + 1}"><div class="selection"><small>TRAVELING MERCHANT · ACT ${R.act + 1}</small><h1>Pay before the next battle.</h1><p>◈ ${R.gold} gold. Cards and trinkets are kept for this run.</p><div class="grid">${stock.map((id) => `<div>${card(id)}<button onclick="buy('${id}')" ${R.gold < shopCost(cardPrice(id)) ? "disabled" : ""}>Buy · ${shopCost(cardPrice(id))} gold</button></div>`).join("")}</div><h2>Trinkets</h2><div class="trinket-grid">${
       R.active.relicStock
         .filter((id) => !hasT(id))
         .map(
@@ -2620,7 +2627,7 @@ function shop() {
 }
 function buy(id) {
   if (!R.active || R.active.type !== "shop" || !R.active.stock?.includes(id)) return;
-  const cost = shopCost(C[id].rare ? 28 : 18);
+  const cost = shopCost(cardPrice(id));
   if (R.gold < cost) return;
   if (tsNamedOwned(id)) return toast("This named mercenary has already joined your company.");
   R.gold -= cost;
@@ -15457,3 +15464,99 @@ newTurn = function () {
   if (app) new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
   schedule();
 })();
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-rarity-v2 — card rarities: common, uncommon, rare, legendary
+   ════════════════════════════════════════════════════════════════════
+   One table decides every player card's rarity. Starter cards are common;
+   strong or build-defining cards are rare. Legendary is reserved for the
+   act-finale boss cards and for elite commanders after they are trained.
+   c.rare stays in step (rare and legendary count as rare) so elite rewards,
+   reward odds and shop prices keep working; uncommon now matters too:
+   it shows up in normal rewards a little less often and costs 23 gold. */
+(function () {
+  const T = {
+    common: [
+      // neutral
+      "strike", "mend", "brace", "supplies", "recon", "fielddressing", "free_recruit", "ts_ration_book",
+      // Murrows Wings
+      "recruit", "guard", "archer", "rider", "rally", "reinforce", "scout", "pike",
+      "ts_cap_1", "ts_cap_3", "ts_cap_4", "ts_cap_7", "ts_wing_banner",
+      // Scarlet Plague
+      "follower", "acolyte", "offering", "drain", "blight", "rite", "heretic", "vessel", "gather",
+      "ts_cap_9", "ts_cap_12", "ts_plague_zealot",
+      // Forsaken
+      "veteran", "sentinel", "duelist", "blade", "plate", "warder", "tend", "findveteran",
+      "ts_cap_19", "ts_cap_22", "ts_cap_25", "ts_forsaken_oathguard",
+      // Beastmasters
+      "wolf", "bear", "handler", "raven", "command", "bond", "whistle", "tracking", "pup", "falconer",
+      "ts_cap_28", "ts_cap_32", "ts_beast_tamer",
+    ],
+    uncommon: [
+      "rethink", "rations", "ts_broken_shield",
+      "mobilise", "volley", "orders", "ts_cap_0", "ts_cap_2", "ts_cap_5", "ts_cap_6", "ts_wing_vanguard",
+      "return", "bloodprice", "ts_cap_10", "ts_cap_13", "ts_cap_14", "ts_cap_15", "ts_cap_16",
+      "ts_plague_revenant", "ts_cinder_witness", "ts_blood_ledger",
+      "resolve", "medic", "ts_cap_20", "ts_cap_21", "ts_cap_23", "ts_cap_24", "ts_cap_26",
+      "ts_forsaken_blade", "ts_iron_remnant", "ts_final_resolve",
+      "ts_cap_29", "ts_cap_30", "ts_cap_31", "ts_cap_33", "ts_cap_34", "ts_beast_alpha",
+      "ts_moon_hound", "ts_wild_covenant",
+    ],
+    rare: [
+      "ts_crossroads", "ts_ashen_salve",
+      "standard", "sergeant", "bannerknight", "laststand", "ts_cap_8", "ts_oath_standard", "ts_last_volley",
+      "horror", "prophet", "apostle", "nova", "ts_cap_11", "ts_cap_17",
+      "champion", "avenger", "bastion", "duel", "ts_cap_18",
+      "matriarch", "oldbear", "feralchant", "beastcall", "ts_cap_27", "ts_cap_35",
+      // named mercenaries
+      "mara_vesk", "isel_ash", "torren_grey", "nara_fen",
+    ],
+    legendary: [
+      // act-finale boss cards
+      "ts_cast_bulwark", "ts_cast_standard", "ts_cast_halberd", "ts_cast_hold",
+      "ts_maw_stalker", "ts_maw_cub", "ts_maw_hunter", "ts_maw_howl",
+      "ts_abb_devotee", "ts_abb_censer", "ts_abb_martyr", "ts_abb_offering",
+      "ts_ash_abbess_unit", "ts_black_maw_matriarch_unit",
+    ],
+  };
+  const ELITES = new Set(["garran_vale", "sereth_cinder", "veska_thorn"]);
+  const isElite = (id) => /^ts_elite_/.test(id) || ELITES.has(id);
+  const tierOf = {};
+  for (const [tier, ids] of Object.entries(T)) for (const id of ids) tierOf[id] = tier;
+  for (const id of Object.keys(C)) if (isElite(id)) tierOf[id] = "rare";
+
+  function setTier(c, tier) {
+    c.rarity = tier;
+    c.rare = tier === "rare" || tier === "legendary";
+    c.uncommon = tier === "uncommon";
+  }
+  for (const id of Object.keys(C)) {
+    const c = C[id];
+    if (!c || /^trained:/.test(id)) continue;
+    if (tierOf[id]) setTier(c, tierOf[id]);
+    else if (c.enemy) setTier(c, "common"); // enemy formation units carry no rarity
+    else setTier(c, c.rare ? "rare" : "common");
+  }
+
+  // Trained cards keep their card's rarity; a trained elite becomes legendary.
+  function fixTrained(key) {
+    const t = C[key];
+    if (!t) return;
+    const base = baseCardId(key);
+    const b = C[base] || {};
+    setTier(t, isElite(base) ? "legendary" : b.rarity || (b.rare ? "rare" : "common"));
+  }
+  const priorRegister = registerTrainedCard;
+  registerTrainedCard = function () {
+    const key = priorRegister.apply(this, arguments);
+    if (key) fixTrained(key);
+    return key;
+  };
+  window.registerTrainedCard = registerTrainedCard;
+  for (const id of Object.getOwnPropertyNames(C)) if (/^trained:/.test(id)) fixTrained(id);
+
+  window.tsRarityOf = (id) => C[id]?.rarity || "common";
+  window.tsTierLabel = { common: "", uncommon: "Uncommon", rare: "Rare", legendary: "Legendary" };
+  window.tsRarityTable = T;
+})();
+/* ── end ts-rarity-v2 ── */
