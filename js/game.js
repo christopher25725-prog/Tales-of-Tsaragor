@@ -458,11 +458,11 @@ function pickCaptain(i) {
 const STARTER_DECKS = [
   [
     // The Commander: many roles on the field, Deploy effects worth repeating.
-    ["recruit", "recruit", "guard", "pike", "archer", "scout", "rider", "ts_cap_1", "strike", "strike", "rally", "brace"],
+    ["recruit", "guard", "guard", "archer", "archer", "rider", "rider", "ts_cap_1", "volley", "rally", "strike", "strike"],
     // The Recruiter: free Civilians, Recruits from every fallen ally.
-    ["recruit", "recruit", "recruit", "recruit", "guard", "archer", "ts_cap_3", "ts_cap_4", "reinforce", "mobilise", "rally", "strike"],
+    ["recruit", "recruit", "recruit", "recruit", "guard", "archer", "ts_cap_3", "ts_cap_4", "reinforce", "reinforce", "rally", "strike"],
     // The Drillmaster: fill positions 1-6 and let the drill stack Attack.
-    ["recruit", "recruit", "guard", "pike", "archer", "rider", "ts_cap_7", "reinforce", "rally", "strike", "strike", "brace"],
+    ["recruit", "guard", "pike", "archer", "rider", "rider", "ts_cap_7", "reinforce", "rally", "rally", "strike", "strike"],
   ],
   [
     // The Ritualist: few bodies, many damaging rituals.
@@ -474,7 +474,7 @@ const STARTER_DECKS = [
   ],
   [
     // The Veteran: Veterans that stack Armor and hold the line.
-    ["veteran", "veteran", "sentinel", "warder", "duelist", "ts_cap_19", "blade", "plate", "brace", "brace", "strike", "tend"],
+    ["veteran", "veteran", "sentinel", "warder", "duelist", "duelist", "ts_cap_19", "blade", "plate", "brace", "strike", "strike"],
     // The Exile: fewer, stronger fighters standing alone.
     ["veteran", "veteran", "duelist", "duelist", "sentinel", "ts_cap_22", "blade", "blade", "resolve", "findveteran", "strike", "supplies"],
     // The Undying: wounded allies hit harder and refuse to fall.
@@ -482,7 +482,7 @@ const STARTER_DECKS = [
   ],
   [
     // The Packleader: as many Wolves as possible.
-    ["handler", "handler", "wolf", "wolf", "wolf", "pup", "ts_cap_28", "command", "command", "bond", "tracking", "strike"],
+    ["handler", "handler", "wolf", "wolf", "wolf", "wolf", "ts_cap_28", "command", "command", "bond", "strike", "strike"],
     // The Keeper: big Beasts kept alive and armored.
     ["handler", "handler", "bear", "bear", "wolf", "wolf", "ts_cap_32", "bond", "bond", "tracking", "whistle", "strike"],
     // The Wildcaller: fast Beasts that strike the turn they arrive.
