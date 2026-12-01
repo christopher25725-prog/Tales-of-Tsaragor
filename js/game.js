@@ -14542,7 +14542,11 @@ newTurn = function () {
     "follower-devout": "assets/15193ba7fd40.webp",
     "follower-fanatic": "assets/ad1d2acdff74.webp",
     "ts_cap_8-perfect": "assets/b10222aa424b.webp",
-    "ts_cap_8-quick": "assets/8aadbef89246.webp"
+    "ts_cap_8-quick": "assets/8aadbef89246.webp",
+    "acolyte-priest": "assets/43f287829788.webp",
+    "acolyte-sanguine": "assets/5c3376a902d1.webp",
+    "horror-endless": "assets/8eddb1a9a3bc.webp",
+    "horror-hungering": "assets/ce3fc4b885d6.webp"
   };
   for (const [k, src] of Object.entries(ART)) {
     const cut = k.lastIndexOf("-"), base = k.slice(0, cut), key = k.slice(cut + 1);
