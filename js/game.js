@@ -14546,7 +14546,11 @@ newTurn = function () {
     "acolyte-priest": "assets/43f287829788.webp",
     "acolyte-sanguine": "assets/5c3376a902d1.webp",
     "horror-endless": "assets/8eddb1a9a3bc.webp",
-    "horror-hungering": "assets/ce3fc4b885d6.webp"
+    "horror-hungering": "assets/ce3fc4b885d6.webp",
+    "heretic-burning": "assets/9c32d1205e58.webp",
+    "heretic-unrepentant": "assets/5333422e21c2.webp",
+    "vessel-brimming": "assets/759913ab5639.webp",
+    "vessel-hollow": "assets/33c2b36cb4e6.webp"
   };
   for (const [k, src] of Object.entries(ART)) {
     const cut = k.lastIndexOf("-"), base = k.slice(0, cut), key = k.slice(cut + 1);
