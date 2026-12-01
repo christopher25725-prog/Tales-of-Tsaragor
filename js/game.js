@@ -4489,7 +4489,9 @@ function tsRewardClick(event, kind, id) {
     if (el && scene) {
       el.classList.add("ts-illustrated-encounter");
       if (title.includes(" — ")) el.classList.add("ts-named-portrait-scene");
-      el.style.setProperty("--ts-encounter-scene", `url("${scene}")`);
+      // Resolve against the page: a relative url() inside a CSS variable would otherwise
+      // be resolved against css/styles.css, where the art folder is not.
+      el.style.setProperty("--ts-encounter-scene", `url("${new URL(scene, document.baseURI).href}")`);
     }
   }
   window.tsChooseEncounter = function (i) {
