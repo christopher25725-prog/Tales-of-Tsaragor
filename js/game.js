@@ -15661,6 +15661,13 @@ newTurn = function () {
     const box = document.querySelector(".main-menu .menu-buttons");
     if (!box) return;
     const art = box.closest("article");
+    const sec = box.closest(".main-menu");
+    if (sec && !sec.querySelector(":scope > .tsu-frame")) {
+      const fr = document.createElement("i");
+      fr.className = "tsu-frame";
+      fr.setAttribute("aria-hidden", "true");
+      sec.appendChild(fr);
+    }
     if (art && !art.dataset.tsu) {
       art.dataset.tsu = "1";
       const small = art.querySelector(":scope > small");
