@@ -453,11 +453,44 @@ function pickCaptain(i) {
     selection();
   }
 }
+// Starter decks, one per captain (12 cards each). Every deck is built around its
+// captain's passive and active and holds one of that captain's own cards.
+const STARTER_DECKS = [
+  [
+    // The Commander: many roles on the field, Deploy effects worth repeating.
+    ["recruit", "recruit", "guard", "pike", "archer", "scout", "rider", "ts_cap_1", "strike", "strike", "rally", "brace"],
+    // The Recruiter: free Civilians, Recruits from every fallen ally.
+    ["recruit", "recruit", "recruit", "recruit", "guard", "archer", "ts_cap_3", "ts_cap_4", "reinforce", "mobilise", "rally", "strike"],
+    // The Drillmaster: fill positions 1-6 and let the drill stack Attack.
+    ["recruit", "recruit", "guard", "pike", "archer", "rider", "ts_cap_7", "reinforce", "rally", "strike", "strike", "brace"],
+  ],
+  [
+    // The Ritualist: few bodies, many damaging rituals.
+    ["follower", "follower", "follower", "acolyte", "ts_cap_9", "drain", "drain", "blight", "strike", "strike", "offering", "rite"],
+    // The Martyr: cheap allies that pay off when they die.
+    ["follower", "follower", "follower", "acolyte", "heretic", "vessel", "ts_cap_12", "offering", "offering", "gather", "strike", "mend"],
+    // The Herald: spread damage so Rot weakens many enemies.
+    ["follower", "follower", "acolyte", "acolyte", "vessel", "ts_cap_15", "blight", "blight", "drain", "strike", "offering", "rite"],
+  ],
+  [
+    // The Veteran: Veterans that stack Armor and hold the line.
+    ["veteran", "veteran", "sentinel", "warder", "duelist", "ts_cap_19", "blade", "plate", "brace", "brace", "strike", "tend"],
+    // The Exile: fewer, stronger fighters standing alone.
+    ["veteran", "veteran", "duelist", "duelist", "sentinel", "ts_cap_22", "blade", "blade", "resolve", "findveteran", "strike", "supplies"],
+    // The Undying: wounded allies hit harder and refuse to fall.
+    ["veteran", "veteran", "sentinel", "warder", "duelist", "ts_cap_25", "tend", "plate", "blade", "fielddressing", "strike", "mend"],
+  ],
+  [
+    // The Packleader: as many Wolves as possible.
+    ["handler", "handler", "wolf", "wolf", "wolf", "pup", "ts_cap_28", "command", "command", "bond", "tracking", "strike"],
+    // The Keeper: big Beasts kept alive and armored.
+    ["handler", "handler", "bear", "bear", "wolf", "wolf", "ts_cap_32", "bond", "bond", "tracking", "whistle", "strike"],
+    // The Wildcaller: fast Beasts that strike the turn they arrive.
+    ["handler", "handler", "raven", "raven", "wolf", "wolf", "ts_cap_33", "command", "command", "tracking", "whistle", "strike"],
+  ],
+];
 function startingDeck(c, k) {
-  const d = [...DECKS[c]];
-  if (k === 1) d[0] = ["reinforce", "drain", "sentinel", "bear"][c];
-  if (k === 2) d[0] = ["archer", "offering", "resolve", "wolf"][c];
-  return d;
+  return [...(STARTER_DECKS[c]?.[k] || DECKS[c])];
 }
 function makeRoute(act) {
   const stages = [
@@ -531,8 +564,7 @@ function beginRunBase() {
     journal: ["Your company accepted a contract in Faraday."],
     started: Date.now(),
   };
-  if (C["ts_cap_" + (choice.company * 9 + choice.captain * 3)])
-    deck.push("ts_cap_" + (choice.company * 9 + choice.captain * 3));
+  // The captain's own card is already part of the starter deck (STARTER_DECKS).
   deck.forEach(discover);
   B = null;
   save();
