@@ -2533,7 +2533,7 @@ function formationSlots(units, allied) {
     if (!u)
       return `<div class="formation-slot vacant ${move || (allied && tsDeployChoice !== null) ? "ts-deploy-open" : ""}" ${move ? `role="button" tabindex="0" onclick="commanderRedeployTo(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();commanderRedeployTo(${i})}"` : allied && tsDeployChoice !== null ? `role="button" tabindex="0" onclick="tsSelectDeployment(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tsSelectDeployment(${i})}"` : ""} aria-label="Empty ${allied ? "friendly" : "enemy"} deployment slot ${i + 1}"><span>✣</span><small>${i + 1}</small>${charge ? '<span class="wing-field-effect">Charge on entry</span>' : ""}${vulnerableField ? '<span class="wing-field-effect neutral-exposed-field">Vulnerable ×2</span>' : ""}${volleyButton}${relief ? `<button class="wing-field-target" onclick="relocateForRelief(${i})">Move here</button>` : ""}</div>`;
     return allied
-      ? `<div class="battle-unit formation-slot occupied"><button class="unit-button" aria-label="Select ${C[u.id].name}" onclick="allyTarget(${unitIndex})">${card(u.cardId || u.id, (u.ready ? "playable" : "exhausted") + (attack === unitIndex || pairSelected ? " chosen" : ""), u)}</button>${unitSneaks(u) ? '<span class="wing-field-effect ts-keyword-sneak" title="Ignores Guard this turn">Sneak</span>' : ""}${u.hunt ? '<span class="wing-field-effect neutral-hunt" title="Attacks automatically when you end your turn: lowest-Health enemy unit, or the enemy captain if none remain">Hunt · Devour (' + u.devour + ")</span>" : ""}${canOrderHeartMove(u) ? '<div class="heart-unit-actions">' : ""}<button class="withdraw" onclick="withdraw(${unitIndex})" title="Return this unit to the discard pile. Buffs are lost. Does not trigger death effects.">Withdraw</button>${canOrderHeartMove(u) ? `<button class="withdraw" onclick="orderHeartMove(${unitIndex})">Move allies</button></div>` : ""}</div>`
+      ? `<div class="battle-unit formation-slot occupied"><button class="unit-button" aria-label="Select ${C[u.id].name}" onclick="allyTarget(${unitIndex})">${card(u.cardId || u.id, (u.ready ? "playable" : "exhausted") + (attack === unitIndex || pairSelected ? " chosen" : ""), u)}</button>${unitSneaks(u) ? '<span class="wing-field-effect ts-keyword-sneak" title="Ignores Guard this turn">Sneak</span>' : ""}${u.hunt ? '<span class="wing-field-effect neutral-hunt" title="Attacks automatically when you end your turn: lowest-Health enemy unit, or the enemy captain if none remain">Hunt' + (u.devour ? " · Devour (" + u.devour + ")" : "") + "</span>" : ""}${canOrderHeartMove(u) ? '<div class="heart-unit-actions">' : ""}<button class="withdraw" onclick="withdraw(${unitIndex})" title="Return this unit to the discard pile. Buffs are lost. Does not trigger death effects.">Withdraw</button>${canOrderHeartMove(u) ? `<button class="withdraw" onclick="orderHeartMove(${unitIndex})">Move allies</button></div>` : ""}</div>`
       : `<div class="formation-slot occupied${u.striderVulnerable || u.maraVulnerable || vulnerableField ? " wing-vulnerable" : ""}"><button class="unit-button" aria-label="Target ${C[u.id].name}" onclick="enemyTarget(${unitIndex})">${card(u.id, "enemy-card" + (pairSelected ? " chosen" : ""), u)}</button>${u.striderVulnerable || u.maraVulnerable || vulnerableField ? '<span class="wing-field-effect" title="' + (u.striderVulnerable ? "Takes double damage for the battle" : "Takes double damage until the end of your turn") + '">Vulnerable ×2</span>' : ""}${volleyButton}</div>`;
   }).join("");
 }
@@ -15838,3 +15838,162 @@ newTurn = function () {
   apply();
 })();
 /* ── end ts-ui-woodcut-v1 ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-hunt-fx — your Hunt units strike one by one at the end of your turn
+   ════════════════════════════════════════════════════════════════════
+   Hunt used to resolve instantly as you ended the turn, so it was easy to
+   miss who was hit. This outermost endTurn wrapper plays each ready hunter
+   in order: its target is marked, a red tracking line runs to it, the hunter
+   lunges, then the blow lands (slash marks and damage numbers) before the
+   next one. The rules are the same as before (same target: the weakest
+   living enemy unit, else the enemy captain; same damage and counter-blow);
+   when every hunter is done the normal end of turn runs. Skipped when
+   effects or turn animations are off, or the device asks for reduced motion. */
+(function () {
+  const enabled = () =>
+    !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) &&
+    !(typeof O !== "undefined" && (O.motion || O.turnAnimations === false));
+  let busy = false;
+  let layer = null;
+  const getLayer = () => {
+    if (!layer || !layer.isConnected) {
+      layer = document.createElement("div");
+      layer.className = "tsh-layer";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(layer);
+    }
+    return layer;
+  };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const slotEl = (allied, slot) => document.querySelectorAll(".battle " + (allied ? ".allied-formation" : ".enemy-formation") + " .formation-slot")[slot] || null;
+  const rectOf = (el) => {
+    if (!el) return null;
+    const r = (el.querySelector(".card") || el).getBoundingClientRect();
+    return r.width ? { l: r.left, t: r.top, w: r.width, h: r.height, cx: r.left + r.width / 2, cy: r.top + r.height / 2 } : null;
+  };
+  const captainEl = () => document.querySelector(".battle .enemy-commander, .battle .enemy-plan .portrait, .battle .enemy-vitals");
+  function el(cls, css, text) {
+    const e = document.createElement("div");
+    e.className = cls;
+    if (css) e.style.cssText = css;
+    if (text != null) e.textContent = text;
+    getLayer().appendChild(e);
+    return e;
+  }
+  const box = (r) => `left:${r.l}px;top:${r.t}px;width:${r.w}px;height:${r.h}px`;
+  function number(r, text, cls, delay = 0) {
+    const n = el("tsh-num " + (cls || ""), `left:${r.cx}px;top:${r.t + r.h * 0.35}px;animation-delay:${delay}ms`, text);
+    setTimeout(() => n.remove(), 1500 + delay);
+  }
+  function trackLine(a, b) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("class", "tsh-line");
+    svg.setAttribute("width", innerWidth);
+    svg.setAttribute("height", innerHeight);
+    const path = document.createElementNS(svgNS, "path");
+    const mx = (a.cx + b.cx) / 2, my = Math.min(a.cy, b.cy) - Math.abs(a.cx - b.cx) * 0.18 - 30;
+    path.setAttribute("d", `M ${a.cx} ${a.t + 8} Q ${mx} ${my} ${b.cx} ${b.t + b.h * 0.55}`);
+    svg.appendChild(path);
+    getLayer().appendChild(svg);
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len;
+    path.getBoundingClientRect();
+    path.style.transition = "stroke-dashoffset .38s ease-out";
+    path.style.strokeDashoffset = 0;
+    return svg;
+  }
+  // the same rule the game uses for Hunt
+  const pickPrey = () => B.foes.filter((f) => f.hp > 0).sort((a, b) => a.hp - b.hp || a.slot - b.slot)[0] || null;
+
+  async function huntOne(u) {
+    const foe = pickPrey();
+    const hunterEl = slotEl(true, u.slot);
+    const a = rectOf(hunterEl);
+    const targetEl = foe ? slotEl(false, foe.slot) : captainEl();
+    const b = rectOf(targetEl);
+    const show = a && b;
+    let line = null, mark = null, tag = null;
+    if (show) {
+      tag = el("tsh-tag", `left:${a.cx}px;top:${a.t - 6}px`, "Hunt");
+      hunterEl.classList.add("tsh-hunter");
+      mark = el("tsh-mark", box(b));
+      line = trackLine(a, b);
+      await wait(520);
+      const card = hunterEl.querySelector(".card") || hunterEl;
+      const dx = (b.cx - a.cx) * 0.42, dy = (b.cy - a.cy) * 0.42;
+      try {
+        card.animate(
+          [{ transform: "translate(0,0) scale(1)" }, { transform: `translate(${dx}px,${dy}px) scale(1.06)`, offset: 0.55 }, { transform: "translate(0,0) scale(1)" }],
+          { duration: 420, easing: "cubic-bezier(.3,.7,.4,1)" },
+        );
+      } catch (e) {}
+      await wait(230);
+    }
+    // the blow lands: identical to the game's own Hunt resolution
+    const foeHp0 = foe ? foe.hp : B.enemy;
+    const myHp0 = u.hp;
+    const amount = effectiveAttack(u);
+    u.ready = false;
+    if (foe) {
+      hitAllyFromEnemy(foe, u, enemyAttack(foe));
+      hitEnemyWithDevour(u, foe, amount);
+      addLog(C[u.id].name + " hunts " + C[foe.id].name + ".");
+    } else {
+      B.enemy -= amount;
+      addLog(C[u.id].name + " hunts the enemy captain for " + amount + " damage.");
+    }
+    if (show) {
+      const slash = el("tsh-slash", box(b));
+      setTimeout(() => slash.remove(), 700);
+      const dealt = foe ? foeHp0 - Math.max(0, foe.hp) : foeHp0 - B.enemy;
+      number(b, dealt > 0 ? "−" + dealt : "0", "tsh-dealt");
+      const taken = myHp0 - Math.max(0, u.hp);
+      if (taken > 0) number(a, "−" + taken, "tsh-taken", 140);
+      if (foe && foe.hp <= 0) number(b, "Slain", "tsh-slain", 260);
+    }
+    cleanup();
+    const over = checkEnd();
+    if (!over) renderBattle();
+    if (show) {
+      setTimeout(() => { line?.remove(); mark?.remove(); tag?.remove(); }, 260);
+      await wait(520);
+    }
+    return over;
+  }
+
+  const priorEnd = window.endTurn;
+  const wrapped = function () {
+    if (busy) return;
+    const blocked =
+      !B || targeting || (typeof tsDeployChoice !== "undefined" && tsDeployChoice !== null) ||
+      B.rwCapPick || B.commanderRedeploy || B.tsRecruitRallyPending || (B.archerShots > 0 && B.foes.some((f) => f.hp > 0));
+    const hunters = blocked ? [] : [...B.allies].sort((a, b) => a.slot - b.slot).filter((u) => unitHunts(u) && u.ready && u.hp > 0);
+    if (!hunters.length || !enabled()) return priorEnd.apply(this, arguments);
+    busy = true;
+    document.body.classList.add("tsh-busy");
+    attack = null;
+    const self = this, args = arguments;
+    (async () => {
+      let over = false;
+      try {
+        for (const u of hunters) {
+          if (!B || !B.allies.includes(u) || u.hp <= 0 || !u.ready) continue;
+          over = await huntOne(u);
+          if (over) break;
+        }
+      } catch (e) {
+        console.warn("ts-hunt-fx", e);
+      } finally {
+        busy = false;
+        document.body.classList.remove("tsh-busy");
+        document.querySelectorAll(".tsh-hunter").forEach((x) => x.classList.remove("tsh-hunter"));
+      }
+      if (!over && B) priorEnd.apply(self, args);
+    })();
+  };
+  window.endTurn = endTurn = wrapped;
+})();
+/* ── end ts-hunt-fx ── */

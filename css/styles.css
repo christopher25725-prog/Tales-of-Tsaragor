@@ -9468,3 +9468,50 @@ html body #modal .dialog button.primary:not(.unit-button) { background: radial-g
   html body #app .ts-contract-offer { transform: none !important; }
 }
 /* ── end ts-ui-woodcut-v1 ── */
+
+/* ── ts-hunt-fx: Hunt strikes at the end of your turn ── */
+.tsh-layer { position: fixed; inset: 0; pointer-events: none; z-index: 900; }
+body.tsh-busy section.battle { pointer-events: none; }
+.tsh-line { position: fixed; inset: 0; overflow: visible; }
+.tsh-line path { fill: none; stroke: #c0392b; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(192, 57, 43, .8)) drop-shadow(0 1px 1px #000); }
+.tsh-tag {
+  position: fixed; transform: translate(-50%, -100%); padding: 4px 10px 3px;
+  font: 400 15px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; letter-spacing: 1.5px; color: #f3dfc6;
+  background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 75%); box-shadow: 0 2px 6px rgba(0, 0, 0, .7);
+  animation: tsh-pop .25s ease-out both;
+}
+.tsh-mark {
+  position: fixed; box-sizing: border-box; border-radius: 6px;
+  box-shadow: 0 0 0 2px #c0392b, 0 0 18px 4px rgba(192, 57, 43, .55), inset 0 0 22px rgba(192, 57, 43, .35);
+  animation: tsh-mark .52s ease-out both;
+}
+.tsh-mark::before, .tsh-mark::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  border: 2px solid #e8574a; box-shadow: 0 0 8px rgba(0, 0, 0, .6);
+}
+.tsh-mark::after { width: 2px; height: 64px; margin: -32px 0 0 -1px; border: 0; border-radius: 0; background: #e8574a; box-shadow: 31px 31px 0 -0px transparent; transform: rotate(90deg); }
+.battle .formation-slot.tsh-hunter .card { box-shadow: 0 0 0 2px #c0392b, 0 0 16px rgba(192, 57, 43, .6) !important; }
+.tsh-slash { position: fixed; overflow: hidden; }
+.tsh-slash::before, .tsh-slash::after {
+  content: ""; position: absolute; left: -10%; top: 50%; width: 120%; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff3e0 30%, #e8574a 60%, transparent);
+  box-shadow: 0 0 10px rgba(232, 87, 74, .9); transform-origin: center; animation: tsh-slash .32s ease-out both;
+}
+.tsh-slash::before { transform: rotate(-32deg) scaleX(0); }
+.tsh-slash::after { transform: rotate(28deg) scaleX(0); animation-delay: .08s; }
+.tsh-num {
+  position: fixed; transform: translate(-50%, -50%); white-space: nowrap;
+  font: 400 34px/1 "TS Cardo", Georgia, serif; color: #ffe2d6; text-shadow: 0 2px 0 #5c120c, 0 0 10px #000, 0 0 3px #000;
+  animation: tsh-num 1.3s ease-out both;
+}
+.tsh-num.tsh-taken { font-size: 24px; color: #f3c9b8; }
+.tsh-num.tsh-slain { font-size: 20px; font-variant-caps: small-caps; letter-spacing: 2px; color: #f3dfc6; margin-top: 30px; }
+@keyframes tsh-pop { from { opacity: 0; transform: translate(-50%, -60%) scale(.8); } to { opacity: 1; transform: translate(-50%, -100%) scale(1); } }
+@keyframes tsh-mark { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes tsh-slash { from { opacity: 1; } 60% { opacity: 1; } to { opacity: 0; } }
+.tsh-slash::before { animation-name: tsh-slash-a; }
+.tsh-slash::after { animation-name: tsh-slash-b; }
+@keyframes tsh-slash-a { 0% { transform: rotate(-32deg) scaleX(0); opacity: 1; } 55% { transform: rotate(-32deg) scaleX(1); opacity: 1; } 100% { transform: rotate(-32deg) scaleX(1); opacity: 0; } }
+@keyframes tsh-slash-b { 0% { transform: rotate(28deg) scaleX(0); opacity: 1; } 55% { transform: rotate(28deg) scaleX(1); opacity: 1; } 100% { transform: rotate(28deg) scaleX(1); opacity: 0; } }
+@keyframes tsh-num { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.7); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 30% { transform: translate(-50%, -55%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -140%); } }
+/* ── end ts-hunt-fx ── */
