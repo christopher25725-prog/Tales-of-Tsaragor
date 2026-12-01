@@ -8697,3 +8697,169 @@ body.ts-battle-screen { overflow: hidden; }
   #app section.battle.tsx.tsx-open-log > .combatlog,
   #app section.battle.tsx.tsx-open-log > p.hint { width: min(300px, calc(92vw - 40px)) !important; }
 }
+
+/* ── ts-card-frames-v2: metal frames by rarity, faction-coloured name band,
+      faceted cost gem, type plaque, faction sigil, stat medallions ── */
+html body .card.tsf.tsf {
+  --m-hi: #b4a891; --m-mid: #6d6355; --m-lo: #3a332b; --gem: #8b8172;
+  --band-a: #3a3328; --band-b: #221d17; --band-ink: #efe3c8; --sig: rgba(80, 64, 40, .13);
+  --parch-a: #e6d8ba; --parch-b: #cdbb97;
+  border: 6px solid transparent !important;
+  border-radius: 11px !important;
+  background:
+    linear-gradient(180deg, var(--parch-a), var(--parch-b)) padding-box,
+    linear-gradient(150deg, var(--m-hi) 0%, var(--m-mid) 22%, var(--m-lo) 48%, var(--m-mid) 72%, var(--m-hi) 100%) border-box !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, .55),
+    inset 0 0 0 2px rgba(255, 240, 205, .22),
+    0 0 0 1px rgba(0, 0, 0, .75),
+    0 6px 16px rgba(0, 0, 0, .6) !important;
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+}
+/* rarity metals */
+html body .card.tsf.tsf.ts-frame-uncommon { --m-hi: #eef2f4; --m-mid: #9aa5ad; --m-lo: #4d565e; --gem: #8fb6d6; }
+html body .card.tsf.tsf.ts-frame-rare { --m-hi: #fbe7a8; --m-mid: #c99a43; --m-lo: #6b4a17; --gem: #f2c25b; }
+html body .card.tsf.tsf.ts-frame-legendary { --m-hi: #ffe6b0; --m-mid: #d0873c; --m-lo: #6b1f16; --gem: #ff7a4a; }
+html body .card.tsf.tsf.ts-frame-legendary { box-shadow: inset 0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,220,170,.35), 0 0 0 1px #000, 0 0 14px rgba(255, 120, 60, .45), 0 6px 16px rgba(0,0,0,.6) !important; }
+/* faction colours for the name band and sigil */
+html body .card.tsf.tsf.tsf-f0 { --band-a: #2c3a52; --band-b: #172234; --sig: rgba(40, 60, 100, .14); }
+html body .card.tsf.tsf.tsf-f1 { --band-a: #5a1d1a; --band-b: #2d0c0b; --sig: rgba(120, 20, 20, .14); }
+html body .card.tsf.tsf.tsf-f2 { --band-a: #3c3c4a; --band-b: #1e1e27; --sig: rgba(60, 60, 80, .15); }
+html body .card.tsf.tsf.tsf-f3 { --band-a: #2f4424; --band-b: #172312; --sig: rgba(40, 80, 30, .15); }
+html body .card.tsf.tsf.tsf-enemy { --band-a: #2a1414; --band-b: #120808; --parch-a: #d9cdb6; --parch-b: #b9a888; --sig: rgba(90, 20, 20, .14);
+  --m-hi: #8d7a6e; --m-mid: #4a3530; --m-lo: #1c1210; }
+/* corner rivets and rarity gem */
+html body .card.tsf.tsf::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  pointer-events: none;
+  z-index: 25 !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35) !important;
+  background:
+    radial-gradient(circle at 7px 7px, var(--m-hi) 0 1.6px, var(--m-lo) 2.6px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 7px) 7px, var(--m-hi) 0 1.6px, var(--m-lo) 2.6px, transparent 3.2px),
+    radial-gradient(circle at 7px calc(100% - 7px), var(--m-hi) 0 1.6px, var(--m-lo) 2.6px, transparent 3.2px),
+    radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), var(--m-hi) 0 1.6px, var(--m-lo) 2.6px, transparent 3.2px) !important;
+}
+html body .card.tsf.tsf::after { display: none !important; content: none !important; }
+/* name band */
+html body .card.tsf.tsf > h3 {
+  margin: 0 !important;
+  min-height: 34px !important;
+  padding: 5px 7px 5px 34px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  text-align: center !important;
+  background: linear-gradient(180deg, var(--band-a), var(--band-b)) !important;
+  color: var(--band-ink) !important;
+  font: 700 var(--tsf-name, 15px)/1.08 'Cormorant Garamond', Georgia, serif !important;
+  letter-spacing: .2px;
+  text-shadow: 0 1px 2px #000, 0 0 8px rgba(0,0,0,.5) !important;
+  border-bottom: 2px solid var(--m-mid) !important;
+  box-shadow: inset 0 -1px 0 rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12) !important;
+}
+html body .card.tsf.tsf.tsf-long > h3 { --tsf-name: 13px; }
+html body .card.tsf.tsf.tsf-xlong > h3 { --tsf-name: 11.5px; }
+/* cost gem: a faceted gold diamond like the energy gems */
+html body .card.tsf.tsf > .cost {
+  top: 3px !important; left: 3px !important;
+  width: 28px !important; height: 28px !important;
+  border: 0 !important; border-radius: 0 !important;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.55) 0 22%, transparent 23%),
+    radial-gradient(circle at 50% 38%, #ffeab0 0, #e2b24f 45%, #8a5c17 100%) !important;
+  color: #2a1a05 !important;
+  font: 800 15px/1 Georgia, serif !important;
+  text-shadow: 0 1px 0 rgba(255,240,200,.7) !important;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.8));
+  z-index: 30 !important;
+}
+html body .card.tsf.tsf > .cost::before {
+  content: ""; position: absolute; inset: 2px; z-index: -1;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  box-shadow: inset 0 0 0 2px rgba(90, 55, 10, .55);
+}
+/* art window */
+html body .card.tsf.tsf > img {
+  filter: saturate(.92) contrast(1.06) !important;
+  border-top: 0 !important;
+  border-bottom: 2px solid var(--m-mid) !important;
+  box-shadow: inset 0 0 18px rgba(0,0,0,.7);
+}
+/* type plaque */
+html body .card.tsf.tsf > .type {
+  position: relative;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+  text-align: center !important;
+  background: linear-gradient(180deg, var(--m-mid), var(--m-lo)) !important;
+  color: #f1e6cc !important;
+  font: 600 7.5px/1.2 Inter, Arial, sans-serif !important;
+  letter-spacing: 1.4px !important;
+  text-transform: uppercase;
+  text-shadow: 0 1px 1px rgba(0,0,0,.8);
+  border-bottom: 1px solid rgba(0,0,0,.45) !important;
+}
+/* rules text */
+html body .card.tsf.tsf .ts-card-info { position: relative; z-index: 2; }
+html body .card.tsf.tsf .ts-card-info p, html body .card.tsf.tsf .ts-card-info .ts-deploy-line { text-align: center; }
+/* faction emblem set in a rarity gem, between the stat medallions */
+html body .card.tsf.tsf > .tsf-sigil {
+  position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%);
+  width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+  font: 12px/1 Georgia, serif; font-style: normal; color: #fff4dc;
+  text-shadow: 0 1px 1px rgba(0,0,0,.9);
+  pointer-events: none; z-index: 2;
+}
+html body .card.tsf.tsf > .tsf-sigil::before {
+  content: ""; position: absolute; inset: 3px; z-index: -1; transform: rotate(45deg);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--gem), #fff 45%) 0, var(--gem) 45%, color-mix(in srgb, var(--gem), #000 60%) 100%);
+  border: 1.5px solid var(--m-hi);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 1px 3px rgba(0,0,0,.6);
+}
+/* units on the battlefield: one compact footer row */
+html body .formation-slot .card.tsf.tsf > .tsf-sigil { display: none; }
+html body .formation-slot .card.tsf.tsf > .power {
+  min-height: 0 !important; padding: 2px 4px 3px !important; align-items: center !important;
+  font-size: 12px !important;
+}
+html body .formation-slot .card.tsf.tsf .ts-footer-stats { display: inline-flex; gap: 3px; margin-left: auto; }
+html body .formation-slot .card.tsf.tsf .tsf-atk, html body .formation-slot .card.tsf.tsf .tsf-hp { min-width: 20px; height: 20px; padding: 0 3px; }
+/* stats as medallions */
+html body .card.tsf.tsf > .power, html body .card.tsf.tsf .ts-footer-stats {
+  position: relative; z-index: 3;
+}
+html body .card.tsf.tsf > .power {
+  display: flex !important; align-items: flex-end !important; justify-content: space-between !important;
+  min-height: 28px; padding: 0 3px 3px !important; margin-top: auto !important;
+  font: 800 15px/1 Georgia, serif !important;
+}
+html body .card.tsf.tsf .ts-footer-stats { display: contents; }
+html body .card.tsf.tsf .tsf-atk, html body .card.tsf.tsf .tsf-hp {
+  display: inline-flex; align-items: center; justify-content: center; gap: 1px;
+  min-width: 26px; height: 26px; padding: 0 4px; box-sizing: border-box;
+  color: #fff6e4; text-shadow: 0 1px 2px #000, 0 0 3px #000;
+  border: 1.5px solid var(--m-hi);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.7), 0 2px 4px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.35);
+}
+html body .card.tsf.tsf .tsf-atk {
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #d9d4cb 0, #77736d 45%, #33302c 100%);
+}
+html body .card.tsf.tsf .tsf-hp {
+  border-radius: 4px 4px 50% 50% / 4px 4px 60% 60%;
+  background: radial-gradient(circle at 40% 30%, #ff9a8a 0, #b3261e 50%, #4f0d09 100%);
+}
+html body .card.tsf.tsf .tsf-atk i, html body .card.tsf.tsf .tsf-hp i { font-style: normal; font-size: 9px; opacity: .85; margin-right: 1px; }
+html body .card.tsf.tsf .tsf-sep { display: none; }
+html body .card.tsf.tsf.tsf-tactic > .power { font-size: 0 !important; }
+html body .card.tsf.tsf .ts-card-info .ts-keyword-deploy::after { content: none !important; }
+/* keep chosen / playable states readable */
+html body .card.tsf.tsf.playable { box-shadow: inset 0 0 0 1px rgba(0,0,0,.55), inset 0 0 0 2px rgba(255,240,205,.22), 0 0 0 1px #000, 0 0 10px rgba(232, 190, 100, .45), 0 6px 16px rgba(0,0,0,.6) !important; }
+html body .formation-slot .card.tsf.tsf > h3 { min-height: 24px !important; padding-top: 3px !important; padding-bottom: 3px !important; }
+html body .formation-slot .card.tsf.tsf > .type { padding: 2px 6px !important; }

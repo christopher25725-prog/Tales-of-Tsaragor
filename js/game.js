@@ -14524,6 +14524,54 @@ newTurn = function () {
   };
 })();
 
+/* ── ts-upgrade-art: images made for upgrade paths ── */
+(function () {
+  const ART = {
+    "ts_cap_1-captain": "assets/a9ba96d58d53.webp",
+    "ts_cap_1-signal": "assets/0c3dbc93de60.webp",
+    "ts_cap_2-brace": "assets/5e13536a6d16.webp",
+    "ts_cap_2-shieldwall": "assets/acc00b0392ed.webp"
+  };
+  for (const [k, src] of Object.entries(ART)) {
+    const cut = k.lastIndexOf("-"), base = k.slice(0, cut), key = k.slice(cut + 1);
+    const p = cardUpgradePaths[base]?.[key];
+    if (!p) continue;
+    p.art = src;
+    CARD_ART["trained:" + base + ":" + key] = src;
+  }
+})();
+/* ── end ts-upgrade-art ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-card-frames-v2 — richer card frames (display only)
+   ════════════════════════════════════════════════════════════════════ */
+(function () {
+  const SIGILS = ["⚑", "✣", "♜", "❧"];
+  const factionOf = (id, extra) => {
+    const base = baseCardId(id);
+    const c = C[base] || {};
+    if (c.enemy || /enemy-card/.test(extra || "")) return "enemy";
+    if (Number.isInteger(c.tsCap)) return Math.floor(c.tsCap / 9);
+    for (let i = 0; i < REWARDS.length; i++) if (REWARDS[i].includes(base)) return i;
+    for (let i = 0; i < DECKS.length; i++) if (DECKS[i].includes(base) && !["strike", "mend", "brace", "supplies"].includes(base)) return i;
+    return "neutral";
+  };
+  const priorCard = window.card;
+  window.card = function (id, extra = "", u = null) {
+    let html = priorCard.apply(this, arguments);
+    const c = C[id];
+    if (!c || typeof html !== "string") return html;
+    const f = factionOf(id, extra);
+    const len = String(c.name || "").length;
+    const cls = ["tsf", "tsf-f" + f, c.type === "unit" ? "tsf-unit" : "tsf-tactic", len > 22 ? "tsf-xlong" : len > 14 ? "tsf-long" : ""].join(" ");
+    html = html.replace(/class="card(\s|")/, 'class="card ' + cls + "$1");
+    html = html.replace(/<div class="power">⚔ ([^<·]+?) · ♥ ([^<]+?)<\/div>/, '<div class="power"><span class="tsf-atk"><i>⚔</i>$1</span><span class="tsf-sep"> · </span><span class="tsf-hp"><i>♥</i>$2</span></div>');
+    const sig = SIGILS[f] || (f === "enemy" ? "☠" : "✦");
+    html = html.replace(/<div class="power">/, '<i class="tsf-sigil" aria-hidden="true">' + sig + '</i><div class="power">');
+    return html;
+  };
+})();
+
 /* ════════════════════════════════════════════════════════════════════
    ts-battle-fx — animations for keywords, elites and bosses
    ════════════════════════════════════════════════════════════════════
