@@ -14554,7 +14554,23 @@ newTurn = function () {
     "apostle-saint": "assets/072721a39a55.webp",
     "apostle-thirst": "assets/562d6cde5a85.webp",
     "prophet-ash": "assets/3787fed9ab88.webp",
-    "prophet-false": "assets/73892a5c39f1.webp"
+    "prophet-false": "assets/73892a5c39f1.webp",
+    "blight-miasma": "assets/0f574470f1d9.webp",
+    "blight-tempest": "assets/7b63e24d9669.webp",
+    "bloodprice-knowledge": "assets/9889fd6da80a.webp",
+    "bloodprice-power": "assets/91f149b0f520.webp",
+    "drain-exsanguinate": "assets/f890d02b70b0.webp",
+    "drain-swarm": "assets/89351a4213c1.webp",
+    "gather-congregation": "assets/d2cf50cd71a0.webp",
+    "gather-zealous": "assets/31f1b8511ebf.webp",
+    "nova-cataclysm": "assets/5ed37382172f.webp",
+    "nova-controlled": "assets/a46196a17184.webp",
+    "offering-tithe": "assets/3b3bf95308ba.webp",
+    "offering-willing": "assets/57074872e05d.webp",
+    "return-again": "assets/e5248f6b4ea5.webp",
+    "return-unholy": "assets/80f1ab12a293.webp",
+    "rite-lore": "assets/961daae23b9e.webp",
+    "rite-quiet": "assets/577bf0da2ef9.webp"
   };
   for (const [k, src] of Object.entries(ART)) {
     const cut = k.lastIndexOf("-"), base = k.slice(0, cut), key = k.slice(cut + 1);
