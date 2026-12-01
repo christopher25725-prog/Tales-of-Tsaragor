@@ -13851,3 +13851,248 @@ newTurn = function () {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-battle-layout-c — battle screen layout (duel header, open board,
+   fanned hand, intents, fold-away log and menu)
+   ════════════════════════════════════════════════════════════════════
+   Display only: after each battle render this adds a few read-only pieces
+   (health bars, energy gems, enemy intent chips, the header's centre) and
+   the Log/Menu tabs. It never moves the game's own elements, so every
+   feature that looks them up keeps working; the stylesheet section of the
+   same name does the re-layout. */
+(function () {
+  let open = null; // "log" | "menu" | null — survives re-renders
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const num = (s, re) => {
+    const m = re.exec(s || "");
+    return m ? [Number(m[1]), Number(m[2])] : null;
+  };
+  function el(tag, cls, html) {
+    const e = document.createElement(tag);
+    e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  }
+  function put(parent, cls, make) {
+    let e = parent.querySelector(":scope > ." + cls);
+    if (!e) {
+      e = make();
+      parent.appendChild(e);
+    }
+    return e;
+  }
+  const last = new WeakMap();
+  function setHTML(e, html) {
+    // Compare with what we last wrote (the browser may serialise the same markup differently).
+    if (last.get(e) === html) return;
+    last.set(e, html);
+    e.innerHTML = html;
+  }
+
+  function intentFor(f) {
+    if (!f || f.hp <= 0) return null;
+    try {
+      if (typeof abbessWaiting === "function" && abbessWaiting(f)) return { cls: "wait", text: "Waits this turn" };
+    } catch (e) {}
+    const card = C[f.cardId || f.id] || {};
+    if (f.id === "arbalest") {
+      if (!(f.tsSiegePhase === 1)) return { cls: "load", text: "Loads a Heavy Shot" };
+      const t = window.tsEnemyCombatTargetFor ? window.tsEnemyCombatTargetFor(f) : null;
+      return t ? { cls: "", text: "Heavy Shot · " + (C[t.id]?.name || "your unit") + " for 6" } : { cls: "captain", text: "Heavy Shot · your captain for 6" };
+    }
+    let dmg = 0;
+    try {
+      dmg = Math.max(0, Number(enemyAttack(f)) || 0);
+    } catch (e) {
+      dmg = Math.max(0, Number(f.atk) || 0);
+    }
+    if (!dmg) return { cls: "wait", text: "Rests" };
+    let t = null;
+    try {
+      t = window.tsEnemyCombatTargetFor ? window.tsEnemyCombatTargetFor(f) : null;
+    } catch (e) {}
+    const extra = card.erase ? " · Erase" : card.wither ? " · Wither" : "";
+    if (!t) return { cls: "captain", text: "Hits your captain for " + dmg + extra };
+    return { cls: "", text: "Hits " + (C[t.id]?.name || "a unit") + " for " + dmg + extra };
+  }
+
+  function apply() {
+    const sec = document.querySelector("#app section.battle.act-battle");
+    if (!sec || typeof B === "undefined" || !B) return;
+    if (!sec.classList.contains("tsx")) sec.classList.add("tsx");
+    sec.classList.toggle("tsx-open-log", open === "log");
+    sec.classList.toggle("tsx-open-menu", open === "menu");
+    document.body.classList.toggle("tsx-menu-open", open === "menu");
+
+    // ── your side of the duel header
+    const vitals = sec.querySelector(".player-vitals");
+    if (vitals) {
+      const strong = vitals.querySelector(":scope > strong");
+      const hp = num(strong && strong.textContent, /(\d+)\s*\/\s*(\d+)/);
+      const capHead = sec.querySelector(".ts-cap-heading");
+      const capName = capHead ? capHead.textContent.split("·")[0].trim() : "";
+      const name = put(vitals, "tsx-name", () => el("div", "tsx-name"));
+      if (name.textContent !== capName) name.textContent = capName;
+      const bar = put(vitals, "tsx-bar", () => el("div", "tsx-bar", "<i></i>"));
+      if (hp) bar.firstChild.style.width = Math.max(0, Math.min(100, (hp[0] / Math.max(1, hp[1])) * 100)) + "%";
+      const passive = sec.querySelector(".ts-cap-panel .ts-cap-ability-line");
+      const ptext = passive ? passive.textContent.replace(/^\s*Passive\s*/, "") : "";
+      const p = put(vitals, "tsx-passive", () => el("div", "tsx-passive"));
+      setHTML(p, ptext ? "<b>Passive</b> · " + esc(ptext) : "");
+      p.title = ptext;
+    }
+
+    // ── the enemy side of the duel header
+    const ev = sec.querySelector(".enemy-vitals");
+    if (ev) {
+      const small = ev.querySelector(":scope > small");
+      if (small && B.name && small.textContent !== B.name) small.textContent = B.name;
+      const bar = put(ev, "tsx-bar", () => el("div", "tsx-bar foe", "<i></i>"));
+      const max = Number(B.enemyMax) || 0, cur = Number(B.enemy) || 0;
+      if (max) bar.firstChild.style.width = Math.max(0, Math.min(100, (cur / max) * 100)) + "%";
+      const rule = ev.querySelector(":scope > p");
+      if (rule && !rule.title) rule.title = rule.textContent;
+    }
+
+    // ── the centre of the duel header
+    const phaseBox = sec.querySelector(".ts-boss-phase");
+    const spans = phaseBox ? [...phaseBox.querySelectorAll("span")].map((s) => s.textContent.trim()) : [];
+    const phaseName = phaseBox ? (phaseBox.querySelector("b")?.textContent || "").split("·").pop().trim() : "";
+    const danger = (spans.find((s) => /^Next danger:/i.test(s)) || "").replace(/^Next danger:\s*/i, "");
+    const act = typeof R !== "undefined" && R && typeof ACTS !== "undefined" && ACTS[R.act] ? ACTS[R.act].name : "";
+    const kind = typeof R !== "undefined" && R && R.active ? R.active.type : "";
+    const phaseIx = B.tsBoss ? Number(B.tsBoss.phase) || 0 : -1;
+    const mid = put(sec, "tsx-mid", () => el("div", "tsx-mid"));
+    setHTML(
+      mid,
+      `<small>${esc(act)}${act ? " · " : ""}Turn ${esc(B.turn)}${kind === "boss" ? " · Boss" : kind === "elite" ? " · Elite" : ""}${typeof R !== "undefined" && R ? " · " + esc(R.gold) + " gold" : ""}</small>` +
+        `<strong>versus</strong>` +
+        (phaseIx >= 0 ? `<span class="tsx-pips">${[0, 1, 2].map((i) => `<i class="${i <= phaseIx ? "on" : ""}"></i>`).join("")}</span>` : "") +
+        (phaseName ? `<span class="tsx-phase">${esc(phaseName)}</span>` : "") +
+        (danger ? `<span class="tsx-danger">${esc(danger)}</span>` : ""),
+    );
+
+    // ── energy gems
+    const strong = sec.querySelector(".player-vitals > strong");
+    const en = num(strong && strong.textContent, /(\d+)\s*\/\s*(\d+)\s*energy/i) || [Number(B.energy) || 0, Number(B.energy) || 0];
+    const energy = put(sec, "tsx-energy", () => el("div", "tsx-energy"));
+    const shown = Math.min(Math.max(en[1], en[0]), 10);
+    setHTML(
+      energy,
+      `<span class="tsx-gems">${Array.from({ length: shown }, (_, i) => `<i class="${i < en[0] ? "" : "spent"}"></i>`).join("")}</span><b>${en[0]} / ${en[1]} <small>energy</small></b>`,
+    );
+
+    // ── enemy intents
+    const foeSlots = new Map();
+    sec.querySelectorAll('.enemy-formation button.unit-button[onclick^="enemyTarget("]').forEach((b) => {
+      const k = /\((\d+)\)/.exec(b.getAttribute("onclick") || "");
+      if (k) foeSlots.set(+k[1], b.closest(".formation-slot"));
+    });
+    foeSlots.forEach((slot, i) => {
+      if (!slot) return;
+      const it = intentFor(B.foes[i]);
+      let chip = slot.querySelector(":scope > .tsx-intent");
+      if (!it) {
+        if (chip) chip.remove();
+        return;
+      }
+      if (!chip) {
+        chip = el("div", "tsx-intent");
+        slot.appendChild(chip);
+      }
+      const cls = "tsx-intent" + (it.cls ? " " + it.cls : "");
+      if (chip.className !== cls) chip.className = cls;
+      if (chip.textContent !== it.text) chip.textContent = it.text;
+    });
+
+    // ── fan the hand
+    const cards = [...sec.querySelectorAll(":scope > .hand > .hand-card")];
+    const n = cards.length;
+    cards.forEach((c, i) => {
+      const k = (i - (n - 1) / 2).toFixed(2);
+      if (c.style.getPropertyValue("--k") !== k) {
+        c.style.setProperty("--k", k);
+        c.style.setProperty("--kz", Math.round(Math.abs(i - (n - 1) / 2)));
+      }
+    });
+
+    // ── cards whose rules still do not fit get a slightly smaller font
+    cards.forEach((c) => {
+      const card = c.querySelector(".card"), info = card && card.querySelector(".ts-card-info");
+      if (!info || card.classList.contains("tsx-dense")) return;
+      if (info.scrollHeight > info.clientHeight + 2) card.classList.add("tsx-dense");
+    });
+
+    // ── hand size: shrink the fan to fit narrow or short windows
+    const handBox = sec.querySelector(":scope > .hand");
+    if (handBox && window.innerWidth > 900 && n) {
+      const need = n * 104 + 70;
+      const hz = Math.max(0.6, Math.min(1.25, handBox.clientWidth / need, window.innerHeight / 960)).toFixed(3);
+      if (sec.style.getPropertyValue("--tsx-hand-zoom") !== hz) sec.style.setProperty("--tsx-hand-zoom", hz);
+    }
+
+    // ── unit size: scale cards to the height the board rows actually have
+    const slot = sec.querySelector(".formation-slot");
+    if (slot && window.innerWidth > 900) {
+      const z = Math.max(0.55, Math.min(1.25, (slot.clientHeight - 6) / 256, (slot.clientWidth - 4) / 152)).toFixed(3);
+      if (sec.style.getPropertyValue("--tsx-unit-zoom") !== z) sec.style.setProperty("--tsx-unit-zoom", z);
+    }
+
+    // ── pile counts as badges
+    sec.querySelectorAll(".ts-pile-dock .ts-pile-count").forEach((c) => {
+      const n = (c.textContent.match(/\d+/) || ["0"])[0];
+      if (c.dataset.n !== n) c.dataset.n = n;
+    });
+
+    // ── Log and Menu tabs
+    let tabs = document.querySelector("body > .tsx-tabs");
+    if (!tabs) {
+      tabs = el("div", "tsx-tabs", '<button type="button" data-tsx="log">Battle log</button><button type="button" data-tsx="menu">Menu</button>');
+      tabs.addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-tsx]");
+        if (!b) return;
+        open = open === b.dataset.tsx ? null : b.dataset.tsx;
+        apply();
+      });
+      document.body.appendChild(tabs);
+    }
+    tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(open === b.dataset.tsx)));
+    let drawer = document.querySelector("body > .tsx-drawer");
+    if (open && !drawer) {
+      drawer = el("div", "tsx-drawer");
+      document.body.appendChild(drawer);
+    }
+    if (drawer) {
+      if (!open) drawer.remove();
+      else setHTML(drawer, `<h3>${open === "log" ? "Battle log" : "Menu"}</h3>`);
+    }
+  }
+
+  function clear() {
+    // Leaving battle: remove the battle-only pieces that live outside the board.
+    document.querySelectorAll("body > .tsx-tabs, body > .tsx-drawer").forEach((e) => e.remove());
+    document.body.classList.remove("tsx-menu-open");
+    open = null;
+  }
+  let queued = false;
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    Promise.resolve().then(() => {
+      queued = false;
+      if (document.querySelector("#app section.battle.act-battle")) apply();
+      else clear();
+    });
+  }
+  window.addEventListener("resize", schedule);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && open) {
+      open = null;
+      schedule();
+    }
+  });
+  const app = document.getElementById("app");
+  if (app) new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
+  schedule();
+})();
