@@ -13362,3 +13362,490 @@ newTurn = function () {
     return result;
   };
 })();
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-battle-fx — animations for keywords, elites and bosses
+   ════════════════════════════════════════════════════════════════════
+   Purely decorative. It never changes game state or the game's own markup:
+   after every battle render it compares the new board with the previous one
+   (units that arrived, fell, healed, withered, were marked…, plus new battle-log
+   lines and boss state) and plays effects on its own overlay layer.
+   Respects "Effects off", the in-battle "Animations off" toggle and the
+   device's reduced-motion setting. */
+(function () {
+  const enabled = () =>
+    !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) &&
+    !(typeof O !== "undefined" && (O.motion || O.turnAnimations === false));
+
+  let layer = null;
+  function getLayer() {
+    if (!layer || !layer.isConnected) {
+      layer = document.createElement("div");
+      layer.className = "ts-fx-layer";
+      layer.setAttribute("aria-hidden", "true");
+      document.body.appendChild(layer);
+    }
+    return layer;
+  }
+  function el(cls, parent, css) {
+    const e = document.createElement("div");
+    e.className = cls;
+    if (css) e.style.cssText = css;
+    (parent || getLayer()).appendChild(e);
+    return e;
+  }
+  const later = (fn, ms) => setTimeout(fn, ms);
+  const drop = (e, ms) => later(() => e.remove(), ms);
+  const box = (r) => `left:${r.l}px;top:${r.t}px;width:${r.w}px;height:${r.h}px`;
+  // Effects use their own random numbers so they never touch the game's dice rolls.
+  let seed = 0x2f6b9a1d;
+  const rand = () => {
+    seed ^= seed << 13;
+    seed ^= seed >>> 17;
+    seed ^= seed << 5;
+    return (seed >>> 0) / 4294967296;
+  };
+  const rnd = (a, b) => a + rand() * (b - a);
+
+  // ── building blocks ─────────────────────────────────────────────────
+  function label(r, text, kind, delay = 0) {
+    const n = el("ts-fx-label " + (kind || ""), null, `left:${r.l + r.w / 2}px;top:${r.t + r.h * 0.18}px;animation-delay:${delay}ms`);
+    n.textContent = text;
+    drop(n, 1700 + delay);
+  }
+  function particles(r, kind, count, spread = 1, delay = 0) {
+    const wrap = el("ts-fx-particles " + kind, null, box(r));
+    for (let i = 0; i < count; i++) {
+      const p = el("ts-fx-p", wrap);
+      p.style.setProperty("--x", rnd(8, 92) + "%");
+      p.style.setProperty("--y", rnd(25, 90) + "%");
+      p.style.setProperty("--dx", rnd(-40, 40) * spread + "px");
+      p.style.setProperty("--dy", -rnd(40, 110) * spread + "px");
+      p.style.setProperty("--s", rnd(0.6, 1.4));
+      p.style.animationDelay = delay + rnd(0, 260) + "ms";
+    }
+    drop(wrap, 1900 + delay);
+  }
+  function ghost(u, kind, delay = 0) {
+    if (!u.rect) return null;
+    const g = el("ts-fx-ghost " + kind, null, box(u.rect) + `;animation-delay:${delay}ms`);
+    if (u.art) {
+      const img = document.createElement("img");
+      img.src = u.art;
+      img.alt = "";
+      g.appendChild(img);
+    }
+    drop(g, 1800 + delay);
+    return g;
+  }
+  function ring(r, kind, delay = 0) {
+    const s = Math.max(r.w, r.h) * 1.15;
+    const e = el("ts-fx-ring " + kind, null, `left:${r.l + r.w / 2 - s / 2}px;top:${r.t + r.h / 2 - s / 2}px;width:${s}px;height:${s}px;animation-delay:${delay}ms`);
+    drop(e, 1400 + delay);
+  }
+  function overlay(r, kind, ms = 1400, delay = 0) {
+    const e = el("ts-fx-overlay " + kind, null, box(r) + `;animation-delay:${delay}ms`);
+    drop(e, ms + delay);
+    return e;
+  }
+  function banner(kind, title, sub, ms = 2600, art) {
+    getLayer().querySelectorAll(".ts-fx-banner").forEach((b) => b.remove());
+    const b = el("ts-fx-banner " + kind);
+    b.style.setProperty("--ms", ms + "ms");
+    if (art) {
+      const img = document.createElement("img");
+      img.src = art;
+      img.alt = "";
+      img.className = "ts-fx-banner-art";
+      b.appendChild(img);
+    }
+    const t = el("ts-fx-banner-text", b);
+    if (sub) {
+      const s = document.createElement("small");
+      s.textContent = sub.kicker || "";
+      if (sub.kicker) t.appendChild(s);
+    }
+    const h = document.createElement("strong");
+    h.textContent = title;
+    t.appendChild(h);
+    if (sub && sub.line) {
+      const p = document.createElement("span");
+      p.textContent = sub.line;
+      t.appendChild(p);
+    }
+    drop(b, ms + 100);
+  }
+  function callout(kind, title, line, ms = 2200) {
+    banner("callout " + kind, title, { kicker: (typeof B !== "undefined" && B && B.name) || "", line }, ms);
+  }
+  function screenWash(kind, ms = 1600, delay = 0) {
+    const e = el("ts-fx-wash " + kind, null, `animation-delay:${delay}ms`);
+    e.style.setProperty("--ms", ms + "ms");
+    drop(e, ms + delay + 50);
+  }
+  function slashes(r, n = 3, delay = 0) {
+    for (let i = 0; i < n; i++) {
+      const s = el("ts-fx-slash", null, `left:${r.l + r.w * (0.22 + i * 0.22)}px;top:${r.t + r.h * 0.12}px;height:${r.h * 0.76}px;animation-delay:${delay + i * 70}ms`);
+      drop(s, 900 + delay + i * 70);
+    }
+  }
+
+  // ── reading the board ───────────────────────────────────────────────
+  function unitElements(fn) {
+    const m = new Map();
+    document.querySelectorAll(`#app button.unit-button[onclick^="${fn}("]`).forEach((b) => {
+      const k = /\((\d+)\)/.exec(b.getAttribute("onclick") || "");
+      if (k) m.set(+k[1], b.closest(".formation-slot") || b);
+    });
+    return m;
+  }
+  function rectOf(e) {
+    if (!e) return null;
+    const r = e.getBoundingClientRect();
+    return r.width > 2 && r.height > 2 ? { l: r.left, t: r.top, w: r.width, h: r.height } : null;
+  }
+  function readUnits(list, side, els) {
+    return (list || []).map((u, i) => {
+      const slot = els.get(i);
+      const e = (slot && slot.querySelector(".card")) || slot;
+      const img = e && e.querySelector("img");
+      return {
+        uid: u.uid,
+        id: u.id,
+        card: C[u.cardId || u.id] || C[u.id] || {},
+        side,
+        hp: u.hp,
+        max: u.max,
+        atk: u.atk,
+        hunt: !!u.hunt,
+        vulnerable: !!(u.striderVulnerable || u.maraVulnerable),
+        sneak: u.sneakTurn != null && u.sneakTurn === B.turn,
+        rect: rectOf(e),
+        art: img ? img.currentSrc || img.src : "",
+      };
+    });
+  }
+  function portraitRect(selector) {
+    return rectOf(document.querySelector(selector));
+  }
+  function snapshot() {
+    if (typeof screen === "undefined" || screen !== "battle" || typeof B === "undefined" || !B || !B.allies) return null;
+    const allies = readUnits(B.allies, "ally", unitElements("allyTarget"));
+    const foes = readUnits(B.foes, "foe", unitElements("enemyTarget"));
+    const phaseEl = document.querySelector("#app .ts-boss-phase");
+    const portrait = document.querySelector(".enemy-plan .portrait img");
+    return {
+      B,
+      turn: B.turn,
+      units: allies.concat(foes),
+      log: B.log ? B.log.slice(0, 40) : [],
+      sacrifices: B.sacrifices || 0,
+      playerHp: B.hp,
+      boss: B.tsBoss ? { id: B.tsBoss.id, phase: B.tsBoss.phase, transformed: !!B.tsBoss.transformed, erase: B.tsBoss.eraseKills || 0 } : null,
+      phaseText: phaseEl ? (phaseEl.querySelector("b")?.textContent || "").split("·").pop().trim() : "",
+      phaseNote: phaseEl ? phaseEl.querySelector("span")?.textContent || "" : "",
+      enemyArt: portrait ? portrait.currentSrc || portrait.src : "",
+      enemyRect: portraitRect(".enemy-plan .portrait") || portraitRect(".enemy-plan"),
+      playerRect: portraitRect("#stats") || portraitRect("header"),
+      boardRect: portraitRect("#app .battle") || portraitRect("#app"),
+    };
+  }
+  function newLogLines(prev, cur) {
+    // B.log is newest-first; find how many entries were added since the last look.
+    if (!prev.log.length) return cur.log.slice();
+    const anchor = prev.log[0];
+    for (let k = 0; k < cur.log.length; k++) {
+      if (cur.log[k] === anchor && cur.log.slice(k, k + 3).join("\n") === prev.log.slice(0, 3).join("\n")) return cur.log.slice(0, k);
+    }
+    return [];
+  }
+
+  // ── effects per event ───────────────────────────────────────────────
+  const BOSS_THEME = { castellan: "iron", matriarch: "blood", abbess: "ash" };
+  function bossTheme(s) {
+    if (s.boss && BOSS_THEME[s.boss.id]) return BOSS_THEME[s.boss.id];
+    const act = typeof R !== "undefined" && R ? R.act : 0;
+    return ["iron", "blood", "ash"][act] || "iron";
+  }
+
+  function unitFell(u, how, delay = 0) {
+    if (!u.rect) return;
+    if (how === "erase") {
+      ghost(u, "ts-fx-erased", delay);
+      overlay(u.rect, "ts-fx-erase-flash", 900, delay);
+      particles(u.rect, "ash", 16, 1.2, delay + 150);
+      label(u.rect, "Erased", "erase", delay);
+    } else if (how === "sacrifice") {
+      ghost(u, "ts-fx-sacrificed", delay);
+      ring(u.rect, "blood", delay);
+      particles(u.rect, "blood", 12, 0.8, delay + 120);
+      label(u.rect, "Sacrificed", "blood", delay);
+    } else if (how === "wipe") {
+      ghost(u, "ts-fx-wiped", delay);
+      particles(u.rect, "ember", 14, 1.1, delay + 200);
+    } else if (u.card.death) {
+      ghost(u, "ts-fx-fallen", delay);
+      const soul = ghost(u, "ts-fx-soul", delay + 180);
+      if (soul) soul.style.setProperty("--h", -u.rect.h * 0.55 + "px");
+      ring(u.rect, "rattle", delay + 240);
+      label(u.rect, "Deathrattle", "rattle", delay + 120);
+    } else {
+      ghost(u, "ts-fx-fallen", delay);
+      particles(u.rect, u.side === "foe" ? "dust" : "dust ally", 9, 0.7, delay + 120);
+    }
+  }
+  function unitArrived(u, s, delay = 0) {
+    if (!u.rect) return;
+    const c = u.card;
+    if (u.side === "foe") {
+      overlay(u.rect, "ts-fx-smoke", 1300, delay);
+      particles(u.rect, "smoke", 8, 0.6, delay);
+      if (c.guard) {
+        overlay(u.rect, "ts-fx-guard", 1300, delay + 200);
+        label(u.rect, "Guard", "guard", delay + 200);
+      }
+      return;
+    }
+    if (c.entry === "ready" || /^\s*Charge\.?\s*$/i.test(c.text || "")) {
+      overlay(u.rect, "ts-fx-charge", 1100, delay);
+      label(u.rect, "Charge", "charge", delay);
+    } else if (c.entry) {
+      ring(u.rect, "deploy", delay);
+      overlay(u.rect, "ts-fx-deploy", 1300, delay);
+      label(u.rect, "Deploy", "deploy", delay);
+    } else {
+      ring(u.rect, "arrive", delay);
+    }
+    if (c.guard) {
+      overlay(u.rect, "ts-fx-guard", 1300, delay + 180);
+      if (!c.entry) label(u.rect, "Guard", "guard", delay + 180);
+    }
+  }
+
+  function bossIntro(s) {
+    const theme = bossTheme(s);
+    screenWash(theme, 2400);
+    const rule = (B.encounter && (B.encounter.subtitle || B.encounter.rule)) || "";
+    banner("boss " + theme, B.name || "Boss", { kicker: "Boss", line: s.phaseText ? s.phaseText + (s.phaseNote ? " — " + s.phaseNote : "") : rule }, 3000, s.enemyArt);
+    if (s.enemyRect) {
+      ring(s.enemyRect, theme, 300);
+      if (theme === "blood") slashes(s.enemyRect, 3, 500);
+      else particles(s.enemyRect, theme === "ash" ? "ember" : "spark", 14, 1.2, 400);
+    }
+  }
+  function bossPhase(s) {
+    const theme = bossTheme(s);
+    screenWash(theme, 1700);
+    banner("phase " + theme, s.phaseText || "A new phase", { kicker: B.name || "Boss", line: s.phaseNote }, 2400);
+    if (s.enemyRect) {
+      if (theme === "blood") slashes(s.enemyRect, 3, 150);
+      else particles(s.enemyRect, theme === "ash" ? "ember" : "spark", 16, 1.3, 150);
+    }
+  }
+  function finalOffering(prev, s) {
+    // The Ashen Abbess wipes both formations and enters the field.
+    screenWash("offering", 3200);
+    if (s.enemyRect) {
+      ring(s.enemyRect, "toll", 0);
+      ring(s.enemyRect, "toll", 380);
+      ring(s.enemyRect, "toll", 760);
+    }
+    banner("boss ash offering", "The Final Offering", { kicker: B.name || "The Ashen Abbess", line: "Both formations burn. The Abbess enters the field." }, 3400, s.enemyArt);
+    const fallen = prev.units.filter((u) => u.rect).sort((a, b) => a.rect.l - b.rect.l);
+    const left = fallen.length ? fallen[0].rect.l : 0;
+    fallen.forEach((u) => unitFell(u, "wipe", 450 + Math.round((u.rect.l - left) * 0.9)));
+    const abbess = s.units.find((u) => u.side === "foe" && u.id === "ts_ash_abbess_unit");
+    if (abbess && abbess.rect) {
+      overlay(abbess.rect, "ts-fx-abbess-rise", 2600, 1500);
+      particles(abbess.rect, "ember", 22, 1.5, 1700);
+      ring(abbess.rect, "ash", 1700);
+    }
+  }
+  function eliteIntro(s) {
+    const enc = B.encounter || {};
+    let art = s.enemyArt;
+    try {
+      if (enc.champion && window.tsElitePortraitFor) art = window.tsElitePortraitFor(enc.champion) || art;
+    } catch (e) {}
+    screenWash("elite", 1900);
+    banner("elite", B.name || enc.name || "Elite", { kicker: "Elite", line: enc.rule || "" }, 2600, art);
+    if (s.enemyRect) {
+      ring(s.enemyRect, "elite", 250);
+      particles(s.enemyRect, "gold", 14, 1.1, 300);
+    }
+  }
+
+  // ── the diff ────────────────────────────────────────────────────────
+  function compare(prev, s) {
+    if (!enabled()) return;
+    const lines = newLogLines(prev, s);
+    const text = lines.join("\n");
+    const before = new Map(prev.units.map((u) => [u.side + ":" + u.uid, u]));
+    const now = new Map(s.units.map((u) => [u.side + ":" + u.uid, u]));
+
+    if (s.boss && prev.boss && !prev.boss.transformed && s.boss.transformed) {
+      finalOffering(prev, s);
+      return;
+    }
+    if (s.boss && prev.boss && s.boss.phase > prev.boss.phase)
+      later(() => {
+        // The Abbess's last phase is announced by the Final Offering itself.
+        if (typeof B !== "undefined" && B && B.tsBoss && B.tsBoss.transformed) return;
+        bossPhase(snapshot() || s);
+      }, 250);
+
+    // Units that left the board.
+    const sacrificed = s.sacrifices > prev.sacrifices;
+    const erased = /Erase:/.test(text) || (s.boss && prev.boss && s.boss.erase > prev.boss.erase);
+    const ritual = /Censer Ritual:/.test(text);
+    let stagger = 0;
+    for (const [key, u] of before) {
+      if (now.has(key)) continue;
+      if (u.hp <= 0 && !u.rect) continue;
+      // Withdrawn units (moved back to hand) are not deaths.
+      if (/withdraws/.test(text) && text.includes(u.card.name || "\u0000")) continue;
+      const how = ritual
+        ? u.side === "foe" ? "sacrifice" : "wipe"
+        : erased && u.side === "ally" ? "erase" : sacrificed && u.side === "ally" ? "sacrifice" : "fall";
+      unitFell(u, how, stagger);
+      stagger += 90;
+    }
+    // Units that arrived.
+    let arrive = 0;
+    for (const [key, u] of now) {
+      if (before.has(key)) continue;
+      unitArrived(u, s, arrive);
+      arrive += 110;
+    }
+    // Changes on units that stayed.
+    for (const [key, u] of now) {
+      const p = before.get(key);
+      if (!p || !u.rect) continue;
+      if (u.hp > p.hp && u.hp > 0) {
+        particles(u.rect, "heal", 10, 0.7);
+        label(u.rect, "+" + (u.hp - p.hp), "heal");
+      }
+      if (u.atk < p.atk && u.hp > 0 && /Wither:/.test(text) && text.includes(u.card.name || "\u0000")) {
+        overlay(u.rect, "ts-fx-wither", 1400);
+        particles(u.rect, "wither", 9, 0.5);
+        label(u.rect, "Wither −" + (p.atk - u.atk), "wither");
+      }
+      if (u.hunt && !p.hunt) {
+        const d = Math.min(u.rect.w, u.rect.h) * 0.9;
+        overlay({ l: u.rect.l + u.rect.w / 2 - d / 2, t: u.rect.t + u.rect.h / 2 - d / 2, w: d, h: d }, "ts-fx-hunt", 1500);
+        label(u.rect, "Hunt", "hunt");
+      }
+      if (u.vulnerable && !p.vulnerable) {
+        overlay(u.rect, "ts-fx-vulnerable", 1500);
+        label(u.rect, "Vulnerable", "vulnerable");
+      }
+      if (u.sneak && !p.sneak) {
+        overlay(u.rect, "ts-fx-sneak", 1300);
+        label(u.rect, "Sneak", "sneak");
+      }
+    }
+    // Boss events announced in the battle log.
+    if (ritual) {
+      const line = lines.find((l) => /Censer Ritual:/.test(l)) || "";
+      screenWash("ash", 1500);
+      callout("ash", "Censer Ritual", line.replace(/^Censer Ritual:\s*/, ""));
+    }
+    if (/PACK FRENZY:/.test(text)) {
+      screenWash("blood", 1400);
+      callout("blood", "Pack Frenzy", "Surviving wolves gain +1 Attack.");
+      for (const u of s.units) {
+        const p = before.get(u.side + ":" + u.uid);
+        if (u.side !== "foe" || !u.rect || !p || u.atk <= p.atk) continue;
+        slashes(u.rect, 3, 120);
+        label(u.rect, "Frenzy +" + (u.atk - p.atk), "blood", 120);
+      }
+    }
+    if (/BLOODTRAIL:/.test(text)) {
+      const line = lines.find((l) => /BLOODTRAIL:/.test(l)) || "";
+      const prey = s.units.find((u) => u.side === "ally" && u.rect && line.includes(u.card.name || "\u0000"));
+      if (prey) {
+        overlay(prey.rect, "ts-fx-vulnerable", 1600);
+        particles(prey.rect, "blood", 10, 0.6);
+        label(prey.rect, "Bloodtrail", "blood");
+      }
+    }
+    // Devour: the captain feeds on a kill.
+    if (/Devour/i.test(text) && s.playerHp > prev.playerHp && s.playerRect) {
+      label(s.playerRect, "Devour +" + (s.playerHp - prev.playerHp), "blood");
+    }
+  }
+
+  // ── outside battle: elite fates and big victories ───────────────────
+  let fates = null;
+  let lastBattle = null;
+  function watchRun() {
+    if (typeof R === "undefined" || !R) {
+      fates = null;
+      return;
+    }
+    const f = R.tsEliteFates || {};
+    const keys = Object.keys(f);
+    if (fates && enabled()) {
+      for (const k of keys) {
+        if (fates[k] || !f[k]) continue;
+        const kind = f[k];
+        const title = kind === "recruit" ? "Recruited" : kind === "spare" ? "Spared" : "Slain";
+        const line = kind === "recruit" ? "They ride with the company now." : kind === "spare" ? "Their contacts will remember this." : "Their war token is yours.";
+        screenWash("fate-" + kind, 1500);
+        banner("fate " + kind, title, { kicker: "Elite fate", line }, 2300);
+      }
+    }
+    fates = Object.assign({}, f);
+  }
+  function victoryCheck(prev) {
+    if (!prev || !enabled() || typeof R === "undefined" || !R || typeof screen === "undefined") return;
+    if (screen === "battle" || !R.reward || R.reward === lastBattle) return;
+    lastBattle = R.reward;
+    const boss = !!prev.boss;
+    const elite = !!(prev.B && prev.B.encounter && prev.B.encounter.tsEliteFate);
+    if (!boss && !elite) return;
+    screenWash(boss ? "victory boss" : "victory", 2000);
+    banner("victory", boss ? "The Boss Has Fallen" : "Elite Defeated", { kicker: "Victory", line: prev.B.name || "" }, 2600);
+  }
+
+  // ── wiring ──────────────────────────────────────────────────────────
+  let prev = null;
+  let queued = false;
+  function tick() {
+    queued = false;
+    watchRun();
+    const s = snapshot();
+    if (!s) {
+      if (prev) victoryCheck(prev);
+      prev = null;
+      return;
+    }
+    if (!prev || prev.B !== s.B) {
+      prev = s;
+      if (!enabled()) return;
+      const type = typeof R !== "undefined" && R && R.active ? R.active.type : "";
+      if (s.boss || type === "boss") later(() => bossIntro(snapshot() || s), 350);
+      else if (type === "elite" || (B.encounter && B.encounter.tsEliteFate)) later(() => eliteIntro(snapshot() || s), 350);
+      return;
+    }
+    try {
+      compare(prev, s);
+    } finally {
+      prev = s;
+    }
+  }
+  function schedule() {
+    // Measure on the next frame, after every other layout script has finished moving the board.
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(tick);
+  }
+  function start() {
+    const app = document.getElementById("app");
+    if (!app) return;
+    new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
+    schedule();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
