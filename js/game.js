@@ -14538,7 +14538,11 @@ newTurn = function () {
     "ts_cap_5-arm": "assets/523adecde582.webp",
     "ts_cap_5-harden": "assets/b1a47406dab9.webp",
     "ts_cap_7-drilled": "assets/b6ab59c55320.webp",
-    "ts_cap_7-spearcaptain": "assets/2733b415864e.webp"
+    "ts_cap_7-spearcaptain": "assets/2733b415864e.webp",
+    "follower-devout": "assets/15193ba7fd40.webp",
+    "follower-fanatic": "assets/ad1d2acdff74.webp",
+    "ts_cap_8-perfect": "assets/b10222aa424b.webp",
+    "ts_cap_8-quick": "assets/8aadbef89246.webp"
   };
   for (const [k, src] of Object.entries(ART)) {
     const cut = k.lastIndexOf("-"), base = k.slice(0, cut), key = k.slice(cut + 1);
