@@ -2004,7 +2004,7 @@ function relicSummon(id) {
     B.hp = Math.min(R.max, B.hp + 3);
   }
   if (c.entry === "heal") B.hp = Math.min(R.max, B.hp + 4);
-  if (c.entry === "armor") tsGrantArmor(5);
+  // Last of the Old Guard gains its 5 Armor in the unit-armor section (it no longer also armors another ally).
   if (c.entry === "ready") u.ready = true;
   if (c.entry === "findbeast") tutor((x) => x.beast);
   return true;
@@ -2511,7 +2511,7 @@ function relicRender() {
   document.body.dataset.act = R.act;
   const selection = targeting ? C[B.hand[targeting.i]] : null;
   $("#app").innerHTML =
-    `<section class="battle act-battle ts-act-${R.act + 1}"><div class="battle-head"><div><small>${ACTS[R.act].name} · TURN ${B.turn}</small><h2>${B.name}</h2></div><button onclick="abandon()">Abandon run</button></div><div class="enemy-plan"><div class="portrait">${enemyCommanderHTML()}</div></div><div class="battle-field-label enemy-formation-label"><span>ENEMY FORMATION${B.archerShots && B.foes.some((u) => u.hp > 0) ? " · " + archerDeployPrompt() : B.fieldVolley ? (baseCardId(B.fieldVolley.id) === "ts_crossroads" ? " · Crossroads: choose the center field" : " · Volley: choose " + ((C[B.fieldVolley.id].effect === "rainshower" ? 3 : 2) - (B.fieldVolley.fields?.length || 0)) + " more field(s)") : ""}</span><strong>${B.foes.length} / 6</strong></div><div class="board formation-board enemy-formation">${formationSlots(B.foes, false)}</div><div class="battle-field-label allied-formation-label"><span>YOUR FORMATION</span><strong>${B.allies.length} / 6</strong></div><div class="board formation-board allied-formation">${formationSlots(B.allies, true)}</div><div class="battlebar"><div><strong>♥ ${B.hp}/${R.max} · ✣ ${B.energy} / ${Math.min(6, 3 + (B.warPreparations || 0))} energy</strong><p class="hint">${tsDeployChoice !== null ? "Choose an empty highlighted slot for " + C[B.hand[tsDeployChoice]].name + "." : selection ? (selection.effect === "wideSwing" || selection.effect === "holdTogether" ? "Choose " + (targeting.firstUid != null ? "a second" : "the first") + " " + (isAllyEffect(selection) ? "allied" : "enemy") + " unit." : "Choose " + (isAllyEffect(selection) ? "an allied unit" : "an enemy target") + ".") : attack !== null ? "Choose an enemy. Guards protect other targets." : "Unplayed cards stay in your hand. Draw 2 cards each turn."}</p><small>${CO[R.company].caps[R.captain][0]} · ${CO[R.company].caps[R.captain][1]}</small></div><div class="battle-actions"><button onclick="showTrinkets()">◇ ${R.trinkets.length} trinkets</button>${tsDeployChoice !== null ? '<button onclick="tsCancelDeployment()">Cancel deployment</button>' : selection || attack !== null ? '<button onclick="cancelTarget()">Cancel</button>' : '<button class="ts-cancel-placeholder" disabled aria-hidden="true" tabindex="-1">Cancel</button>'}<button class="primary" onclick="endTurn()">End Turn →</button></div></div><div class="hand${B.hand.length === 6 ? " ts-six-card-hand" : ""}">${B.hand.map((id, i) => `<div class="hand-card"><button class="unit-button" onclick="play(${i})">${battleHandCard(id, i)}</button><button class="cycle" onclick="cycleCard(${i})" ${B.cycles <= 0 ? "disabled" : ""}>Cycle · ${B.cycles} left</button></div>`).join("")}<div class="war-preparations-control"><div class="war-preparations-heading">WAR PREPARATIONS</div><button type="button" class="war-preparations-button" onclick="tsWarPrepare()" ${B.warPreparedThisTurn || (B.warPreparations || 0) >= 3 || B.energy < 2 ? "disabled" : ""}><span class="war-preparations-icon">⚡</span><span>Increase max energy <strong>+1</strong></span><small>Costs 2 energy · next turn</small></button><div class="war-preparations-status">⚡ ${B.energy} / ${Math.min(6, 3 + (B.warPreparations || 0))} energy available ${B.warPreparedThisTurn ? "· Prepared this turn" : ""}</div><div class="war-preparations-deck">Deck ${B.pile.length} · Discard ${B.discard.length}</div></div></div><div class="combatlog">${B.log.slice(0, 5).join("<br>")}</div><p class="hint">Draw ${B.pile.length} · Discard ${B.discard.length} · Free cycle: discard one card and draw a replacement on turn 1 only. Units and equipment reset after battle.</p></section>`;
+    `<section class="battle act-battle ts-act-${R.act + 1}"><div class="battle-head"><div><small>${ACTS[R.act].name} · TURN ${B.turn}</small><h2>${B.name}</h2></div><button onclick="abandon()">Abandon run</button></div><div class="enemy-plan"><div class="portrait">${enemyCommanderHTML()}</div></div><div class="battle-field-label enemy-formation-label"><span>ENEMY FORMATION${B.archerShots && B.foes.some((u) => u.hp > 0) ? " · " + archerDeployPrompt() : B.fieldVolley ? (baseCardId(B.fieldVolley.id) === "ts_crossroads" ? " · Crossroads: choose the center field" : " · Volley: choose " + ((C[B.fieldVolley.id].effect === "rainshower" ? 3 : 2) - (B.fieldVolley.fields?.length || 0)) + " more field(s)") : ""}</span><strong>${B.foes.length} / 6</strong></div><div class="board formation-board enemy-formation">${formationSlots(B.foes, false)}</div><div class="battle-field-label allied-formation-label"><span>YOUR FORMATION</span><strong>${B.allies.length} / 6</strong></div><div class="board formation-board allied-formation">${formationSlots(B.allies, true)}</div><div class="battlebar"><div><strong>♥ ${B.hp}/${R.max} · ✣ ${B.energy} / ${Math.min(6, 3 + (B.warPreparations || 0))} energy</strong><p class="hint">${tsDeployChoice !== null && B.hand[tsDeployChoice] ? "Choose an empty highlighted slot for " + C[B.hand[tsDeployChoice]].name + "." : selection ? (selection.effect === "wideSwing" || selection.effect === "holdTogether" ? "Choose " + (targeting.firstUid != null ? "a second" : "the first") + " " + (isAllyEffect(selection) ? "allied" : "enemy") + " unit." : "Choose " + (isAllyEffect(selection) ? "an allied unit" : "an enemy target") + ".") : attack !== null ? "Choose an enemy. Guards protect other targets." : "Unplayed cards stay in your hand. Draw 2 cards each turn."}</p><small>${CO[R.company].caps[R.captain][0]} · ${CO[R.company].caps[R.captain][1]}</small></div><div class="battle-actions"><button onclick="showTrinkets()">◇ ${R.trinkets.length} trinkets</button>${tsDeployChoice !== null ? '<button onclick="tsCancelDeployment()">Cancel deployment</button>' : selection || attack !== null ? '<button onclick="cancelTarget()">Cancel</button>' : '<button class="ts-cancel-placeholder" disabled aria-hidden="true" tabindex="-1">Cancel</button>'}<button class="primary" onclick="endTurn()">End Turn →</button></div></div><div class="hand${B.hand.length === 6 ? " ts-six-card-hand" : ""}">${B.hand.map((id, i) => `<div class="hand-card"><button class="unit-button" onclick="play(${i})">${battleHandCard(id, i)}</button><button class="cycle" onclick="cycleCard(${i})" ${B.cycles <= 0 ? "disabled" : ""}>Cycle · ${B.cycles} left</button></div>`).join("")}<div class="war-preparations-control"><div class="war-preparations-heading">WAR PREPARATIONS</div><button type="button" class="war-preparations-button" onclick="tsWarPrepare()" ${B.warPreparedThisTurn || (B.warPreparations || 0) >= 3 || B.energy < 2 ? "disabled" : ""}><span class="war-preparations-icon">⚡</span><span>Increase max energy <strong>+1</strong></span><small>Costs 2 energy · next turn</small></button><div class="war-preparations-status">⚡ ${B.energy} / ${Math.min(6, 3 + (B.warPreparations || 0))} energy available ${B.warPreparedThisTurn ? "· Prepared this turn" : ""}</div><div class="war-preparations-deck">Deck ${B.pile.length} · Discard ${B.discard.length}</div></div></div><div class="combatlog">${B.log.slice(0, 5).join("<br>")}</div><p class="hint">Draw ${B.pile.length} · Discard ${B.discard.length} · Free cycle: discard one card and draw a replacement on turn 1 only. Units and equipment reset after battle.</p></section>`;
 }
 function cardChoices(rare = false) {
   let pool = REWARDS[R.company].filter((id) => (!rare || C[id].rare) && !tsNamedOwned(id));
@@ -5544,29 +5544,29 @@ function tsRewardClick(event, kind, id) {
     "Combined Arms: Once per turn, draw a card after playing a unit if you have at least three distinct allied unit roles on the battlefield.",
     "Fresh Blood: The first Civilian you play each turn costs 0 energy. The first allied death each turn adds a Recruit to your hand (maximum 6 cards).",
     "At turn start, give +1 attack to the unit in positions 1 through 6 in order, then repeat. Empty positions receive no bonus.",
-    "Your first damaging ritual each turn deals +2 damage.",
-    "Friendly Deathrattles also give another ally +1 armor.",
-    "Damaging an enemy unit reduces its attack by 1.",
-    "Your first armored unit each turn gains +1 armor.",
-    "Isolated allies deal +1 attack damage.",
-    "Wounded allies gain +1 attack.",
-    "Your first Wolf each battle summons a second Wolf.",
-    "Your first Bear each battle gains +2 armor.",
-    "Your first Beast deployed each turn gains Charge.",
+    "Blood Rites: Your damaging rituals deal +1 damage. The first one each turn deals +2 instead.",
+    "Martyrdom: The first time an ally dies or is sacrificed each turn, your other allies gain +1 Attack.",
+    "Rot: The first time an enemy unit takes damage each turn, it loses 1 Attack (to a minimum of 1).",
+    "Iron Discipline: At the start of your turn, each Veteran gains 1 Armor.",
+    "Lone Blades: Allies with no adjacent ally have +1 Attack and gain 1 Armor at the start of your turn.",
+    "Refuse to Die: Wounded allies have +1 Attack. Once per turn, the first ally that would die survives with 1 health instead (not when sacrificed).",
+    "Pack Tactics: Your Wolves have +1 Attack while you control another Wolf.",
+    "Den Keeper: At the start of your turn, heal each Beast for 2.",
+    "Call of the Wild: The first Beast you deploy each turn gains Charge and +1 Attack this turn.",
   ];
   const ABILITIES = [
     "Redeploy: Move an allied unit to an empty field and repeat its Deploy effect. Costs 1 energy, once per battle.",
     "Rally the Desperate: Choose up to 3 empty positions to summon Recruits (2 energy, once per battle).",
     "Breakthrough: Mark a formation position. Its unit ignores Guard when attacking, but takes double damage from all sources.",
-    "Blood Rite: Lose 2 health; deal 4 damage to enemy commander.",
-    "Last Offering: Sacrifice your weakest ally; draw 2 cards.",
-    "Withering Word: Reduce the strongest enemy attack by 2.",
-    "Brace: Give an ally 3 armor.",
-    "Challenge: Give an isolated ally +2 attack.",
-    "Endure: Heal your most wounded ally by 3.",
-    "Howl: Give all Wolves +1 attack this turn.",
-    "Tend: Heal a Beast by 3 and give it 1 armor.",
-    "Stampede: Give a Beast Charge and +1 attack.",
+    "Blood Rite: Lose 3 health. Deal 3 damage to all enemies, boosted by Blood Rites.",
+    "Last Offering: Sacrifice a chosen ally. Gain 2 energy and draw 2 cards.",
+    "Withering Word: Choose an enemy unit. It loses 2 Attack and takes 2 damage.",
+    "Brace: Choose an ally. It gains 4 Armor and Guard.",
+    "Challenge: Choose an ally with no adjacent ally. Ready it and give it +2 Attack this turn.",
+    "Endure: Heal every ally for 3.",
+    "Howl: Summon a Young March Wolf, then give all Wolves +1 Attack this turn.",
+    "Tend: Choose a Beast. Fully heal it and give it 3 Armor.",
+    "Stampede: Ready all Beasts and give them +1 Attack this turn.",
   ];
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const capIndex = () => (R ? R.company * 3 + R.captain : -1);
@@ -5631,19 +5631,6 @@ function tsRewardClick(event, kind, id) {
     const u = allies()[allies().length - 1],
       c = C[id];
     if (!c) return ok;
-    const k = capIndex();
-    if (k === 9 && c.wolf && !B.tsWolfBonus) {
-      B.tsWolfBonus = true;
-      summonSafe("wolf");
-    }
-    if (k === 10 && c.subtype === "Bear" && !B.tsBearBonus) {
-      B.tsBearBonus = true;
-      giveArmor(u, 2);
-    }
-    if (k === 11 && c.beast && !B.tsWildCharge) {
-      B.tsWildCharge = true;
-      u.ready = true;
-    }
     switch (c.tsAbility) {
       case "atk_adj":
         adjacent(u).forEach((x) => boost(x, 1));
@@ -5687,10 +5674,7 @@ function tsRewardClick(event, kind, id) {
   effectiveAttack = function (u, foe = false) {
     let n = oldAttack(u, foe);
     if (foe || !u) return n;
-    const k = capIndex(),
-      c = C[u.id] || {};
-    if (k === 7 && adjacent(u).length === 0) n++;
-    if (k === 8 && u.hp < u.max) n++;
+    const c = C[u.id] || {};
     if (c.tsAbility === "isolate" && adjacent(u).length === 0) n += 2;
     if (c.tsAbility === "wounded" && u.hp < u.max) n += 2;
     if (c.tsAbility === "wolf_stalker") n += allies().filter((x) => x !== u && C[x.id]?.wolf).length;
@@ -5713,10 +5697,6 @@ function tsRewardClick(event, kind, id) {
         addLog("Drillmaster trains " + C[u.id].name + " in position " + (drillSlot + 1) + " (+1 attack).");
       }
       B.tsDrillSlot = drillSlot;
-    }
-    if (k === 6) {
-      const u = allies().find((x) => C[x.id]?.role === "veteran");
-      giveArmor(u, 1);
     }
     for (const u of [...allies()]) {
       const c = C[u.cardId || u.id] || {};
@@ -5750,11 +5730,6 @@ function tsRewardClick(event, kind, id) {
           giveArmor(
             allies().find((x) => x !== u),
             2,
-          );
-        if (capIndex() === 4)
-          giveArmor(
-            allies().find((x) => x !== u),
-            1,
           );
       }
     }
@@ -5986,7 +5961,7 @@ function tsRewardClick(event, kind, id) {
           ABILITIES[k] +
           "</p>" +
           CARDS.filter((x) => x.cap * 3 + x.slot === k)
-            .map((x) => "<p><b>" + x.name + "</b> · " + x.cost + " energy · " + x.text + "</p>")
+            .map((x) => "<p><b>" + C[x.id].name + "</b> · " + C[x.id].cost + " energy · " + C[x.id].text + "</p>")
             .join("") +
           "</details>",
       ).join("");
@@ -6502,6 +6477,7 @@ function tsRewardClick(event, kind, id) {
     cleanup();
     if (!checkEnd()) renderBattle();
   }
+  window.tsOpenPlacement = openPlacement;
   window.tsPickSummonSlot = function (slot) {
     if (!B || !pending) return;
     if (B.allies.some((u) => u.slot === slot) || slot < 0 || slot >= 6)
@@ -13362,6 +13338,1189 @@ newTurn = function () {
           ' <button type="button" onclick="skipReliefMove()">Skip move</button>';
     }
     return result;
+  };
+})();
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-balance-pass-v1
+   Card balance, upgrade paths for every company card, and reworked
+   captains for the Scarlet Plague, the Forsaken and the Beastmasters.
+   Mechanics are declared on cards as small "ops" lists:
+     rw.deploy / rw.death / rw.turn  — run when the unit enters, dies or a turn starts
+     rw.isolated / rw.wounded / rw.perArmor / rw.withBeast / rw.wolfAura / rw.vsWounded / rw.killReady
+     effect "rwSpell" with target (ally | beast | enemy | foeUnit | none) and ops
+   ════════════════════════════════════════════════════════════════════ */
+(function () {
+  const capIndex = () => (R && B ? R.company * 3 + R.captain : -1);
+  const card = (u) => C[u?.cardId || u?.id] || {};
+  const rwOf = (u) => card(u).rw || {};
+  const live = () => (B?.allies || []).filter((u) => u.hp > 0);
+  const liveFoes = () => (B?.foes || []).filter((u) => u.hp > 0);
+  const adjacentAllies = (u) => live().filter((x) => x !== u && Math.abs((x.slot ?? -20) - (u.slot ?? 20)) === 1);
+  const isolated = (u) => adjacentAllies(u).length === 0;
+  const isBeast = (u) => !!C[u.id]?.beast;
+  const isWolf = (u) => !!C[u.id]?.wolf;
+  const armor = (u, n) => {
+    if (u && n) u.armor = Math.max(0, Math.min(20, (u.armor || 0) + n));
+  };
+  const heal = (u, n) => {
+    if (u) u.hp = Math.min(u.max, u.hp + n);
+  };
+  const grow = (u, a = 0, h = 0) => {
+    if (!u) return;
+    u.atk += a;
+    u.hp += h;
+    u.max += h;
+  };
+  const tempAtk = (u, n) => {
+    if (!u || !n) return;
+    u.atk += n;
+    u.rwTemp = (u.rwTemp || 0) + n;
+  };
+  const healCaptain = (n) => (B.hp = Math.min(R.max, B.hp + n));
+  const loseHp = (n) => (B.hp = Math.max(1, B.hp - n));
+  const ROLE_SOLDIER = ["infantry", "archer", "cavalry", "support"];
+  const pick = {
+    weakestOther: (self) => [...live()].filter((u) => u !== self).sort((a, b) => a.hp - b.hp)[0],
+    lowestArmorBeast: () => live().filter(isBeast).sort((a, b) => (a.armor || 0) - (b.armor || 0))[0],
+  };
+  const filters = {
+    all: () => true,
+    follower: (u) => C[u.id]?.role === "follower",
+    veteran: (u) => C[u.id]?.role === "veteran",
+    beast: isBeast,
+    wolf: isWolf,
+    recruit: (u) => ["recruit", "free_recruit"].includes(u.id),
+    soldier: (u) => ROLE_SOLDIER.includes(C[u.id]?.role),
+    wounded: (u) => u.hp < u.max,
+  };
+  const ritualBonus = () => {
+    const n = Number(B.ritualBonus);
+    B.ritualBonus = 0;
+    return Number.isFinite(n) ? n : 0;
+  };
+
+  /* ── op executor ── */
+  function run(ops, ctx = {}) {
+    if (!B || !ops) return;
+    for (const op of ops) {
+      const [k, a, b] = op;
+      const self = ctx.self,
+        t = ctx.target;
+      switch (k) {
+        case "draw":
+          draw(a);
+          break;
+        case "energy":
+          B.energy += a;
+          break;
+        case "cycle":
+          B.cycles = (B.cycles || 0) + a;
+          break;
+        case "healCaptain":
+          healCaptain(a);
+          break;
+        case "loseHp":
+          loseHp(a);
+          break;
+        case "hitCommander":
+          B.enemy -= a + (ctx.bonus || 0);
+          break;
+        case "hitFoes":
+          liveFoes().forEach((f) => tsDamageUnit(f, a + (ctx.bonus || 0)));
+          break;
+        case "hitAll":
+          harmAll(a + (ctx.bonus || 0));
+          break;
+        case "hitTarget":
+          if (t === "commander") B.enemy -= a + (ctx.bonus || 0);
+          else if (t) {
+            const before = t.hp;
+            tsDamageUnit(t, a + (ctx.bonus || 0));
+            ctx.dealt = Math.max(0, before - Math.max(0, t.hp));
+          }
+          if (t === "commander") ctx.dealt = a + (ctx.bonus || 0);
+          break;
+        case "healDealt":
+          healCaptain(ctx.dealt || 0);
+          break;
+        case "duelTarget": {
+          const best = Math.max(0, ...live().map((u) => effectiveAttack(u)));
+          const n = best * a + (ctx.bonus || 0);
+          if (t === "commander") B.enemy -= n;
+          else if (t) tsDamageUnit(t, n);
+          break;
+        }
+        case "weakenFoes":
+          liveFoes().forEach((f) => (f.atk = Math.max(0, f.atk - a)));
+          break;
+        case "weakenTarget":
+          if (t && t !== "commander") t.atk = Math.max(0, t.atk - a);
+          break;
+        case "armorSelf":
+          armor(self, a);
+          break;
+        case "armorAdj":
+          adjacentAllies(self).forEach((u) => armor(u, a));
+          break;
+        case "armorAllies":
+          live()
+            .filter(filters[b || "all"])
+            .filter((u) => u !== self)
+            .forEach((u) => armor(u, a));
+          break;
+        case "armorLowBeast":
+          armor(pick.lowestArmorBeast(), a);
+          break;
+        case "atkSelf":
+          grow(self, a);
+          break;
+        case "atkAdj":
+          adjacentAllies(self).forEach((u) => grow(u, a));
+          break;
+        case "atkAllies":
+          live()
+            .filter(filters[b || "all"])
+            .filter((u) => u !== self)
+            .forEach((u) => grow(u, a));
+          break;
+        case "growAllies":
+          live()
+            .filter(filters[b?.f || "all"])
+            .forEach((u) => grow(u, a, b?.h || 0));
+          break;
+        case "tempAllies":
+          live()
+            .filter(filters[b || "all"])
+            .forEach((u) => tempAtk(u, a));
+          break;
+        case "readyAllies":
+          live()
+            .filter(filters[a || "all"])
+            .forEach((u) => (u.ready = true));
+          break;
+        case "tempOtherBeast": {
+          const u = live().find((x) => x !== self && isBeast(x));
+          tempAtk(u, a);
+          break;
+        }
+        case "healAllies":
+          live()
+            .filter(filters[b || "all"])
+            .forEach((u) => heal(u, a));
+          break;
+        case "healSelf":
+          heal(self, a);
+          break;
+        case "ready":
+          if (self) self.ready = true;
+          break;
+        case "isolatedArmor":
+          if (self && isolated(self)) armor(self, a);
+          break;
+        case "summon":
+          for (let n = 0; n < (b || 1); n++) if (B.allies.length < 6) summon(a);
+          break;
+        case "summonEach": // [summonEach, [ids...]]
+          for (const id of a) if (B.allies.length < 6) summon(id);
+          break;
+        case "summonBuffed": {
+          const before = new Set(B.allies);
+          for (let n = 0; n < (b?.n || 1); n++) if (B.allies.length < 6) summon(a);
+          B.allies.filter((u) => !before.has(u)).forEach((u) => grow(u, b?.atk || 0, b?.hp || 0));
+          break;
+        }
+        case "sacWeakestOther": {
+          const u = pick.weakestOther(self);
+          if (u) {
+            sacrifice(u);
+            grow(self, b?.atk || 0, b?.hp || 0);
+          }
+          break;
+        }
+        case "returnUnits":
+          for (let n = 0; n < a; n++)
+            for (let j = B.discard.length - 1; j >= 0; j--)
+              if (C[B.discard[j]].type === "unit" && B.allies.length < 6) {
+                summon(B.discard.splice(j, 1)[0]);
+                break;
+              }
+          break;
+        case "tutor":
+          for (let n = 0; n < (b || 1); n++)
+            if (!tutor((c) => (a === "veteran" ? c.role === "veteran" : !!c[a])) && ctx.fallbackDraw) draw(1);
+          break;
+        case "deployFromPiles":
+          for (let n = 0; n < a && B.allies.length < 6; n++) {
+            const id = takeFromPiles((c) => !!c.beast);
+            if (id) summon(id);
+          }
+          break;
+        // effects on a chosen allied target
+        case "sacTarget":
+          if (t && t !== "commander") {
+            ctx.sacCost = C[t.cardId || t.id]?.cost || 0;
+            sacrifice(t);
+          }
+          break;
+        case "energyFromSac":
+          B.energy += (ctx.sacCost || 0) + (a || 0);
+          break;
+        case "growTarget":
+          grow(t, a, b || 0);
+          break;
+        case "armorTarget":
+          armor(t, a);
+          break;
+        case "atkPerArmorTarget":
+          if (t) grow(t, Math.floor((t.armor || 0) / a));
+          break;
+        case "tempTarget":
+          tempAtk(t, a);
+          break;
+        case "readyTarget":
+          if (t) t.ready = true;
+          break;
+        case "readyIfIsolated":
+          if (t && isolated(t)) t.ready = true;
+          break;
+        case "guardTarget":
+          if (t) t.guard = true;
+          break;
+        case "healTarget":
+          heal(t, a === "full" ? 999 : a);
+          break;
+        case "healAll":
+          live().forEach((u) => heal(u, a === "full" ? 999 : a));
+          break;
+        case "huntTarget":
+          if (t) t.hunt = true;
+          break;
+      }
+    }
+  }
+
+  /* ── card helpers ── */
+  const unitDef = (id, name, cost, atk, hp, img, role, extra) => troop(id, name, cost, atk, hp, img, role, extra);
+  const spellDef = (id, name, cost, text, img, extra) => spell(id, name, cost, text, "rwSpell", img, extra);
+  const capUnit = (n, name, cost, atk, hp, img, role, extra = {}) => {
+    const company = Math.floor(Math.floor(n / 3) / 3);
+    unitDef("ts_cap_" + n, name, cost, atk, hp, img, role, {
+      tsCap: n,
+      beast: company === 3 && !extra.handler,
+      ...extra,
+    });
+  };
+  const capSpell = (n, name, cost, text, img, extra) => spellDef("ts_cap_" + n, name, cost, text, img, { tsCap: n, ...extra });
+
+  /* ── 1. Balance changes to existing cards ── */
+  C.supplies.cost = 1;
+  C.recon.text = "Draw 2 cards. Gain 1 cycle this turn.";
+  C.recon.effect = "rwSpell";
+  C.recon.rw = { ops: [["draw", 2], ["cycle", 1]] };
+  C.acolyte.text = "Death or sacrifice: heal your captain for 2.";
+  C.acolyte.rw = { death: [["healCaptain", 2]] };
+  Object.assign(C.horror, { cost: 5, atk: 6, hp: 8, text: "Guard." });
+  Object.assign(C.raven, { atk: 2, hp: 1, entry: "ready", text: "Charge." });
+
+  /* ── 2. Reworked captain cards (Plague, Forsaken, Beastmasters) ── */
+  // Ritualist
+  capUnit(9, "Blood Channeler", 2, 3, 3, "rites", "follower", {
+    text: "Deploy: lose 2 health and draw a card.",
+    rw: { deploy: [["loseHp", 2], ["draw", 1]] },
+  });
+  capUnit(10, "Crimson Vessel", 2, 1, 4, "rites", "follower", {
+    text: "Death or sacrifice: deal 2 damage to all enemies.",
+    rw: { death: [["hitAll", 2]] },
+  });
+  capSpell(11, "Sanguine Torrent", 2, "Lose 3 health. Deal 6 damage to an enemy.", "rites", {
+    target: "enemy",
+    damaging: true,
+    rw: { ops: [["loseHp", 3], ["hitTarget", 6]] },
+  });
+  // Martyr
+  capUnit(12, "Doomed Acolyte", 1, 1, 3, "rites", "follower", {
+    text: "Death or sacrifice: adjacent allies gain +1 Attack and 1 Armor.",
+    rw: { death: [["atkAdj", 1], ["armorAdj", 1]] },
+  });
+  capUnit(13, "Ash Martyr", 2, 2, 3, "rites", "follower", {
+    text: "Death or sacrifice: summon a Plague Follower.",
+    rw: { death: [["summon", "follower"]] },
+  });
+  capSpell(14, "Martyrs Bargain", 1, "Sacrifice an ally. Gain 2 energy and draw 2 cards.", "rites", {
+    target: "ally",
+    rw: { ops: [["sacTarget"], ["draw", 2]] },
+  });
+  // Herald
+  capUnit(15, "Plague Whisperer", 2, 1, 4, "rites", "support", {
+    text: "Deploy: deal 1 damage to all enemy units.",
+    rw: { deploy: [["hitFoes", 1]] },
+  });
+  capUnit(16, "Rotbound Wretch", 3, 3, 5, "flesh", "horror", {
+    text: "Deals +2 damage to wounded enemy units.",
+    rw: { vsWounded: 2 },
+  });
+  capSpell(17, "Black Benediction", 2, "All enemy units lose 1 Attack. Draw a card.", "rites", {
+    rw: { ops: [["weakenFoes", 1], ["draw", 1]] },
+  });
+  // Veteran
+  capUnit(18, "Ironbound Oathkeeper", 4, 3, 6, "vow", "veteran", {
+    text: "Deploy: gain 4 Armor. Has +1 Attack for every 2 Armor it has.",
+    rw: { deploy: [["armorSelf", 4]], perArmor: 2 },
+  });
+  capUnit(19, "Wall of the Lost", 2, 1, 5, "vow", "veteran", {
+    guard: true,
+    text: "Guard. Deploy: gain 3 Armor.",
+    rw: { deploy: [["armorSelf", 3]] },
+  });
+  capSpell(20, "Oath of Iron", 2, "Give an ally 3 Armor, then +1 Attack for every 3 Armor it has.", "vow", {
+    target: "ally",
+    rw: { ops: [["armorTarget", 3], ["atkPerArmorTarget", 3]] },
+  });
+  // Exile
+  capUnit(21, "Lone Duelist", 3, 4, 4, "vow", "veteran", {
+    text: "Has +2 Attack while no ally is adjacent.",
+    rw: { isolated: 2 },
+  });
+  capUnit(22, "Outcast Blade", 2, 3, 3, "vow", "veteran", {
+    entry: "ready",
+    text: "Charge. Deploy: if no ally is adjacent, gain 2 Armor.",
+    rw: { deploy: [["isolatedArmor", 2]] },
+  });
+  capSpell(23, "Single Combat", 1, "Give an ally +3 Attack this turn. If no ally is adjacent to it, ready it.", "vow", {
+    target: "ally",
+    rw: { ops: [["tempTarget", 3], ["readyIfIsolated"]] },
+  });
+  // Undying
+  capUnit(24, "Last Survivor", 3, 3, 6, "vow", "veteran", {
+    text: "Has +2 Attack while wounded.",
+    rw: { wounded: 2 },
+  });
+  capUnit(25, "Grave Sentinel", 2, 2, 4, "vow", "veteran", {
+    guard: true,
+    text: "Guard. Death: your other allies gain 2 Armor.",
+    rw: { death: [["armorAllies", 2]] },
+  });
+  capSpell(26, "Refuse the Grave", 2, "Heal each wounded ally for 3 and give it +1 Attack.", "flesh", {
+    rw: { ops: [["growAllies", 1, { f: "wounded" }], ["healAllies", 3]] },
+  });
+  // Packleader
+  capUnit(27, "Alpha of the March", 4, 4, 5, "hound", "beast", {
+    wolf: true,
+    subtype: "Wolf",
+    text: "Your other Wolves have +1 Attack.",
+    rw: { wolfAura: 1 },
+  });
+  capUnit(28, "Pack Stalker", 2, 2, 3, "hound", "beast", {
+    wolf: true,
+    subtype: "Wolf",
+    entry: "ready",
+    hunt: true,
+    text: "Charge. Hunt.",
+  });
+  capSpell(29, "Call the Pack", 2, "Summon a March Wolf and a Young March Wolf.", "hound", {
+    rw: { ops: [["summonEach", ["wolf", "pup"]]] },
+  });
+  // Keeper
+  capUnit(30, "Bearwarden", 3, 2, 5, "soldier", "handler", {
+    handler: true,
+    text: "Handler. At the start of your turn, give your Beast with the least Armor 2 Armor.",
+    rw: { turn: [["armorLowBeast", 2]] },
+  });
+  capUnit(31, "Ancient Grove Bear", 4, 3, 7, "hound", "beast", {
+    subtype: "Bear",
+    guard: true,
+    text: "Guard. Deploy: gain 4 Armor.",
+    rw: { deploy: [["armorSelf", 4]] },
+  });
+  capSpell(32, "Shelter the Den", 1, "Give all Beasts 2 Armor and heal them for 2.", "hound", {
+    rw: { ops: [["armorAllies", 2, "beast"], ["healAllies", 2, "beast"]] },
+  });
+  // Wildcaller
+  capUnit(33, "Feral Harrier", 2, 3, 2, "hound", "beast", {
+    wolf: true,
+    subtype: "Wolf",
+    entry: "ready",
+    text: "Charge. Deploy: give another Beast +1 Attack this turn.",
+    rw: { deploy: [["tempOtherBeast", 1]] },
+  });
+  capUnit(34, "Wildhorn Stag", 3, 4, 3, "hound", "beast", {
+    entry: "ready",
+    text: "Charge. Has +1 Attack while you control another Beast.",
+    rw: { withBeast: 1 },
+  });
+  capSpell(35, "Unleash the Wild", 2, "Give all Beasts +2 Attack this turn.", "hound", {
+    rw: { ops: [["tempAllies", 2, "beast"]] },
+  });
+
+  /* ── 3. Upgrade paths ── */
+  const U = (name, cost, atk, hp, text, more = {}) => ({ name, cost, atk, hp, text, ...more });
+  const S = (name, cost, text, ops, more = {}) => ({ name, cost, text, effect: "rwSpell", rw: { ops }, ...more });
+  const PATHS = {
+    // Murrows Wings captain cards
+    ts_cap_1: {
+      captain: U("Banner Captain", 2, 2, 4, "Deploy: give adjacent allies +1 Attack and 1 Armor.", { rw: { deploy: [["armorAdj", 1]] } }),
+      signal: U("Signal Adjutant", 2, 1, 4, "Deploy: give adjacent allies +1 Attack and draw a card.", { rw: { deploy: [["draw", 1]] } }),
+    },
+    ts_cap_2: {
+      shieldwall: S("Shieldwall", 2, "Give all allied units 3 Armor.", [["armorAllies", 3]]),
+      brace: S("Brace the Line", 1, "Give all allied units 2 Armor.", [["armorAllies", 2]]),
+    },
+    ts_cap_3: {
+      muster: U("Muster Captain", 3, 2, 4, "Deploy: summon two Recruits into empty fields.", { rw: { deploy: [["summon", "recruit"]] } }),
+      sergeant: U("Levy Sergeant", 2, 3, 4, "Deploy: summon a Recruit into an empty field."),
+    },
+    ts_cap_4: {
+      cook: U("Camp Cook", 1, 1, 3, "Death: draw a card and heal your captain for 2.", { rw: { death: [["healCaptain", 2]] } }),
+      runner: U("Camp Runner", 1, 1, 2, "Deploy: draw a card. Death: draw a card.", { rw: { deploy: [["draw", 1]] } }),
+    },
+    ts_cap_5: {
+      arm: S("Arm the Levy", 1, "Give your Recruits +1 Attack and +1 Health for this battle.", [["growAllies", 1, { f: "recruit", h: 1 }]]),
+      harden: S("Harden the Levy", 2, "Give your Recruits +2 Attack and +2 Health for this battle.", [["growAllies", 2, { f: "recruit", h: 2 }]]),
+    },
+    ts_cap_7: {
+      spearcaptain: U("Spear Captain", 2, 2, 5, "Guard. Deploy: gain +1 Attack for every other allied troop role, up to +2.", { guard: true }),
+      drilled: U("Drilled Spearman", 2, 3, 4, "Deploy: gain +1 Attack for every other allied troop role, up to +2."),
+    },
+    ts_cap_8: {
+      perfect: S("Perfect Drill", 2, "Give all allied soldiers +1 Attack and +1 Health.", [["growAllies", 1, { f: "soldier", h: 1 }]]),
+      quick: S("Quick Drill", 1, "Give all allied soldiers +1 Attack.", [["growAllies", 1, { f: "soldier" }]]),
+    },
+    // Scarlet Plague
+    follower: {
+      fanatic: U("Fanatic", 1, 2, 3, "Death or sacrifice: deal 1 damage to all enemy units.", { rw: { death: [["hitFoes", 1]] } }),
+      devout: U("Devout Follower", 1, 1, 4, "Death or sacrifice: gain 1 energy.", { death: "energy" }),
+    },
+    acolyte: {
+      priest: U("Blood Priest", 2, 2, 4, "Deploy: heal your captain for 3. Death or sacrifice: heal your captain for 2.", {
+        rw: { deploy: [["healCaptain", 3]] },
+      }),
+      sanguine: U("Sanguine Acolyte", 2, 3, 4, "Death or sacrifice: deal 3 damage to the enemy commander.", { rw: { death: [["hitCommander", 3]] } }),
+    },
+    horror: {
+      hungering: U("Hungering Horror", 5, 6, 8, "Guard. Deploy: sacrifice your weakest other ally (gain 2 energy) to gain +3 Attack and +3 Health.", {
+        rw: { deploy: [["sacWeakestOther", 0, { atk: 3, hp: 3 }]] },
+      }),
+      endless: U("Endless Horror", 6, 7, 10, "Guard. At the start of your turn, recover 3 health.", { rw: { turn: [["healSelf", 3]] } }),
+    },
+    heretic: {
+      burning: U("Burning Heretic", 2, 2, 3, "Death or sacrifice: gain 1 energy and deal 2 damage to all enemy units.", { rw: { death: [["hitFoes", 2]] } }),
+      unrepentant: U("Unrepentant", 1, 2, 2, "Death or sacrifice: gain 1 energy."),
+    },
+    vessel: {
+      brimming: U("Brimming Vessel", 1, 0, 5, "Death or sacrifice: draw 2 cards.", { death: null, rw: { death: [["draw", 2]] } }),
+      hollow: U("Hollow Vessel", 0, 0, 3, "Death or sacrifice: draw a card."),
+    },
+    prophet: {
+      ash: U("Prophet of Ash", 4, 3, 6, "Deploy: summon two Plague Followers. Your Followers gain +1 Attack.", { rw: { deploy: [["atkAllies", 1, "follower"]] } }),
+      false: U("False Prophet", 3, 2, 5, "Deploy: summon two Plague Followers, if space permits."),
+    },
+    apostle: {
+      saint: U("Crimson Saint", 5, 5, 8, "Deploy: deal 3 damage to the enemy captain and heal for 3. Death: deal 3 damage to all enemies.", {
+        rw: { death: [["hitAll", 3]] },
+      }),
+      thirst: U("Apostle of Thirst", 4, 4, 6, "Deploy: deal 3 damage to the enemy captain and heal for 3."),
+    },
+    offering: {
+      willing: S("Willing Offering", 0, "Sacrifice an ally. Gain 2 energy and draw a card.", [["sacTarget"], ["draw", 1]], { target: "ally" }),
+      tithe: S("Blood Tithe", 0, "Sacrifice an ally. Gain 2 energy, plus energy equal to its cost.", [["sacTarget"], ["energyFromSac", 0]], { target: "ally" }),
+    },
+    drain: {
+      exsanguinate: S("Exsanguinate", 2, "Deal 6 damage to an enemy. Heal your captain for the damage dealt.", [["hitTarget", 6], ["healDealt"]], { target: "enemy", damaging: true }),
+      swarm: S("Siphon Swarm", 2, "Deal 2 damage to all enemies. Heal your captain for 3.", [["hitAll", 2], ["healCaptain", 3]], { damaging: true }),
+    },
+    blight: {
+      tempest: S("Plague Tempest", 3, "Deal 3 damage to all enemies, including their captain.", [["hitAll", 3]], { damaging: true }),
+      miasma: S("Lingering Miasma", 2, "Deal 2 damage to all enemies, including their captain. Enemy units lose 1 Attack.", [["hitAll", 2], ["weakenFoes", 1]], { damaging: true }),
+    },
+    rite: {
+      lore: S("Forbidden Lore", 1, "Lose 3 health. Draw 4 cards.", [["loseHp", 3], ["draw", 4]]),
+      quiet: S("Quiet Insight", 1, "Lose 1 health. Draw 2 cards.", [["loseHp", 1], ["draw", 2]]),
+    },
+    return: {
+      again: S("Rise Again", 3, "Deploy the two most recent units in your discard pile.", [["returnUnits", 2]]),
+      unholy: S("Unholy Return", 1, "Deploy the most recent unit in your discard pile.", [["returnUnits", 1]]),
+    },
+    gather: {
+      congregation: S("Call the Congregation", 2, "Deploy three Plague Followers.", [["summon", "follower", 3]]),
+      zealous: S("Gather the Zealous", 1, "Deploy two Plague Followers with +1 Attack.", [["summonBuffed", "follower", { n: 2, atk: 1 }]]),
+    },
+    nova: {
+      cataclysm: S("Cataclysm", 3, "Sacrifice an ally (gain 2 energy). Deal 6 damage to all enemies.", [["sacTarget"], ["hitAll", 6]], { target: "ally", damaging: true }),
+      controlled: S("Controlled Rupture", 1, "Sacrifice an ally (gain 2 energy). Deal 3 damage to all enemies.", [["sacTarget"], ["hitAll", 3]], { target: "ally", damaging: true }),
+    },
+    bloodprice: {
+      power: S("Price of Power", 0, "Lose 3 health. Gain 2 energy.", [["loseHp", 3], ["energy", 2]]),
+      knowledge: S("Price of Knowledge", 0, "Lose 3 health. Draw 3 cards.", [["loseHp", 3], ["draw", 3]]),
+    },
+    ts_cap_9: {
+      scribe: U("Blood Scribe", 2, 3, 3, "Deploy: lose 2 health and draw 2 cards.", { rw: { deploy: [["loseHp", 2], ["draw", 2]] } }),
+      thorns: U("Channeler of Thorns", 2, 3, 4, "Deploy: lose 2 health and deal 3 damage to the enemy commander.", { rw: { deploy: [["loseHp", 2], ["hitCommander", 3]] } }),
+    },
+    ts_cap_10: {
+      bursting: U("Bursting Vessel", 2, 1, 4, "Death or sacrifice: deal 3 damage to all enemies.", { rw: { death: [["hitAll", 3]] } }),
+      font: U("Crimson Font", 2, 1, 5, "Death or sacrifice: deal 2 damage to all enemies and heal your captain for 2.", { rw: { death: [["hitAll", 2], ["healCaptain", 2]] } }),
+    },
+    ts_cap_11: {
+      flood: S("Sanguine Flood", 3, "Lose 4 health. Deal 4 damage to all enemies.", [["loseHp", 4], ["hitAll", 4]], { damaging: true }),
+      lance: S("Red Lance", 1, "Lose 2 health. Deal 4 damage to an enemy.", [["loseHp", 2], ["hitTarget", 4]], { target: "enemy", damaging: true }),
+    },
+    ts_cap_12: {
+      choir: U("Doomed Choir", 1, 1, 3, "Death or sacrifice: adjacent allies gain +2 Attack.", { rw: { death: [["atkAdj", 2]] } }),
+      novice: U("Doomed Novice", 0, 1, 2, "Death or sacrifice: adjacent allies gain +1 Attack and 1 Armor."),
+    },
+    ts_cap_13: {
+      saint: U("Ash Saint", 2, 2, 3, "Death or sacrifice: summon two Plague Followers.", { rw: { death: [["summon", "follower", 2]] } }),
+      ember: U("Ember Martyr", 2, 2, 3, "Death or sacrifice: summon a Plague Follower and draw a card.", { rw: { death: [["summon", "follower"], ["draw", 1]] } }),
+    },
+    ts_cap_14: {
+      gift: S("Martyr's Gift", 1, "Sacrifice an ally. Gain 2 energy and draw 3 cards.", [["sacTarget"], ["draw", 3]], { target: "ally" }),
+      price: S("Martyr's Price", 1, "Sacrifice an ally. Gain 2 energy, draw 2 cards and heal your captain for 3.", [["sacTarget"], ["draw", 2], ["healCaptain", 3]], { target: "ally" }),
+    },
+    ts_cap_15: {
+      crier: U("Plague Crier", 2, 1, 4, "Deploy: deal 2 damage to all enemy units.", { rw: { deploy: [["hitFoes", 2]] } }),
+      thrall: U("Whispering Thrall", 1, 1, 3, "Deploy: deal 1 damage to all enemy units."),
+    },
+    ts_cap_16: {
+      ravager: U("Rotbound Ravager", 3, 3, 5, "Deals +3 damage to wounded enemy units.", { rw: { vsWounded: 3 } }),
+      brute: U("Rotbound Brute", 3, 3, 6, "Guard. Deals +2 damage to wounded enemy units.", { guard: true }),
+    },
+    ts_cap_17: {
+      mass: S("Black Mass", 2, "All enemy units lose 1 Attack and take 1 damage. Draw a card.", [["weakenFoes", 1], ["hitFoes", 1], ["draw", 1]], { damaging: true }),
+      quiet: S("Quiet Benediction", 1, "All enemy units lose 1 Attack.", [["weakenFoes", 1]]),
+    },
+    // Forsaken
+    veteran: {
+      grizzled: U("Grizzled Veteran", 2, 3, 5, "At the start of your turn, gain 1 Armor.", { rw: { turn: [["armorSelf", 1]] } }),
+      scarred: U("Scarred Veteran", 2, 3, 6, "Has +2 Attack while wounded.", { rw: { wounded: 2 } }),
+    },
+    sentinel: {
+      unmoving: U("Unmoving Sentinel", 3, 2, 8, "Guard. Deploy: gain 4 Armor.", { rw: { deploy: [["armorSelf", 4]] } }),
+      watchful: U("Watchful Sentinel", 3, 3, 8, "Guard. At the start of your turn, adjacent allies gain 1 Armor.", { rw: { turn: [["armorAdj", 1]] } }),
+    },
+    duelist: {
+      champion: U("Exiled Champion", 3, 5, 4, "Has +2 Attack while no ally is adjacent.", { rw: { isolated: 2 } }),
+      swift: U("Swift Duelist", 3, 5, 3, "Charge.", { rw: { deploy: [["ready"]] } }),
+    },
+    warder: {
+      shieldwarden: U("Shieldwarden", 2, 2, 6, "Guard. Deploy: give adjacent allies 2 Armor.", { rw: { deploy: [["armorAdj", 2]] } }),
+      ironwarder: U("Ironwarder", 2, 2, 6, "Guard. Deploy: gain 3 Armor.", { rw: { deploy: [["armorSelf", 3]] } }),
+    },
+    medic: {
+      surgeon: U("Field Surgeon", 3, 2, 4, "Deploy: heal your captain for 4 and every ally for 2.", { rw: { deploy: [["healAllies", 2]] } }),
+      combat: U("Combat Medic", 2, 2, 4, "Deploy: heal your captain for 4."),
+    },
+    champion: {
+      captain: U("Captain of the Old Guard", 5, 5, 9, "Guard. Deploy: gain 5 Armor and give adjacent allies 2 Armor.", { rw: { deploy: [["armorAdj", 2]] } }),
+      last: U("Last Champion", 4, 5, 8, "Guard. Deploy: gain 5 Armor."),
+    },
+    avenger: {
+      vengeful: U("Vengeful Dead", 4, 5, 5, "Charge. Has +2 Attack while wounded.", { rw: { wounded: 2 } }),
+      graverider: U("Grave Rider", 4, 6, 4, "Charge. The first time each turn it defeats an enemy unit, ready it.", { rw: { killReady: true } }),
+    },
+    blade: {
+      masterwork: S("Masterwork Blade", 1, "Give an ally +3 Attack this battle.", [["growTarget", 3]], { target: "ally" }),
+      balanced: S("Balanced Blade", 1, "Give an ally +2 Attack and 2 Armor.", [["growTarget", 2], ["armorTarget", 2]], { target: "ally" }),
+    },
+    plate: {
+      heavy: S("Heavy Plate", 1, "Give an ally +4 Health and 3 Armor.", [["growTarget", 0, 4], ["armorTarget", 3]], { target: "ally" }),
+      repairs: S("Field Repairs", 0, "Give an ally +4 current and maximum Health.", [["growTarget", 0, 4]], { target: "ally" }),
+    },
+    resolve: {
+      unyielding: S("Unyielding Resolve", 1, "Give an ally +2 Attack and +2 Health. Ready it.", [["growTarget", 2, 2], ["readyTarget"]], { target: "ally" }),
+      second: S("Second Wind", 1, "Give an ally +1 Attack and +2 Health. Ready it and draw a card.", [["growTarget", 1, 2], ["readyTarget"], ["draw", 1]], { target: "ally" }),
+    },
+    bastion: {
+      bulwark: S("Bulwark of the Forsaken", 2, "Give an ally +2 Attack, +4 Health, Guard and 3 Armor.", [["growTarget", 2, 4], ["guardTarget"], ["armorTarget", 3]], { target: "ally" }),
+      light: S("Light Bastion", 1, "Give an ally +1 Attack, +3 Health and Guard.", [["growTarget", 1, 3], ["guardTarget"]], { target: "ally" }),
+    },
+    duel: {
+      trial: S("Trial by Combat", 2, "Deal damage equal to twice your strongest ally's Attack to an enemy. Draw a card.", [["duelTarget", 2], ["draw", 1]], { target: "enemy", damaging: true, needs: "ally" }),
+      honour: S("Duel of Honour", 1, "Deal damage equal to your strongest ally's Attack to an enemy.", [["duelTarget", 1]], { target: "enemy", damaging: true, needs: "ally" }),
+    },
+    tend: {
+      arm: S("Tend and Arm", 1, "Fully heal an ally, give it 2 Armor and draw a card.", [["healTarget", "full"], ["armorTarget", 2], ["draw", 1]], { target: "ally" }),
+      triage: S("Mass Triage", 2, "Fully heal every allied unit.", [["healAll", "full"]], { needs: "ally" }),
+    },
+    findveteran: {
+      friends: S("Old Friends", 1, "Draw two veterans from your draw or discard pile.", [["tutor", "veteran", 2]]),
+      familiar: S("A Familiar Face", 0, "Draw a veteran from your draw or discard pile.", [["tutor", "veteran", 1]]),
+    },
+    ts_cap_18: {
+      champion: U("Ironbound Champion", 4, 3, 7, "Deploy: gain 6 Armor. Has +1 Attack for every 2 Armor it has.", { rw: { deploy: [["armorSelf", 6]], perArmor: 2 } }),
+      gate: U("Oathkeeper of the Gate", 4, 3, 6, "Guard. Deploy: gain 4 Armor. Has +1 Attack for every 2 Armor it has.", { guard: true }),
+    },
+    ts_cap_19: {
+      fallen: U("Wall of the Fallen", 2, 1, 6, "Guard. Deploy: gain 3 Armor and give adjacent allies 1 Armor.", { rw: { deploy: [["armorSelf", 3], ["armorAdj", 1]] } }),
+      ironclad: U("Ironclad Wall", 2, 2, 5, "Guard. Deploy: gain 4 Armor.", { rw: { deploy: [["armorSelf", 4]] } }),
+    },
+    ts_cap_20: {
+      steel: S("Oath of Steel", 2, "Give an ally 5 Armor, then +1 Attack for every 3 Armor it has.", [["armorTarget", 5], ["atkPerArmorTarget", 3]], { target: "ally" }),
+      quick: S("Quick Oath", 1, "Give an ally 3 Armor.", [["armorTarget", 3]], { target: "ally" }),
+    },
+    ts_cap_21: {
+      champion: U("Lone Champion", 3, 4, 5, "Has +3 Attack while no ally is adjacent.", { rw: { isolated: 3 } }),
+      wanderer: U("Wandering Blade", 3, 4, 4, "Charge. Has +2 Attack while no ally is adjacent.", { rw: { isolated: 2, deploy: [["ready"]] } }),
+    },
+    ts_cap_22: {
+      captain: U("Outcast Captain", 2, 3, 4, "Charge. Deploy: if no ally is adjacent, gain 3 Armor.", { rw: { deploy: [["isolatedArmor", 3]] } }),
+      raider: U("Outcast Raider", 2, 4, 3, "Charge.", { rwReplace: true }),
+    },
+    ts_cap_23: {
+      trial: S("Trial of Blades", 1, "Give an ally +4 Attack this turn. If no ally is adjacent to it, ready it.", [["tempTarget", 4], ["readyIfIsolated"]], { target: "ally" }),
+      vigil: S("Lonely Vigil", 1, "Give an ally +2 Attack this battle.", [["growTarget", 2]], { target: "ally" }),
+    },
+    ts_cap_24: {
+      standing: U("Last One Standing", 3, 3, 7, "Has +3 Attack while wounded.", { rw: { wounded: 3 } }),
+      grim: U("Grim Survivor", 3, 3, 6, "Has +2 Attack while wounded. At the start of your turn, recover 2 health.", { rw: { wounded: 2, turn: [["healSelf", 2]] } }),
+    },
+    ts_cap_25: {
+      warden: U("Grave Warden", 2, 2, 5, "Guard. Death: your other allies gain 3 Armor.", { rw: { death: [["armorAllies", 3]] } }),
+      herald: U("Grave Herald", 2, 2, 4, "Guard. Death: your other allies gain +1 Attack.", { rw: { death: [["atkAllies", 1]] } }),
+    },
+    ts_cap_26: {
+      defy: S("Defy Death", 2, "Heal every ally for 4. Wounded allies also gain +1 Attack.", [["growAllies", 1, { f: "wounded" }], ["healAll", 4]], { needs: "ally" }),
+      stubborn: S("Stubborn Hearts", 1, "Heal each wounded ally for 2 and give it +1 Attack.", [["growAllies", 1, { f: "wounded" }], ["healAllies", 2]], { needs: "ally" }),
+    },
+    // Beastmasters
+    wolf: {
+      hunting: U("Hunting Wolf", 2, 3, 3, "Hunt.", { hunt: true }),
+      swift: U("Swift Wolf", 2, 3, 2, "Charge.", { rw: { deploy: [["ready"]] } }),
+    },
+    bear: {
+      cave: U("Cave Bear", 4, 4, 9, "Guard. At the start of your turn, recover 2 health.", { rw: { turn: [["healSelf", 2]] } }),
+      raging: U("Raging Bear", 4, 6, 7, "Guard."),
+    },
+    handler: {
+      trainer: U("Beast Trainer", 1, 1, 3, "Handler. Deploy: give your Beasts +1 Attack.", { rw: { deploy: [["atkAllies", 1, "beast"]] } }),
+      kennel: U("Kennel Master", 1, 1, 3, "Handler. Deploy: draw a beast from your draw or discard pile.", { rw: { deploy: [["tutor", "beast", 1]] } }),
+    },
+    raven: {
+      flock: U("Carrion Flock", 1, 2, 1, "Charge. Death: draw a card.", { death: "draw" }),
+      scout: U("Scout Raven", 1, 1, 1, "Charge. Deploy: draw a card.", { rw: { deploy: [["draw", 1]] } }),
+    },
+    pup: {
+      growing: U("Growing Pup", 1, 1, 2, "At the start of your turn, gain +1 Attack and +1 Health.", { rw: { turn: [["growSelf"]] } }),
+      litter: U("Litter of Pups", 2, 1, 2, "Deploy: summon another Young March Wolf.", { rw: { deploy: [["summon", "pup"]] } }),
+    },
+    falconer: {
+      master: U("Master Falconer", 2, 2, 4, "Handler. Deploy: draw a beast from your draw or discard pile, then draw a card.", { rw: { deploy: [["draw", 1]] } }),
+      hawk: U("Hawk Handler", 2, 3, 4, "Handler. Deploy: draw a beast from your draw or discard pile."),
+    },
+    matriarch: {
+      mother: U("Den Mother of the March", 4, 4, 6, "Deploy: summon a March Wolf and a Young March Wolf.", { rw: { deploy: [["summon", "pup"]] } }),
+      protective: U("Protective Mother", 4, 4, 7, "Guard. Deploy: summon a March Wolf, if space permits.", { guard: true }),
+    },
+    oldbear: {
+      elder: U("Elder of the Marsh", 5, 5, 10, "Guard. At the start of your turn, recover 2 health and give adjacent allies 1 Armor.", { rw: { turn: [["armorAdj", 1]] } }),
+      titan: U("Marsh Titan", 6, 7, 12, "Guard. At the start of your turn, recover 2 health."),
+    },
+    command: {
+      kill: S("Kill Order", 1, "Ready a beast and give it +2 Attack this battle. Requires a living handler.", [["readyTarget"], ["growTarget", 2]], { target: "beast", needs: "handler" }),
+      loose: S("Loose the Hounds", 1, "Ready a beast and give it +1 Attack this battle. Works without a handler.", [["readyTarget"], ["growTarget", 1]], { target: "beast" }),
+    },
+    bond: {
+      unbreakable: S("Unbreakable Bond", 1, "Give a beast +2 Attack and +3 Health. Requires a living handler.", [["growTarget", 2, 3]], { target: "beast", needs: "handler" }),
+      instinct: S("Shared Instinct", 1, "Give a beast +1 Attack, +3 Health and 2 Armor. Works without a handler.", [["growTarget", 1, 3], ["armorTarget", 2]], { target: "beast" }),
+    },
+    whistle: {
+      rallying: S("Rallying Whistle", 0, "Draw a handler from your draw or discard pile, then draw a card.", [["tutor", "handler", 1], ["draw", 1]]),
+      horn: S("Hunting Horn", 0, "Draw a beast from your draw or discard pile. If none remain there, draw a card.", [["tutor", "beast", 1]], { fallbackDraw: true }),
+    },
+    tracking: {
+      fresh: S("Fresh Tracks", 1, "Draw a beast and a handler from your draw or discard pile, then draw a card.", [["tutor", "beast", 1], ["tutor", "handler", 1], ["draw", 1]]),
+      quick: S("Quick Tracks", 0, "Draw a beast from your draw or discard pile.", [["tutor", "beast", 1]]),
+    },
+    feralchant: {
+      roar: S("Roar of the Wild", 2, "Give all beasts +2 Attack and +2 Health.", [["growAllies", 2, { f: "beast", h: 2 }]]),
+      instinct: S("Call of Instinct", 2, "Give all beasts +1 Attack and +2 Health and ready them.", [["growAllies", 1, { f: "beast", h: 2 }], ["readyAllies", "beast"]]),
+    },
+    beastcall: {
+      herd: S("Gather the Herd", 5, "Deploy up to three beasts from your draw or discard pile.", [["deployFromPiles", 3]]),
+      woods: S("Call of the Woods", 3, "Deploy a beast from your draw or discard pile. Draw a card.", [["deployFromPiles", 1], ["draw", 1]]),
+    },
+    ts_cap_27: {
+      hunt: U("Alpha of the Hunt", 4, 4, 5, "Your other Wolves have +1 Attack. Deploy: ready your other Wolves.", { rw: { wolfAura: 1, deploy: [["readyAllies", "wolf"]] } }),
+      old: U("Old Alpha", 3, 3, 5, "Your other Wolves have +1 Attack."),
+    },
+    ts_cap_28: {
+      killer: U("Pack Killer", 2, 3, 3, "Charge. Hunt."),
+      shadow: U("Pack Shadow", 1, 2, 2, "Charge. Hunt."),
+    },
+    ts_cap_29: {
+      howl: S("Howl of the Pack", 3, "Summon two March Wolves.", [["summon", "wolf", 2]]),
+      lone: S("Lone Howl", 1, "Summon a March Wolf.", [["summon", "wolf", 1]]),
+    },
+    ts_cap_30: {
+      grove: U("Grovewarden", 3, 2, 5, "Handler. At the start of your turn, give each Beast 1 Armor.", { rw: { turn: [["armorAllies", 1, "beast"]] } }),
+      den: U("Den Warden", 3, 2, 6, "Handler. Guard. At the start of your turn, give your Beast with the least Armor 2 Armor.", { guard: true }),
+    },
+    ts_cap_31: {
+      elder: U("Grove Elder", 4, 3, 8, "Guard. Deploy: gain 4 Armor. At the start of your turn, recover 2 health.", { rw: { deploy: [["armorSelf", 4]], turn: [["healSelf", 2]] } }),
+      young: U("Young Grove Bear", 3, 3, 6, "Guard. Deploy: gain 3 Armor.", { rw: { deploy: [["armorSelf", 3]] } }),
+    },
+    ts_cap_32: {
+      fortress: S("Fortress of Fur", 2, "Give all Beasts 3 Armor and heal them for 3.", [["armorAllies", 3, "beast"], ["healAllies", 3, "beast"]]),
+      comforts: S("Den Comforts", 1, "Heal all Beasts for 4.", [["healAllies", 4, "beast"]]),
+    },
+    ts_cap_33: {
+      striker: U("Feral Striker", 2, 3, 2, "Charge. The first time each turn it defeats an enemy unit, ready it.", { rw: { killReady: true, deploy: [] } }),
+      pack: U("Feral Pack Harrier", 2, 3, 3, "Charge. Deploy: give another Beast +1 Attack this turn."),
+    },
+    ts_cap_34: {
+      great: U("Great Wildhorn", 3, 4, 4, "Charge. Has +2 Attack while you control another Beast.", { rw: { withBeast: 2 } }),
+      runner: U("Wildhorn Runner", 2, 3, 3, "Charge. Has +1 Attack while you control another Beast."),
+    },
+    ts_cap_35: {
+      frenzy: S("Frenzy of the Wild", 2, "Give all Beasts +2 Attack this turn and ready them.", [["tempAllies", 2, "beast"], ["readyAllies", "beast"]]),
+      surge: S("Wild Surge", 1, "Give all Beasts +1 Attack this turn.", [["tempAllies", 1, "beast"]]),
+    },
+    // Neutral
+    recon: {
+      survey: S("Survey the Field", 1, "Draw 3 cards.", [["draw", 3]]),
+      report: S("Scouting Report", 0, "Draw a card. Gain 1 cycle this turn.", [["draw", 1], ["cycle", 1]]),
+    },
+    supplies: {
+      full: S("Full Supplies", 1, "Draw 2 cards and heal your captain for 2.", [["draw", 2], ["healCaptain", 2]]),
+      light: S("Light Supplies", 0, "Draw a card.", [["draw", 1]]),
+    },
+  };
+  // A path inherits its base card's mechanics; paths that say "Charge" keep the base entry.
+  // Unit paths keep the base rw (deploy/death/turn) unless they replace it; merge here.
+  for (const [base, paths] of Object.entries(PATHS)) {
+    const b = C[base];
+    if (!b) continue;
+    for (const [key, p] of Object.entries(paths)) {
+      if (b.type === "unit") {
+        // a path keeps the base card's hooks unless it defines its own for that hook
+        p.rw = p.rwReplace ? { ...(p.rw || {}) } : { ...(b.rw || {}), ...(p.rw || {}) };
+      }
+      if (p.effect === "rwSpell") {
+        p.target = p.target || null;
+      }
+      p.art = CARD_ART[base] || EMBEDDED_ASSETS[b.img];
+      p.lore = CARD_LORE[base] || "";
+      (cardUpgradePaths[base] ??= {})[key] = p;
+      registerTrainedCard(base, key);
+    }
+  }
+  // Recruit summoned twice by Muster Captain is handled by the base "recruit" ability plus one rw summon.
+
+  // 0-cost cards with upgrade paths can be trained too.
+  const priorCanTrain = canTrainCard;
+  canTrainCard = function (id) {
+    if (priorCanTrain(id)) return true;
+    const c = C[id];
+    return !!c && id === baseCardId(id) && id !== "mara_vesk" && hasUpgradePaths(id);
+  };
+  for (const id of R?.deck || []) if (id !== baseCardId(id) && !C[id]) registerTrainedCard(baseCardId(id), id.split(":")[2]);
+
+  /* ── 4. Captains ── */
+  const CAPTAINS = {
+    3: {
+      passive: "Blood Rites: Your damaging rituals deal +1 damage. The first one each turn deals +2 instead.",
+      active: "Blood Rite: Lose 3 health. Deal 3 damage to all enemies, boosted by Blood Rites (2 energy, once per battle).",
+    },
+    4: {
+      passive: "Martyrdom: The first time an ally dies or is sacrificed each turn, your other allies gain +1 Attack.",
+      active: "Last Offering: Sacrifice a chosen ally. Gain 2 energy and draw 2 cards (2 energy, once per battle).",
+      pick: "ally",
+    },
+    5: {
+      passive: "Rot: The first time an enemy unit takes damage each turn, it loses 1 Attack (to a minimum of 1).",
+      active: "Withering Word: Choose an enemy unit. It loses 2 Attack and takes 2 damage (2 energy, once per battle).",
+      pick: "foe",
+    },
+    6: {
+      passive: "Iron Discipline: At the start of your turn, each Veteran gains 1 Armor.",
+      active: "Brace: Choose an ally. It gains 4 Armor and Guard (2 energy, once per battle).",
+      pick: "ally",
+    },
+    7: {
+      passive: "Lone Blades: Allies with no adjacent ally have +1 Attack and gain 1 Armor at the start of your turn.",
+      active: "Challenge: Choose an ally with no adjacent ally. Ready it and give it +2 Attack this turn (2 energy, once per battle).",
+      pick: "lone",
+    },
+    8: {
+      passive: "Refuse to Die: Wounded allies have +1 Attack. Once per turn, the first ally that would die survives with 1 health instead (not when sacrificed).",
+      active: "Endure: Heal every ally for 3 (2 energy, once per battle).",
+    },
+    9: {
+      passive: "Pack Tactics: Your Wolves have +1 Attack while you control another Wolf.",
+      active: "Howl: Summon a Young March Wolf, then give all Wolves +1 Attack this turn (2 energy, once per battle).",
+    },
+    10: {
+      passive: "Den Keeper: At the start of your turn, heal each Beast for 2.",
+      active: "Tend: Choose a Beast. Fully heal it and give it 3 Armor (2 energy, once per battle).",
+      pick: "beast",
+    },
+    11: {
+      passive: "Call of the Wild: The first Beast you deploy each turn gains Charge and +1 Attack this turn.",
+      active: "Stampede: Ready all Beasts and give them +1 Attack this turn (2 energy, once per battle).",
+    },
+  };
+  for (const [k, v] of Object.entries(CAPTAINS)) CO[Math.floor(k / 3)].caps[k % 3][1] = v.passive + " Active: " + v.active;
+  window.tsCaptainRework = CAPTAINS;
+  const isCap = (k) => capIndex() === k;
+
+  /* passive: attack modifiers */
+  const priorAttack = effectiveAttack;
+  effectiveAttack = function (u, foe = false) {
+    let n = priorAttack(u, foe);
+    if (foe || !u || !B || !B.allies.includes(u)) return n;
+    const rw = rwOf(u);
+    if (rw.isolated && isolated(u)) n += rw.isolated;
+    if (rw.wounded && u.hp < u.max) n += rw.wounded;
+    if (rw.perArmor) n += Math.floor((u.armor || 0) / rw.perArmor);
+    if (rw.withBeast && live().some((x) => x !== u && isBeast(x))) n += rw.withBeast;
+    if (isWolf(u)) n += live().filter((x) => x !== u && rwOf(x).wolfAura).reduce((s, x) => s + rwOf(x).wolfAura, 0);
+    if (isCap(7) && isolated(u)) n++;
+    if (isCap(8) && u.hp < u.max) n++;
+    if (isCap(9) && isWolf(u) && live().some((x) => x !== u && isWolf(x))) n++;
+    return n;
+  };
+
+  /* deploy hooks */
+  const priorSummon = summon;
+  summon = function (id) {
+    if (!B) return priorSummon.apply(this, arguments);
+    const before = new Set(B.allies);
+    const ok = priorSummon.apply(this, arguments);
+    const u = B.allies.find((x) => !before.has(x));
+    if (!ok || !u) return ok;
+    if (card(u).hunt) u.hunt = true;
+    const rw = rwOf(u);
+    if (rw.deploy) run(rw.deploy, { self: u });
+    if (isCap(11) && isBeast(u) && B.rwWildTurn !== B.turn) {
+      B.rwWildTurn = B.turn;
+      u.ready = true;
+      tempAtk(u, 1);
+      addLog("Call of the Wild: " + C[u.id].name + " charges in.");
+    }
+    return ok;
+  };
+
+  /* targeted damage hooks: vs wounded, kill-ready */
+  const priorHit = hitEnemyWithDevour;
+  hitEnemyWithDevour = function (attacker, enemy, amount) {
+    const rw = rwOf(attacker);
+    if (rw.vsWounded && enemy && enemy.hp < enemy.max) amount += rw.vsWounded;
+    const oldHp = enemy?.hp;
+    const r = priorHit.call(this, attacker, enemy, amount);
+    if (rw.killReady && oldHp > 0 && enemy.hp <= 0 && attacker.rwKillTurn !== B.turn) {
+      attacker.rwKillTurn = B.turn;
+      attacker.rwReadyPending = true;
+    }
+    return r;
+  };
+
+  /* Herald: rot */
+  const priorDamage = tsDamageUnit;
+  const damageWrap = function (u, n) {
+    const r = priorDamage.apply(this, arguments);
+    if (isCap(5) && u && n > 0 && B.foes.includes(u) && u.hp > 0 && u.rwRotTurn !== B.turn) {
+      u.rwRotTurn = B.turn;
+      if (u.atk > 1) u.atk--;
+    }
+    return r;
+  };
+  tsDamageUnit = damageWrap;
+  window.tsDamageUnit = damageWrap;
+
+  /* death hooks + Undying + Martyr */
+  let cleaning = 0;
+  const priorCleanup = cleanup;
+  cleanup = function () {
+    if (!B) return priorCleanup.apply(this, arguments);
+    if (isCap(8) && B.rwUndyingTurn !== B.turn) {
+      const u = B.allies.find((x) => x.hp <= 0 && !x.sacrificed && !x.rwDeathDone);
+      if (u) {
+        B.rwUndyingTurn = B.turn;
+        u.hp = 1;
+        addLog("Refuse to Die: " + C[u.id].name + " stays standing.");
+      }
+    }
+    const dying = B.allies.filter((x) => x.hp <= 0 && !x.rwDeathDone);
+    dying.forEach((x) => (x.rwDeathDone = true));
+    const r = priorCleanup.apply(this, arguments);
+    if (!B) return r;
+    for (const u of B.allies) if (u.rwReadyPending) {
+      u.rwReadyPending = false;
+      if (u.hp > 0) u.ready = true;
+    }
+    if (!dying.length || cleaning > 3) return r;
+    cleaning++;
+    try {
+      for (const u of dying) {
+        const rw = rwOf(u);
+        if (rw.death) run(rw.death, { self: u });
+      }
+      if (isCap(4) && B.rwMartyrTurn !== B.turn) {
+        B.rwMartyrTurn = B.turn;
+        live().forEach((x) => grow(x, 1));
+        addLog("Martyrdom: your company gains +1 Attack.");
+      }
+      if (B.foes.some((f) => f.hp <= 0) || B.allies.some((a) => a.hp <= 0)) cleanup();
+    } finally {
+      cleaning--;
+    }
+    return r;
+  };
+
+  /* start of turn */
+  const priorNewTurn = newTurn;
+  newTurn = function () {
+    const r = priorNewTurn.apply(this, arguments);
+    if (!B) return r;
+    for (const u of [...live()]) {
+      const rw = rwOf(u);
+      if (rw.turn)
+        for (const op of rw.turn) {
+          if (op[0] === "growSelf") grow(u, 1, 1);
+          else run([op], { self: u });
+        }
+    }
+    if (isCap(3)) B.ritualBonus = 2;
+    if (isCap(6)) live().filter(filters.veteran).forEach((u) => armor(u, 1));
+    if (isCap(7)) live().filter(isolated).forEach((u) => armor(u, 1));
+    if (isCap(10)) live().filter(isBeast).forEach((u) => heal(u, 2));
+    renderBattle();
+    return r;
+  };
+  const priorAfterRitual = afterRitual;
+  afterRitual = function () {
+    const r = priorAfterRitual.apply(this, arguments);
+    if (B && isCap(3) && !(Number(B.ritualBonus) > 0)) B.ritualBonus = 1;
+    return r;
+  };
+
+  /* "this turn" attack ends with the turn */
+  const clearTemp = () => {
+    for (const u of B?.allies || []) if (u.rwTemp) {
+      u.atk -= u.rwTemp;
+      u.rwTemp = 0;
+    }
+  };
+  const priorEnd = window.endTurn;
+  window.endTurn = function () {
+    if (B) {
+      delete B.rwCapPick;
+      clearTemp();
+    }
+    return priorEnd.apply(this, arguments);
+  };
+
+  /* rwSpell: playing, targeting */
+  const needsMet = (c) => {
+    if (c.needs === "handler" && !live().some((u) => C[u.id]?.handler))
+      return toast("A living handler is needed. Cycle cards, or use Tracking or Handler’s Whistle to find one."), false;
+    if ((c.needs === "ally" || c.target === "ally") && !live().length) return toast("Deploy an ally first."), false;
+    if (c.target === "beast" && !live().some(isBeast)) return toast("Deploy a beast first."), false;
+    if (c.target === "foeUnit" && !liveFoes().length) return toast("You need an enemy unit."), false;
+    if ((c.rw?.ops || []).some((o) => o[0] === "summon" || o[0] === "summonEach" || o[0] === "summonBuffed") && B.allies.length >= 6)
+      return toast("Your battlefield is full. Use Withdraw below a unit to make space."), false;
+    return true;
+  };
+  const priorIsAlly = isAllyEffect;
+  isAllyEffect = function (c) {
+    return c?.effect === "rwSpell" ? c.target === "ally" || c.target === "beast" : priorIsAlly(c);
+  };
+  const priorIsEnemy = isEnemyEffect;
+  isEnemyEffect = function (c) {
+    return c?.effect === "rwSpell" ? c.target === "enemy" || c.target === "foeUnit" : priorIsEnemy(c);
+  };
+  function resolveSpell(handIndex, target) {
+    const c = C[B.hand[handIndex]];
+    spend(handIndex);
+    targeting = null;
+    const ctx = { target, fallbackDraw: c.fallbackDraw };
+    if (c.damaging) ctx.bonus = ritualBonus();
+    // summons from rituals use the game's own "choose a field" placement
+    const place = [],
+      rest = [];
+    for (const op of c.rw.ops) {
+      if (op[0] === "summon") {
+        for (let n = 0; n < (op[2] || 1); n++) place.push(op[1]);
+      } else if (op[0] === "summonEach") {
+        place.push(...op[1]);
+      } else if (op[0] === "deployFromPiles") {
+        for (let n = 0; n < op[1]; n++) {
+          const id = takeFromPiles((x) => !!x.beast);
+          if (id) place.push(id);
+        }
+      } else if (op[0] === "returnUnits") {
+        for (let n = 0; n < op[1]; n++) {
+          const j = B.discard.findLastIndex((id) => C[id]?.type === "unit");
+          if (j >= 0) place.push(B.discard.splice(j, 1)[0]);
+        }
+      } else rest.push(op);
+    }
+    if (place.length && window.tsOpenPlacement) {
+      const room = 6 - B.allies.length;
+      const extra = place.splice(Math.max(0, room));
+      const fromPiles = c.rw.ops.some((o) => o[0] === "deployFromPiles" || o[0] === "returnUnits");
+      if (fromPiles) B.discard.push(...extra);
+      run(rest, ctx);
+      cleanup();
+      return window.tsOpenPlacement(place, c.name);
+    }
+    run(c.rw.ops, ctx);
+    addLog("Played " + c.name);
+    afterRitual();
+    cleanup();
+    if (!checkEnd()) renderBattle();
+  }
+  const priorPlay = play;
+  play = function (i) {
+    const c = C[B?.hand?.[i]];
+    if (!B || !c || c.effect !== "rwSpell") return priorPlay.apply(this, arguments);
+    delete B.rwCapPick;
+    if (battleCardCost(B.hand[i]) > B.energy) return toast("Not enough energy.");
+    if (!needsMet(c)) return;
+    if (c.target) {
+      targeting = targeting?.i === i ? null : { i };
+      attack = null;
+      tsDeployChoice = null;
+      return renderBattle();
+    }
+    resolveSpell(i, null);
+  };
+
+  /* captain actives */
+  const priorPower = window.tsCaptainPower;
+  window.tsCaptainPower = function () {
+    const k = capIndex();
+    if (!CAPTAINS[k]) return priorPower.apply(this, arguments);
+    if (B.rwCapPick) {
+      delete B.rwCapPick;
+      return renderBattle();
+    }
+    if (B.tsCaptainUsed || B.energy < 2) return;
+    const def = CAPTAINS[k];
+    if (def.pick) {
+      const any =
+        def.pick === "foe" ? liveFoes().length : def.pick === "beast" ? live().some(isBeast) : def.pick === "lone" ? live().some(isolated) : live().length;
+      if (!any)
+        return toast(def.pick === "foe" ? "There is no enemy unit to target." : def.pick === "beast" ? "Deploy a beast first." : def.pick === "lone" ? "No ally stands alone." : "Deploy an ally first.");
+      B.rwCapPick = def.pick;
+      targeting = null;
+      attack = null;
+      tsDeployChoice = null;
+      return renderBattle();
+    }
+    B.energy -= 2;
+    B.tsCaptainUsed = true;
+    if (k === 3) {
+      loseHp(3);
+      harmAll(3 + ritualBonus());
+      if (Number(B.ritualBonus) === 0) B.ritualBonus = 1;
+    }
+    if (k === 8) live().forEach((u) => heal(u, 3));
+    if (k === 9) {
+      if (B.allies.length < 6) summon("pup");
+      live().filter(isWolf).forEach((u) => tempAtk(u, 1));
+    }
+    if (k === 11) live().filter(isBeast).forEach((u) => {
+      u.ready = true;
+      tempAtk(u, 1);
+    });
+    addLog("Captain ability: " + def.active.split(":")[0] + ".");
+    cleanup();
+    if (!checkEnd()) renderBattle();
+  };
+  function finishPick(u) {
+    const k = capIndex();
+    delete B.rwCapPick;
+    B.energy -= 2;
+    B.tsCaptainUsed = true;
+    if (k === 4) {
+      sacrifice(u);
+      draw(2);
+    }
+    if (k === 5) {
+      u.atk = Math.max(0, u.atk - 2);
+      tsDamageUnit(u, 2);
+    }
+    if (k === 6) {
+      armor(u, 4);
+      u.guard = true;
+    }
+    if (k === 7) {
+      u.ready = true;
+      tempAtk(u, 2);
+    }
+    if (k === 10) {
+      heal(u, 999);
+      armor(u, 3);
+    }
+    addLog("Captain ability: " + CAPTAINS[k].active.split(":")[0] + ".");
+    cleanup();
+    if (!checkEnd()) renderBattle();
+  }
+
+  const priorAlly = allyTarget;
+  allyTarget = function (i) {
+    const u = B?.allies?.[i];
+    if (B && B.rwCapPick && u && u.hp > 0) {
+      const p = B.rwCapPick;
+      if (p === "foe") return toast("Choose an enemy unit.");
+      if (p === "beast" && !isBeast(u)) return toast("Choose a beast.");
+      if (p === "lone" && !isolated(u)) return toast("Choose an ally with no adjacent ally.");
+      return finishPick(u);
+    }
+    const c = targeting ? C[B?.hand?.[targeting.i]] : null;
+    if (c?.effect === "rwSpell" && u) {
+      if (c.target === "enemy" || c.target === "foeUnit") return toast("Choose an enemy.");
+      if (c.target === "beast" && !isBeast(u)) return toast("Choose a beast.");
+      if (u.hp <= 0) return;
+      return resolveSpell(targeting.i, u);
+    }
+    return priorAlly.apply(this, arguments);
+  };
+  const priorEnemy = window.enemyTarget;
+  window.enemyTarget = function (i) {
+    if (B && B.rwCapPick) {
+      if (B.rwCapPick !== "foe") return toast("Choose an allied unit.");
+      const f = B.foes[i];
+      if (!f || f.hp <= 0) return toast("Choose an enemy unit.");
+      return finishPick(f);
+    }
+    const c = B && targeting ? C[B.hand[targeting.i]] : null;
+    if (c?.effect === "rwSpell") {
+      if (c.target === "ally" || c.target === "beast") return toast("Choose an allied unit.");
+      if (i < 0) {
+        if (c.target === "foeUnit") return toast("Choose an enemy unit.");
+        return resolveSpell(targeting.i, "commander");
+      }
+      if (!B.foes[i] || B.foes[i].hp <= 0) return;
+      return resolveSpell(targeting.i, B.foes[i]);
+    }
+    return priorEnemy.apply(this, arguments);
+  };
+  const priorPlayClear = play;
+  play = function (i) {
+    if (B && C[B.hand?.[i]]?.effect !== "rwSpell") delete B.rwCapPick;
+    return priorPlayClear.apply(this, arguments);
+  };
+
+  /* battle panel text and targeting hint */
+  const priorRender = renderBattle;
+  renderBattle = function () {
+    const r = priorRender.apply(this, arguments);
+    const k = capIndex();
+    const def = CAPTAINS[k];
+    if (!def) return r;
+    const btn = document.querySelector('.battle .ts-cap-panel button[onclick*="tsCaptainPower"]');
+    if (btn && B.rwCapPick) {
+      btn.textContent = "Cancel";
+      btn.disabled = false;
+      const note = document.createElement("span");
+      note.className = "ts-recruit-rally-note";
+      note.textContent =
+        B.rwCapPick === "foe" ? "Choose an enemy unit." : B.rwCapPick === "beast" ? "Choose a beast." : B.rwCapPick === "lone" ? "Choose an ally with no adjacent ally." : "Choose an allied unit.";
+      btn.after(note);
+    }
+    return r;
   };
 })();
 
