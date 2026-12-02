@@ -23707,7 +23707,7 @@ newTurn = function () {
      ["Will not die. Doesn't know why.", "Looking for the thing that keeps refusing him.", "Forty years ago Helion offered him Draghul's deal and he refused. Ca'lestra wouldn't take him either."]],
     [["A red-haired handler who raised the Black-Maw Matriarch from a cub.", "To bring her wolf home, or put her down.", "The pack was fed on abbey corpses on purpose. The collectors breed them."],
      ["An old healer of beasts, and of Grond.", "The collectors took his apprentices.", "He finds them in the abbey kennels, half-stitched by Othren."],
-     ["Antlered, half-feral, hearing voices in running water.", "The black water called the Wildcaller by name.", "The voices are the silenced, singing, and they want the bells rung."]],
+     ["Antlered, half-feral, hearing voices in running water.", "The black water called her by name.", "The voices are the silenced, singing, and they want her to ring the bells."]],
   ];
   function companies() {
     const S = rec(), caps = S.captains || {};
