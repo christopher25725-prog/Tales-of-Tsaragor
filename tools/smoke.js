@@ -58,6 +58,16 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       if (!fresh || fresh._v !== 2) out.push('damaged save not replaced by a fresh one');
       if (localStorage.getItem('tsaragor_story_v1.damaged') !== '{broken') out.push('damaged save not kept aside');
       localStorage.removeItem('tsaragor_story_v1.damaged');
+      // chapter 7 is told at the Horned Boar with the player's own fallen companies
+      const keepHist = M.history;
+      M.history = [{ company: 1, captain: 0, win: false, act: 2 }, { company: 0, captain: 0, win: true, act: 3 }, { company: 2, captain: 1, win: true, act: 3 }];
+      TS_STORE.set('story', { _v: 2, seen: { prologue: true, 2: true, 3: true, 4: true, 5: true, 6: true }, visits: 3, talked: {}, found: {}, el: {}, links: {} });
+      tsBoar(); await w(600);
+      const said = [];
+      for (let i = 0; i < 30 && document.querySelector('.tsb-say'); i++) { said.push(document.querySelector('.tsb-say').innerText); document.querySelector('.tsb-talk').click(); await w(20); }
+      if (!said[0]?.includes('Chapter 7')) out.push('chapter 7 not told at the Boar');
+      if (!said.some((t) => t.includes(tsCaptainName(1, 0)) && t.includes('Received'))) out.push('chapter 7 does not name the fallen company');
+      M.history = keepHist;
       // backup round trip
       TS_STORE.set('story', { _v: 2, seen: { x: true }, visits: 3, talked: {}, found: {}, el: {}, links: {} });
       const b = TS_STORE.exportAll();
