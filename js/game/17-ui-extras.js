@@ -1,5 +1,5 @@
 /* Tales of Tsaragor — js/game/17-ui-extras.js
-   Story and road-stop art; click empty space or press Escape to cancel.
+   Story and road-stop art; click empty space or press Escape to cancel; save profiles.
    Part 17 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 22736–22803 of js/game.js. */
 /* ── ts-missing-art-v1: story, contract and road-stop art ── */
@@ -69,3 +69,81 @@
   });
 })();
 /* ── end ts-click-away-cancel ── */
+
+/* ── ts-profiles: separate save profiles (storage: TS_STORE profiles in js/storage.js) ──
+   The main menu shows who is playing and opens the profile list. Each profile keeps its
+   own run, unlocks, history, records and story; options are shared. Switching or
+   creating a profile reloads the page, so nothing of the old profile stays in memory. */
+(function () {
+  const S = TS_STORE;
+  const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let editing = null, confirming = null;
+  function summary(id) {
+    const m = S.peek(id, "meta"), st = S.peek(id, "story"), run = S.peek(id, "run");
+    const hist = (m.history || []).filter((h) => h && typeof h.company === "number");
+    const caps = (m.unlocks || [1, 1, 1, 1]).reduce((n, u) => n + Math.min(3, u || 1), 0);
+    const chapter = Math.max(1, ...Object.keys(st.seen || {}).map(Number).filter((n) => n > 0 && n < 9));
+    if (!hist.length && !run) return "A fresh start: no runs yet.";
+    return [
+      `${hist.length} run${hist.length === 1 ? "" : "s"} recorded`,
+      `${hist.filter((h) => h.win).length} victor${hist.filter((h) => h.win).length === 1 ? "y" : "ies"}`,
+      `${caps} of 12 captains`,
+      `chapter ${chapter} of 8`,
+      ...(run && !run.over ? [`a run in progress (Act ${(run.act || 0) + 1})`] : []),
+    ].join(" · ");
+  }
+  function draw() {
+    const P = S.profiles();
+    const row = (p) => {
+      const on = p.id === P.active;
+      const name = editing === p.id
+        ? `<input class="tsp-input" id="tsp-rename" maxlength="40" value="${esc(p.name)}" onkeydown="if(event.key==='Enter')tsProfileRename('${p.id}',true)"><button onclick="tsProfileRename('${p.id}',true)">Save</button>`
+        : `<b>${esc(p.name)}</b>${on ? `<em>playing now</em>` : ""}`;
+      const del = p.id === "default" || on ? "" : confirming === p.id
+        ? `<button class="tsp-danger" onclick="tsProfileDelete('${p.id}',true)">Really delete? Everything in it is lost</button>`
+        : `<button onclick="tsProfileDelete('${p.id}')">Delete</button>`;
+      return `<div class="tsp-row ${on ? "tsp-on" : ""}"><div class="tsp-name">${name}</div><p>${esc(summary(p.id))}</p><div class="tsp-btns">${on ? "" : `<button class="primary" onclick="tsProfileUse('${p.id}')">Play this profile</button>`}${editing === p.id ? "" : `<button onclick="tsProfileRename('${p.id}')">Rename</button>`}${del}</div></div>`;
+    };
+    modal(
+      `<small>PROFILES</small><h2>Who's playing?</h2><p>Each profile keeps its own runs, unlocks, story and records, so a new profile starts the game from the very beginning. Sound and display options are shared.</p>` +
+        `<div class="tsp-list">${P.list.map(row).join("")}</div>` +
+        `<div class="tsp-new"><input class="tsp-input" id="tsp-new-name" maxlength="40" placeholder="Name of the new profile" onkeydown="if(event.key==='Enter')tsProfileCreate()"><button class="primary" onclick="tsProfileCreate()">New profile · start over</button></div>`,
+      true,
+    );
+  }
+  window.tsProfiles = () => { editing = confirming = null; draw(); };
+  window.tsProfileUse = (id) => { if (S.useProfile(id)) location.reload(); };
+  window.tsProfileCreate = () => {
+    const name = document.getElementById("tsp-new-name")?.value || "";
+    const id = S.createProfile(name);
+    if (S.useProfile(id)) location.reload();
+  };
+  window.tsProfileRename = (id, commit) => {
+    if (commit) { S.renameProfile(id, document.getElementById("tsp-rename")?.value); editing = null; }
+    else editing = id;
+    confirming = null;
+    draw();
+    if (editing) document.getElementById("tsp-rename")?.select();
+    if (commit) menuLine();
+  };
+  window.tsProfileDelete = (id, sure) => {
+    if (sure) { S.deleteProfile(id); confirming = null; }
+    else confirming = id;
+    editing = null;
+    draw();
+  };
+  // "Playing as …" on the main menu
+  function menuLine() {
+    const art = document.querySelector("#app .main-menu article");
+    if (!art) return;
+    art.querySelector(".tsp-active")?.remove();
+    const P = S.profiles(), me = P.list.find((p) => p.id === P.active);
+    const foot = art.querySelector(".menu-foot");
+    const html = `<p class="tsp-active">Playing as <b>${esc(me?.name || "Default")}</b> · <button onclick="tsProfiles()">Switch profile</button></p>`;
+    if (foot) foot.insertAdjacentHTML("beforebegin", html);
+    else art.insertAdjacentHTML("beforeend", html);
+  }
+  TS_EVENTS.on("menu:shown", menuLine);
+  setTimeout(menuLine, 0); // the first menu is drawn before the event emitters load
+})();
+/* ── end ts-profiles ── */

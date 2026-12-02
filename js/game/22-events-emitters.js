@@ -18,7 +18,7 @@
     map: (w) => (map = w), closeModal: (w) => (closeModal = w), showStop: (w) => (showStop = w),
     beginBattle: (w) => (beginBattle = w), renderBattle: (w) => (renderBattle = w), newTurn: (w) => (newTurn = w),
     summon: (w) => (summon = w), cleanup: (w) => (cleanup = w), victory: (w) => (victory = w),
-    finalChoice: (w) => (finalChoice = w),
+    finalChoice: (w) => (finalChoice = w), menu: (w) => (menu = w),
   };
   const wrap = (name, make) => {
     const prior = window[name];
@@ -119,6 +119,11 @@
     const r = prior.apply(this, arguments);
     // only when the choice is really on screen (Ring the Bells ends the run here instead)
     if (screen === "final") E.emit("final:choice");
+    return r;
+  });
+  wrap("menu", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    if (document.querySelector("#app .main-menu")) E.emit("menu:shown");
     return r;
   });
   wrap("tsBoar", (prior) => function () {

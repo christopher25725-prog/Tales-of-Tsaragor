@@ -169,3 +169,18 @@ html body #app .tse-bonds p span { font-family: "TS Cardo", Georgia, serif; font
 html body #app .tse-bonds p em { font-size: 12.5px; opacity: .85; }
 html body #app .tse-bonds .tse-bond span { color: #2f5a2a; }
 html body #app .tse-bonds .tse-rival span { color: #6b1a12; }
+/* profiles (17-ui-extras.js) */
+html body #app .tsp-active { margin: 14px 0 0; font-family: "TS Crimson", Georgia, serif; font-size: 16px; opacity: .9; }
+html body #app .tsp-active button { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; color: #e7c873; }
+html body #modal .tsp-list { display: grid; gap: 10px; margin: 12px 0 16px; }
+html body #modal .tsp-row { padding: 12px 14px; border: 1px solid rgba(201, 168, 106, .35); background: rgba(20, 16, 12, .6); }
+html body #modal .tsp-row.tsp-on { border-color: #e7c873; }
+html body #modal .tsp-name { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+html body #modal .tsp-name b { font-family: "TS Cardo", Georgia, serif; font-size: 18px; }
+html body #modal .tsp-name em { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #e7c873; font-style: normal; }
+html body #modal .tsp-row p { margin: 4px 0 8px; font-size: 14px; opacity: .8; }
+html body #modal .tsp-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+html body #modal .tsp-btns button, html body #modal .tsp-name button { min-height: 0; padding: 6px 12px; font-size: 14px; }
+html body #modal .tsp-danger { border-color: #b0453a !important; color: #f0b0a6 !important; }
+html body #modal .tsp-new { display: flex; gap: 8px; flex-wrap: wrap; }
+html body #modal .tsp-input { flex: 1; min-width: 180px; padding: 8px 10px; background: rgba(10, 8, 6, .8); border: 1px solid rgba(201, 168, 106, .5); color: #efe2c8; font: inherit; }

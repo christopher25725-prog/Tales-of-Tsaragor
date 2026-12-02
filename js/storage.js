@@ -19,13 +19,25 @@
      TS_STORE.importAll(json)    restore a backup; returns the names restored
      TS_STORE.onError = fn       called once per failing store with (name, error)
 
+   Profiles: every store except options belongs to the active profile. The "default"
+   profile uses the keys above unchanged (saves from before profiles are its saves);
+   any other profile adds "@<id>" to each key. The profile list is kept under
+   "tsaragor-profiles-v1". Switching profile means reloading the page (the game reads its
+   saves once, on load).
+     TS_STORE.profiles()                 { active, list: [{ id, name, created }] }
+     TS_STORE.peek(id, name)             a store of another profile, read-only
+     TS_STORE.createProfile(name)        → the new id
+     TS_STORE.renameProfile(id, name)
+     TS_STORE.useProfile(id)             make it active (then reload)
+     TS_STORE.deleteProfile(id)          not the active one, nor "default"; removes all its saves
+
    Versions: object stores carry "_v". When a store's shape changes, raise its version
    and add a migration from the old number; migrations run on read, oldest first. */
 window.TS_STORE = (function () {
   const STORES = {
     run: { key: "tsaragor-run-v2", empty: () => null },
     meta: { key: "tsaragor-record-v2", empty: () => ({ unlocks: [1, 1, 1, 1], seen: [], history: [] }) },
-    options: { key: "tsaragor-options-v1", empty: () => ({ sound: false, motion: false, largeText: false }) },
+    options: { key: "tsaragor-options-v1", shared: true, empty: () => ({ sound: false, motion: false, largeText: false }) },
     profile: { key: "tsaragor_player_profile_v1", empty: () => ({}) },
     records: { key: "tsaragor_records_v2", empty: () => ({}) },
     story: {
@@ -40,6 +52,21 @@ window.TS_STORE = (function () {
   };
   const failed = new Set();
   const api = { onError: null };
+
+  /* ── profiles ── */
+  const PROFILES_KEY = "tsaragor-profiles-v1";
+  function profiles() {
+    let p = null;
+    try { p = JSON.parse(localStorage.getItem(PROFILES_KEY)); } catch (e) {}
+    if (!p || !Array.isArray(p.list)) p = { active: "default", list: [] };
+    if (!p.list.some((x) => x.id === "default")) p.list.unshift({ id: "default", name: "Default", created: 0 });
+    if (!p.list.some((x) => x.id === p.active)) p.active = "default";
+    return p;
+  }
+  const saveProfiles = (p) => { try { localStorage.setItem(PROFILES_KEY, JSON.stringify(p)); return true; } catch (e) { report("profiles", e); return false; } };
+  const active = profiles().active; // fixed for this page load
+  const keyFor = (d, id) => (d.shared || id === "default" ? d.key : d.key + "@" + id);
+  const keyOf = (d) => keyFor(d, active);
 
   function report(name, err) {
     console.error("[TS_STORE] " + name + ":", err);
@@ -72,7 +99,7 @@ window.TS_STORE = (function () {
     const d = def(name);
     let raw = null;
     try {
-      raw = localStorage.getItem(d.key);
+      raw = localStorage.getItem(keyOf(d));
     } catch (e) {
       report(name, e);
       return fill(d, null);
@@ -82,7 +109,7 @@ window.TS_STORE = (function () {
       return fill(d, JSON.parse(raw));
     } catch (e) {
       // a damaged save is kept aside rather than lost, then the store starts fresh
-      try { localStorage.setItem(d.key + ".damaged", raw); } catch (e2) {}
+      try { localStorage.setItem(keyOf(d) + ".damaged", raw); } catch (e2) {}
       report(name, e);
       return fill(d, null);
     }
@@ -90,8 +117,8 @@ window.TS_STORE = (function () {
   function set(name, value) {
     const d = def(name);
     try {
-      if (value === null || value === undefined) localStorage.removeItem(d.key);
-      else localStorage.setItem(d.key, JSON.stringify(value));
+      if (value === null || value === undefined) localStorage.removeItem(keyOf(d));
+      else localStorage.setItem(keyOf(d), JSON.stringify(value));
       return true;
     } catch (e) {
       report(name, e);
@@ -109,7 +136,7 @@ window.TS_STORE = (function () {
     const all = { game: "tales-of-tsaragor", exported: new Date().toISOString(), stores: {} };
     for (const [name, d] of Object.entries(STORES)) {
       try {
-        const raw = localStorage.getItem(d.key);
+        const raw = localStorage.getItem(keyOf(d));
         if (raw != null) all.stores[name] = JSON.parse(raw);
       } catch (e) {}
     }
@@ -122,5 +149,38 @@ window.TS_STORE = (function () {
     for (const [name, value] of Object.entries(data.stores)) if (STORES[name] && set(name, value)) done.push(name);
     return done;
   }
-  return Object.assign(api, { get, set, update, exportAll, importAll, names: () => Object.keys(STORES), key: (n) => def(n).key });
+  function peek(id, name) {
+    const d = def(name);
+    try { const raw = localStorage.getItem(keyFor(d, id)); return fill(d, raw == null ? null : JSON.parse(raw)); } catch (e) { return fill(d, null); }
+  }
+  function createProfile(name) {
+    const p = profiles();
+    const id = "p" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
+    p.list.push({ id, name: String(name || "").trim().slice(0, 40) || "Profile " + p.list.length, created: Date.now() });
+    saveProfiles(p);
+    return id;
+  }
+  function renameProfile(id, name) {
+    const p = profiles(), x = p.list.find((e) => e.id === id);
+    if (!x || !String(name || "").trim()) return false;
+    x.name = String(name).trim().slice(0, 40);
+    return saveProfiles(p);
+  }
+  function useProfile(id) {
+    const p = profiles();
+    if (!p.list.some((e) => e.id === id)) return false;
+    p.active = id;
+    return saveProfiles(p);
+  }
+  function deleteProfile(id) {
+    const p = profiles();
+    if (id === p.active || id === "default" || !p.list.some((e) => e.id === id)) return false; // the default profile stays
+    for (const d of Object.values(STORES)) if (!d.shared) try { localStorage.removeItem(keyFor(d, id)); localStorage.removeItem(keyFor(d, id) + ".damaged"); } catch (e) {}
+    p.list = p.list.filter((e) => e.id !== id);
+    return saveProfiles(p);
+  }
+  return Object.assign(api, {
+    get, set, update, exportAll, importAll, names: () => Object.keys(STORES), key: (n) => def(n).key,
+    profiles, peek, createProfile, renameProfile, useProfile, deleteProfile,
+  });
 })();

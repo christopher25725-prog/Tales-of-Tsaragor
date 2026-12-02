@@ -27,6 +27,7 @@
      battle:ending   victory is about to run; B intact     { kind, act, bossId, monster, node, turn, hp, hpStart, minHp, name, goldBefore }
      battle:won      victory has run                       same payload as battle:ending
      final:choice    the final choice screen was shown
+     menu:shown      the main menu was drawn
      boar:open       the Horned Boar was opened
      dialogue:closed a dialogue (tsStorySay) finished and its box closed
      pact:chosen     a Draghul pact was answered           { choice }
