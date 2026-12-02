@@ -7,7 +7,8 @@
     "test:runs": "node tools/runbot.js",
     "test:all": "npm test && npm run test:render && npm run test:style && GUIDED=1 node tools/runbot.js",
     "test:render": "node tools/render-snapshot.js --check",
-    "test:style": "node tools/style-snapshot.js --check"
+    "test:style": "node tools/style-snapshot.js --check",
+    "css:coverage": "node tools/css-coverage.js css-coverage.md"
   },
   "devDependencies": {
     "playwright": "^1.48.0"

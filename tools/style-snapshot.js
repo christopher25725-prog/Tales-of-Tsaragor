@@ -53,7 +53,7 @@ const SCENARIOS = {
 };
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 
-async function capture(browser, name, code, vp) {
+async function capture(browser, name, code, vp, probe) {
   const p = await browser.newPage({ viewport: VIEWPORTS[vp], deviceScaleFactor: 1 });
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
@@ -108,11 +108,13 @@ async function capture(browser, name, code, vp) {
     return out;
   });
   const png = await p.screenshot();
+  const extra = probe ? await p.evaluate(probe) : null;
   await p.close();
-  return { errors, styles, png };
+  return { errors, styles, png, extra };
 }
 
-(async () => {
+module.exports = { SCENARIOS, VIEWPORTS, capture };
+if (require.main === module) (async () => {
   const args = process.argv.slice(2);
   if (args[0] === '--diff') {
     const [a, b] = [args[1], args[2]].map((d) => JSON.parse(fs.readFileSync(path.join(d, 'styles.json'))));
