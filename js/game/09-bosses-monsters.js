@@ -1256,3 +1256,200 @@ window.TS_BOSSES = (function () {
     pick: (act) => { const pool = list().filter((d) => d.act === act + 1); return pool.length ? pool[Math.floor(Math.random() * pool.length)].id : null; },
   };
 })();
+
+/* ── ts-boss-card-paths: upgrade paths for the boss signature cards and the contract mercenaries ──
+   Two paths each, chosen when you train the card at an Inn (like every trained path in
+   07-inn-training-balance.js). A path keeps its card's art and any hook it doesn't replace;
+   its text states everything the card does. */
+(function () {
+  const U = (name, cost, atk, hp, text, more = {}) => ({ name, cost, atk, hp, text, ...more });
+  const S = (name, cost, text, ops, more = {}) => ({ name, cost, text, effect: "rwSpell", target: "none", rw: { ops }, ...more });
+  const PATHS = {
+    // Act I · the Iron Castellan
+    ts_cast_bulwark: {
+      gatehouse: U("Gatehouse Bulwark", 3, 2, 8, "Guard. Gain 5 commander armor. Deploy: adjacent allies gain 2 Armor.", { rw: { deploy: [["armorAdj", 2]] } }),
+      doorward: U("Iron Doorward", 2, 2, 7, "Guard. Gain 5 commander armor."),
+    },
+    ts_cast_standard: {
+      banner: U("Castellan's Banner", 3, 1, 7, "Give other allied soldiers +1 attack. Deploy: your soldiers gain 1 Armor.", { rw: { deploy: [["armorAllies", 1, "soldier"]] } }),
+      rallying: U("Rallying Standard", 2, 1, 5, "Give other allied soldiers +1 attack."),
+    },
+    ts_cast_halberd: {
+      gate: U("Gate Halberdier", 3, 4, 6, "Guard.", { entry: null, guard: true }),
+      captain: U("Halberd Captain", 3, 5, 5, "Charge. Deploy: adjacent allies gain +1 Attack.", { rw: { deploy: [["atkAdj", 1]] } }),
+    },
+    ts_cast_hold: {
+      line: S("Hold the Line", 2, "Give your units +1 Attack and 2 Armor this battle.", [["atkAllies", 1], ["armorAllies", 2]]),
+      bar: S("Bar the Gate", 1, "Give your units 3 Armor.", [["armorAllies", 3]]),
+    },
+    // Act I · the Black-Maw Matriarch
+    ts_maw_stalker: {
+      pack: U("Pack Stalker", 3, 4, 5, "Gains +1 attack for each other allied Wolf. Deploy: your Wolves gain +1 Attack this turn.", { rw: { deploy: [["tempAllies", 1, "wolf"]] } }),
+      alpha: U("Black-Maw Alpha", 4, 5, 5, "Charge. Gains +1 attack for each other allied Wolf.", { entry: "ready" }),
+    },
+    ts_maw_cub: {
+      yearling: U("Moonfang Yearling", 1, 2, 3, "Deathrattle: Draw 1 card."),
+      runt: U("Moonfang Runt", 0, 1, 2, "Deathrattle: Draw 1 card."),
+    },
+    ts_maw_hunter: {
+      tracker: U("Bloodtrail Tracker", 3, 4, 3, "Charge. Deals +2 damage to wounded enemy units.", { rw: { vsWounded: 2 } }),
+      ravager: U("Bloodtrail Ravager", 3, 5, 4, "Charge."),
+    },
+    ts_maw_howl: {
+      moon: S("Moon Howl", 2, "Give your Beasts +2 Attack this battle.", [["growAllies", 2, { f: "beast" }]]),
+      hunting: S("Hunting Howl", 1, "Give your units +2 Attack this turn.", [["tempAllies", 2]]),
+    },
+    // Act I · the Ashen Abbess
+    ts_abb_devotee: {
+      zealot: U("Ashbound Zealot", 2, 3, 3, "Deathrattle: Draw 1 card."),
+      penitent: U("Ashbound Penitent", 2, 2, 3, "Deathrattle: Draw 1 card and heal your captain for 2.", { rw: { death: [["healCaptain", 2]] } }),
+    },
+    ts_abb_censer: {
+      thurible: U("Thurible Bearer", 3, 2, 7, "Summon two Plague Followers. Deploy: your Followers gain +1 Attack.", { rw: { deploy: [["atkAllies", 1, "follower"]] } }),
+      priest: U("Censer Priest", 3, 3, 6, "Summon two Plague Followers. At the start of your turn, heal your captain for 1.", { rw: { turn: [["healCaptain", 1]] } }),
+    },
+    ts_abb_martyr: {
+      saint: U("Cinder Saint", 3, 3, 5, "Deathrattle: Gain 1 energy and deal 1 damage to all enemy units.", { rw: { death: [["hitFoes", 1]] } }),
+      kindled: U("Kindled Martyr", 2, 3, 4, "Deathrattle: Gain 1 energy."),
+    },
+    ts_abb_offering: {
+      searing: S("Searing Offering", 2, "Deal 5 damage to an enemy.", [["hitTarget", 5]], { target: "enemy", damaging: true }),
+      tithe: S("Ash Tithe", 2, "Deal 3 damage to an enemy. Heal your captain for the damage dealt.", [["hitTarget", 3], ["healDealt"]], { target: "enemy", damaging: true }),
+    },
+    // Act II · the Oath Collector
+    ts_col_scribe: {
+      keeper: U("Ledger Keeper", 2, 2, 6, "Death or sacrifice: draw 2 cards."),
+      auditor: U("Debt Auditor", 1, 1, 4, "Death or sacrifice: draw 2 cards."),
+    },
+    ts_col_enforcer: {
+      warden: U("Debt Warden", 3, 4, 6, "Guard. Deploy: gain 4 Armor.", { rw: { deploy: [["armorSelf", 4]] } }),
+      bailiff: U("Bailiff", 3, 5, 5, "Guard. Deploy: gain 3 Armor; adjacent allies gain 1 Armor.", { rw: { deploy: [["armorSelf", 3], ["armorAdj", 1]] } }),
+    },
+    ts_col_hound: {
+      blood: U("Bloodhound", 2, 3, 3, "Charge. Deals +2 damage to wounded enemy units.", { rw: { vsWounded: 2 } }),
+      collar: U("Collared Hound", 2, 4, 3, "Charge."),
+    },
+    ts_col_call: {
+      foreclose: S("Foreclose", 3, "Deal 7 damage to an enemy. Heal your captain for the damage dealt.", [["hitTarget", 7], ["healDealt"]], { target: "enemy", damaging: true }),
+      interest: S("Collect the Interest", 1, "Deal 3 damage to an enemy. Heal your captain for the damage dealt.", [["hitTarget", 3], ["healDealt"]], { target: "enemy", damaging: true }),
+    },
+    // Act II · the Ash Marshal
+    ts_mar_bearer: {
+      reclaimed: U("Reclaimed Standard", 3, 1, 7, "Deploy: give your other units +1 Attack and 1 Armor.", { rw: { deploy: [["atkAllies", 1], ["armorAllies", 1]] } }),
+      ragged: U("Ragged Bannerman", 2, 1, 5, "Deploy: give your other units +1 Attack."),
+    },
+    ts_mar_lancer: {
+      outrider: U("Ashen Outrider", 3, 5, 3, "Charge."),
+      captain: U("Lance Captain", 3, 4, 4, "Charge. Deploy: adjacent allies gain +1 Attack.", { rw: { deploy: [["atkAdj", 1]] } }),
+    },
+    ts_mar_marksman: {
+      volley: U("Volley Marksman", 2, 3, 3, "Deploy: deal 1 damage to all enemy units."),
+      sharpshooter: U("Oathless Sharpshooter", 3, 3, 2, "Deploy: deal 2 damage to all enemy units.", { rw: { deploy: [["hitFoes", 2]] } }),
+    },
+    ts_mar_raise: {
+      rises: S("The Standard Rises", 2, "Give your units +1 Attack and 3 Armor.", [["atkAllies", 1], ["armorAllies", 3]]),
+      rally: S("Rally to the Rag", 1, "Give your units +1 Attack.", [["atkAllies", 1]]),
+    },
+    // Act II · the Pitchmaster
+    ts_pit_sapper: {
+      mine: U("Mine Sapper", 2, 2, 3, "Deploy: deal 3 damage to the enemy captain.", { rw: { deploy: [["hitCommander", 3]] } }),
+      trench: U("Trench Sapper", 2, 2, 4, "Deploy: deal 2 damage to the enemy captain. Death: deal 1 damage to all enemy units.", { rw: { death: [["hitFoes", 1]] } }),
+    },
+    ts_pit_arbalist: {
+      heavy: U("Heavy Arbalist", 3, 3, 5, "At the start of your turn, deal 1 damage to all enemy units."),
+      rampart: U("Rampart Arbalist", 3, 3, 4, "At the start of your turn, deal 1 damage to all enemy units and to the enemy captain.", { rw: { turn: [["hitFoes", 1], ["hitCommander", 1]] } }),
+    },
+    ts_pit_mantlet: {
+      iron: U("Iron Mantlet", 2, 1, 7, "Guard. Deploy: adjacent allies gain 3 Armor.", { rw: { deploy: [["armorAdj", 3]] } }),
+      rolling: U("Rolling Mantlet", 2, 2, 6, "Guard. Deploy: this and adjacent allies gain 2 Armor.", { rw: { deploy: [["armorAdj", 2], ["armorSelf", 2]] } }),
+    },
+    ts_pit_barrage: {
+      burning: S("Burning Barrage", 3, "Deal 3 damage to every enemy, including their captain.", [["hitAll", 3]], { damaging: true }),
+      volley: S("Pitch Volley", 1, "Deal 1 damage to every enemy, including their captain. Draw a card.", [["hitAll", 1], ["draw", 1]], { damaging: true }),
+    },
+    // Act III · the Saint Beneath the Bells
+    ts_sai_ringer: {
+      great: U("Great-Bell Ringer", 3, 2, 5, "At the start of your turn, deal 1 damage to all enemy units."),
+      toll: U("Toll-Keeper", 3, 2, 4, "At the start of your turn, deal 1 damage to all enemy units and to the enemy captain.", { rw: { turn: [["hitFoes", 1], ["hitCommander", 1]] } }),
+    },
+    ts_sai_choir: {
+      cantor: U("Ash Cantor", 2, 1, 5, "At the start of your turn, heal your captain for 2 and your units for 1.", { rw: { turn: [["healCaptain", 2], ["healAllies", 1]] } }),
+      embers: U("Choir of Embers", 1, 1, 3, "At the start of your turn, heal your captain for 2."),
+    },
+    ts_sai_penitent: {
+      martyr: U("Bellbound Martyr", 3, 3, 8, "Guard. Death: heal your captain for 3.", { rw: { death: [["healCaptain", 3]] } }),
+      chained: U("Chained Penitent", 3, 4, 7, "Guard."),
+    },
+    ts_sai_toll: {
+      final: S("The Final Toll", 3, "All enemy units lose 1 Attack. Deal 3 damage to every enemy, including their captain.", [["weakenFoes", 1], ["hitAll", 3]], { damaging: true }),
+      silent: S("The Silent Toll", 1, "All enemy units lose 1 Attack. Draw a card.", [["weakenFoes", 1], ["draw", 1]]),
+    },
+    // Act III · the Reliquary Warden
+    ts_rel_acolyte: {
+      reliquarist: U("Bone Reliquarist", 1, 1, 4, "Death or sacrifice: draw a card."),
+      ossuary: U("Ossuary Acolyte", 1, 2, 3, "Death or sacrifice: draw a card."),
+    },
+    ts_rel_guard: {
+      ossuary: U("Ossuary Guard", 3, 2, 8, "Guard. Deploy: gain 4 Armor.", { rw: { deploy: [["armorSelf", 4]] } }),
+      shield: U("Relic Shield", 3, 2, 7, "Guard. Deploy: gain 3 Armor; adjacent allies gain 1 Armor.", { rw: { deploy: [["armorSelf", 3], ["armorAdj", 1]] } }),
+    },
+    ts_rel_knight: {
+      champion: U("Hollow Champion", 4, 6, 6, "Deals +2 damage to wounded enemy units."),
+      reaper: U("Hollow Reaper", 4, 5, 6, "Charge. Deals +3 damage to wounded enemy units.", { entry: "ready", rw: { vsWounded: 3 } }),
+    },
+    ts_rel_claim: {
+      saint: S("The Saint's Relic", 1, "Give an ally +3 Attack and +3 Health.", [["growTarget", 3, 3]], { target: "ally" }),
+      armour: S("Reliquary Armour", 1, "Give an ally +2 Attack and 3 Armor.", [["growTarget", 2], ["armorTarget", 3]], { target: "ally" }),
+    },
+    // Act III · the Silent Abbot
+    ts_abt_brother: {
+      elder: U("Silent Elder", 2, 2, 6, "Deploy: all enemy units lose 1 Attack."),
+      hush: U("Hush-Brother", 3, 2, 5, "Deploy: all enemy units lose 2 Attack.", { rw: { deploy: [["weakenFoes", 2]] } }),
+    },
+    ts_abt_vowkeeper: {
+      sworn: U("Sworn Vowkeeper", 3, 3, 7, "Guard. Deploy: gain 2 Armor.", { rw: { deploy: [["armorSelf", 2]] } }),
+      breaker: U("Vow-Breaker", 3, 4, 6, "Guard."),
+    },
+    ts_abt_herald: {
+      crier: U("Tongueless Crier", 1, 2, 3, "Death or sacrifice: all enemy units lose 1 Attack."),
+      silent: U("Silent Herald", 2, 2, 2, "Death or sacrifice: all enemy units lose 2 Attack.", { rw: { death: [["weakenFoes", 2]] } }),
+    },
+    ts_abt_vow: {
+      eternal: S("Eternal Vow", 1, "An enemy unit loses 4 Attack.", [["weakenTarget", 4]], { target: "foeUnit" }),
+      stillness: S("Vow of Stillness", 0, "An enemy unit loses 2 Attack.", [["weakenTarget", 2]], { target: "foeUnit" }),
+    },
+    // the contract mercenaries
+    ts_merc_merra: {
+      trail: U("Merra, Trail-Reader", 2, 2, 4, "Deploy: draw 2 cards."),
+      scout: U("Merra, Scout-Captain", 2, 3, 3, "Charge. Deploy: draw 2 cards.", { entry: "ready" }),
+    },
+    ts_merc_brannoc: {
+      sergeant: U("Brannoc, Old Sergeant", 3, 2, 6, "Guard. At the start of your turn, your units gain +1 Attack this turn.", { guard: true }),
+      drill: U("Brannoc, Drill-Master", 3, 2, 5, "At the start of your turn, your units gain +1 Attack this turn and 1 Armor.", { rw: { turn: [["tempAllies", 1], ["armorAllies", 1]] } }),
+    },
+    ts_merc_hale: {
+      surgeon: U("Hale, Field Surgeon", 2, 1, 6, "At the start of your turn, heal all your units for 3.", { rw: { turn: [["healAllies", 3]] } }),
+      mother: U("Hale, Mother Superior", 2, 1, 5, "At the start of your turn, heal all your units for 2 and your captain for 1.", { rw: { turn: [["healAllies", 2], ["healCaptain", 1]] } }),
+    },
+    ts_merc_gorm: {
+      cleaver: U("Gorm, the Cleaver", 4, 7, 6, "Charge. Deals +2 damage to wounded enemy units."),
+      hungry: U("Gorm, the Hungry", 4, 6, 7, "Charge. Deals +2 damage to wounded enemy units. Deploy: gain 2 Armor.", { rw: { deploy: [["armorSelf", 2]] } }),
+    },
+  };
+  // the same merge as the other trained paths (07): keep the card's hooks unless replaced
+  for (const [base, paths] of Object.entries(PATHS)) {
+    const b = C[base];
+    if (!b) continue;
+    for (const [key, p] of Object.entries(paths)) {
+      if (b.type === "unit") p.rw = { ...(b.rw || {}), ...(p.rw || {}) };
+      p.art = CARD_ART[base] || EMBEDDED_ASSETS[b.img];
+      p.lore = CARD_LORE[base] || "";
+      (cardUpgradePaths[base] ??= {})[key] = p;
+      const t = C[registerTrainedCard(base, key)];
+      // a trained card keeps its card's rarity (a boss card is no less rare for being trained)
+      if (t) Object.assign(t, { rarity: b.rarity, rare: b.rare, uncommon: b.uncommon });
+    }
+  }
+  window.TS_BOSS_CARD_PATHS = PATHS;
+})();
+/* ── end ts-boss-card-paths ── */

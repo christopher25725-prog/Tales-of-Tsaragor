@@ -1,3 +1,4 @@
+const fs = require('fs');
 // Smoke test: loads the game, checks the shared data is consistent, and opens the main screens.
 // Run: node tools/smoke.js   (exit code 1 on any failure)
 const path = require('path');
@@ -74,6 +75,12 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     return out;
   });
   data.forEach((m) => check(false, 'data: ' + m));
+
+  // every op in the boss-card and mercenary paths is one the op executor (07) knows
+  const known = [...fs.readFileSync(path.join(__dirname, '..', 'js/game/07-inn-training-balance.js'), 'utf8').matchAll(/case "(\w+)"/g)].map((m) => m[1]);
+  const pathOps = await page.evaluate(() => Object.entries(window.TS_BOSS_CARD_PATHS || {}).flatMap(([b, ps]) => Object.entries(ps).flatMap(([k, p]) => Object.values(p.rw || {}).filter(Array.isArray).flat().map((op) => b + ':' + k + ':' + op[0]))));
+  for (const o of pathOps) check(known.includes(o.split(':').pop()), 'path uses an op the game does not know: ' + o);
+  check(pathOps.length > 40, 'boss-card paths are loaded');
 
   // 2. Saves: no feature overwrites another's progress; damaged saves and old versions are handled
   const saves = await page.evaluate(async () => {
