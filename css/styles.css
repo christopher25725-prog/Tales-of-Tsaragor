@@ -9784,3 +9784,26 @@ html body #app .allied-formation .unit-button { touch-action: none; }
 .tsr-attack-arrow.on-target line { stroke: #ff7a5c; stroke-dasharray: none; }
 .tsr-attack-arrow.on-target path { fill: #ff7a5c; }
 /* ── end ts-drag-attack ── */
+
+/* ── ts-shop-v2 ── */
+html body #app .tss-shop .selection { max-width: 1180px; }
+html body #app .tss-shop h2 { margin: 22px 0 10px; font-variant: small-caps; letter-spacing: .04em; }
+html body #app .tss-purse { font-size: 17px; }
+html body #app .tss-ware { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+html body #app .tss-tag { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 5; white-space: nowrap; padding: 2px 10px; font: 600 11px/1.3 "TS Crimson", Georgia, serif; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #1d1710; color: #f1e4c8; }
+html body #app .tss-sale { background: #8c2a1c; }
+html body #app .tss-seasoned { background: #2e4429; }
+html body #app .tss-services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+html body #app .tss-service { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: rgba(239, 226, 200, .94); color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 3px rgba(239,226,200,.9), 0 0 0 4.5px #1d1710; }
+html body #app .tss-service b { font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; font-size: 18px; }
+html body #app .tss-service p { margin: 0; flex: 1; font-size: 14px; line-height: 1.35; color: #3b3125; }
+html body #app .tss-service button { align-self: flex-start; }
+html body #app .tss-service.tss-used { opacity: .55; }
+html body #app .tss-empty { opacity: .7; font-style: italic; }
+@media (max-width: 900px) { html body #app .tss-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ── end ts-shop-v2 ── */
+html body #app .tss-curios { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(200px, 240px)) !important; gap: 16px !important; justify-content: start; }
+html body #app .tss-curios .trinket-card { padding: 14px !important; }
+html body #app .tss-curios .trinket-card .trinket-art { max-height: 150px; object-fit: contain; }
+html body #app .tss-curios .trinket-card h3 { font-size: 19px !important; }
+html body #app .tss-curios .relic-flavour { display: none; }

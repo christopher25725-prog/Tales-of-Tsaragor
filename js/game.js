@@ -988,7 +988,7 @@ function sacrificeBase(u) {
   u.hp = 0;
   B.sacrifices++;
   cleanup();
-  B.energy += 2;
+  // a sacrifice gives no energy by itself: only cards and abilities that say so do
 }
 
 function abandon() {
@@ -1118,7 +1118,7 @@ function history() {
 }
 function helpBase() {
   modal(
-    `<div class="ts-field-manual"><small>FIELD MANUAL · TALES OF TSARAGOR</small><h2>How to Play</h2><img class="ts-manual-art" alt="Illustrated field manual of battlefield formations and equipment" src="assets/60c7d538cfb9.png"><h3>Leading a company</h3><p>Choose one of four mercenary companies and a captain. Travel across three acts, choosing a route through battles, story encounters, camps, and merchants. Your captain's health persists between encounters; losing it ends the run.</p><h3>Cards &amp; combat</h3><p>Cards cost energy (the number in the top-left circle). Energy refills each turn. Units have attack (crossed swords) and health (heart); tactics resolve their effects when played. Select a unit card from your hand, then click an empty one of your six formation slots to choose where it deploys. Select a ready ally and then its target to attack. Most newly deployed units cannot attack until your next turn.</p><h3>Drawing &amp; your hand</h3><p>You start each battle with 5 cards and draw 3 at the start of every turn after that. Your hand holds up to 7 cards. At the end of your turn you choose up to 2 cards to keep; the rest go to your discard pile, which is shuffled back into your deck when it runs out. Energy is your real limit: it refills to 3 each turn, and War Preparations can raise it to 6.</p><h3>Keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw guard ts-kw-guard">Guard</span><p>Enemy units must attack your Guard units before attacking other protected targets. Direct damage from tactics can bypass Guard.</p></div><div><span class="ts-manual-kw ts-keyword-sneak ts-kw-sneak">Sneak</span><p>A unit with Sneak ignores enemy Guard when attacking.</p></div><div><span class="ts-manual-kw deploy ts-kw-deploy">Deploy</span><p>Triggers the stated effect when this unit enters the battlefield.</p></div><div><span class="ts-manual-kw charge ts-kw-charge">Charge</span><p>This unit can attack immediately on the turn it is deployed.</p></div><div><span class="ts-manual-kw deathrattle ts-kw-deathrattle">Deathrattle</span><p>Triggers the stated effect when this unit dies or is sacrificed.</p></div><div><span class="ts-manual-kw hunt ts-kw-hunt">Hunt</span><p>Ignores Guard and targets the living enemy unit with the lowest Health. Your ready Hunt units attack automatically at the end of your turn. If no enemy units remain, they attack the enemy captain.</p></div><div><span class="ts-manual-kw devour ts-kw-devour">Devour (X)</span><p>Whenever this unit kills an enemy unit, heal its commander for X Health, up to its maximum Health. X is specified on each card.</p></div><div><span class="ts-manual-kw vulnerable ts-kw-vulnerable">Vulnerable</span><p>A marked unit takes double damage from Wolves during the Black-Maw Matriarch encounter.</p></div></div><h3>Hand keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw ts-kw-retain">Retain</span><p>At the end of your turn this card stays in your hand and does not count against the 2 cards you may keep.</p></div></div><h3>Elite keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw  ts-kw-toll">Toll (X)</span><p>An enemy unit that attacks this unit takes X damage first. If that kills it, the attack never lands.</p></div><div><span class="ts-manual-kw  ts-kw-snare">Snare</span><p>The snared enemy unit skips its next attack.</p></div><div><span class="ts-manual-kw  ts-kw-hymn">Hymn</span><p>Silences an enemy unit: it cannot attack this round.</p></div><div><span class="ts-manual-kw  ts-kw-fuse">Fuse (X)</span><p>Plants a charge on an enemy unit. After X turns it explodes, damaging the unit and its neighbours.</p></div><div><span class="ts-manual-kw  ts-kw-rise">Rise</span><p>The first time this unit dies in a battle, it returns at the start of your next turn with 1 Health.</p></div><div><span class="ts-manual-kw  ts-kw-rally">Rally</span><p>Triggers whenever you deploy a unit in a slot next to this one.</p></div><div><span class="ts-manual-kw  ts-kw-kinship">Kinship (name)</span><p>A bonus that applies while the named character is also on the field.</p></div><div><span class="ts-manual-kw  ts-kw-bounty">Bounty (X)</span><p>While this unit lives, every enemy unit you defeat pays X gold.</p></div><div><span class="ts-manual-kw  ts-kw-wages">Wages (X)</span><p>Costs X gold each time you deploy it. Without the gold, it stays in your hand.</p></div><div><span class="ts-manual-kw  ts-kw-last-stand">Last Stand</span><p>Active only while this is your only unit on the field.</p></div><div><span class="ts-manual-kw  ts-kw-desertion">Desertion</span><p>This unit leaves the battle if your captain falls below half health.</p></div><div><span class="ts-manual-kw  ts-kw-stitch">Stitch</span><p>On deploy, you may sacrifice an adjacent ally; this unit gains its Attack and Health.</p></div><div><span class="ts-manual-kw  ts-kw-penance">Penance</span><p>At the start of your turn, this unit loses Health to power its effect.</p></div></div><h3>Elite rites</h3><p>Elites and named mercenaries never train at Inns. Each has three upgrades: a rite of their own and two side roads, earned by what you do on the road. Only one upgrade per elite per run. The Elite Rites panel beside the map shows every road and your progress; Inns offer elite services and settle old rivalries.</p><h3>Positioning &amp; card types</h3><p>Each side has six unit positions. You choose an empty slot when deploying a unit; existing units retain their positions when another unit leaves. Summoned units use an available slot automatically. Animal subtypes such as Wolf, Bear, and Raven identify card families and may matter for synergies.</p><h3>Other effects</h3><p>Rituals and tactics may target allies or enemies, deal damage, grant armour, draw cards, or sacrifice units. Beast commands require a living Handler. Buffs and equipment persist as described on their cards, normally until the unit falls or the battle ends.</p><h3>The roads</h3><p>Each act splits into three stretches. At every crossroads you pick one of three roads: a safe road (merchants, inns and steady fights), a wild road (encounters, strangers and fog) or a hard road (elites and dangerous, well-paid fights). Every road has a trait that changes it, such as Patrolled, Market road, Fogbound, Ambush country or Toll road; the ledger beside the map shows each road's trait and its stops. Now and then a side path crosses to the next road mid-stretch.</p><p>Along the way you meet decision stops: a wayside shrine, dice at the fire, a toll bridge, a wrecked wagon, a wounded messenger, a drill yard and a black market. Each asks you to trade health, gold or cards for something, and some can turn into a fight.</p><h3>Between battles</h3><p>Use camps to recover, train, or remove cards; merchants offer purchases. Units return for the next battle even if they fell in the previous one. Act finales restore 10 health. Card discoveries and captain unlocks are retained across runs.</p><h3>Codex &amp; testing</h3><p>The normal Codex hides undiscovered cards. Under Options → Developer Mode, you can open the full card library and test encounters without affecting your saved journey.</p><div class="actions"><button onclick="options()">← Back to Options</button></div></div>`,
+    `<div class="ts-field-manual"><small>FIELD MANUAL · TALES OF TSARAGOR</small><h2>How to Play</h2><img class="ts-manual-art" alt="Illustrated field manual of battlefield formations and equipment" src="assets/60c7d538cfb9.png"><h3>Leading a company</h3><p>Choose one of four mercenary companies and a captain. Travel across three acts, choosing a route through battles, story encounters, camps, and merchants. Your captain's health persists between encounters; losing it ends the run.</p><h3>Cards &amp; combat</h3><p>Cards cost energy (the number in the top-left circle). Energy refills each turn. Units have attack (crossed swords) and health (heart); tactics resolve their effects when played. Select a unit card from your hand, then click an empty one of your six formation slots to choose where it deploys. Select a ready ally and then its target to attack. Most newly deployed units cannot attack until your next turn.</p><h3>Drawing &amp; your hand</h3><p>You start each battle with 5 cards and draw 3 at the start of every turn after that. Your hand holds up to 7 cards. At the end of your turn you choose up to 2 cards to keep; the rest go to your discard pile, which is shuffled back into your deck when it runs out. Energy is your real limit: it refills to 3 each turn, and War Preparations can raise it to 6.</p><h3>Keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw guard ts-kw-guard">Guard</span><p>Enemy units must attack your Guard units before attacking other protected targets. Direct damage from tactics can bypass Guard.</p></div><div><span class="ts-manual-kw ts-keyword-sneak ts-kw-sneak">Sneak</span><p>A unit with Sneak ignores enemy Guard when attacking.</p></div><div><span class="ts-manual-kw deploy ts-kw-deploy">Deploy</span><p>Triggers the stated effect when this unit enters the battlefield.</p></div><div><span class="ts-manual-kw charge ts-kw-charge">Charge</span><p>This unit can attack immediately on the turn it is deployed.</p></div><div><span class="ts-manual-kw deathrattle ts-kw-deathrattle">Deathrattle</span><p>Triggers the stated effect when this unit dies or is sacrificed.</p></div><div><span class="ts-manual-kw hunt ts-kw-hunt">Hunt</span><p>Ignores Guard and targets the living enemy unit with the lowest Health. Your ready Hunt units attack automatically at the end of your turn. If no enemy units remain, they attack the enemy captain.</p></div><div><span class="ts-manual-kw devour ts-kw-devour">Devour (X)</span><p>Whenever this unit kills an enemy unit, heal its commander for X Health, up to its maximum Health. X is specified on each card.</p></div><div><span class="ts-manual-kw vulnerable ts-kw-vulnerable">Vulnerable</span><p>A marked unit takes double damage from Wolves during the Black-Maw Matriarch encounter.</p></div></div><h3>Hand keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw ts-kw-retain">Retain</span><p>At the end of your turn this card stays in your hand and does not count against the 2 cards you may keep.</p></div></div><h3>Elite keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw  ts-kw-toll">Toll (X)</span><p>An enemy unit that attacks this unit takes X damage first. If that kills it, the attack never lands.</p></div><div><span class="ts-manual-kw  ts-kw-snare">Snare</span><p>The snared enemy unit skips its next attack.</p></div><div><span class="ts-manual-kw  ts-kw-hymn">Hymn</span><p>Silences an enemy unit: it cannot attack this round.</p></div><div><span class="ts-manual-kw  ts-kw-fuse">Fuse (X)</span><p>Plants a charge on an enemy unit. After X turns it explodes, damaging the unit and its neighbours.</p></div><div><span class="ts-manual-kw  ts-kw-rise">Rise</span><p>The first time this unit dies in a battle, it returns at the start of your next turn with 1 Health.</p></div><div><span class="ts-manual-kw  ts-kw-rally">Rally</span><p>Triggers whenever you deploy a unit in a slot next to this one.</p></div><div><span class="ts-manual-kw  ts-kw-kinship">Kinship (name)</span><p>A bonus that applies while the named character is also on the field.</p></div><div><span class="ts-manual-kw  ts-kw-bounty">Bounty (X)</span><p>While this unit lives, every enemy unit you defeat pays X gold.</p></div><div><span class="ts-manual-kw  ts-kw-wages">Wages (X)</span><p>Costs X gold each time you deploy it. Without the gold, it stays in your hand.</p></div><div><span class="ts-manual-kw  ts-kw-last-stand">Last Stand</span><p>Active only while this is your only unit on the field.</p></div><div><span class="ts-manual-kw  ts-kw-desertion">Desertion</span><p>This unit leaves the battle if your captain falls below half health.</p></div><div><span class="ts-manual-kw  ts-kw-stitch">Stitch</span><p>On deploy, you may sacrifice an adjacent ally; this unit gains its Attack and Health.</p></div><div><span class="ts-manual-kw  ts-kw-penance">Penance</span><p>At the start of your turn, this unit loses Health to power its effect.</p></div></div><h3>Elite rites</h3><p>Elites and named mercenaries never train at Inns. Each has three upgrades: a rite of their own and two side roads, earned by what you do on the road. Only one upgrade per elite per run. The Elite Rites panel beside the map shows every road and your progress; Inns offer elite services and settle old rivalries.</p><h3>Positioning &amp; card types</h3><p>Each side has six unit positions. You choose an empty slot when deploying a unit; existing units retain their positions when another unit leaves. Summoned units use an available slot automatically. Animal subtypes such as Wolf, Bear, and Raven identify card families and may matter for synergies.</p><h3>Other effects</h3><p>Rituals and tactics may target allies or enemies, deal damage, grant armour, draw cards, or sacrifice units. Beast commands require a living Handler. Buffs and equipment persist as described on their cards, normally until the unit falls or the battle ends.</p><h3>The roads</h3><p>Each act splits into three stretches. At every crossroads you pick one of three roads: a safe road (merchants, inns and steady fights), a wild road (encounters, strangers and fog) or a hard road (elites and dangerous, well-paid fights). Every road has a trait that changes it, such as Patrolled, Market road, Fogbound, Ambush country or Toll road; the ledger beside the map shows each road's trait and its stops. Now and then a side path crosses to the next road mid-stretch.</p><p>Along the way you meet decision stops: a wayside shrine, dice at the fire, a toll bridge, a wrecked wagon, a wounded messenger, a drill yard and a black market. Each asks you to trade health, gold or cards for something, and some can turn into a fight.</p><h3>Between battles</h3><p>Use camps to recover, train, or remove cards. Merchants sell five cards (one on offer at half price, one seasoned card that is already trained) and a few trinkets, and offer services once per visit: burn a card (50 gold, 25 more each time), hire a drillmaster to train a card (70 gold), a surgeon's tonic (heal 12 for 25 gold) and a restock (15 gold). Sacrificing a unit gives no energy by itself; only cards and abilities that say so do. Units return for the next battle even if they fell in the previous one. Act finales restore 10 health. Card discoveries and captain unlocks are retained across runs.</p><h3>Codex &amp; testing</h3><p>The normal Codex hides undiscovered cards. Under Options → Developer Mode, you can open the full card library and test encounters without affecting your saved journey.</p><div class="actions"><button onclick="options()">← Back to Options</button></div></div>`,
   );
 }
 function musicEndBase() {
@@ -2325,6 +2325,7 @@ function allyTarget(i) {
     targeting = null;
     if (["sacrifice", "nova"].includes(c.effect)) {
       sacrifice(u);
+      if (c.effect === "sacrifice" && B) B.energy += 2; // Blood Offering: "Gain 2 energy"
       if (c.effect === "nova") {
         harmAll(4 + (Number.isFinite(Number(B.ritualBonus)) ? Number(B.ritualBonus) : 0));
         B.ritualBonus = 0;
@@ -13848,6 +13849,7 @@ newTurn = function () {
           const u = pick.weakestOther(self);
           if (u) {
             sacrifice(u);
+            if (B) B.energy += 2; // Hungering Horror: "(gain 2 energy)"
             grow(self, b?.atk || 0, b?.hp || 0);
           }
           break;
@@ -13875,6 +13877,7 @@ newTurn = function () {
           if (t && t !== "commander") {
             ctx.sacCost = C[t.cardId || t.id]?.cost || 0;
             sacrifice(t);
+            if (B) B.energy += 2; // every sacrifice spell says "Gain 2 energy"
           }
           break;
         case "energyFromSac":
@@ -14749,6 +14752,7 @@ newTurn = function () {
     B.tsCaptainUsed = true;
     if (k === 4) {
       sacrifice(u);
+      B.energy += 2; // Last Offering: "Gain 2 energy"
       draw(2);
     }
     if (k === 5) {
@@ -21861,3 +21865,194 @@ newTurn = function () {
   };
 })();
 /* ── end ts-road-stops ── */
+
+/* ── ts-shop-v2: the travelling merchant, reworked ──
+   Wares (5 cards: one on offer at half price, one seasoned card that is
+   already trained), curios (trinkets, unchanged) and services that turn
+   gold into deck control: remove a card (price rises each time), train a
+   card, a surgeon's tonic, and a restock. Each service once per visit. */
+(function () {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const A = () => (R?.active?.type === "shop" || R?.active?.tsShopTrain ? R.active : null);
+  const rarity = (id) => { const c = C[id]; return c?.rare || c?.rarity === "rare" || c?.rarity === "legendary" ? "rare" : c?.uncommon || c?.rarity === "uncommon" ? "uncommon" : "common"; };
+  const BASE = { common: 25, uncommon: 35, rare: 50 };
+  window.cardPrice = cardPrice = function (id) {
+    let p = BASE[rarity(id)];
+    if (String(id).startsWith("trained:")) p = BASE[rarity(baseCardId(id))] + 22;
+    if (A()?.tsSale === id) p = Math.ceil(p / 2);
+    return p;
+  };
+  const removeCost = () => 50 + 25 * (R.tsRemovals || 0);
+  const TRAIN = 70, TONIC = 25, TONIC_HEAL = 12, RESTOCK = 15;
+
+  function seasoned() {
+    // a trained copy of a company card, as if a veteran sold their kit
+    const bases = shuffle(REWARDS[R.company].filter((id) => C[id] && canTrainCard(id) && hasUpgradePaths(id) && !tsNamedOwned?.(id)));
+    for (const b of bases) {
+      const path = shuffle(Object.keys(cardUpgradePaths[b]))[0];
+      const k = registerTrainedCard(b, path);
+      if (k) return k;
+    }
+    return null;
+  }
+  function stockUp(a) {
+    const base = (a.stock || []).filter((id) => C[id] && !String(id).startsWith("trained:"));
+    const s = seasoned();
+    a.stock = [...base.slice(0, s ? 4 : 5), ...(s ? [s] : [])];
+    const plain = a.stock.filter((id) => !String(id).startsWith("trained:"));
+    a.tsSale = plain.length ? shuffle(plain)[0] : null;
+  }
+
+  const priorShop = shop;
+  window.shop = shop = function () {
+    const a = R?.active;
+    if (!a || a.type !== "shop") return priorShop.apply(this, arguments);
+    priorShop.apply(this, arguments); // stocks cards and trinkets, adds elite extras
+    if (!a.tsShopV2) {
+      a.tsShopV2 = true;
+      stockUp(a);
+      save();
+    }
+    render();
+  };
+
+  function render() {
+    const a = A();
+    if (!a) return;
+    const extras = document.querySelector("#app .road-stop-merchant .tsr-inn")?.outerHTML || "";
+    const wares = (a.stock || [])
+      .map((id) => {
+        const cost = shopCost(cardPrice(id));
+        const tag = a.tsSale === id ? '<span class="tss-tag tss-sale">On offer · half price</span>' : String(id).startsWith("trained:") ? '<span class="tss-tag tss-seasoned">Seasoned · already trained</span>' : "";
+        return `<div class="tss-ware">${tag}${card(id)}<button onclick="buy('${id}')" ${R.gold < cost ? "disabled" : ""}>Buy · ${cost} gold</button></div>`;
+      })
+      .join("") || '<p class="tss-empty">Sold out.</p>';
+    const curios = (a.relicStock || [])
+      .filter((id) => !hasT(id))
+      .map((id) => {
+        const cost = window.tsTrinketPrice ? window.tsTrinketPrice(id) : shopCost(45);
+        return `<div class="tss-ware">${trinketCard(id)}<button onclick="buyTrinket('${id}')" ${R.gold < cost ? "disabled" : ""}>Buy · ${cost} gold</button></div>`;
+      })
+      .join("") || '<p class="tss-empty">No curios left.</p>';
+    const svc = (key, title, text, cost, used, can) =>
+      `<div class="tss-service ${used ? "tss-used" : ""}"><b>${title}</b><p>${text}</p><button onclick="tsShopService('${key}')" ${used || !can || R.gold < cost ? "disabled" : ""}>${used ? "Done this visit" : cost + " gold"}</button></div>`;
+    const services =
+      svc("remove", "Burn a card", "Remove a card from your deck. The price rises by 25 each time you do this in a run.", shopCost(removeCost()), a.tsRemoved, R.deck.length > 8) +
+      svc("train", "Hire a drillmaster", "Train a card, as at an inn.", shopCost(TRAIN), a.tsTrained, R.deck.some((id) => canTrainCard(id))) +
+      svc("tonic", "Surgeon's tonic", "Heal " + TONIC_HEAL + " health.", shopCost(TONIC), a.tsTonic, R.hp < R.max) +
+      svc("restock", "Show me the back room", "Replace the cards on offer with new ones.", shopCost(RESTOCK), a.tsRestocked, true);
+    $("#app").innerHTML =
+      `<section class="road-stop-scene road-stop-merchant tss-shop act-${R.act + 1}"><div class="selection">` +
+      `<small>TRAVELLING MERCHANT · ACT ${R.act + 1}${a.trait === "market" ? " · MARKET ROAD (15% OFF)" : ""}</small>` +
+      `<h1>Pay before the next battle.</h1><p class="tss-purse">◈ <b>${R.gold}</b> gold · ♥ ${R.hp}/${R.max} · ▧ ${R.deck.length} cards</p>` +
+      `<h2>Wares</h2><div class="grid tss-wares">${wares}</div>` +
+      `<h2>Curios</h2><div class="trinket-grid tss-curios">${curios}</div>` +
+      `<h2>Services</h2><div class="tss-services">${services}</div>` +
+      `<div class="actions">${extras}<button class="primary" onclick="completeStop()">Return to the road →</button></div></div></section>`;
+    // the trinket wrapper marks merchant-only trinkets; keep that look
+    document.querySelectorAll("#app .tss-curios > div").forEach((d) => {
+      const id = d.querySelector("button")?.getAttribute("onclick").match(/'([^']+)'/)?.[1];
+      if (id && !T[id]?.pool && /MERCHANT ONLY/i.test(d.textContent)) d.classList.add("tsr-shop-only");
+    });
+  }
+
+  function pay(n) {
+    R.gold -= n;
+    R.journal.push("Paid the merchant " + n + " gold.");
+  }
+  window.tsShopService = function (key) {
+    const a = A();
+    if (!a || a.type !== "shop") return;
+    if (key === "remove") {
+      const cost = shopCost(removeCost());
+      if (a.tsRemoved || R.gold < cost || R.deck.length <= 8) return;
+      modal(
+        '<h2>Burn a card</h2><p>' + cost + ' gold. The card is gone for the rest of the run.</p><div class="grid">' +
+          R.deck.map((id, i) => `<button type="button" class="unit-button" onclick="tsShopRemove(${i})">${card(id)}</button>`).join("") +
+          "</div>",
+        true,
+      );
+    }
+    if (key === "train") {
+      if (a.tsTrained || R.gold < shopCost(TRAIN)) return;
+      a.tsShopTrain = true;
+      a.type = "camp"; // reuse the inn's training screens
+      save();
+      showInnTraining();
+    }
+    if (key === "tonic") {
+      if (a.tsTonic || R.gold < shopCost(TONIC)) return;
+      pay(shopCost(TONIC));
+      a.tsTonic = true;
+      R.hp = Math.min(R.max, R.hp + TONIC_HEAL);
+      save();
+      render();
+    }
+    if (key === "restock") {
+      if (a.tsRestocked || R.gold < shopCost(RESTOCK)) return;
+      pay(shopCost(RESTOCK));
+      a.tsRestocked = true;
+      a.stock = shuffle(tsNamedAvailable([...new Set(REWARDS[R.company].concat(["rethink", "recon", "mend", "rations"]))]).filter((id) => !(a.stock || []).includes(id) && !C[id]?.eventOnly)).slice(0, 6);
+      stockUp(a);
+      save();
+      render();
+    }
+  };
+  window.tsShopRemove = function (i) {
+    const a = A();
+    const cost = shopCost(removeCost());
+    if (!a || a.tsRemoved || R.gold < cost || !R.deck[i] || R.deck.length <= 8) return;
+    const id = R.deck.splice(i, 1)[0];
+    pay(cost);
+    R.tsRemovals = (R.tsRemovals || 0) + 1;
+    a.tsRemoved = true;
+    R.journal.push("Burned " + C[id].name + " at the merchant's fire.");
+    closeModal();
+    save();
+    render();
+  };
+
+  // training bought at the merchant: train without leaving the shop
+  const priorTrain = trainInnCard;
+  window.trainInnCard = trainInnCard = function (index, path) {
+    const a = R?.active;
+    if (!a?.tsShopTrain) return priorTrain.apply(this, arguments);
+    const id = R.deck[index];
+    if (!canTrainCard(id)) return;
+    if (hasUpgradePaths(id) && !path) return chooseInnUpgrade(index, id);
+    const trained = registerTrainedCard(id, path);
+    if (!trained) return;
+    R.deck[index] = trained;
+    pay(shopCost(TRAIN));
+    a.tsTrained = true;
+    delete a.tsShopTrain;
+    a.type = "shop";
+    R.journal.push("Trained " + C[id].name + " as " + C[trained].name + " with the merchant's drillmaster.");
+    closeModal();
+    save();
+    shop();
+  };
+  const priorClose = closeModal;
+  window.closeModal = closeModal = function () {
+    const r = priorClose.apply(this, arguments);
+    const a = R?.active;
+    if (a?.tsShopTrain && a.type === "camp") {
+      delete a.tsShopTrain;
+      a.type = "shop";
+      save();
+      if (screen === "stop") render();
+    }
+    return r;
+  };
+  // a reload in the middle of shop training: back to the shop
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a?.tsShopTrain && a.type === "camp") {
+      delete a.tsShopTrain;
+      a.type = "shop";
+    }
+    return priorShow.apply(this, arguments);
+  };
+})();
+/* ── end ts-shop-v2 ── */
