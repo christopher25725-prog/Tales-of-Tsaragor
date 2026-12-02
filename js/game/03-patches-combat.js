@@ -145,15 +145,14 @@
     if (c?.effect === "armor" && B.allies.length === 0) return toast("Deploy a unit before granting armor.");
     return oldPlay(i);
   };
-  const oldRender = renderBattle;
-  renderBattle = function () {
+  TS_RENDER.battle.step("unit-armor-rework", {
+    before() {
     if (B) {
       B.armor = 0;
       B.allies.forEach((u) => (u.armor ??= 0));
       B.foes.forEach((u) => (u.armor ??= 0));
-    }
-    return oldRender();
-  };
+    }}
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1077,9 +1076,8 @@
     if (!checkEnd()) renderBattle();
   }
   window.tsCaptainPower = captainPower;
-  const oldRender = renderBattle;
-  renderBattle = function () {
-    oldRender();
+  TS_RENDER.battle.step("captain-specializations", {
+    after() {
     if (!B) return;
     const k = capIndex();
     if (k < 0) return;
@@ -1100,7 +1098,8 @@
       (B.tsCaptainUsed ? "Ability used" : "Activate · 2 energy") +
       "</button>";
     anchor.insertAdjacentElement("afterend", box);
-  };
+  }
+  });
   // Show specialization support cards in the companies gallery, even before discovery.
   const oldCodex = codex;
   codex = function (tab = "cards") {
@@ -1193,9 +1192,9 @@
    ts-cycle-pile-layout-fix-script
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const oldRender = renderBattle;
-  renderBattle = function () {
-    const result = oldRender.apply(this, arguments);
+  TS_RENDER.battle.step("cycle-pile-layout-fix-script", {
+    after() {
+    const result = undefined;
     const battle = document.querySelector(".battle.act-battle");
     if (!battle || !B) return result;
     const hand = battle.querySelector(".hand");
@@ -1214,7 +1213,8 @@
     }
     cycleButtons.forEach((button) => button.remove());
     return result;
-  };
+  }
+  });
   const oldCycle = cycleCard;
   cycleCard = function (i) {
     if (!B || B.turn !== 1) return toast("Cycle is available only on the first turn.");
@@ -1255,9 +1255,9 @@
       "</div>";
     return html.replace(/(<div class="power">)/, tags + "$1");
   };
-  const oldRender = renderBattle;
-  window.renderBattle = function () {
-    const result = oldRender.apply(this, arguments);
+  TS_RENDER.battle.step("combat-clarity", {
+    after() {
+    const result = undefined;
     if (!B) return result;
     const root = document.querySelector(".battle");
     if (!root) return result;
@@ -1274,7 +1274,8 @@
     if (board) board.parentNode.insertBefore(report, board);
     else root.appendChild(report);
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1288,12 +1289,13 @@
     const plan = root.querySelector(".enemy-plan");
     if (report && plan && report.parentElement !== plan) plan.appendChild(report);
   };
-  const render = window.renderBattle;
-  window.renderBattle = function () {
-    const value = render.apply(this, arguments);
+  TS_RENDER.battle.step("combat-report-placement-animation-script", {
+    after() {
+    const value = undefined;
     relocate();
     return value;
-  };
+  }
+  });
   const flash = (el, cls) => {
     if (!el) return;
     el.classList.remove(cls);
@@ -1347,12 +1349,13 @@
         : "<p>No enemy turn recorded yet. End your turn to see what happened.</p>");
     panel.open = true;
   }
-  const priorRender = window.renderBattle;
-  window.renderBattle = function () {
-    const result = priorRender.apply(this, arguments);
+  TS_RENDER.battle.step("enemy-report-runtime-final", {
+    after() {
+    const result = undefined;
     showReport();
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1441,12 +1444,13 @@
   );
 
   // Remove the obsolete report from every render (including resumed battles).
-  const oldRender = window.renderBattle;
-  window.renderBattle = function () {
-    const result = oldRender.apply(this, arguments);
+  TS_RENDER.battle.step("cinematic-combat-v2-script", {
+    after() {
+    const result = undefined;
     document.querySelectorAll(".ts-enemy-report").forEach((x) => x.remove());
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1482,13 +1486,13 @@
       if (buffs && !buffs.children.length) buffs.remove();
     });
   }
-  const old = window.renderBattle;
-  if (typeof old === "function")
-    window.renderBattle = function () {
-      const result = old.apply(this, arguments);
+  TS_RENDER.battle.step("combat-stats-single-row-v1", {
+      after() {
+      const result = undefined;
       mergeFooter();
       return result;
-    };
+    }
+    });
   // The battle UI can also be replaced by other rendering paths.
   const observer = new MutationObserver(function () {
     mergeFooter();
@@ -1608,7 +1612,7 @@
   let pending = null;
   const basePlay = play,
     baseAlly = allyTarget,
-    baseRender = renderBattle,
+    
     baseSelect = tsSelectDeployment;
   const summonEffects = new Set([
     "reinforce",
@@ -1754,8 +1758,8 @@
     if (pending) return window.tsPickSummonSlot(slot);
     return baseSelect(slot);
   };
-  renderBattle = function () {
-    baseRender();
+  TS_RENDER.battle.step("targeted-armor-summons-fix", {
+    after() {
     if (!B || !pending) return;
     const board = document.querySelector(".allied-formation");
     if (!board) return;
@@ -1789,7 +1793,8 @@
         " (" +
         pending.ids.length +
         " remaining).";
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1800,8 +1805,8 @@
   // automatic effects, and armor granted to newly summoned creatures.
   if (typeof renderBattle !== "function") return;
   const lastArmor = new WeakMap();
-  const originalRenderBattle = renderBattle;
-  renderBattle = function () {
+  TS_RENDER.battle.step("armor-gain-animation", {
+    around(next) {
     const allies = typeof B !== "undefined" && B && Array.isArray(B.allies) ? B.allies : [];
     const gained = [];
     for (const u of allies) {
@@ -1809,7 +1814,7 @@
       const previous = lastArmor.get(u);
       if (previous !== undefined && now > previous) gained.push(u);
     }
-    const result = originalRenderBattle.apply(this, arguments);
+    const result = next();
     for (const u of allies) lastArmor.set(u, Number(u.armor) || 0);
     if (!gained.length) return result;
     const slots = [...document.querySelectorAll(".battle.act-battle .allied-formation .formation-slot")];
@@ -1833,7 +1838,8 @@
       }, 1050);
     }
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1876,9 +1882,9 @@
    ts-drillmaster-formation-highlights
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const previousRender = window.renderBattle;
-  window.renderBattle = function () {
-    const result = previousRender.apply(this, arguments);
+  TS_RENDER.battle.step("drillmaster-formation-highlights", {
+    after() {
+    const result = undefined;
     if (!B || !R || R.company !== 0 || R.captain !== 2) return result;
     const slots = Array.from(
       document.querySelectorAll(".battle.act-battle .allied-formation .formation-slot"),
@@ -1890,7 +1896,8 @@
       if (i === next) el.title = "Drillmaster: +1 attack here next turn";
     });
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1906,9 +1913,9 @@
     choosing = !choosing;
     renderBattle();
   };
-  const oldRender = window.renderBattle;
-  window.renderBattle = function () {
-    const result = oldRender.apply(this, arguments);
+  TS_RENDER.battle.step("breakthrough-active", {
+    after() {
+    const result = undefined;
     if (!isDrill()) return result;
     const panel = document.querySelector(".battle .ts-cap-panel");
     if (panel) {
@@ -1943,7 +1950,8 @@
       if (choosing) el.title = "Mark position " + (slot + 1) + " for Breakthrough";
     });
     return result;
-  };
+  }
+  });
   document.addEventListener(
     "click",
     function (e) {
@@ -2127,9 +2135,9 @@
    ts-drillmaster-clickable-ability-card
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const prior = window.renderBattle;
-  window.renderBattle = function () {
-    const result = prior.apply(this, arguments);
+  TS_RENDER.battle.step("drillmaster-clickable-ability-card", {
+    after() {
+    const result = undefined;
     if (!B || !R || R.company !== 0 || R.captain !== 2) return result;
     const panel = document.querySelector(".battle .ts-cap-panel");
     if (!panel) return result;
@@ -2189,7 +2197,8 @@
       }
     });
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -2206,11 +2215,10 @@
     }
     if (!Number.isFinite(Number(B.ritualBonus))) B.ritualBonus = 0;
   }
-  const priorRender = window.renderBattle;
-  window.renderBattle = function () {
-    repair();
-    return priorRender.apply(this, arguments);
-  };
+  TS_RENDER.battle.step("finite-enemy-health-recovery", {
+    before() {
+    repair();}
+  });
   const priorCheck = window.checkEnd;
   window.checkEnd = function () {
     repair();
@@ -2230,9 +2238,9 @@
    ts-persistent-hand-label
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const prev = window.renderBattle;
-  window.renderBattle = function () {
-    const v = prev.apply(this, arguments);
+  TS_RENDER.battle.step("persistent-hand-label", {
+    after() {
+    const v = undefined;
     const el = document.querySelector(".battle .hand");
     if (el && !document.querySelector(".battle .ts-hand-rule")) {
       const label = document.createElement("div");
@@ -2241,5 +2249,6 @@
       document.querySelector(".battle .ts-pile-rail")?.prepend(label);
     }
     return v;
-  };
+  }
+  });
 })();

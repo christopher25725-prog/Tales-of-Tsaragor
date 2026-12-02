@@ -156,12 +156,13 @@
     if (e.target.closest?.("#app .hand")) e.preventDefault();
   });
   // keep the dragged card marked when the battle redraws mid-drag
-  const prior = window.renderBattle;
-  window.renderBattle = renderBattle = function () {
-    const r = prior.apply(this, arguments);
+  TS_RENDER.battle.step("drag-play", {
+    after() {
+    const r = undefined;
     if (d?.on) mark();
     return r;
-  };
+  }
+  });
 })();
 /* ── end ts-drag-play ── */
 

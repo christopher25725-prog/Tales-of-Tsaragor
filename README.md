@@ -13,6 +13,7 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 | `js/data.js` | Shared names and story text (`TS_DATA`): acts, captains, boss lines, monsters, elite bios. |
 | `js/events.js` | The game events (`TS_EVENTS`) and their payloads. |
 | `js/storage.js` | Every save (`TS_STORE`). |
+| `js/render.js` | Render pipelines (`TS_PIPELINE`): a screen = a core draw function plus named steps. |
 | `js/game/01-core.js` | The core game: cards, companies, the run, the road, battles, rewards, rendering. |
 | `js/game/02-…` to `19-…` | Features in the order they extend the core: combat, elites and bosses, contracts, enemies, inn training and balance, display, bosses v2 and monsters (with the `TS_BOSSES` registry), the map, elites v2, trinkets and the hand, records, drag input, road stops and the shop, the story, elite stories, the codex. Each file's header says what it holds. |
 | `js/game/20-events-emitters.js` | Emits the game events. **Must load last.** |
@@ -21,6 +22,8 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 **Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are `js/game/20-events-emitters.js`, which must stay the last script. Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
 
 **Load order matters.** The `js/game/` files are plain scripts that share globals, so they work like one long file split into parts: keep their order in `index.html` (and the list in `sw.js`). `node tools/fingerprint.js` records how every global function is wired after load; compare it before and after any reshuffle.
+
+**The battle screen.** `renderBattle()` runs `TS_RENDER.battle`: the core `drawBattle()` plus named steps that features add with `TS_RENDER.battle.step(name, { before | after | around })`. Don't wrap `renderBattle`; add a step. In the browser console, `TS_RENDER.battle.list()` shows the steps in order, `TS_RENDER.battle.off(name)` switches one off for debugging, and `TS_RENDER.battle.timings()` shows the slowest.
 
 **Bosses.** Look bosses up through `TS_BOSSES` (`get`, `name`, `forAct`, `pick`, `ids`), not through the two definition tables behind it.
 
@@ -34,7 +37,8 @@ The game needs no build. The tests use Playwright (`npm install` once).
 
 - `npm test`: syntax check, plus a smoke test that loads the game, checks the shared data in `js/data.js` is consistent, and opens the codex, the Horned Boar and a battle.
 - `npm run test:runs`: plays full games with the bot. Choose the runs with `JOBS='[[company,captain,seed],...]'`; add `GUIDED=1` to rescue the bot from deaths, so it reaches the later acts.
-- `npm run test:all`: both.
+- `npm run test:render`: plays 23 fixed battles (every captain, all nine bosses, elites) with frozen timers and compares the battle screen after each step (138 snapshots) with `tools/render-baseline.json`. When a visual change is intended, accept it with `node tools/render-snapshot.js --update`.
+- `npm run test:all`: all of the above.
 
 Set `CHROME_PATH` to use a specific Chrome instead of Playwright's bundled Chromium.
 

@@ -128,11 +128,10 @@
     }
     return result;
   };
-  const previousRender = window.renderBattle;
-  window.renderBattle = function () {
-    if (B) assignEnemySlots();
-    return previousRender.apply(this, arguments);
-  };
+  TS_RENDER.battle.step("enemy-formation-ai", {
+    before() {
+    if (B) assignEnemySlots();}
+  });
   window.endTurn = function () {
     if (!B) return;
     tsDeployChoice = null;
@@ -884,9 +883,9 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
       pending.push({ effect: c.effect || "", name: c.name || "", target: targetHint });
     return result;
   };
-  const originalRender = renderBattle;
-  renderBattle = function () {
-    const result = originalRender.apply(this, arguments);
+  TS_RENDER.battle.step("tactic-cast-fx", {
+    after() {
+    const result = undefined;
     if (!pending.length || !document.querySelector(".battle")) return result;
     const effects = pending.splice(0);
     const friendly = document.querySelectorAll(".allied-formation .unit-button:not(.ts-empty-slot)");
@@ -930,7 +929,8 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
       }
     }
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1045,9 +1045,8 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
     cleanup();
     if (!checkEnd()) renderBattle();
   };
-  const previousRender = renderBattle;
-  renderBattle = function () {
-    previousRender();
+  TS_RENDER.battle.step("recruiter-endless-company-rework", {
+    after() {
     if (!isRecruiter() || !B.tsRecruitRallyPending) return;
     const panel = document.querySelector(".ts-cap-panel");
     if (panel) {
@@ -1082,16 +1081,17 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
         if (span) span.textContent = "Rally here";
       }
     });
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
    ts-unified-captain-ability-ui-script
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const previousRender = renderBattle;
-  renderBattle = function () {
-    const result = previousRender.apply(this, arguments);
+  TS_RENDER.battle.step("unified-captain-ability-ui-script", {
+    after() {
+    const result = undefined;
     const panel = document.querySelector(".battle .ts-cap-panel");
     if (!panel || panel.classList.contains("ts-unified-captain-panel")) return result;
     const title = panel.querySelector(":scope > strong");
@@ -1117,7 +1117,8 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
         actions.append(note);
     }
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1573,9 +1574,9 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
     }
     return priorCleanup.apply(this, arguments);
   };
-  const priorRender = window.renderBattle;
-  window.renderBattle = function () {
-    const result = priorRender.apply(this, arguments);
+  TS_RENDER.battle.step("matriarch-kill-and-vulnerable-final-fix", {
+    after() {
+    const result = undefined;
     if (B?.tsBoss?.id !== "matriarch") return result;
     const units = Array.from(document.querySelectorAll(".allied-formation .formation-slot"));
     for (const u of B.allies) {
@@ -1587,7 +1588,8 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
       }
     }
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1855,9 +1857,9 @@ function commanderRedeployTo(slot) {
     if (B) delete B.commanderRedeploy;
     return priorEnd.apply(this, arguments);
   };
-  const priorRender = renderBattle;
-  renderBattle = function () {
-    const result = priorRender.apply(this, arguments);
+  TS_RENDER.battle.step("commander-combined-arms", {
+    after() {
+    const result = undefined;
     if (!isWingsCommander()) return result;
     const btn = document.querySelector('.ts-cap-panel button[onclick*="tsCaptainPower"]');
     if (btn) {
@@ -1875,7 +1877,8 @@ function commanderRedeployTo(slot) {
       }
     }
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -2006,13 +2009,14 @@ function hitAllyFromEnemy(attacker, target, damage) {
   endTurn = blockWhileChoosing(endTurn);
   enemyTarget = blockWhileChoosing(enemyTarget);
   window.tsCaptainPower = blockWhileChoosing(window.tsCaptainPower);
-  const beforeRender = renderBattle;
-  renderBattle = function () {
-    const result = beforeRender.apply(this, arguments);
+  TS_RENDER.battle.step("orric-guard-target", {
+    after() {
+    const result = undefined;
     if (pendingOrric()) {
       const label = document.querySelector(".allied-formation-label span");
       if (label) label.textContent = message;
     }
     return result;
-  };
+  }
+  });
 })();

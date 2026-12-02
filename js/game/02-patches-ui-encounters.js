@@ -176,7 +176,6 @@
 /* Single ordered post-render pipeline. Battle logic and rendering remain in the
    original game; this layer handles only secondary UI placement and persistence. */
 (function () {
-  const coreRenderBattle = renderBattle;
   function updateRelicPosition(battle) {
     const relics = battle.querySelector(":scope > .owned-relics");
     const bar = battle.querySelector(":scope > .battlebar");
@@ -243,8 +242,8 @@
       rail.appendChild(el);
     }
   }
-  renderBattle = function () {
-    coreRenderBattle.apply(this, arguments);
+  TS_RENDER.battle.step("battle-render-postprocessing-v14", {
+    after() {
     const battle = document.querySelector(".battle.act-battle");
     if (!battle) {
       document.body.classList.remove("ts-battle-screen");
@@ -255,7 +254,8 @@
     updateCaptainControls(battle);
     updatePiles(battle);
     if (B && screen === "battle") save();
-  };
+  }
+  });
   const app = document.getElementById("app");
   if (app) {
     const observer = new MutationObserver(function () {
