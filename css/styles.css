@@ -9645,15 +9645,35 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kwref {
   text-shadow: none !important;
 }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kwref { padding: 0 4px 1px !important; font-size: .92em !important; line-height: 1.1 !important; vertical-align: 1px; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-fam-iron { background: #3a3f45 !important; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-fam-moss { background: #2e4429 !important; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-fam-ochre { background: #80601f !important; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-fam-blood { background: #6b1a12 !important; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-deploy-line .ts-keyword-deploy,
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-deathrattle-line .ts-keyword-deathrattle { margin-right: 4px !important; }
-/* the How to Play manual uses the same colours */
-.ts-manual-kw.guard, .ts-manual-kw.ts-keyword-sneak, .ts-manual-kw.deploy, .ts-manual-kw.charge, .ts-manual-kw.deathrattle, .ts-manual-kw.hunt, .ts-manual-kw.devour, .ts-manual-kw { color: #f1e4c8 !important; background: #6b1a12 !important; padding: 2px 8px 3px !important; border-radius: 2px; font-variant-caps: small-caps; border: 0 !important; }
-.ts-manual-kw.guard { background: #3a3f45 !important; }
-.ts-manual-kw.ts-keyword-sneak, .ts-manual-kw.charge, .ts-manual-kw.hunt, .ts-manual-kw.devour { background: #2e4429 !important; }
-.ts-manual-kw.deploy, .ts-manual-kw.deathrattle { background: #80601f !important; }
+/* every keyword its own colour */
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-guard, .ts-manual-kw.ts-kw-guard { background: #3b4148 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-toll, .ts-manual-kw.ts-kw-toll { background: #2a5f86 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-pike-wall, .ts-manual-kw.ts-kw-pike-wall { background: #4e5a66 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-sneak, .ts-manual-kw.ts-kw-sneak { background: #2f4a2a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-hunt, .ts-manual-kw.ts-kw-hunt { background: #5f7020 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-devour, .ts-manual-kw.ts-kw-devour { background: #7d1d3f !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-snare, .ts-manual-kw.ts-kw-snare { background: #1f6058 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-charge, .ts-manual-kw.ts-kw-charge { background: #a3302a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-deploy, .ts-manual-kw.ts-kw-deploy { background: #8a6515 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-rally, .ts-manual-kw.ts-kw-rally { background: #b88d1a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-fuse, .ts-manual-kw.ts-kw-fuse { background: #c2621a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-deathrattle, .ts-manual-kw.ts-kw-deathrattle { background: #4b2b57 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-death, .ts-manual-kw.ts-kw-death { background: #4b2b57 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-sacrifice, .ts-manual-kw.ts-kw-sacrifice { background: #6a0f0f !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-hymn, .ts-manual-kw.ts-kw-hymn { background: #5a3f8a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-rise, .ts-manual-kw.ts-kw-rise { background: #6f8590 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-kinship, .ts-manual-kw.ts-kw-kinship { background: #8f4f7c !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-bounty, .ts-manual-kw.ts-kw-bounty { background: #4d7a3a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-wages, .ts-manual-kw.ts-kw-wages { background: #7a5f3a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-last-stand, .ts-manual-kw.ts-kw-last-stand { background: #2b2320 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-desertion, .ts-manual-kw.ts-kw-desertion { background: #706847 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-stitch, .ts-manual-kw.ts-kw-stitch { background: #a0605a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-penance, .ts-manual-kw.ts-kw-penance { background: #5a3a2a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-banner, .ts-manual-kw.ts-kw-banner { background: #1a2f5e !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-formation, .ts-manual-kw.ts-kw-formation { background: #6a6a2a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-ritual, .ts-manual-kw.ts-kw-ritual { background: #5a1f4a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-erase, .ts-manual-kw.ts-kw-erase { background: #333338 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-wither, .ts-manual-kw.ts-kw-wither { background: #55604a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-vulnerable, .ts-manual-kw.ts-kw-vulnerable { background: #8a1f1f !important; }
+.ts-manual-kw { color: #f1e4c8 !important; background: #6b1a12; padding: 2px 8px 3px !important; border-radius: 2px; font-variant-caps: small-caps; border: 0 !important; }
 /* ── end ts-keyword-seals ── */
