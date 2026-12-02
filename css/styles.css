@@ -9695,4 +9695,6 @@ html body #app .hand .hand-card.tsr-kept::after { content: "KEEP"; position: abs
 html body #app .hand .hand-card { position: relative; }
 html body #app .hand.ts-seven-card-hand { gap: 0 !important; }
 html body #app .hand.ts-seven-card-hand .hand-card + .hand-card { margin-left: -22px !important; }
+html body #app .hand .hand-card.tsr-retained::after { content: "RETAIN"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 2px 9px; background: #2a5f86; color: #f1e4c8; font: 600 11px/1.2 "TS Crimson", Georgia, serif; letter-spacing: .16em; border: 1px solid #1d1710; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-retain, .ts-manual-kw.ts-kw-retain { background: #2a5f86 !important; }
 /* ── end ts-hand-v2 ── */
