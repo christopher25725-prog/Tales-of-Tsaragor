@@ -9698,3 +9698,62 @@ html body #app .hand.ts-seven-card-hand .hand-card + .hand-card { margin-left: -
 html body #app .hand .hand-card.tsr-retained::after { content: "RETAIN"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 2px 9px; background: #2a5f86; color: #f1e4c8; font: 600 11px/1.2 "TS Crimson", Georgia, serif; letter-spacing: .16em; border: 1px solid #1d1710; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-retain, .ts-manual-kw.ts-kw-retain { background: #2a5f86 !important; }
 /* ── end ts-hand-v2 ── */
+
+/* ── ts-records-v2: chronicles, profile record, achievements ── */
+#modal .dialog.tsr-chronicles { max-width: 1040px; }
+#modal .tsr-sub { opacity: .75; margin-top: -6px; }
+#modal .tsr-chron { margin: 14px 0; padding: 16px 18px; border: 1px solid rgba(214, 196, 160, .25); background: rgba(0, 0, 0, .25); }
+#modal .tsr-chron.win { border-left: 4px solid #b8913f; }
+#modal .tsr-chron.loss { border-left: 4px solid #8a2116; }
+#modal .tsr-chron header { display: flex; gap: 14px; align-items: center; }
+#modal .tsr-chron .tsr-herald { width: 54px; height: 54px; object-fit: contain; }
+#modal .tsr-chron h3 { margin: 2px 0; }
+#modal .tsr-chron h3 span { font-size: .8em; opacity: .7; }
+#modal .tsr-where { margin: 2px 0 0; font-style: italic; }
+#modal .tsr-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 6px; font-size: 14px; opacity: .9; }
+#modal .tsr-stats b { font-size: 16px; }
+#modal .tsr-chron summary { cursor: pointer; font-variant: small-caps; letter-spacing: .04em; margin-top: 6px; }
+#modal .tsr-chron h4 { margin: 12px 0 4px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+#modal .tsr-chron p { margin: 2px 0; }
+#modal .tsr-deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-top: 10px; }
+#modal .tsr-chip-card { display: flex; align-items: center; gap: 8px; padding: 3px 8px 3px 3px; background: rgba(239, 226, 200, .08); border: 1px solid rgba(214, 196, 160, .2); font-size: 13.5px; }
+#modal .tsr-chip-card img { width: 34px; height: 34px; object-fit: cover; }
+#modal .tsr-chip-card em { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #6b1a12; color: #f1e4c8; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+#modal .tsr-chip-card b { font-weight: 600; flex: 1; line-height: 1.15; }
+#modal .tsr-chip-card i { font-style: normal; opacity: .8; }
+#modal .tsr-chip-card.r-legendary { border-color: #b8913f; }
+#modal .tsr-chip-card.r-rare { border-color: rgba(184, 145, 63, .5); }
+.tsr-profile .tsr-tabs { display: flex; gap: 8px; margin: 6px 0 18px; }
+.tsr-profile .tsr-tabs button { padding: 9px 18px; font-variant: small-caps; letter-spacing: .05em; opacity: .7; }
+.tsr-profile .tsr-tabs button.on { opacity: 1; border-color: #b8913f !important; box-shadow: inset 0 -3px 0 #b8913f; }
+.tsr-profile .tsr-tabs small { opacity: .7; margin-left: 6px; }
+.tsr-profile .tsr-tiles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; }
+.tsr-profile .ts-profile-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important; }
+.tsr-profile .tsr-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.tsr-profile .tsr-table th { text-align: left; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .65; padding: 4px 6px; }
+.tsr-profile .tsr-table td { padding: 5px 6px; border-top: 1px solid rgba(214, 196, 160, .12); }
+.tsr-profile .tsr-table td small { display: block; opacity: .6; font-size: 11.5px; }
+.tsr-profile .tsr-table tr.muted { opacity: .45; }
+.tsr-profile .tsr-list { list-style: none; padding: 0; margin: 0; }
+.tsr-profile .tsr-list li { display: flex; justify-content: space-between; padding: 5px 0; border-top: 1px solid rgba(214, 196, 160, .12); }
+.tsr-profile .tsr-list li.muted { opacity: .45; }
+.tsr-profile .tsr-fav { list-style: none; padding: 0; margin: 0; }
+.tsr-profile .tsr-fav li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+.tsr-profile .tsr-fav img { width: 38px; height: 38px; object-fit: cover; }
+.tsr-profile .tsr-fav span { flex: 1; }
+.tsr-profile .tsr-ach-cat { margin-top: 16px; }
+.tsr-profile .tsr-prog { height: 4px; background: rgba(214, 196, 160, .15); margin: 6px 0 2px; }
+.tsr-profile .tsr-prog span { display: block; height: 100%; background: #b8913f; }
+.tsr-profile .ts-profile-achievement em { font-style: normal; font-size: 12px; opacity: .7; }
+.tsr-ach-toast { position: fixed; right: 24px; bottom: 24px; z-index: 9999; display: flex; gap: 14px; align-items: center; padding: 14px 20px; max-width: 360px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #b8913f, 0 14px 34px rgba(0,0,0,.6); font-family: "TS Crimson", Georgia, serif; animation: tsrIn .4s ease-out; transition: opacity .5s, transform .5s; }
+.tsr-ach-toast.out { opacity: 0; transform: translateY(16px); }
+.tsr-ach-toast > span { font-size: 30px; color: #8a2116; }
+.tsr-ach-toast small { letter-spacing: .16em; font-size: 10.5px; color: #6b1a12; }
+.tsr-ach-toast b { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 19px; font-variant: small-caps; }
+.tsr-ach-toast p { margin: 2px 0 0; font-size: 14px; }
+@keyframes tsrIn { from { opacity: 0; transform: translateY(20px); } }
+#modal .tsr-chron header { justify-content: flex-start !important; text-align: left !important; background: none !important; padding: 0 !important; border: 0 !important; }
+#modal .tsr-chron header > div { flex: 1; }
+.tsr-profile .ts-profile-achievement em { display: block; margin-bottom: 2px; }
+.tsr-ach-toast p { color: #3a2e20 !important; opacity: 1 !important; }
+/* ── end ts-records-v2 ── */
