@@ -32,6 +32,8 @@
   const rec = () => (window.tsRecords ? window.tsRecords() : {});
   const hist = () => (M.history || []).filter((h) => h && typeof h.company === "number");
   const winsCount = () => hist().filter((h) => h.win).length;
+  const lossesCount = () => hist().filter((h) => !h.win).length;
+  const seen7 = () => !!ST?.seen?.[7];
   const beat = (ids) => ids.some((id) => (rec().bosses || {})[id]);
   const CHAPTERS = [
     { n: 1, title: "The Road", test: () => true,
@@ -46,9 +48,16 @@
       text: "The abbey has no bells and its monks have no tongues. The prayer cut into its walls is not to any saint. It is to Ca'lestra, the exiled goddess of silence. Mother Wax keeps a candle for every voice she has taken." },
     { n: 6, title: "The Missing Pages", test: () => winsCount() >= 1,
       text: "The missing pages name Faraday's council as the sellers. Faraday stays clean of the plague because it pays the goddess in other people. Every company that walks out of the Horned Boar is part of the price." },
+    { n: 7, title: "Your Own Name", test: () => winsCount() >= 2 || lossesCount() >= 10,
+      text: "Read closely, the pages list mercenary companies, among them every company you led and lost. The contract was never about the road: Faraday hires the companies, the road wears them down, the abbey collects what's left. And the Horned Boar is where the companies are chosen." },
   ];
   const unlocked = () => CHAPTERS.filter((c) => c.test());
   window.tsStoryChapter = () => unlocked().length;
+  // has a particular chapter been unlocked (and, with told, also told at the Boar)?
+  window.tsChapterUnlocked = (n, told) => !!CHAPTERS.find((c) => c.n === n)?.test() && (!told || !!load().seen?.[n]);
+  // the companies you led and lost, newest first: { captain, company, act, name, companyName }
+  window.tsFallenCompanies = () =>
+    hist().filter((h) => !h.win).map((h) => ({ ...h, name: window.tsCaptainName(h.company, h.captain), companyName: CO[h.company]?.name || "a company" }));
 
   /* ── people ── */
   const PEOPLE = {
@@ -112,6 +121,7 @@
         ...(ch >= 2 ? [["keeper", rnd(["Tollbooks that count heads. I've heard worse stories. Not many.", "You've seen the marks in those books. Small ones, like a coin bitten in half. Or an ear."])]] : []),
         ...(ch >= 5 ? [["keeper", "Say her name quietly in here. Ca'lestra. Some of my regulars don't come back after they hear it said aloud."]] : []),
         ...(ch >= 6 ? [["keeper", "You read the pages, then. Now you know why the Boar has so many empty chairs. And why I'm the one who fills them."]] : []),
+        ...(seen7() ? [["keeper", rnd(["Thirty silver a company. I never said it was a good price.", "You're still drinking here. I can't decide if that's forgiveness or habit.", "I chose your company because you'd come back. I was right. I'm usually right. It's the worst thing about me."])]] : []),
       ],
       reiner: [
         ["reiner", rnd(runs === 0
@@ -119,6 +129,7 @@
           : [`That's ${runs} compan${runs === 1 ? "y" : "ies"} I've watched walk out that door. ${runs === 1 ? "It" : "Not one of them"} came back the same.`, "Back again? The well's still there, you know. Cheaper and quicker.", "I'd buy you a drink, but I've learned not to get attached."])],
         ...(ch >= 3 ? [["reiner", "Wax in their ears, they say. Like cattle that mustn't hear the slaughter."]] : []),
         ...(runs >= 5 ? [["reiner", "I keep a list, you know. Of the companies. Somebody ought to remember them for free."]] : []),
+        ...(seen7() ? [["reiner", "I knew. Everyone at the bar knew. We drink to forget the part where we knew."]] : []),
       ],
       stravos: [
         ["stravos", rnd(["You! Did you find my goods? A carpet, Thorian silk, worth more than everything you own. If you find it, it is mine.", "I go out with every company now. Someone has to sell you bandages at a fair price.", "Do not look at me like that. I am a merchant, not a coward. The two are often confused."])],
@@ -133,6 +144,7 @@
         ...(ch >= 2 ? [["wren", "You've seen the tollbooks. Faraday is a careful town, captain. Careful towns keep counts."]] : []),
         ...(ch >= 4 ? [["wren", "Debts are owed. Somebody collects them. You'd rather it was me than him, I promise you."]] : []),
         ...(ch >= 6 ? [["wren", "The plague takes someone, captain. Better strangers than Faraday's children. You'd make the same choice. You've made worse ones on my road."]] : []),
+        ...(seen7() ? [["wren", "You've found your own name in the book. Most companies never read that far. I'll pay you extra now that you know the terms. Knowing costs more."]] : []),
       ],
     };
     if (who.startsWith("elite:") && window.tsEliteTalk) {
@@ -167,6 +179,29 @@
     4: [["keeper", "The Oath Collector kept a ledger. Your company brought me a page of it."], ["keeper", "Debts bought, debtors sold, and one place at the bottom of every line: the Abbey."], ["stravos", "There is no dignity in it! A man should be robbed for his carpets, not for himself."]],
     5: [["keeper", "So you've seen the abbey. No bells. No tongues. No names spoken."], ["keeper", "There's a name on those walls, though. I'll say it once, quietly. Ca'lestra."], ["reiner", "…don't."], ["keeper", "The goddess of silence. Thrown out of heaven for wanting the world quiet. Somebody up there let her back in."]],
     6: [["keeper", "You've read the missing pages. Faraday's council, all of them, signing for heads like they're buying grain."], ["keeper", "The plague never comes here. You know why now. Every company that leaves my inn is part of the payment. So was yours."], ["wren", "Sit down, captain. You know what this town is. The question is what you'll do about it, and how much you'll want paying."]],
+  };
+  // Chapter 7 reads your own losses out of the account book, so it is built when it plays.
+  REVEAL[7] = () => {
+    const fallen = window.tsFallenCompanies();
+    const named = fallen.slice(0, 5).map((f) => ["narrator", `"${f.name}, ${f.companyName}. Act ${["I", "II", "III"][Math.max(0, (f.act || 1) - 1)] || f.act}. Received."`]);
+    const more = fallen.length > 5 ? [["narrator", `And on down the page in the same small, careful hand. ${fallen.length} companies in all. Every one of them yours.`]] : [];
+    const none = [["narrator", "There is a blank line under the last entry. Your company's seal has already been pressed into the wax beside it."]];
+    return [
+      ["keeper", "Sit down. Not that chair. This one, where I can see your hands."],
+      ["keeper", "I read the missing pages again last night. Properly, this time. A candle, a bottle, and nobody watching."],
+      ["keeper", "They don't list caravans, captain. They list companies. Mercenary companies, hired in Faraday, walked down the Riverside road, and paid out at the abbey."],
+      ...(fallen.length ? named : none),
+      ...more,
+      ...(fallen.length ? [["keeper", "Your companies. Every one you led and lost. Somebody wrote them down before they ever left my inn."]] : [["keeper", "You haven't lost a company yet. The book is patient. It has the line ready."]]),
+      ["reiner", "…I kept a list too. Mine's shorter. Mine's only got the ones I liked."],
+      ["keeper", "The contract was never about the road. Faraday hires a company. The road wears it down. The abbey collects whatever's left. Wren signs for the delivery."],
+      ["captain", "And who chooses the company?"],
+      ["keeper", "I do."],
+      ["keeper", "Wren's agents sit at my corner table. I tell them who's hungry enough, who's desperate enough, who won't ask questions. Five silver a story. Thirty a company."],
+      ["captain", "You sold us."],
+      ["keeper", "I sold your story. The company you sold yourself, the day you took the contract. I only wrote the price down."],
+      ["keeper", "Hit me if you like. Most of them would have. I'll still be here when you come back. Somebody has to tell it right."],
+    ];
   };
 
   /* ── dialogue overlay ── */
@@ -245,6 +280,7 @@
       `</div></div></div></section>`;
     // first visit ever: the prologue; later visits: reveal any chapter not yet told
     ST.visits++;
+    window.__tsBoarChapterTold = 0;
     const todo = ch.map((c) => c.n).filter((n) => REVEAL[n] && !ST.seen[n]);
     if (!ST.seen.prologue) {
       ST.seen.prologue = true;
@@ -258,9 +294,11 @@
     }
     if (todo.length) {
       const n = todo[0];
+      window.__tsBoarChapterTold = n; // one big scene per visit: elite beats wait for the next one
       ST.seen[n] = true;
       store();
-      return say([["keeper", `Chapter ${n}: ${CHAPTERS[n - 1].title}.`], ...REVEAL[n]]);
+      const scene = typeof REVEAL[n] === "function" ? REVEAL[n]() : REVEAL[n];
+      return say([["keeper", `Chapter ${n}: ${CHAPTERS[n - 1].title}.`], ...scene]);
     }
     store();
   };
@@ -384,6 +422,17 @@
     else whenMapClear(() => caption(rnd(LINES.start[act] || LINES.start[0])));
   });
 
+  // After chapter 7 the abbey's bosses know your dead by name (from your Chronicles).
+  function bossBefore(id) {
+    const base = BOSS[id].before;
+    if (!window.tsChapterUnlocked?.(7, true)) return base;
+    const names = (window.tsFallenCompanies?.() || []).slice(0, 3).map((f) => f.name);
+    if (!names.length) return base;
+    if (id === "saint") return [...base, ["boss", `${names.join(". ")}. They sing for me now, down in the black water. They don't sing well.`]];
+    if (id === "warden") return [["boss", `Everything here has a place. ${names[0]} is on the third shelf, between a bishop and a cook.`], ...(names[1] ? [["boss", `${names[1]} took longer to label. The handwriting was bad.`]] : []), ["boss", "Yours is ready."]];
+    return base;
+  }
+
   /* ── battle hooks (events) ── */
   TS_EVENTS.on("battle:start", ({ kind, monster, act }) => {
     if (!B || B.tsNarrStart) return;
@@ -391,7 +440,7 @@
     setTimeout(() => {
       if (!B) return;
       const id = bossSpeaker();
-      if (kind === "boss" && BOSS[id]) say(BOSS[id].before);
+      if (kind === "boss" && BOSS[id]) say(bossBefore(id));
       else if (monster) caption(rnd(LINES.lair));
       else if (kind === "elite") caption(rnd(LINES.elite));
       else caption(rnd(LINES.start[act] || LINES.start[0]));

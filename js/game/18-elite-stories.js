@@ -106,9 +106,18 @@
     return null;
   }
   // one elite beat per visit, after the inn's own opening dialogue (dialogue is queued)
+  // Not on a visit where the keeper tells a new chapter, and never the same beat queued twice
+  // (reopening the inn while one is waiting).
+  let waiting = null;
   TS_EVENTS.on("boar:open", () => {
+    if (window.__tsBoarChapterTold || waiting) return;
     const b = nextBeat();
-    if (b) window.tsWhenDialogueIdle(() => { if (screen === "boar") setTimeout(() => say(b.q, b.done), 350); });
+    if (!b) return;
+    waiting = b;
+    window.tsWhenDialogueIdle(() => {
+      if (screen !== "boar") { waiting = null; return; }
+      setTimeout(() => { waiting = null; say(b.q, b.done); }, 350);
+    });
   });
   window.tsBoarRegulars = function () {
     const ids = Object.keys(STORY).filter((id) => met(id) >= 1 && !killed(id));
@@ -655,3 +664,25 @@
   );
 })();
 /* ── end extra connections ── */
+
+/* ── ts-elite-stories: after chapter 7, Mother Wax knows whose candles they are ── */
+(function () {
+  const L = (window.TS_ELITE_LINKS = window.TS_ELITE_LINKS || []);
+  L.push({
+    key: "motherwax+fallen",
+    a: "motherwax",
+    when: () => window.tsChapterUnlocked?.(7, true) && (window.tsFallenCompanies?.() || []).length > 0,
+    // built when it plays, from your own Chronicles
+    get lines() {
+      const fallen = (window.tsFallenCompanies?.() || []).slice(0, 4);
+      return [
+        ["narrator", "Mother Wax has cleared a shelf at the back of the Boar. The keeper didn't argue."],
+        ["elite:motherwax", "I keep a candle for every voice she takes, dear. I always have. I just didn't know whose they were."],
+        ["elite:motherwax", "Now I do. The keeper read me the pages."],
+        ...fallen.map((f, i) => ["elite:motherwax", i === 0 ? `This one is ${f.name}. It gutters when the door opens, as if someone's coming back.` : i === 1 ? `${f.name}. ${f.companyName}. Still warm.` : `${f.name}.`]),
+        ["narrator", "She doesn't light one for you. She sets a new candle on the shelf, unlit, and leaves the matches beside it."],
+        ["keeper", "She does that for every captain who reads the pages. I've stopped asking what it means."],
+      ];
+    },
+  });
+})();

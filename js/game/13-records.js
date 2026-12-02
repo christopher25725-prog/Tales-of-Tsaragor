@@ -328,7 +328,7 @@
       })
       .join("");
     modal(
-      `<small>THE MERCENARY'S RECORD</small><h2>Chronicles of the Fallen</h2><p class="tsr-sub">${list.length} expedition${list.length === 1 ? "" : "s"} recorded · ${wins} victor${wins === 1 ? "y" : "ies"} · the last 30 are kept.</p>${items || "<p>Your completed expeditions will appear here.</p>"}`,
+      `<small>${window.tsChapterUnlocked?.(7, true) ? "THE ABBEY'S RECEIPTS" : "THE MERCENARY'S RECORD"}</small><h2>Chronicles of the Fallen</h2>${window.tsChapterUnlocked?.(7, true) ? `<p class="tsr-sub"><i>Every company here was paid for. Read the dates as delivery dates.</i></p>` : ""}<p class="tsr-sub">${list.length} expedition${list.length === 1 ? "" : "s"} recorded · ${wins} victor${wins === 1 ? "y" : "ies"} · the last 30 are kept.</p>${items || "<p>Your completed expeditions will appear here.</p>"}`,
       true,
     );
     document.querySelector("#modal .dialog")?.classList.add("tsr-chronicles");
