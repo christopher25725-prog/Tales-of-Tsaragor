@@ -23617,7 +23617,7 @@ newTurn = function () {
     { a: "sereth", b: "isel", lines: [["elite:isel", "You kept a hymn sheet. From my chapel."], ["elite:sereth", "I don't know why. I burned everything else."], ["elite:isel", "You know why. Sing it with me. Just the first verse."], ["keeper", "Whether it ends in a song or a fire is up to the reckoning. Tonight, it's a song."]] },
     { a: "mirelle", b: "mara", lines: [["elite:mirelle", "Two women who threw their colours in the mud."], ["elite:mara", "I threw mine. You had yours taken."], ["elite:mirelle", "Then let's pick up whichever is nearest. Like the old days."], ["elite:mara", "The old days were worse."]] },
     { a: "kestrel", b: "dorran", lines: [["elite:kestrel", "Ashen Pike Square. Ninth night. That was my mine under your east wall."], ["elite:dorran", "It didn't go off."], ["elite:kestrel", "I didn't check the fuse. First and last time I was glad of that."]] },
-    { a: "tamsin", b: "ysolda", lines: [["elite:ysolda", "Your daughter's debt. I've seen the bond. It wasn't the Collector who bought it."], ["elite:tamsin", "Who?"], ["elite:ysolda", "Wren. Before I quartermastered for him, I kept his papers."], ["narrator", "Tamsin says nothing for a long time. Then she takes out her red ink."]] },
+    { a: "tamsin", b: "ysolda", lines: [["elite:ysolda", "Your daughter's debt. I've seen the bond. It wasn't the Collector who bought it."], ["elite:tamsin", "Who?"], ["elite:ysolda", "Wren. Before I quartermastered for him, I kept his papers."], ["narrator", "Ysolda slides a folded paper across the table: a copy of the bond, with a factor's seal in the corner. Tamsin says nothing for a long time."], ["elite:tamsin", "Keep your voice down. He drinks here."]] },
     { a: "veska", b: "nara", lines: [["elite:veska", "Six winters, Nara."], ["elite:nara", "And then the abbey's offer."], ["elite:veska", "I didn't take it."], ["elite:nara", "Not yet. Hold that thought until the inn decides."]] },
     { a: "veska", b: "penitent", lines: [["elite:veska", "You were there. When the bells came down. Where are they?"], ["elite:penitent", "One of me knows. The knight buried them. The monk rang them. The third… doesn't care."], ["elite:veska", "Then find the knight in you, quickly."]] },
     { a: "motherwax", b: "alwen", lines: [["narrator", "Mother Wax lights the reliquary for Alwen, candle by candle. It never goes dark now."], ["elite:alwen", "This was my mother's. The ring."], ["elite:motherwax", "And this is her candle, dear. Put them together. They'll keep each other warm."]] },
@@ -23643,9 +23643,10 @@ newTurn = function () {
       ["wren", "Thank you, Ysolda. You were always accurate. It's why I hired you."],
       ["wren", "I'll keep this copy, if you don't mind. Mine has a few errors."],
       ["keeper", "He thanked her. That's the worst thing I've heard said at that table, and I've heard plenty."]] },
-    { key: "tamsin+wren", a: "tamsin", when: wrenHere, lines: [
-      ["elite:tamsin", "Factor. My daughter's debt. The bond was sold on twice before the Collector bought it. The first buyer's mark is yours."],
-      ["wren", "Is it? I buy a great many debts, Tamsin. Somebody has to keep them honest."],
+    { key: "tamsin+wren", a: "tamsin", when: (s) => wrenHere() && !!(s.links || {})["tamsin+ysolda"], lines: [
+      ["narrator", "Tamsin waits until the Boar is half empty. Then she lays Ysolda's copy of the bond on Factor Wren's table, seal up."],
+      ["wren", "Ah. Ysolda kept copies. Of course she did."],
+      ["wren", "I buy a great many debts, Tamsin. Somebody has to keep them honest."],
       ["elite:tamsin", "You bought a nine-year-old girl."],
       ["wren", "I bought paper. What the Collector did with it is between him and the abbey."],
       ["narrator", "Tamsin takes out her red ink and writes Wren's name in her own ledger, on the page where she keeps the debts she means to collect."]] },
