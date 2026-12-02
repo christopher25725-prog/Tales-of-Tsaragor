@@ -22110,7 +22110,9 @@ newTurn = function () {
     stravos: { name: "Stravos of Riverside", sub: "carpet and tapestry merchant", mark: "❦", tone: "#4c3a5e" },
     wren: { name: "Factor Silas Wren", sub: "your employer", mark: "✒", tone: "#2f4a44" },
   };
+  const EXTRA = (window.tsStorySpeakers = window.tsStorySpeakers || {});
   function portrait(who) {
+    if (EXTRA[who]) return EXTRA[who].img ? `<img class="tsb-face" src="${EXTRA[who].img}" alt="">` : `<span class="tsb-face tsb-mono" style="--tone:${EXTRA[who].tone || "#3a2a2a"}">${EXTRA[who].mark || "✦"}</span>`;
     if (who && who.startsWith("elite:")) {
       const e = (window.tsEliteRoster || []).find((x) => x.id === who.slice(6));
       const src = e && (CARD_ART[e.card] || PORTRAIT_ART?.[e.portrait]);
@@ -22121,6 +22123,8 @@ newTurn = function () {
     return `<span class="tsb-face tsb-mono" style="--tone:${p.tone}">${p.mark}</span>`;
   }
   const nameOf = (who) => {
+    if (EXTRA[who]) return EXTRA[who].name;
+    if (who === "captain" && R) return window.tsCaptainName(R.company, R.captain);
     if (who.startsWith("elite:")) return (window.tsEliteRoster || []).find((x) => x.id === who.slice(6))?.name?.split(",")[0] || "An old hand";
     return PEOPLE[who]?.name || who;
   };
@@ -22236,6 +22240,7 @@ newTurn = function () {
     box.innerHTML = `${portrait(who)}<div class="tsb-say"><b>${esc(nameOf(who))}</b><p>${esc(text)}</p><small>${Q.length ? "Click to continue" : "Click to close"}</small></div><button class="tsb-skip" onclick="tsBoarSkip()">Skip</button>`;
   }
   window.tsBoarSkip = () => { Q = []; next(); };
+  window.tsStorySay = say;
   window.tsBoarTalk = (who) => {
     ST.talked[who] = (ST.talked[who] || 0) + 1;
     store();
@@ -22328,3 +22333,220 @@ newTurn = function () {
   };
 })();
 /* ── end ts-horned-boar ── */
+
+/* ── ts-story-road: the story on the road (story v1, part 2) ──
+   The keeper narrates key moments in battle; bosses speak before and after
+   their fights; chapters 2–6 are discovered on the road the first time a
+   company reaches each milestone; Stravos runs the merchant's stall; the
+   captains carry their names. */
+(function () {
+  const KEY = "tsaragor_story_v1";
+  const load = () => { try { return Object.assign({ seen: {}, found: {} }, JSON.parse(localStorage.getItem(KEY) || "null") || {}); } catch (e) { return { seen: {}, found: {} }; } };
+  const mark = (k) => { const s = load(); s.found = s.found || {}; s.found[k] = true; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  const found = (k) => !!(load().found || {})[k];
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
+  SPK.narrator = { name: "The Keeper", mark: "⚱", tone: "#6b4a2a" };
+
+  /* ── the keeper's narration: a caption that fades ── */
+  function caption(text) {
+    if (!text) return;
+    document.querySelector(".tsn-caption")?.remove();
+    const el = document.createElement("div");
+    el.className = "tsn-caption";
+    el.innerHTML = `<i>“${esc(text)}”</i><span>— the keeper</span>`;
+    document.body.appendChild(el);
+    setTimeout(() => el.classList.add("tsn-out"), 4200);
+    setTimeout(() => el.remove(), 5200);
+    try { addLog("“" + text + "”"); } catch (e) {}
+  }
+  window.tsNarrate = caption;
+  const LINES = {
+    start: [
+      ["Another road, another ambush. The road doesn't care which company it eats.", "Steel out. Coin later, if there is a later.", "Somebody's paying for this fight. Make sure it isn't you."],
+      ["The deserters fight like men with nothing left to sell.", "Ash in the air, ash in the mouth. The March was a farm once.", "Every man here owes somebody. Most of them owe the Collector."],
+      ["Quiet now. In the abbey, even the screams are rationed.", "Wax and incense. Somebody is praying for you to lose.", "No bells. Remember that. Nothing here is allowed to make a sound."],
+    ],
+    elite: ["This one has a name. Names cost more to kill.", "A captain of their own. They'll want to know your price before they ask your name."],
+    lair: ["Some things on this road were never men.", "Bring a story back from this one. I'll pay double."],
+    low: ["Here is where the coin starts to feel light.", "Blood on the ledger. Yours.", "They'll want to know how it ended. Make it a good one."],
+    death: ["One fewer to pay. Wren would approve.", "Write the name down. Someone should.", "The road takes its toll. It always rounds up."],
+    win: ["Still breathing. That's the only wage that matters.", "The crows eat tonight, and your company doesn't have to be the meal.", "A good day. Don't get used to it."],
+  };
+
+  /* ── bosses speak ── */
+  const BOSS = {
+    castellan: { before: [["boss", "Cargo, cargo, cargo. And you. What are you carrying, captain?"]], after: [["narrator", "His tollbook falls open at your company's name. Already written."]] },
+    matriarch: { before: [["narrator", "She was somebody's once. So were the bones in her den."]], after: [["narrator", "There's an old handler's collar around her neck. Somebody raised her. Somebody sold her pups."]] },
+    abbess: { before: [["boss", "I offered the hunger my own flock. It wanted better meat."]], after: [["narrator", "She tried to serve two gods. Neither of them came for her at the end."]] },
+    collector: { before: [["boss", "Every fallen soldier is a promise. I am here to collect."]], after: [["narrator", "His ledger is heavier than his purse. Read it."]] },
+    marshal: { before: [["boss", "The banner still stands. The men under it are paid for."]], after: [["narrator", "The banner's yours if you want it. It's seen enough owners."]] },
+    pitchmaster: { before: [["boss", "Every fire has a buyer."]], after: [["narrator", "Chalk marks all over the hill. One for every field he burned, and somebody paid for each."]] },
+    abbot: { before: [["narrator", "He hasn't spoken in thirty years. He won't start for you."]], after: [["narrator", "He says one word as he falls. A woman's name. Then nothing at all."]] },
+    warden: { before: [["boss", "Everything here has a place. Yours is ready."]], after: [["narrator", "His shelves go on further than the light does. Some of the relics have labels you recognise."]] },
+    saint: { before: [["narrator", "Listen. No. That's the point. Listen."], ["boss", "Hush. Hush now. I know your name, captain. I know all of them."]], after: [] },
+  };
+  function bossSpeaker() {
+    const id = B?.tsBoss?.id;
+    const img = document.querySelector(".enemy-leader-portrait img")?.getAttribute("src");
+    SPK.boss = { name: B?.name || "The enemy", img, mark: "♜", tone: "#4a1f1f" };
+    return id;
+  }
+
+  /* ── chapters discovered on the road ── */
+  const FOUND = {
+    2: [["narrator", "Among the fort's ledgers, your company finds a tollbook."], ["captain", "These aren't tolls. They're heads. So many from this caravan, so many from that one."], ["narrator", "Each name has a small mark beside it, like a coin bitten in half. Or an ear. And at the bottom of every page is a seal you've seen before: Factor Wren's."]],
+    3: [["narrator", "Beyond the trade road, the escort's wagons lie in a ditch, stripped bare."], ["captain", "Chains in the wagon beds. Not cargo chains."], ["narrator", "The dead men's ears are stopped with wax, the way you'd calm cattle before the slaughter. The account book is gone. The tracks lead towards an abbey nobody remembers."]],
+    4: [["narrator", "Your company takes a ledger from the Collector's clerks."], ["captain", "Debts bought. Debtors sold. There's a price here for a child."], ["narrator", "And one destination written at the end of every line. The Abbey."]],
+    5: [["narrator", "The Bellless Abbey. The towers stand empty where the bells should hang."], ["captain", "The monks won't speak to us. They can't. Someone took their tongues."], ["narrator", "Cut into the wall above the gate is a prayer, and it isn't to any saint. It's to Ca'lestra, the goddess of silence. Mother Wax lights a candle as you pass. One more for her collection."]],
+    6: [["narrator", "The missing pages, at last."], ["captain", "Faraday's council. Every one of them, signing for people like they're buying grain."], ["narrator", "Faraday stays clean because it pays the goddess in other people. Every company that leaves my inn is part of the price. So was yours. Now choose what it's worth."]],
+  };
+  const OPEN = {
+    2: { castellan: "Among the fort's ledgers, your company finds a tollbook.", matriarch: "In the wolves' den, among the bones, lies a toll-rider's satchel. Inside it is a tollbook.", abbess: "On the Abbess's altar, under the ash, lies a tollbook from the Riverside fort." },
+    4: { collector: "Your company takes a ledger from the Collector's clerks.", marshal: "In the Marshal's baggage, wrapped in a torn banner, is a ledger with the Collector's mark.", pitchmaster: "In the Pitchmaster's tent, under the chalk maps, is a ledger with the Collector's mark." },
+  };
+  function discover(n, then) {
+    if (found("ch" + n)) return then && then();
+    mark("ch" + n);
+    const lines = FOUND[n].slice();
+    const open = OPEN[n]?.[window.__tsLastBoss];
+    if (open) lines[0] = ["narrator", open];
+    say([["narrator", "Chapter " + n + "."], ...lines], then);
+  }
+  // act starts: wait until the contract board and act modal are gone, then tell the chapter
+  function whenMapClear(fn) {
+    let tries = 0;
+    const t = setInterval(() => {
+      if (++tries > 240 || !R) return clearInterval(t);
+      const modalOpen = !document.getElementById("modal")?.classList.contains("hidden");
+      const board = !!document.querySelector("#app [onclick*='Accept'], #app .tsc-board, #app .contract-board");
+      if (screen === "map" && !modalOpen && !board && !document.querySelector(".tsb-talk")) {
+        clearInterval(t);
+        fn();
+      }
+    }, 500);
+  }
+  const priorIntro = actIntro;
+  window.actIntro = actIntro = function () {
+    const r = priorIntro.apply(this, arguments);
+    const act = R?.act;
+    if (act === 1 && !found("ch3")) whenMapClear(() => discover(3));
+    else if (act === 2 && !found("ch5")) whenMapClear(() => discover(5));
+    else whenMapClear(() => caption(rnd(LINES.start[act] || LINES.start[0])));
+    return r;
+  };
+
+  /* ── battle hooks ── */
+  const priorBegin = window.beginBattle;
+  window.beginBattle = beginBattle = function () {
+    const r = priorBegin.apply(this, arguments);
+    try {
+      if (B && !B.tsNarrStart) {
+        B.tsNarrStart = true;
+        const t = R?.active?.type;
+        setTimeout(() => {
+          if (!B) return;
+          const id = bossSpeaker();
+          if (t === "boss" && BOSS[id]) say(BOSS[id].before);
+          else if (R?.active?.monster) caption(rnd(LINES.lair));
+          else if (t === "elite") caption(rnd(LINES.elite));
+          else caption(rnd(LINES.start[R.act] || LINES.start[0]));
+        }, 900);
+      }
+    } catch (e) { console.warn("ts-story-road begin", e); }
+    return r;
+  };
+  const priorRender = window.renderBattle;
+  window.renderBattle = renderBattle = function () {
+    const r = priorRender.apply(this, arguments);
+    if (B && !B.tsNarrLow && B.hp > 0 && B.hp <= (R?.max || 0) / 2) {
+      B.tsNarrLow = true;
+      caption(rnd(LINES.low));
+    }
+    return r;
+  };
+  const priorCleanup = cleanup;
+  window.cleanup = cleanup = function () {
+    const before = B ? B.allies.filter((u) => u.hp > 0).length : 0;
+    const r = priorCleanup.apply(this, arguments);
+    if (B && !B.tsNarrDeath && B.allies.filter((u) => u.hp > 0).length < before && !B.allies.some((u) => u.tsSacrificed && u.hp <= 0)) {
+      B.tsNarrDeath = true;
+      caption(rnd(LINES.death));
+    }
+    return r;
+  };
+  const priorVictory = window.victory;
+  window.victory = victory = function () {
+    const act = R?.act, type = R?.active?.type, id = B?.tsBoss?.id;
+    if (type === "boss") { bossSpeaker(); window.__tsLastBoss = id; }
+    const r = priorVictory.apply(this, arguments);
+    try {
+      if (type === "boss" && act < 2) {
+        const after = BOSS[id]?.after || [];
+        const n = act === 0 ? 2 : 4;
+        const chain = () => discover(n);
+        if (after.length) say(after, chain);
+        else chain();
+      } else if (type !== "boss") setTimeout(() => caption(rnd(LINES.win)), 400);
+    } catch (e) { console.warn("ts-story-road victory", e); }
+    return r;
+  };
+  const priorFinal = finalChoice;
+  window.finalChoice = finalChoice = function () {
+    const r = priorFinal.apply(this, arguments);
+    const after = BOSS[window.__tsLastBoss]?.after || [];
+    setTimeout(() => (after.length ? say(after, () => discover(6)) : discover(6)), 300);
+    return r;
+  };
+
+  /* ── Stravos keeps the merchant's stall ── */
+  const STRAVOS = [
+    "Stravos of Riverside, at your service. Fair prices, for a road this dangerous.",
+    "Do not touch the silk unless you are buying the silk.",
+    "I follow the companies now. Someone must sell you bandages before the axes come.",
+    "If you find a Thorian carpet out there, it is mine. I will pay a finder's fee. A small one.",
+    "Everything here is honestly stolen from people who no longer need it.",
+  ];
+  const priorShop = window.shop;
+  window.shop = shop = function () {
+    const r = priorShop.apply(this, arguments);
+    const small = document.querySelector("#app .road-stop-merchant .selection > small");
+    if (small && !small.dataset.tsn) {
+      small.dataset.tsn = "1";
+      small.textContent = small.textContent.replace(/TRAVELL?ING MERCHANT/, "STRAVOS OF RIVERSIDE · TRAVELLING MERCHANT");
+      const h1 = document.querySelector("#app .road-stop-merchant h1");
+      if (h1) h1.insertAdjacentHTML("afterend", `<p class="tsn-stravos">“${esc(R.active.tsStravos || (R.active.tsStravos = rnd(STRAVOS)))}”</p>`);
+    }
+    return r;
+  };
+
+  /* ── captains carry their names ── */
+  const nm = (co, cap) => (window.tsCaptainName ? window.tsCaptainName(co, cap) : "");
+  const priorHeader = header;
+  window.header = header = function () {
+    const r = priorHeader.apply(this, arguments);
+    if (R) {
+      const title = CO[R.company]?.caps?.[R.captain]?.[0];
+      const name = nm(R.company, R.captain);
+      if (title && name) {
+        const walk = document.createTreeWalker(document.querySelector("header") || document.body, NodeFilter.SHOW_TEXT);
+        let t;
+        while ((t = walk.nextNode())) if (t.nodeValue.includes(title) && !t.nodeValue.includes(name)) t.nodeValue = t.nodeValue.replace(title, name + ", " + title);
+      }
+    }
+    return r;
+  };
+  const priorSel = selection;
+  window.selection = selection = function () {
+    const r = priorSel.apply(this, arguments);
+    document.querySelectorAll(".captain-tile").forEach((el, k) => {
+      const h3 = el.querySelector("h3");
+      if (!h3 || el.querySelector(".tsn-name")) return;
+      h3.insertAdjacentHTML("beforebegin", `<b class="tsn-name">${esc(nm(choice.company, k))}</b>`);
+    });
+    return r;
+  };
+})();
+/* ── end ts-story-road ── */

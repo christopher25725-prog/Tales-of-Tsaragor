@@ -9850,3 +9850,12 @@ html body #app .tsb-boar .tsb-story p { color: #3a2c1e !important; }
 html body #app .tsb-boar .tsb-head { background: none !important; border: 0 !important; padding: 0 !important; display: block !important; }
 html body #app .tsb-boar .tsb-head h1 { color: #efe2c8 !important; line-height: 1.05; }
 html body #app .tsb-boar .tsb-head p { color: #d9ccb1 !important; }
+
+/* ── ts-story-road ── */
+.tsn-caption { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 65; max-width: min(720px, 90vw); padding: 10px 22px; background: rgba(12, 9, 6, .88); border: 1px solid rgba(201, 168, 106, .55); color: #efe2c8; text-align: center; font-family: "TS Crimson", Georgia, serif; pointer-events: none; animation: tsbIn .35s ease-out; transition: opacity 1s; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.tsn-caption i { display: block; font-size: 19px; line-height: 1.4; }
+.tsn-caption span { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #c9a86a; }
+.tsn-caption.tsn-out { opacity: 0; }
+html body #app .tsn-stravos { font-style: italic; font-size: 18px; color: #e8dcc0; margin-top: -4px; }
+html body #app .captain-tile .tsn-name { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 15px; color: #c9a86a; letter-spacing: .02em; margin-top: 4px; }
+/* ── end ts-story-road ── */
