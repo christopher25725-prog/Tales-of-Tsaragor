@@ -4777,7 +4777,7 @@ function tsRewardClick(event, kind, id) {
       const b = document.createElement("button");
       b.className = "ts-profile-menu-button";
       b.innerHTML = "Profile <span>IV →</span>";
-      b.onclick = tsProfile;
+      b.onclick = () => window.tsProfile();
       const historyButton = [...buttons.querySelectorAll("button")].find((el) =>
         el.textContent.includes("Run History"),
       );
