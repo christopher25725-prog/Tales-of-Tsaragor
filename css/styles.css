@@ -9877,3 +9877,17 @@ html body #app .tsb-boar.road-stop-scene { --road-stop-art: url("../assets/9ca65
 html .tsb-face { object-position: 50% 18%; }
 /* ── end ts-horned-boar-art ── */
 html .tsb-face.tsb-zoom { display: inline-block; background-size: 175%; background-position: 50% 14%; background-repeat: no-repeat; background-color: #1a120c; }
+
+/* ── ts-missing-art-v1 ── */
+html body #app .tsr-ds-wagon { --road-stop-art: url("../assets/9efcde0700ff.webp"); }
+html body #app .tsr-ds-messenger { --road-stop-art: url("../assets/631a97f071e1.webp"); }
+html body #app .tsr-ds-toll { --road-stop-art: url("../assets/b04ad29245a7.webp"); }
+html body #app .tsr-ds-shrine { --road-stop-art: url("../assets/62f48ca77128.webp"); }
+html body #app .tsr-ds-gamble { --road-stop-art: url("../assets/71c554955abf.webp"); }
+html body #app .tsr-ds-drill { --road-stop-art: url("../assets/1bb4a83ebcbc.webp"); }
+html body #app .tsr-ds-market { --road-stop-art: url("../assets/70e5cc0cb761.webp"); }
+html body #app .tsr-stranger { --road-stop-art: url("../assets/360eec71e559.webp"); }
+#modal .tsd-pact .tsd-voice { background-size: 150%; background-position: 50% 30%; }
+/* ── end ts-missing-art-v1 ── */
+/* ── ts-click-away-cancel ── */
+html body #app .battle-actions button[onclick^="tsCancelDeployment"], html body #app .battle-actions button[onclick^="cancelTarget"] { display: none !important; }

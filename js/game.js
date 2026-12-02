@@ -21596,7 +21596,7 @@ newTurn = function () {
   function view(label, title, text, actions) {
     screen = "stop";
     header();
-    $("#app").innerHTML = stopHTML(label, title, text, actions, "road-stop-scene tsr-dstop act-" + (R.act + 1));
+    $("#app").innerHTML = stopHTML(label, title, text, actions, "road-stop-scene tsr-dstop tsr-ds-" + (R.active?.dstop || "") + " act-" + (R.act + 1));
   }
   function done(text) {
     A().dstopDone = text;
@@ -22679,7 +22679,7 @@ newTurn = function () {
     screen = "stop";
     header();
     if (a.tsBrakkusDone) {
-      $("#app").innerHTML = stopHTML("ROADSIDE ENCOUNTER", "A rune-armed stranger", esc(a.tsBrakkusDone), `<button class="primary" onclick="completeStop()">Continue →</button>`, "road-stop-scene");
+      $("#app").innerHTML = stopHTML("ROADSIDE ENCOUNTER", "A rune-armed stranger", esc(a.tsBrakkusDone), `<button class="primary" onclick="completeStop()">Continue →</button>`, "road-stop-scene tsr-stranger");
       return;
     }
     $("#app").innerHTML = stopHTML(
@@ -22688,7 +22688,7 @@ newTurn = function () {
       `<button onclick="tsBrakkus('hunt')">Hunt Skrall with him · a hard fight, and Brakkus joins if you win</button>` +
         `<button onclick="tsBrakkus('hire')" ${R.gold < 60 ? "disabled" : ""}>Hire him for 60 gold · Skrall can wait</button>` +
         `<button onclick="tsBrakkus('leave')">Send him on alone</button>`,
-      "road-stop-scene",
+      "road-stop-scene tsr-stranger",
     );
   }
   window.tsBrakkus = function (opt) {
@@ -22805,7 +22805,7 @@ newTurn = function () {
     const who = voice();
     const iron = corr() >= 3;
     modal(
-      `<div class="tsd-pact"><span class="tsb-face tsb-mono" style="--tone:#5c1414">✠</span><div><small>A VOICE IN THE IRON · CORRUPTION ${corr()}</small>` +
+      `<div class="tsd-pact">${SPK.draghul?.img ? `<span class="tsb-face tsb-zoom tsd-voice" style="background-image:url('${SPK.draghul.img}')"></span>` : `<span class="tsb-face tsb-mono" style="--tone:#5c1414">✠</span>`}<div><small>A VOICE IN THE IRON · CORRUPTION ${corr()}</small>` +
         `<h2>${iron ? "\"Back again, captain.\"" : "\"You're bleeding, captain.\""}</h2>` +
         `<p>It speaks in ${esc(who)}'s voice, close enough to touch. ${iron ? "\"You know my terms. You've read them in your own skin.\"" : "\"I can fix that. Faraday pays you in coin and sells you when you're spent. I pay in iron, and I always pay.\""}</p></div></div>` +
         `<div class="actions tsd-choices">` +
@@ -22890,3 +22890,71 @@ newTurn = function () {
   SPK.narrator = Object.assign({}, SPK.narrator || {}, { name: "The Keeper", img: ART.keeper, zoom: true });
 })();
 /* ── end ts-horned-boar-art ── */
+
+/* ── ts-missing-art-v1: story, contract and road-stop art ── */
+(function () {
+  const A = {
+ "t_ts_t_compass": "assets/22d5104ceb5e.webp",
+ "t_ts_t_satchel": "assets/226b50072156.webp",
+ "ts_merc_brannoc": "assets/a2eb6cb29b69.webp",
+ "ts_mon_hatchling": "assets/951d31f8a0f8.webp",
+ "t_ts_t_hook": "assets/7a45a7a257bb.webp",
+ "t_ts_t_heart": "assets/29c22aa2f6ca.webp",
+ "ts_mon_wyrm": "assets/249ce957ab7f.webp",
+ "t_ts_t_tooth": "assets/9a4f6c9ea84f.webp",
+ "ts_mon_hound": "assets/fbb0c305afdc.webp",
+ "ts_mon_golem": "assets/16ae7de579e2.webp",
+ "t_ts_t_clapper": "assets/e2c48663222a.webp",
+ "t_ts_t_ring": "assets/6a759e784a48.webp",
+ "ts_merc_merra": "assets/b7ca123a53b1.webp",
+ "ts_mon_belleater": "assets/d32e0ca4e666.webp",
+ "ts_merc_hale": "assets/3ee4bbc76c49.webp",
+ "ts_merc_gorm": "assets/870ef42f2d64.webp",
+ "t_ts_t_scale": "assets/55afc9b2708e.webp",
+ "helion_portrait": "assets/d7c79b9170a6.webp",
+ "ts_draghul_iron": "assets/b22c82e9caa1.webp",
+ "ts_brakkus__draghul": "assets/2ddd046c5b38.webp",
+ "ts_brakkus": "assets/8292b7f44ced.webp",
+ "ts_brakkus__pupil": "assets/c2a6aeb6c333.webp",
+ "draghul_voice": "assets/b291d4fec07f.webp",
+ "ts_brakkus__avenged": "assets/d8185a50d7bb.webp",
+ "ts_skrall": "assets/778406d00cf0.webp"
+};
+  for (const id of ["ts_merc_brannoc", "ts_mon_hatchling", "ts_mon_wyrm", "ts_mon_hound", "ts_mon_golem", "ts_merc_merra", "ts_mon_belleater", "ts_merc_hale", "ts_merc_gorm", "ts_draghul_iron", "ts_brakkus", "ts_skrall"]) if (C[id]) CARD_ART[id] = A[id];
+  for (const p of ["pupil", "avenged", "draghul"]) {
+    const src = A["ts_brakkus__" + p];
+    if (cardUpgradePaths.ts_brakkus?.[p]) cardUpgradePaths.ts_brakkus[p].art = src;
+    CARD_ART["trained:ts_brakkus:" + p] = src;
+  }
+  for (const k of Object.keys(A)) if (k.startsWith("t_")) PORTRAIT_ART[k] = A[k];
+  const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
+  SPK.helion = Object.assign({}, SPK.helion, { img: A.helion_portrait, zoom: true });
+  SPK.draghul = Object.assign({}, SPK.draghul, { img: A.draghul_voice, zoom: true });
+  SPK.skrall = Object.assign({}, SPK.skrall, { img: A.ts_skrall, zoom: true });
+  SPK.brakkus = Object.assign({}, SPK.brakkus, { img: A.ts_brakkus, zoom: true });
+})();
+/* ── end ts-missing-art-v1 ── */
+
+/* ── ts-click-away-cancel: no cancel buttons; click empty space (or Escape)
+   to cancel placing a unit, aiming a tactic, or a selected attacker ── */
+(function () {
+  const busy = () => B && ((typeof tsDeployChoice !== "undefined" && tsDeployChoice !== null) || targeting || attack !== null);
+  function cancelAll() {
+    if (!B) return;
+    if (typeof tsDeployChoice !== "undefined" && tsDeployChoice !== null && typeof tsCancelDeployment === "function") return tsCancelDeployment();
+    if (targeting) return cancelTarget();
+    if (attack !== null) {
+      attack = null;
+      renderBattle();
+    }
+  }
+  document.addEventListener("click", (e) => {
+    if (!busy() || B.tsKeepMode || screen !== "battle") return;
+    if (e.target.closest?.("button, [onclick], .hand-card, #modal, .tsb-talk, header, a, input, select")) return;
+    cancelAll();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && busy() && !B.tsKeepMode && document.getElementById("modal")?.classList.contains("hidden")) cancelAll();
+  });
+})();
+/* ── end ts-click-away-cancel ── */
