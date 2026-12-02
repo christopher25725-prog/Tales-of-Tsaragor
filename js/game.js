@@ -663,7 +663,7 @@ function mapBase() {
     return `<path d="M${x - 3} ${y + 7}L${x} ${y - 2}L${x + 4} ${y + 7}Z" fill="${i % 2 ? "#6e6a56" : "#88816c"}" stroke="#3e4038" stroke-width=".35"/><path d="M${x - 1.2} ${y + 1.2}L${x} ${y - 2}L${x + 1.6} ${y + 1.2}L${x} ${y + 0.4}Z" fill="#d1c6a5" opacity=".8"/>`;
   }).join("");
   $("#app").innerHTML =
-    `<section class="road-layout ts-campaign-layout"><div class="road ts-act-${R.act + 1} ts-campaign-map"><div class="campaign-map-heading"><div><small>THE MERCENARY'S CHART · ACT ${R.act + 1}</small><h2>${ACTS[R.act].name}</h2><p>${ACTS[R.act].sub}</p></div></div><div class="campaign-parchment"><svg class="campaign-terrain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="campaign-road-network">${roadPaths.join("")}</g></svg>${rows.flatMap((row) => row.map((n) => `<button style="--nx:${laneX(n.lane, n.row)}%;--ny:${nodeY(n.row)}%" class="campaign-node ${n.done ? "visited" : ""} ${reachable(n) ? "available" : ""} ${n.type === "boss" ? "boss-node" : ""}" ${reachable(n) ? "" : "disabled"} onclick="travel('${n.id}')" title="${routeNodeLabel(n)} — Stage ${n.row + 1}"><span class="campaign-marker">${n.done ? "✓" : routeNodeLabel(n) === "Mercenary" ? "✦" : TYPES[n.type][0]}</span><span class="campaign-node-name">${routeNodeLabel(n)}</span><span class="campaign-node-stage">${n.row === R.route.length - 1 ? "FINALE" : "STAGE " + (n.row + 1)}</span></button>`)).join("")}<div class="campaign-compass">✥<small>N</small></div></div><div class="campaign-map-footer"><span>⚑ ${R.row < 0 ? "Your company musters at the road" : `Stage ${R.row + 1} completed`}</span><span>Follow the roads: only connected destinations can be reached</span></div></div><aside class="sidebar campaign-sidebar"><small>YOUR COMPANY</small><h2>${CO[R.company].name}</h2><h3>${CO[R.company].caps[R.captain][0]}</h3><p>${CO[R.company].caps[R.captain][1]}</p><div class="rule"></div><p>♥ ${R.hp}/${R.max} health<br>◈ ${R.gold} gold<br>▧ ${R.deck.length} cards<br>⚔ ${R.wins} victories</p><button onclick="showDeck()">Inspect deck</button><div class="rule"></div><small>THE CONTRACT</small><p>${ACTS[R.act].story}</p><p class="hint">Health carries between battles. Defeat ends the run. Fallen units return to your deck next battle.</p><div class="campaign-legend"><small>MAP KEY</small><p><strong>✦</strong> Glowing: available destination</p><p><strong>✓</strong> Completed: road travelled</p><p><strong>♜</strong> Finale: act boss</p><p>Forks are permanent. Plan for healing, elite fights and supplies before committing.</p></div></aside></section>`;
+    `<section class="road-layout ts-campaign-layout"><div class="road ts-act-${R.act + 1} ts-campaign-map"><div class="campaign-map-heading"><div><small>THE MERCENARY'S CHART · ACT ${R.act + 1}</small><h2>${ACTS[R.act].name}</h2><p>${ACTS[R.act].sub}</p></div></div><div class="campaign-parchment"><svg class="campaign-terrain" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g class="campaign-road-network">${roadPaths.join("")}</g></svg>${rows.flatMap((row) => row.map((n) => `<button style="--nx:${laneX(n.lane, n.row)}%;--ny:${nodeY(n.row)}%" class="campaign-node ${n.done ? "visited" : ""} ${reachable(n) ? "available" : ""} ${n.type === "boss" ? "boss-node" : ""}" ${reachable(n) ? "" : "disabled"} onclick="travel('${n.id}')" title="${routeNodeLabel(n)} — Stage ${n.row + 1}"><span class="campaign-marker">${n.done ? "✓" : routeNodeLabel(n) === "Mercenary" ? "✦" : TYPES[n.type][0]}</span><span class="campaign-node-name">${routeNodeLabel(n)}</span><span class="campaign-node-stage">${n.row === R.route.length - 1 ? "FINALE" : "STAGE " + (n.row + 1)}</span></button>`)).join("")}<div class="campaign-compass">✥<small>N</small></div></div><div class="campaign-map-footer"><span>⚑ ${R.row < 0 ? "Your company musters at the road" : `Stage ${R.row + 1} completed`}</span><span>Follow the roads: only connected destinations can be reached</span></div></div><aside class="sidebar campaign-sidebar"><small>YOUR COMPANY</small><h2>${CO[R.company].name}</h2><h3>${CO[R.company].caps[R.captain][0]}</h3><p>${CO[R.company].caps[R.captain][1]}</p><div class="rule"></div><p>♥ ${R.hp}/${R.max} health<br>◈ ${R.gold} gold<br>▧ ${R.deck.length} cards<br>⚔ ${R.wins} victories</p><button onclick="showDeck()">Inspect deck</button><div class="rule"></div><small>THE CONTRACT</small><p>${ACTS[R.act].story}</p><p class="hint">Health carries between battles. Defeat ends the run. Fallen units return to your deck next battle.</p><div class="campaign-legend"><small>MAP KEY</small><p><strong>✦</strong> Glowing: available destination</p><p><strong>✓</strong> Completed: road travelled</p><p><strong>♜</strong> Finale: act boss</p><p>Choose a road at each crossroads; side paths sometimes let you switch mid-stretch. Plan for healing, elite fights and supplies before committing.</p></div></aside></section>`;
 }
 function travel(id) {
   const n = R.route.flat().find((n) => n.id === id);
@@ -1118,7 +1118,7 @@ function history() {
 }
 function helpBase() {
   modal(
-    `<div class="ts-field-manual"><small>FIELD MANUAL · TALES OF TSARAGOR</small><h2>How to Play</h2><img class="ts-manual-art" alt="Illustrated field manual of battlefield formations and equipment" src="assets/60c7d538cfb9.png"><h3>Leading a company</h3><p>Choose one of four mercenary companies and a captain. Travel across three acts, choosing a route through battles, story encounters, camps, and merchants. Your captain's health persists between encounters; losing it ends the run.</p><h3>Cards &amp; combat</h3><p>Cards cost energy (the number in the top-left circle). Energy refills each turn. Units have attack (crossed swords) and health (heart); tactics resolve their effects when played. Select a unit card from your hand, then click an empty one of your six formation slots to choose where it deploys. Select a ready ally and then its target to attack. Most newly deployed units cannot attack until your next turn.</p><h3>Drawing &amp; your hand</h3><p>You start each battle with 5 cards and draw 3 at the start of every turn after that. Your hand holds up to 7 cards. At the end of your turn you choose up to 2 cards to keep; the rest go to your discard pile, which is shuffled back into your deck when it runs out. Energy is your real limit: it refills to 3 each turn, and War Preparations can raise it to 6.</p><h3>Keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw guard ts-kw-guard">Guard</span><p>Enemy units must attack your Guard units before attacking other protected targets. Direct damage from tactics can bypass Guard.</p></div><div><span class="ts-manual-kw ts-keyword-sneak ts-kw-sneak">Sneak</span><p>A unit with Sneak ignores enemy Guard when attacking.</p></div><div><span class="ts-manual-kw deploy ts-kw-deploy">Deploy</span><p>Triggers the stated effect when this unit enters the battlefield.</p></div><div><span class="ts-manual-kw charge ts-kw-charge">Charge</span><p>This unit can attack immediately on the turn it is deployed.</p></div><div><span class="ts-manual-kw deathrattle ts-kw-deathrattle">Deathrattle</span><p>Triggers the stated effect when this unit dies or is sacrificed.</p></div><div><span class="ts-manual-kw hunt ts-kw-hunt">Hunt</span><p>Ignores Guard and targets the living enemy unit with the lowest Health. Your ready Hunt units attack automatically at the end of your turn. If no enemy units remain, they attack the enemy captain.</p></div><div><span class="ts-manual-kw devour ts-kw-devour">Devour (X)</span><p>Whenever this unit kills an enemy unit, heal its commander for X Health, up to its maximum Health. X is specified on each card.</p></div><div><span class="ts-manual-kw vulnerable ts-kw-vulnerable">Vulnerable</span><p>A marked unit takes double damage from Wolves during the Black-Maw Matriarch encounter.</p></div></div><h3>Hand keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw ts-kw-retain">Retain</span><p>At the end of your turn this card stays in your hand and does not count against the 2 cards you may keep.</p></div></div><h3>Elite keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw  ts-kw-toll">Toll (X)</span><p>An enemy unit that attacks this unit takes X damage first. If that kills it, the attack never lands.</p></div><div><span class="ts-manual-kw  ts-kw-snare">Snare</span><p>The snared enemy unit skips its next attack.</p></div><div><span class="ts-manual-kw  ts-kw-hymn">Hymn</span><p>Silences an enemy unit: it cannot attack this round.</p></div><div><span class="ts-manual-kw  ts-kw-fuse">Fuse (X)</span><p>Plants a charge on an enemy unit. After X turns it explodes, damaging the unit and its neighbours.</p></div><div><span class="ts-manual-kw  ts-kw-rise">Rise</span><p>The first time this unit dies in a battle, it returns at the start of your next turn with 1 Health.</p></div><div><span class="ts-manual-kw  ts-kw-rally">Rally</span><p>Triggers whenever you deploy a unit in a slot next to this one.</p></div><div><span class="ts-manual-kw  ts-kw-kinship">Kinship (name)</span><p>A bonus that applies while the named character is also on the field.</p></div><div><span class="ts-manual-kw  ts-kw-bounty">Bounty (X)</span><p>While this unit lives, every enemy unit you defeat pays X gold.</p></div><div><span class="ts-manual-kw  ts-kw-wages">Wages (X)</span><p>Costs X gold each time you deploy it. Without the gold, it stays in your hand.</p></div><div><span class="ts-manual-kw  ts-kw-last-stand">Last Stand</span><p>Active only while this is your only unit on the field.</p></div><div><span class="ts-manual-kw  ts-kw-desertion">Desertion</span><p>This unit leaves the battle if your captain falls below half health.</p></div><div><span class="ts-manual-kw  ts-kw-stitch">Stitch</span><p>On deploy, you may sacrifice an adjacent ally; this unit gains its Attack and Health.</p></div><div><span class="ts-manual-kw  ts-kw-penance">Penance</span><p>At the start of your turn, this unit loses Health to power its effect.</p></div></div><h3>Elite rites</h3><p>Elites and named mercenaries never train at Inns. Each has three upgrades: a rite of their own and two side roads, earned by what you do on the road. Only one upgrade per elite per run. The Elite Rites panel beside the map shows every road and your progress; Inns offer elite services and settle old rivalries.</p><h3>Positioning &amp; card types</h3><p>Each side has six unit positions. You choose an empty slot when deploying a unit; existing units retain their positions when another unit leaves. Summoned units use an available slot automatically. Animal subtypes such as Wolf, Bear, and Raven identify card families and may matter for synergies.</p><h3>Other effects</h3><p>Rituals and tactics may target allies or enemies, deal damage, grant armour, draw cards, or sacrifice units. Beast commands require a living Handler. Buffs and equipment persist as described on their cards, normally until the unit falls or the battle ends.</p><h3>Between battles</h3><p>Use camps to recover, train, or remove cards; merchants offer purchases. Units return for the next battle even if they fell in the previous one. Act finales restore 10 health. Card discoveries and captain unlocks are retained across runs.</p><h3>Codex &amp; testing</h3><p>The normal Codex hides undiscovered cards. Under Options → Developer Mode, you can open the full card library and test encounters without affecting your saved journey.</p><div class="actions"><button onclick="options()">← Back to Options</button></div></div>`,
+    `<div class="ts-field-manual"><small>FIELD MANUAL · TALES OF TSARAGOR</small><h2>How to Play</h2><img class="ts-manual-art" alt="Illustrated field manual of battlefield formations and equipment" src="assets/60c7d538cfb9.png"><h3>Leading a company</h3><p>Choose one of four mercenary companies and a captain. Travel across three acts, choosing a route through battles, story encounters, camps, and merchants. Your captain's health persists between encounters; losing it ends the run.</p><h3>Cards &amp; combat</h3><p>Cards cost energy (the number in the top-left circle). Energy refills each turn. Units have attack (crossed swords) and health (heart); tactics resolve their effects when played. Select a unit card from your hand, then click an empty one of your six formation slots to choose where it deploys. Select a ready ally and then its target to attack. Most newly deployed units cannot attack until your next turn.</p><h3>Drawing &amp; your hand</h3><p>You start each battle with 5 cards and draw 3 at the start of every turn after that. Your hand holds up to 7 cards. At the end of your turn you choose up to 2 cards to keep; the rest go to your discard pile, which is shuffled back into your deck when it runs out. Energy is your real limit: it refills to 3 each turn, and War Preparations can raise it to 6.</p><h3>Keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw guard ts-kw-guard">Guard</span><p>Enemy units must attack your Guard units before attacking other protected targets. Direct damage from tactics can bypass Guard.</p></div><div><span class="ts-manual-kw ts-keyword-sneak ts-kw-sneak">Sneak</span><p>A unit with Sneak ignores enemy Guard when attacking.</p></div><div><span class="ts-manual-kw deploy ts-kw-deploy">Deploy</span><p>Triggers the stated effect when this unit enters the battlefield.</p></div><div><span class="ts-manual-kw charge ts-kw-charge">Charge</span><p>This unit can attack immediately on the turn it is deployed.</p></div><div><span class="ts-manual-kw deathrattle ts-kw-deathrattle">Deathrattle</span><p>Triggers the stated effect when this unit dies or is sacrificed.</p></div><div><span class="ts-manual-kw hunt ts-kw-hunt">Hunt</span><p>Ignores Guard and targets the living enemy unit with the lowest Health. Your ready Hunt units attack automatically at the end of your turn. If no enemy units remain, they attack the enemy captain.</p></div><div><span class="ts-manual-kw devour ts-kw-devour">Devour (X)</span><p>Whenever this unit kills an enemy unit, heal its commander for X Health, up to its maximum Health. X is specified on each card.</p></div><div><span class="ts-manual-kw vulnerable ts-kw-vulnerable">Vulnerable</span><p>A marked unit takes double damage from Wolves during the Black-Maw Matriarch encounter.</p></div></div><h3>Hand keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw ts-kw-retain">Retain</span><p>At the end of your turn this card stays in your hand and does not count against the 2 cards you may keep.</p></div></div><h3>Elite keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw  ts-kw-toll">Toll (X)</span><p>An enemy unit that attacks this unit takes X damage first. If that kills it, the attack never lands.</p></div><div><span class="ts-manual-kw  ts-kw-snare">Snare</span><p>The snared enemy unit skips its next attack.</p></div><div><span class="ts-manual-kw  ts-kw-hymn">Hymn</span><p>Silences an enemy unit: it cannot attack this round.</p></div><div><span class="ts-manual-kw  ts-kw-fuse">Fuse (X)</span><p>Plants a charge on an enemy unit. After X turns it explodes, damaging the unit and its neighbours.</p></div><div><span class="ts-manual-kw  ts-kw-rise">Rise</span><p>The first time this unit dies in a battle, it returns at the start of your next turn with 1 Health.</p></div><div><span class="ts-manual-kw  ts-kw-rally">Rally</span><p>Triggers whenever you deploy a unit in a slot next to this one.</p></div><div><span class="ts-manual-kw  ts-kw-kinship">Kinship (name)</span><p>A bonus that applies while the named character is also on the field.</p></div><div><span class="ts-manual-kw  ts-kw-bounty">Bounty (X)</span><p>While this unit lives, every enemy unit you defeat pays X gold.</p></div><div><span class="ts-manual-kw  ts-kw-wages">Wages (X)</span><p>Costs X gold each time you deploy it. Without the gold, it stays in your hand.</p></div><div><span class="ts-manual-kw  ts-kw-last-stand">Last Stand</span><p>Active only while this is your only unit on the field.</p></div><div><span class="ts-manual-kw  ts-kw-desertion">Desertion</span><p>This unit leaves the battle if your captain falls below half health.</p></div><div><span class="ts-manual-kw  ts-kw-stitch">Stitch</span><p>On deploy, you may sacrifice an adjacent ally; this unit gains its Attack and Health.</p></div><div><span class="ts-manual-kw  ts-kw-penance">Penance</span><p>At the start of your turn, this unit loses Health to power its effect.</p></div></div><h3>Elite rites</h3><p>Elites and named mercenaries never train at Inns. Each has three upgrades: a rite of their own and two side roads, earned by what you do on the road. Only one upgrade per elite per run. The Elite Rites panel beside the map shows every road and your progress; Inns offer elite services and settle old rivalries.</p><h3>Positioning &amp; card types</h3><p>Each side has six unit positions. You choose an empty slot when deploying a unit; existing units retain their positions when another unit leaves. Summoned units use an available slot automatically. Animal subtypes such as Wolf, Bear, and Raven identify card families and may matter for synergies.</p><h3>Other effects</h3><p>Rituals and tactics may target allies or enemies, deal damage, grant armour, draw cards, or sacrifice units. Beast commands require a living Handler. Buffs and equipment persist as described on their cards, normally until the unit falls or the battle ends.</p><h3>The roads</h3><p>Each act splits into three stretches. At every crossroads you pick one of three roads: a safe road (merchants, inns and steady fights), a wild road (encounters, strangers and fog) or a hard road (elites and dangerous, well-paid fights). Every road has a trait that changes it, such as Patrolled, Market road, Fogbound, Ambush country or Toll road; the ledger beside the map shows each road's trait and its stops. Now and then a side path crosses to the next road mid-stretch.</p><p>Along the way you meet decision stops: a wayside shrine, dice at the fire, a toll bridge, a wrecked wagon, a wounded messenger, a drill yard and a black market. Each asks you to trade health, gold or cards for something, and some can turn into a fight.</p><h3>Between battles</h3><p>Use camps to recover, train, or remove cards; merchants offer purchases. Units return for the next battle even if they fell in the previous one. Act finales restore 10 health. Card discoveries and captain unlocks are retained across runs.</p><h3>Codex &amp; testing</h3><p>The normal Codex hides undiscovered cards. Under Options → Developer Mode, you can open the full card library and test encounters without affecting your saved journey.</p><div class="actions"><button onclick="options()">← Back to Options</button></div></div>`,
   );
 }
 function musicEndBase() {
@@ -17391,37 +17391,153 @@ newTurn = function () {
   const BOSS_ROW = 10;
   const stretchOf = (row) => (row >= 8 ? 2 : row >= 4 ? 1 : row >= 1 ? 0 : -1);
 
+  /* ── roads v3: every road is generated, with a trait of its own ─────
+     A road's kind (safe / wild / hard) sets what it tends to hold; its
+     trait (drawn per stretch) gives it a twist; decision stops ("dstop")
+     are small trade-offs. Side paths sometimes cross between neighbouring
+     roads mid-stretch. */
+  const NAMES = [
+    { safe: ["The Caravan Road", "The Old Toll Way", "The Miller's Lane", "The Salt Road"], wild: ["The Pinewood Trails", "The Hollow Brook", "The Briar Path", "The Shepherd's Track"], hard: ["Outlaw Country", "The Gallows Pass", "Raider's Gulch", "The Red Ford"] },
+    { safe: ["The Pilgrim Way", "The Ferryman's Road", "The Cinder Causeway", "The Penitents' Lane"], wild: ["The Ash Marsh", "The Sunken Fields", "The Charcoal Wood", "The Grey Reeds"], hard: ["The Deserters' March", "The Broken Bridges", "The Burning Farms", "The Oathbreaker Ridge"] },
+    { safe: ["The Cloister Walk", "The Candle Road", "The Bell Steps", "The Almoner's Way"], wild: ["The Catacombs", "The Wax Gardens", "The Ossuary Halls", "The Drowned Crypt"], hard: ["The Burning Nave", "The Flagellants' Stair", "The Choir Breach", "The Relic Vaults"] },
+  ];
+  const TRAITS = {
+    patrolled: { kind: "safe", name: "Patrolled", text: "Battles here heal 6 afterwards." },
+    market: { kind: "safe", name: "Market road", text: "An extra merchant, and merchants here charge 15% less." },
+    pilgrim: { kind: "safe", name: "Pilgrim road", text: "A wayside shrine, and Inns here heal 6 more when you rest." },
+    recruiting: { kind: "any", name: "Recruiting ground", text: "Battle rewards here offer 4 cards instead of 3." },
+    fogbound: { kind: "wild", name: "Fogbound", text: "Most stops are hidden in fog until you reach them." },
+    strangers: { kind: "wild", name: "Strangers' road", text: "Two strangers with a bargain wait along the way." },
+    hunting: { kind: "wild", name: "Hunting grounds", text: "Battles here pay 12 extra gold." },
+    ambush: { kind: "hard", name: "Ambush country", text: "Battles are ambushes: a stronger enemy captain, a rare card if you win." },
+    bounty: { kind: "hard", name: "Bounty land", text: "Battles here pay a 20 gold bounty." },
+    toll: { kind: "hard", name: "Toll road", text: "A toll bridge blocks the way. Battles pay 10 extra gold." },
+    burned: { kind: "hard", name: "Burned villages", text: "A wrecked wagon and a black market: rich pickings, if you dare." },
+  };
+  const TRAIT_POOL = {
+    safe: ["patrolled", "market", "pilgrim", "recruiting"],
+    wild: ["fogbound", "strangers", "hunting", "recruiting"],
+    hard: ["ambush", "bounty", "toll", "burned"],
+  };
+  const DSTOP_POOL = {
+    safe: ["shrine", "messenger", "drill"],
+    wild: ["shrine", "gamble", "messenger", "wagon", "market", "drill"],
+    hard: ["toll", "gamble", "wagon", "drill", "market"],
+  };
+  const LEN = [3, 4, 2];
+  const pickW = (w) => {
+    const t = Object.values(w).reduce((a, b) => a + b, 0);
+    let x = Math.random() * t;
+    for (const [k, v] of Object.entries(w)) if ((x -= v) < 0) return k;
+    return Object.keys(w)[0];
+  };
+  function buildRoad(kind, s, trait) {
+    const len = LEN[s];
+    let need = [], fill;
+    if (s === 2) {
+      // the last stretch: one stop, then the inn before the finale
+      const first = kind === "wild" ? (Math.random() < 0.5 ? "event" : "dstop") : kind === "hard" && trait === "burned" ? "dstop" : "battle";
+      const pool = trait === "burned" ? ["wagon", "market"] : DSTOP_POOL[kind];
+      return [first === "dstop" ? { type: "event", dstop: shuffle(pool)[0] } : { type: first }, { type: "camp" }];
+    }
+    if (kind === "safe") {
+      need = ["shop", "battle"];
+      if (s === 1) need.push("camp");
+      if (trait === "market") need.push("shop");
+      if (trait === "pilgrim") need.push("dstop:shrine");
+      fill = { battle: 4, camp: 1, dstop: 1, event: 1 };
+    } else if (kind === "wild") {
+      need = ["event", "battle"];
+      if (trait === "strangers") need.push("dstop", "dstop");
+      fill = { event: 3, dstop: 2, battle: 3 };
+    } else {
+      need = ["elite", "battle"];
+      if (trait === "toll") need.push("dstop:toll");
+      if (trait === "burned") need.push("dstop:wagon", "dstop:market");
+      fill = { battle: 4, dstop: 1, event: 1 };
+    }
+    while (need.length < len) need.push(pickW(fill));
+    need = need.slice(0, len);
+    let order = shuffle(need);
+    // an elite never opens the first stretch of an act, and two merchants are never back to back
+    for (let tries = 0; tries < 12; tries++) {
+      const bad = (s === 0 && order[0] === "elite") || order.some((t, i) => i && t === "shop" && order[i - 1] === "shop");
+      if (!bad) break;
+      order = shuffle(need);
+    }
+    return order.map((t) => (t.startsWith("dstop") ? { type: "event", dstop: t.split(":")[1] || pickW(Object.fromEntries(DSTOP_POOL[kind].map((k) => [k, 1]))) } : { type: t }));
+  }
   makeRoute = function (act) {
     const rows = [];
     rows.push([0, 1, 2].map((lane) => ({ id: act + "-0-" + lane, row: 0, lane, type: "battle", done: false, from: [], randomizedRoute: true })));
-    const roadsByStretch = [0, 1, 2].map(() => shuffle(["safe", "wild", "hard"]));
+    const usedNames = new Set();
     for (let s = 0; s < 3; s++) {
+      const kinds = shuffle(["safe", "wild", "hard"]);
+      const roads = kinds.map((kind) => {
+        const trait = shuffle(TRAIT_POOL[kind])[0];
+        const pool = (NAMES[act] || NAMES[0])[kind].filter((n) => !usedNames.has(n));
+        const roadName = shuffle(pool.length ? pool : NAMES[0][kind])[0];
+        usedNames.add(roadName);
+        return { kind, trait, roadName, stops: buildRoad(kind, s, trait) };
+      });
       const start = STRETCH_START[s];
-      const len = RECIPES.safe[s].length;
-      for (let k = 0; k < len; k++) {
+      for (let k = 0; k < LEN[s]; k++) {
         const row = start + k;
         rows.push(
-          [0, 1, 2].map((lane) => {
-            const road = roadsByStretch[s][lane];
-            const [type, mod] = RECIPES[road][s][k];
-            return {
-              id: act + "-" + row + "-" + lane, row, lane, type, done: false,
+          roads.map((rd, lane) => {
+            const st = rd.stops[k];
+            const n = {
+              id: act + "-" + row + "-" + lane, row, lane, type: st.type, done: false,
               from: k === 0 ? [0, 1, 2] : [lane],
-              road, stretch: s, mod: mod === "fog" ? null : mod || null, fog: mod === "fog",
+              road: rd.kind, roadName: rd.roadName, trait: rd.trait, stretch: s, mod: null, fog: false,
             };
+            if (st.dstop) n.dstop = st.dstop;
+            if (n.type === "battle") n.mod = { patrolled: "mend", ambush: "ambush", bounty: "bounty" }[rd.trait] || null;
+            return n;
           }),
         );
       }
+      // fog: thick on fogbound roads, a patch on other wild roads
+      roads.forEach((rd, lane) => {
+        const nodes = Array.from({ length: LEN[s] }, (_, k) => rows[start + k][lane]).filter((n) => n.type !== "camp");
+        const count = rd.trait === "fogbound" ? nodes.length : rd.kind === "wild" && Math.random() < 0.6 ? 1 : 0;
+        shuffle(nodes).slice(0, count).forEach((n) => (n.fog = true));
+      });
+      // side paths: now and then a track crosses to a neighbouring road mid-stretch
+      for (let k = 1; k < LEN[s]; k++) {
+        if (s === 2) break;
+        const row = rows[start + k];
+        for (const lane of [0, 1]) {
+          if (Math.random() >= 0.3) continue;
+          const ltr = Math.random() < 0.5;
+          const to = row[ltr ? lane + 1 : lane];
+          const fromLane = ltr ? lane : lane + 1;
+          if (!to.from.includes(fromLane)) to.from.push(fromLane);
+        }
+      }
     }
     rows.push([{ id: act + "-" + BOSS_ROW + "-0", row: BOSS_ROW, lane: 0, type: "boss", done: false, from: [0, 1, 2] }]);
-    // the named mercenary waits on a wild road
-    const wild = rows.slice(2, 8).flat().filter((n) => n.type === "event" && n.road === "wild");
-    const pickFrom = wild.length ? wild : rows.slice(3, 8).flat().filter((n) => n.type === "event");
+    // the named mercenary waits at an encounter, on a wild road if there is one
+    const plain = (n) => n.type === "event" && !n.dstop;
+    const wild = rows.slice(2, 8).flat().filter((n) => plain(n) && n.road === "wild");
+    const pickFrom = wild.length ? wild : rows.slice(2, 8).flat().filter(plain);
     if (pickFrom.length) shuffle(pickFrom)[0].mercenary = true;
     return rows;
   };
+  window.tsRoadTraits = TRAITS;
 
-  const roadName = (n) => (n?.road ? ROADS[R.act]?.[n.road] || n.road : "");
+  const roadName = (n) => (n?.roadName || (n?.road ? ROADS[R.act]?.[n.road] || n.road : ""));
+  const DSTOP = {
+    shrine: ["✝", "Wayside Shrine", "Blood, gold or prayer"],
+    gamble: ["⚄", "Dice at the Fire", "A wager"],
+    toll: ["⚖", "Toll Bridge", "Pay, fight or wade"],
+    wagon: ["▣", "Wrecked Wagon", "Scavenge"],
+    messenger: ["✉", "Wounded Messenger", "Help him, or rob him"],
+    drill: ["⚔", "Drill Yard", "Train at a price"],
+    market: ["⚱", "Black Market", "Rare goods, no questions"],
+  };
+  window.tsDStopInfo = DSTOP;
+  const traitGold = (n) => (n?.type === "battle" ? { hunting: 12, toll: 10 }[n.trait] || 0 : 0);
   const isV2 = () => !!R?.route?.flat().some((n) => n.road);
   const nodeById = (id) => R?.route?.flat().find((n) => n.id === id);
   function bossName(id) {
@@ -17439,9 +17555,12 @@ newTurn = function () {
     if (!n || n.type === "boss") return "";
     if (n.fog && !n.done) return "Hidden in fog";
     if (n.type === "elite") return "Rare card · trinket";
+    if (n.dstop && DSTOP[n.dstop]) return DSTOP[n.dstop][2];
     if (n.mod === "bounty") return "+20 gold";
     if (n.mod === "ambush") return "Ambush · rare card";
     if (n.mod === "mend") return "Heals 6 after";
+    if (traitGold(n)) return "+" + traitGold(n) + " gold";
+    if (n.type === "battle" && n.trait === "recruiting") return "4 cards to choose";
     if (n.mercenary && canMeetMercenary()) return "A stranger waits";
     return "";
   }
@@ -17463,7 +17582,24 @@ newTurn = function () {
   const priorVictory = window.victory;
   window.victory = victory = function () {
     const mod = R?.active?.mod;
+    const act = R?.active;
     const result = priorVictory.apply(this, arguments);
+    if (R && act && act.type === "battle") {
+      const g = traitGold(act);
+      if (g) {
+        R.gold += g;
+        if (R.reward) R.reward.gold = (R.reward.gold || 0) + g;
+        R.journal.push("The road paid " + g + " extra gold.");
+      }
+      if (act.trait === "recruiting" && R.reward?.stage === "card" && R.reward.ids?.length === 3) {
+        const more = cardChoices(mod === "ambush").filter((id) => !R.reward.ids.includes(id));
+        if (more[0]) R.reward.ids.push(more[0]);
+      }
+      if (g || act.trait === "recruiting") {
+        save();
+        if (R.reward && !mod) rewards();
+      }
+    }
     if (!R || !mod) return result;
     if (mod === "bounty") {
       R.gold += 20;
@@ -17505,6 +17641,14 @@ newTurn = function () {
         if (m) m.textContent = "☠";
         if (nm) nm.textContent = "Lair";
         btn.classList.add("tsm-lair");
+      }
+      if (n.dstop && DSTOP[n.dstop] && !n.done && !n.tsRite && !n.monster) {
+        const m = btn.querySelector(".campaign-marker");
+        const nm = btn.querySelector(".campaign-node-name");
+        if (m) m.textContent = DSTOP[n.dstop][0];
+        if (nm) nm.textContent = DSTOP[n.dstop][1];
+        btn.title = DSTOP[n.dstop][1] + " — " + roadName(n);
+        btn.classList.add("tsm-dstop");
       }
       if (n.fog && !n.done) {
         const m = btn.querySelector(".campaign-marker");
@@ -17559,8 +17703,8 @@ newTurn = function () {
     if (n.fog && !n.done) return "Fog";
     if (n.safehouse) return "Safe House";
     if (n.monster && !n.done) return "Monster lair";
-    const base = n.type === "event" ? (n.mercenary && canMeetMercenary() ? "Mercenary" : "Encounter") : TYPES[n.type][1];
-    const st = (n.mod === "bounty" ? " (+20 gold)" : n.mod === "ambush" ? " (ambush)" : n.mod === "mend" ? " (heals)" : "") + (n.cache && !n.cacheTaken ? " (+ trinket)" : "");
+    const base = n.dstop && DSTOP[n.dstop] && !n.tsRite ? DSTOP[n.dstop][1] : n.type === "event" ? (n.mercenary && canMeetMercenary() ? "Mercenary" : "Encounter") : TYPES[n.type][1];
+    const st = (n.mod === "bounty" ? " (+20 gold)" : n.mod === "ambush" ? " (ambush)" : n.mod === "mend" ? " (heals)" : traitGold(n) ? " (+" + traitGold(n) + " gold)" : "") + (n.cache && !n.cacheTaken ? " (+ trinket)" : "");
     return base + st;
   }
   function aheadHTML() {
@@ -17581,13 +17725,23 @@ newTurn = function () {
         .map((lane) => {
           const first = R.route[start][lane];
           return (
-            '<div class="tsm-roadcard tsm-road-' + first.road + '"><b>' + esc(roadName(first)) + "</b><i>" + BLURB[first.road] + "</i><span>" +
-            rows(lane).map(stopLabel).map(esc).join(" · ") + "</span></div>"
+            '<div class="tsm-roadcard tsm-road-' + first.road + '"><b>' + esc(roadName(first)) + "</b>" +
+            (first.trait && window.tsRoadTraits?.[first.trait] ? '<em class="tsm-trait">' + esc(window.tsRoadTraits[first.trait].name) + "</em><i>" + esc(window.tsRoadTraits[first.trait].text) + "</i>" : "<i>" + BLURB[first.road] + "</i>") +
+            "<span>" + rows(lane).map(stopLabel).map(esc).join(" · ") + "</span>" + sideNote(lane, start, len, next) + "</div>"
           );
         })
         .join("") +
       (atCross ? "" : '<p class="tsm-note">The next crossroads lets you change roads.</p>') + known
     );
+  }
+  function sideNote(lane, start, len, next) {
+    const out = [];
+    for (let k = 1; k < len; k++) {
+      const row = start + k;
+      if (row < next) continue;
+      for (const n of R.route[row] || []) if (n.lane !== lane && n.from?.includes(lane)) out.push(roadName(n));
+    }
+    return out.length ? '<span class="tsm-side">A side path crosses to ' + esc([...new Set(out)].join(" and ")) + ".</span>" : "";
   }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -21424,3 +21578,286 @@ newTurn = function () {
   });
 })();
 /* ── end ts-drag-attack ── */
+
+/* ── ts-road-stops: decision stops on the road (roads v3) ──
+   Each is a small trade-off. A stop can turn into a fight (forcing the toll
+   bridge, getting caught cheating, the wagon's owners coming back). */
+(function () {
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const A = () => R?.active;
+  const live = () => A() && A().dstop && A().type === "event" && !A().tsRite && !A().monster;
+  const btn = (label, js, off) => `<button onclick="${js}" ${off ? "disabled" : ""}>${label}</button>`;
+  const hurt = (n) => (R.hp = Math.max(1, R.hp - n));
+  const canPay = (g) => R.gold >= g;
+  function view(label, title, text, actions) {
+    screen = "stop";
+    header();
+    $("#app").innerHTML = stopHTML(label, title, text, actions, "road-stop-scene tsr-dstop act-" + (R.act + 1));
+  }
+  function done(text) {
+    A().dstopDone = text;
+    save();
+    render();
+  }
+  function fight(mod, extra = {}) {
+    Object.assign(A(), { type: "battle", mod, fog: false, dstopFight: A().dstop }, extra);
+    save();
+    beginBattle();
+  }
+  function picker(title, ids, onpick, note = "") {
+    window.__tsRoadPick = onpick;
+    modal(
+      "<h2>" + esc(title) + "</h2>" + (note ? "<p>" + esc(note) + "</p>" : "") + '<div class="grid">' +
+        ids.map((id) => `<button type="button" class="unit-button" onclick="tsRoadPick('${id}')">${card(id)}</button>`).join("") +
+        "</div>",
+      true,
+    );
+  }
+  window.tsRoadPick = (id) => {
+    const f = window.__tsRoadPick;
+    window.__tsRoadPick = null;
+    closeModal();
+    if (f) f(id);
+  };
+  function addCard(id) {
+    R.deck.push(id);
+    if (typeof discover === "function") discover(id);
+  }
+  function removePicker(title, onpick) {
+    window.__tsRoadPick = null;
+    modal(
+      "<h2>" + esc(title) + '</h2><div class="grid">' +
+        R.deck.map((id, i) => `<button type="button" class="unit-button" onclick="tsRoadRemove(${i})">${card(id)}</button>`).join("") +
+        "</div>",
+      true,
+    );
+    window.__tsRoadRemove = onpick;
+  }
+  window.tsRoadRemove = (i) => {
+    const f = window.__tsRoadRemove;
+    window.__tsRoadRemove = null;
+    closeModal();
+    if (f && R.deck[i]) f(i);
+  };
+
+  const STOPS = {
+    shrine: {
+      title: "A wayside shrine",
+      text: "A moss-eaten saint holds out empty hands. Pilgrims have left candles, coins and, on the stone, older stains.",
+      actions: () =>
+        btn("Light a candle · 15 gold: heal 15", "tsRoad('shrine','candle')", !canPay(15)) +
+        btn("Bleed on the stone · lose 8 health: choose a rare card", "tsRoad('shrine','bleed')") +
+        btn("Leave an offering of steel · remove a card from your deck", "tsRoad('shrine','offer')", R.deck.length <= 8) +
+        btn("Walk on", "tsRoad('shrine','leave')"),
+      act: {
+        candle() { R.gold -= 15; R.hp = Math.min(R.max, R.hp + 15); done("The candle gutters, and the ache in your bones eases. (+15 health)"); },
+        bleed() {
+          const ids = cardChoices(true);
+          if (!ids.length) return toast("The saint has nothing to give.");
+          picker("The saint answers", ids, (id) => { hurt(8); addCard(id); done("Your blood darkens the stone. " + C[id].name + " joins the company. (−8 health)"); }, "Choose one. The blood is paid when you choose.");
+        },
+        offer() { removePicker("Lay a card at the saint's feet", (i) => { const id = R.deck.splice(i, 1)[0]; done(C[id].name + " is left at the shrine."); }); },
+        leave() { done("You leave the saint to the moss."); },
+      },
+    },
+    gamble: {
+      title: "Dice at the fire",
+      text: "Off-duty soldiers crouch over a game of knucklebones. The pot is real; so is the knife on the log.",
+      actions: () =>
+        btn("Bet 20 gold · even odds to win 20", "tsRoad('gamble','bet')", !canPay(20)) +
+        btn("Bet 50 gold · even odds to win 50", "tsRoad('gamble','big')", !canPay(50)) +
+        btn("Cheat · 70% to win 40 gold, or they draw steel", "tsRoad('gamble','cheat')") +
+        btn("Keep walking", "tsRoad('gamble','leave')"),
+      act: {
+        bet() { const w = Math.random() < 0.5; R.gold += w ? 20 : -20; done(w ? "The bones fall your way. (+20 gold)" : "Snake eyes. (−20 gold)"); },
+        big() { const w = Math.random() < 0.5; R.gold += w ? 50 : -50; done(w ? "You sweep the pot. (+50 gold)" : "The pot is theirs, and the laughter too. (−50 gold)"); },
+        cheat() {
+          if (Math.random() < 0.7) { R.gold += 40; return done("Nobody sees the loaded bone. (+40 gold)"); }
+          R.journal.push("Caught cheating at dice.");
+          fight("ambush");
+        },
+        leave() { done("You leave them to their game."); },
+      },
+    },
+    toll: {
+      title: "The toll bridge",
+      text: "A chain across the bridge, a hut, and men with crossbows who have clearly done this before.",
+      actions: () =>
+        btn("Pay the toll · 30 gold", "tsRoad('toll','pay')", !canPay(30)) +
+        btn("Force the bridge · an ambush fight, +25 gold if you win", "tsRoad('toll','force')") +
+        btn("Wade the ford downstream · lose 10 health", "tsRoad('toll','wade')"),
+      act: {
+        pay() { R.gold -= 30; done("The chain drops. Nobody meets your eye. (−30 gold)"); },
+        force() { R.journal.push("Forced the toll bridge."); fight("ambush", { dstopGold: 25 }); },
+        wade() { hurt(10); done("The ford is colder and deeper than it looked. (−10 health)"); },
+      },
+    },
+    wagon: {
+      title: "A wrecked wagon",
+      text: "Overturned in the ditch, one wheel still turning. Whoever drove it left in a hurry, and may come back.",
+      actions: () =>
+        btn("Search the cargo · +18 gold", "tsRoad('wagon','search')") +
+        btn("Break open the strongbox · a trinket, but its owners return (a fight)", "tsRoad('wagon','box')") +
+        btn("Leave it", "tsRoad('wagon','leave')"),
+      act: {
+        search() { R.gold += 18; done("Salt, rope, and a purse sewn into a sack. (+18 gold)"); },
+        box() { R.journal.push("Broke open a strongbox on the road."); fight(null, { dstopTrinket: true }); },
+        leave() { done("Some things are better left in ditches."); },
+      },
+    },
+    messenger: {
+      title: "A wounded messenger",
+      text: "A rider in torn livery, an arrow in the shoulder and a satchel he won't let go of.",
+      actions: () =>
+        btn("Tend his wounds · lose 6 health: he tells you what lies ahead", "tsRoad('messenger','tend')") +
+        btn("Take his satchel · +35 gold, but his friends ambush your next battle", "tsRoad('messenger','rob')") +
+        btn("Ride past", "tsRoad('messenger','leave')"),
+      act: {
+        tend() {
+          hurt(6);
+          R.route.flat().forEach((n) => (n.fog = false));
+          const boss = R.route[R.route.length - 1]?.[0];
+          const pool = R.act === 0 ? (window.tsBossActOneDefinitions || []).filter((d) => !d.act || d.act === 1) : Object.values(window.tsBossDefinitionsV2 || {}).filter((d) => d.act === R.act + 1);
+          if (boss && !boss.tsBossId && pool.length) boss.tsBossId = pool[Math.floor(Math.random() * pool.length)].id;
+          done("He talks while you bind the wound: every road ahead, and who waits at the end of them. The fog lifts from your map. (−6 health)");
+        },
+        rob() { R.gold += 35; R.tsNextAmbush = true; done("You take the satchel and ride. Someone will want it back. (+35 gold)"); },
+        leave() { done("You ride past. He doesn't call after you."); },
+      },
+    },
+    drill: {
+      title: "An empty drill yard",
+      text: "Straw dummies, a sergeant with no company left, and a long afternoon.",
+      actions: () =>
+        btn("Drill until they drop · lose 8 health: train a card", "tsRoad('drill','train')", !R.deck.some(canTrainCard)) +
+        btn("Hire his last recruits · 20 gold: choose 1 of 4 cards", "tsRoad('drill','hire')", !canPay(20)) +
+        btn("Let the company rest · heal 5", "tsRoad('drill','rest')"),
+      act: {
+        train() {
+          A().type = "camp";
+          A().tsDrillCost = 8;
+          save();
+          showInnTraining();
+        },
+        hire() {
+          const ids = [...new Set([...cardChoices(false), ...cardChoices(false)])].slice(0, 4);
+          picker("The sergeant's last recruits", ids, (id) => { R.gold -= 20; addCard(id); done(C[id].name + " joins the company. (−20 gold)"); });
+        },
+        rest() { R.hp = Math.min(R.max, R.hp + 5); done("An afternoon in the shade. (+5 health)"); },
+      },
+    },
+    market: {
+      title: "A black market",
+      text: "Under a tarp: weapons with the marks filed off, and a trader who doesn't ask where you got your gold.",
+      actions: () =>
+        btn("Buy a rare card · 45 gold (choose 1 of 3)", "tsRoad('market','buy')", !canPay(45)) +
+        btn("Sell a card · remove it, +20 gold", "tsRoad('market','sell')", R.deck.length <= 8) +
+        btn("Move on", "tsRoad('market','leave')"),
+      act: {
+        buy() {
+          const ids = cardChoices(true);
+          if (!ids.length) return toast("Nothing rare today.");
+          picker("Under the tarp", ids, (id) => { R.gold -= 45; addCard(id); done(C[id].name + " changes hands. (−45 gold)"); });
+        },
+        sell() { removePicker("Sell a card", (i) => { const id = R.deck.splice(i, 1)[0]; R.gold += 20; done(C[id].name + " sold, no questions asked. (+20 gold)"); }); },
+        leave() { done("You leave the trader to his tarp."); },
+      },
+    },
+  };
+
+  function render() {
+    const a = A(), d = STOPS[a.dstop];
+    const info = window.tsDStopInfo?.[a.dstop] || ["", d.title];
+    if (a.dstopDone) return view(info[1].toUpperCase(), d.title, a.dstopDone, btn("Continue →", "tsRoadDone()"));
+    view(info[1].toUpperCase(), d.title, d.text, d.actions());
+  }
+  window.tsRoad = (kind, opt) => {
+    if (!live() || A().dstop !== kind || A().dstopDone) return;
+    STOPS[kind].act[opt]();
+  };
+  window.tsRoadDone = () => {
+    if (A()?.dstopDone) completeStop();
+  };
+
+  // show decision stops instead of a normal encounter
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    if (live() && STOPS[A().dstop]) return render();
+    if (A()?.tsDrillCost && A().type === "camp" && A().dstop) {
+      // came back to a drill yard mid-training (reload): show the yard again
+      A().type = "event";
+      delete A().tsDrillCost;
+      return render();
+    }
+    return priorShow.apply(this, arguments);
+  };
+  // the drill yard's training costs health once a card is actually trained
+  const priorTrain = trainInnCard;
+  window.trainInnCard = trainInnCard = function (index, path) {
+    const a = A();
+    if (!a?.tsDrillCost) return priorTrain.apply(this, arguments);
+    const id = R.deck[index];
+    if (hasUpgradePaths(id) && !path) return priorTrain.apply(this, arguments);
+    hurt(a.tsDrillCost);
+    delete a.tsDrillCost;
+    return priorTrain.apply(this, arguments);
+  };
+  const priorClose = closeModal;
+  window.closeModal = closeModal = function () {
+    const r = priorClose.apply(this, arguments);
+    const a = A();
+    if (a?.tsDrillCost && a.type === "camp" && screen === "stop") {
+      a.type = "event";
+      delete a.tsDrillCost;
+      save();
+    }
+    return r;
+  };
+
+  // fights that started at a stop, and the messenger's friends
+  const priorBegin = window.beginBattle;
+  window.beginBattle = beginBattle = function () {
+    const a = A();
+    if (a && a.type === "battle" && R.tsNextAmbush && !a.monster && !a.tsRite && !B) {
+      R.tsNextAmbush = false;
+      a.mod = "ambush";
+      R.journal.push("The messenger's friends caught up.");
+    }
+    return priorBegin.apply(this, arguments);
+  };
+  const priorVictory = window.victory;
+  window.victory = victory = function () {
+    const a = A() && { ...A() };
+    const r = priorVictory.apply(this, arguments);
+    if (!R || !a) return r;
+    if (a.dstopGold) {
+      R.gold += a.dstopGold;
+      if (R.reward) R.reward.gold = (R.reward.gold || 0) + a.dstopGold;
+    }
+    if (a.dstopTrinket && R.reward && !R.reward.trinkets?.length) {
+      R.reward.trinkets = trinketChoices(3);
+      R.journal.push("The strongbox held a trinket.");
+    }
+    if (a.dstopGold || a.dstopTrinket) {
+      save();
+      if (R.reward) rewards();
+    }
+    return r;
+  };
+
+  // road traits that act away from battles
+  const priorCost = window.shopCost || shopCost;
+  window.shopCost = shopCost = function () {
+    const c = priorCost.apply(this, arguments);
+    return A()?.trait === "market" && A().type === "shop" ? Math.ceil(c * 0.85) : c;
+  };
+  const priorCamp = camp;
+  window.camp = camp = function (kind) {
+    if (kind === "rest" && A()?.type === "camp" && A().trait === "pilgrim") {
+      R.hp = Math.min(R.max, R.hp + 6);
+      R.journal.push("Pilgrims shared their bread (+6 health).");
+    }
+    return priorCamp.apply(this, arguments);
+  };
+})();
+/* ── end ts-road-stops ── */
