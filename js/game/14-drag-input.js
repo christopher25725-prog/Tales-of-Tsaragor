@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/14-drag-input.js
    Drag a card to play it, drag a unit to attack, trinket art v2.
-   Part 14 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 14 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 21161–21473 of js/game.js. */
 /* ── ts-drag-play: drag a card from the hand onto the battlefield ──
    Units drop on an open field of your formation, targeted tactics on a

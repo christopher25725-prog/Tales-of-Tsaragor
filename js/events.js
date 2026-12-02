@@ -1,7 +1,7 @@
 /* Tales of Tsaragor — game events.
    Features that only need to *react* to what happened (story, captions, records, achievements,
    the Horned Boar) listen to these events instead of wrapping the game's functions.
-   Loaded before the game. The emitters live in js/game/21-events-emitters.js ("ts-events-emitters"),
+   Loaded before the game. The emitters live in js/game/22-events-emitters.js ("ts-events-emitters"),
    wrapped around the outermost version of each function, so events fire once the whole
    chain has run.
 

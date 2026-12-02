@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/02-patches-ui-encounters.js
    Early extensions: named mercenaries, card piles, battle render post-processing, reward selection, expanded road encounters, codex navigation, the player profile tracker.
-   Part 2 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 2 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 3747–4861 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-named-mercenaries-v1
@@ -941,7 +941,7 @@ function tsRewardClick(event, kind, id) {
   }
   function cards(faction) {
     if (faction !== undefined) currentFaction = faction;
-    const ids = Object.keys(C).filter((id) => id !== "free_recruit" && !C[id].enemy);
+    const ids = Object.keys(C).filter((id) => id !== "free_recruit" && !C[id].enemy && !C[id].tsGhost); // the bells' ghosts are a surprise, not a card to collect
     const counts = ["all", "0", "1", "2", "3", "neutral"].map(
       (k) =>
         ids.filter((id) => k === "all" || (k === "neutral" ? factionOf(id) < 0 : factionOf(id) === Number(k)))

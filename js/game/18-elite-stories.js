@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/18-elite-stories.js
    Every elite's story: the engine, the Act I–III and named-mercenary stories, connection scenes.
-   Part 18 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 18 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 22804–23457 of js/game.js. */
 /* ── ts-elite-stories: every elite's story (engine) ──
    Story data lives in window.TS_ELITE_STORY (one entry per elite) and
@@ -77,10 +77,12 @@
     for (const [eid, v] of Object.entries(now)) {
       const e = (s.el[eid] ||= { runs: 0, seen: [] });
       e.runs = (e.runs || 0) + 1;
-      if (typeof v === "string") e.path = v;
+      if (typeof v === "string") { e.path = v; e.paths = [...new Set([...(e.paths || []), v])]; }
     }
     sv(s);
   }
+  // has this elite ever taken that upgrade path (in any finished run)? e.path only keeps the latest
+  window.tsElitePathEver = (eid, path) => { const e = el(eid); return e.path === path || (e.paths || []).includes(path); };
   TS_EVENTS.on("run:ending", ({ dev }) => { if (!dev) scanDeck(); });
   window.tsEliteProgress = (eid) => ({ met: met(eid), stage: stage(eid), pending: pending(eid), ...el(eid) });
 

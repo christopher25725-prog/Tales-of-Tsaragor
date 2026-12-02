@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/16-story.js
    The Horned Boar, the story on the road, Draghul, Helion, Skrall and Brakkus, the inn's art.
-   Part 16 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 16 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 21948–22735 of js/game.js. */
 /* ── ts-horned-boar: the hub between runs (story v1) ──
    Every new contract starts at the Horned Boar in Faraday and every run
@@ -35,6 +35,18 @@
   const lossesCount = () => hist().filter((h) => !h.win).length;
   const seen7 = () => !!ST?.seen?.[7];
   const beat = (ids) => ids.some((id) => (rec().bosses || {})[id]);
+  // What the true ending needs (story bible): chapter 7 told, Isel and Sereth reconciled
+  // (the hymn), Veska's Bell path (where the bells are), and Sef (who hears the order).
+  // Chapter 8 opens on the first three; the final choice also needs Sef.
+  const ever = (eid, path) => !!window.tsElitePathEver?.(eid, path);
+  const bells = () => {
+    const told7 = !!load()?.seen?.[7];
+    const hymn = ever("isel", "reconciled") || ever("sereth", "reconciled");
+    const bell = ever("veska", "bell");
+    const sef = !!window.tsCaptainThreadDone?.(3, 2) || hist().some((h) => h.company === 3 && h.captain === 2);
+    return { told7, hymn, bell, sef, ready: told7 && hymn && bell };
+  };
+  window.tsBells = bells;
   const CHAPTERS = [
     { n: 1, title: "The Road", test: () => true,
       text: "A caravan factor named Silas Wren pays well for a company to reopen the road to Riverside. Nobody else will take it: Stravos of Riverside has told every tavern in Faraday about a man with axes for hands." },
@@ -50,6 +62,8 @@
       text: "The missing pages name Faraday's council as the sellers. Faraday stays clean of the plague because it pays the goddess in other people. Every company that walks out of the Horned Boar is part of the price." },
     { n: 7, title: "Your Own Name", test: () => winsCount() >= 2 || lossesCount() >= 10,
       text: "Read closely, the pages list mercenary companies, among them every company you led and lost. The contract was never about the road: Faraday hires the companies, the road wears them down, the abbey collects what's left. And the Horned Boar is where the companies are chosen." },
+    { n: 8, title: "Ring the Bells", test: () => bells().ready,
+      text: "Veska Thorn found the abbey's bells, buried under the old ringing-house. Isel knows the hymn that names the dead, and Sereth sings it with her. Ring the bells and every voice Ca'lestra took cries out at once. Her silence breaks, and so does the bargain that keeps Faraday clean. The plague fears only one thing more than silence: a bell that never stops. Somebody will have to keep ringing." },
   ];
   const unlocked = () => CHAPTERS.filter((c) => c.test());
   window.tsStoryChapter = () => unlocked().length;
@@ -97,6 +111,10 @@
     const comp = CO[h.company]?.name || "a company";
     const r = h.rec || {};
     const deck = r.deck?.length ? r.deck.length + " cards" : "too few cards";
+    if (h.win && h.ending === "bells")
+      return `${name} took ${comp} up to the abbey and never came down. On a still night you can hear them from the north window, if you know what you're listening for. Bells. They're still ringing.`;
+    if (h.win && h.ending === "helion")
+      return `${name} walked out of the abbey beside Helion, and ${comp} walked behind them, singing. Iron songs. The caravans pay a new toll on the Riverside road now. I don't sell that story twice.`;
     if (h.win && h.ending === "sell")
       return `${name} brought ${comp} home richer. They drank here for a week and never once said what was in those pages. Wren paid for every round.`;
     if (h.win)
@@ -111,6 +129,15 @@
     ]);
   }
 
+  // After chapter 7 the keeper points at whatever the bells still need, one thing at a time.
+  function bellsHint() {
+    const b = bells();
+    if (!b.bell) return "If anybody knows where the abbey's bells went, it's Veska Thorn. She's been hunting the thing that swallowed the great one for years. Help her catch it.";
+    if (!b.hymn) return "Isel sings the names of the dead. Sereth burned the choir that sang them. If those two ever share a fire, listen to what they sing.";
+    if (!b.sef) return "There's an antlered wildcaller with the Beastmasters who hears voices in running water. Sef. Let her finish listening.";
+    return "You've got everything you need, captain. You just haven't heard it all at once yet. Come back after your next contract.";
+  }
+
   /* ── what each person says, by how far the story has come ── */
   function lines(who) {
     const ch = unlocked().length, runs = hist().length, h = hist()[0];
@@ -122,6 +149,8 @@
         ...(ch >= 5 ? [["keeper", "Say her name quietly in here. Ca'lestra. Some of my regulars don't come back after they hear it said aloud."]] : []),
         ...(ch >= 6 ? [["keeper", "You read the pages, then. Now you know why the Boar has so many empty chairs. And why I'm the one who fills them."]] : []),
         ...(seen7() ? [["keeper", rnd(["Thirty silver a company. I never said it was a good price.", "You're still drinking here. I can't decide if that's forgiveness or habit.", "I chose your company because you'd come back. I was right. I'm usually right. It's the worst thing about me."])]] : []),
+        ...(seen7() && !ST?.seen?.[8] ? [["keeper", bellsHint()]] : []),
+        ...(load().found?.bells ? [["keeper", "Best story I ever sold. Shame none of them will hear me tell it."], ["keeper", "Listen. On a still night, from the north window. There. That's them."]] : []),
       ],
       reiner: [
         ["reiner", rnd(runs === 0
@@ -201,6 +230,23 @@
       ["captain", "You sold us."],
       ["keeper", "I sold your story. The company you sold yourself, the day you took the contract. I only wrote the price down."],
       ["keeper", "Hit me if you like. Most of them would have. I'll still be here when you come back. Somebody has to tell it right."],
+    ];
+  };
+
+  // Chapter 8 brings the three who know about the bells to one table.
+  REVEAL[8] = () => {
+    const b = bells();
+    return [
+      ["keeper", "Three of your old hands have sat at my tables all week, and not one of them is drinking. That's how I know it's serious."],
+      ["elite:veska", "I found them. Under the old ringing-house, a fathom down. Seven bells, and the great one the Bell-Eater swallowed. It spat it out when it died."],
+      ["elite:isel", "And I know what to sing while they ring. The old hymn, the one that names the dead. Sereth knows the tune. He's sung it with me."],
+      ...(b.sef
+        ? [["sef", "The water's been asking for this since before I had antlers. Ring them, and everyone down there gets their voice back. They'll tell you the order."]]
+        : [["keeper", "You'll need someone who hears the water, though. Bells rung in the wrong order are just noise. There's an antlered girl with the Beastmasters who hears it. Sef."]]),
+      ["keeper", "Here's the verse they leave out of the hymn. Faraday is clean because the goddess is fed. Ring those bells and she starves, and the plague comes looking for the cleanest town on the road."],
+      ["reiner", "…so Faraday dies."],
+      ["keeper", "Unless somebody keeps ringing. The plague fears one thing more than silence: a bell that never stops. Day and night, in shifts, for as long as the ringers live."],
+      ["keeper", "Whoever rings them doesn't come back here, captain. Think about that before you sign Wren's next contract."],
     ];
   };
 
@@ -426,6 +472,7 @@
   // After chapter 7 the abbey's bosses know your dead by name (from your Chronicles).
   function bossBefore(id) {
     const base = BOSS[id].before;
+    if (id === "saint" && R?.tsBells && window.tsBellsBefore) return window.tsBellsBefore();
     if (!window.tsChapterUnlocked?.(7, true)) return base;
     const names = (window.tsFallenCompanies?.() || []).slice(0, 3).map((f) => f.name);
     if (!names.length) return base;

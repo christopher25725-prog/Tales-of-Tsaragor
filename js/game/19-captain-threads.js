@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/19-captain-threads.js
    Each captain's own story, told one step per run with that captain (text: TS_DATA.captainThreads).
-   Part 19 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 19 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. */
 
 /* ── ts-captain-threads ──

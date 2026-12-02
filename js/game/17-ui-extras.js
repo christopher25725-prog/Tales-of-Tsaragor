@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/17-ui-extras.js
    Story and road-stop art; click empty space or press Escape to cancel.
-   Part 17 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 17 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 22736–22803 of js/game.js. */
 /* ── ts-missing-art-v1: story, contract and road-stop art ── */
 (function () {

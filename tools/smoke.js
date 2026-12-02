@@ -39,6 +39,10 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       if (!(at === 'act3' || (at.startsWith('boss:') && TS_BOSSES.get(at.slice(5))))) out.push('captain thread has a bad trigger: ' + who + ' ' + at);
     }));
     if (D.captainThreads.flat().length !== 12) out.push('expected 12 captain threads');
+    // the true ending: chapter 8, a ghost card for every captain, and what it needs
+    if (window.tsStoryChapter === undefined || typeof window.tsBells !== 'function' || typeof window.tsRingTheBells !== 'function') out.push('Ring the Bells is not wired');
+    CO.forEach((c, i) => c.caps.forEach((_, k) => { if (!C['ts_ghost_' + i + '_' + k]?.tsGhost || !CARD_ART['ts_ghost_' + i + '_' + k]) out.push('no ghost card for captain ' + i + ':' + k); }));
+    if (typeof window.tsElitePathEver !== 'function' || !window.TS_ELITE_STORY?.veska || !window.TS_ELITE_STORY?.isel) out.push('the bells need Veska and Isel');
     const text = document.documentElement.innerHTML + Object.values(C).map((c) => (c.text || '') + (c.lore || '')).join(' ') + JSON.stringify(window.tsEliteRoster);
     for (const bad of D.retiredNames) if (text.includes(bad)) out.push('retired name still used: ' + bad);
     return out;

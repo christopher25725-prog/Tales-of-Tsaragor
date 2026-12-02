@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/13-records.js
    Chronicles of the Fallen, records and achievements.
-   Part 13 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 13 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 20761–21160 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-records-v2 — richer Chronicles of the Fallen, a fuller profile and
@@ -300,7 +300,7 @@
   const date = (t) => (t ? new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "");
   function whereText(r) {
     const w = r.rec?.where;
-    if (r.win) return r.ending === "expose" ? "Completed the contract and exposed the evidence." : r.ending === "sell" ? "Completed the contract and sold their silence." : "Completed the contract.";
+    if (r.win) return r.ending === "expose" ? "Completed the contract and exposed the evidence." : r.ending === "sell" ? "Completed the contract and sold their silence." : r.ending === "helion" ? "Took Helion's bargain. Serves Draghul now." : r.ending === "bells" ? "Rang the abbey's bells. Still ringing." : "Completed the contract.";
     if (!w) return "Fell in Act " + r.act + ".";
     if (w.abandoned) return "Abandoned the contract in Act " + w.act + ".";
     const what = w.boss ? "the act boss, " + bossName(w.boss) : w.monster ? "the monster hunt, " + (window.tsMonsters?.[w.monster] ? monsterName(w.monster) : w.enemy) : w.type === "elite" ? "an elite fight against " + w.enemy : w.enemy;

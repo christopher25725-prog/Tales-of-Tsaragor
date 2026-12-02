@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/11-elites.js
    Elites v2 (abilities, keywords, rites, upgrades), elite upgrade art, keyword seals.
-   Part 11 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 11 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 17681–19952 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-elites-v2 — elite rework: new base abilities, keywords, rites and

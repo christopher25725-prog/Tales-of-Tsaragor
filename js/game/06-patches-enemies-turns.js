@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/06-patches-enemies-turns.js
    Enemy formation AI, unique enemy art, enemy codex rosters, keyword repairs, turn cinematics, tactic effects, the Recruiter rework, captain ability UI, elite company decks, Matriarch fixes, Wings targeting, Combined Arms, the Abbess formation boss, Orric's guard target.
-   Part 6 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 6 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 10539–12553 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-enemy-formation-ai

@@ -1,6 +1,6 @@
-/* Tales of Tsaragor — js/game/21-events-emitters.js
+/* Tales of Tsaragor — js/game/22-events-emitters.js
    Event emitters. MUST load last: wraps the outermost version of each core function.
-   Part 21 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 22 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 23658–23798 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-events-emitters — keep this the LAST section of the file.
@@ -117,7 +117,8 @@
   });
   wrap("finalChoice", (prior) => function () {
     const r = prior.apply(this, arguments);
-    E.emit("final:choice");
+    // only when the choice is really on screen (Ring the Bells ends the run here instead)
+    if (screen === "final") E.emit("final:choice");
     return r;
   });
   wrap("tsBoar", (prior) => function () {

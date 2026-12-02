@@ -1,5 +1,6 @@
 // Full-run bot: plays whole runs (all acts) with a heuristic battle bot and simple road policy.
 // usage: JOBS='[[co,cap,seed],...]' node runbot.js page.html out.json
+//        GUIDED=1 rescues lost battles; BELLS=1 starts from a profile ready for the true ending and rings the bells
 const { chromium, launchOpts } = require('./pw.js');
 const fs = require('fs');
 const [file = require('path').join(__dirname, '..', 'index.html'), out] = process.argv.slice(2);
@@ -102,6 +103,10 @@ const NAV = () => {
       return 'stuck-stop';
     },
     other() {
+      // BELLS=1: ring the bells at the final choice (the true ending's last fight)
+      if (window.__bells && document.querySelector('.tsb-talk')) { tsBoarSkip(); return 'other:skip dialogue'; }
+      const bell = window.__bells && document.querySelector('#app .tsb-bells');
+      if (bell) { bell.click(); return 'other:ring the bells'; }
       const all = btns(document.getElementById('app')).filter((b) => !NAVJUNK.test(oc(b)));
       const pref = all.filter((b) => /continue|march|begin|onward|next|accept|recruit|spare|claim|take|enter|road|→/i.test(txt(b)));
       const pool = pref.length ? pref : all;
@@ -126,7 +131,7 @@ const NAV = () => {
     await p.clock.runFor(1500);
     await p.evaluate(BOT); await p.evaluate(NAV);
     await p.evaluate(() => { window.__tsEvCount = {}; for (const n of ['battle:start', 'battle:won', 'unit:deployed', 'unit:died', 'run:end', 'dialogue:closed']) TS_EVENTS.on(n, () => (window.__tsEvCount[n] = (window.__tsEvCount[n] || 0) + 1)); });
-    await p.evaluate(([co, cap, guided]) => {
+    await p.evaluate(([co, cap, guided, bells]) => {
       window.__guided = !!guided; O.turnAnimations = false; O.motion = true; window.__autoKeep = true;
       M.unlocks = [3, 3, 3, 3];
       window.__end = null;
@@ -140,8 +145,17 @@ const NAV = () => {
         if (window.__guided && B && B.hp <= 0) { B.hp = Math.round(R.max * 0.6); B.__rescues = (B.__rescues || 0) + 1; window.__rescue++; __nav.note('  RESCUE in ' + B.name + ' (A' + (R.act + 1) + ' t' + B.turn + ')'); }
         return pce.apply(this, arguments);
       };
+      if (bells) {
+        // a profile that has everything the true ending needs (chapter 7 told, Isel reconciled,
+        // Veska's Bell path, Sef's thread done) and three fallen captains to come back as ghosts
+        window.__bells = true;
+        M.unlocks = [3, 3, 3, 3];
+        M.history = [{ company: 2, captain: 2, win: false, act: 3 }, { company: 1, captain: 0, win: false, act: 2 }, { company: 0, captain: 2, win: false, act: 1 }, { company: 0, captain: 0, win: true, act: 3, ending: 'sell' }, { company: 0, captain: 1, win: true, act: 3, ending: 'expose' }];
+        save();
+        TS_STORE.set('story', { _v: 2, seen: { prologue: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true }, visits: 9, talked: {}, found: { ch2: 1, ch3: 1, ch4: 1, ch5: 1, ch6: 1 }, el: { isel: { runs: 2, seen: [1, 2, 3], path: 'reconciled' }, veska: { runs: 2, seen: [1, 2, 3], path: 'bell' } }, cap: { '3:2': { step: 3, ending: 0 } }, links: {} });
+      }
       window.__tsBoarPass = true; newGame(); pickCompany(co); pickCaptain(cap); beginRun();
-    }, [co, cap, !!process.env.GUIDED]);
+    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS]);
     await p.clock.runFor(2000);
     let steps = 0, battleStarted = false, battles = [], cur = null, last = '', same = 0;
     const t0 = Date.now();
