@@ -1118,7 +1118,7 @@ function history() {
 }
 function helpBase() {
   modal(
-    `<div class="ts-field-manual"><small>FIELD MANUAL · TALES OF TSARAGOR</small><h2>How to Play</h2><img class="ts-manual-art" alt="Illustrated field manual of battlefield formations and equipment" src="assets/60c7d538cfb9.png"><h3>Leading a company</h3><p>Choose one of four mercenary companies and a captain. Travel across three acts, choosing a route through battles, story encounters, camps, and merchants. Your captain's health persists between encounters; losing it ends the run.</p><h3>Cards &amp; combat</h3><p>Cards cost energy (the number in the top-left circle). Energy refills each turn. Units have attack (crossed swords) and health (heart); tactics resolve their effects when played. Select a unit card from your hand, then click an empty one of your six formation slots to choose where it deploys. Select a ready ally and then its target to attack. Most newly deployed units cannot attack until your next turn.</p><h3>Keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw guard ts-kw-guard">Guard</span><p>Enemy units must attack your Guard units before attacking other protected targets. Direct damage from tactics can bypass Guard.</p></div><div><span class="ts-manual-kw ts-keyword-sneak ts-kw-sneak">Sneak</span><p>A unit with Sneak ignores enemy Guard when attacking.</p></div><div><span class="ts-manual-kw deploy ts-kw-deploy">Deploy</span><p>Triggers the stated effect when this unit enters the battlefield.</p></div><div><span class="ts-manual-kw charge ts-kw-charge">Charge</span><p>This unit can attack immediately on the turn it is deployed.</p></div><div><span class="ts-manual-kw deathrattle ts-kw-deathrattle">Deathrattle</span><p>Triggers the stated effect when this unit dies or is sacrificed.</p></div><div><span class="ts-manual-kw hunt ts-kw-hunt">Hunt</span><p>Ignores Guard and targets the living enemy unit with the lowest Health. Your ready Hunt units attack automatically at the end of your turn. If no enemy units remain, they attack the enemy captain.</p></div><div><span class="ts-manual-kw devour ts-kw-devour">Devour (X)</span><p>Whenever this unit kills an enemy unit, heal its commander for X Health, up to its maximum Health. X is specified on each card.</p></div><div><span class="ts-manual-kw vulnerable ts-kw-vulnerable">Vulnerable</span><p>A marked unit takes double damage from Wolves during the Black-Maw Matriarch encounter.</p></div></div><h3>Elite keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw  ts-kw-toll">Toll (X)</span><p>An enemy unit that attacks this unit takes X damage first. If that kills it, the attack never lands.</p></div><div><span class="ts-manual-kw  ts-kw-snare">Snare</span><p>The snared enemy unit skips its next attack.</p></div><div><span class="ts-manual-kw  ts-kw-hymn">Hymn</span><p>Silences an enemy unit: it cannot attack this round.</p></div><div><span class="ts-manual-kw  ts-kw-fuse">Fuse (X)</span><p>Plants a charge on an enemy unit. After X turns it explodes, damaging the unit and its neighbours.</p></div><div><span class="ts-manual-kw  ts-kw-rise">Rise</span><p>The first time this unit dies in a battle, it returns at the start of your next turn with 1 Health.</p></div><div><span class="ts-manual-kw  ts-kw-rally">Rally</span><p>Triggers whenever you deploy a unit in a slot next to this one.</p></div><div><span class="ts-manual-kw  ts-kw-kinship">Kinship (name)</span><p>A bonus that applies while the named character is also on the field.</p></div><div><span class="ts-manual-kw  ts-kw-bounty">Bounty (X)</span><p>While this unit lives, every enemy unit you defeat pays X gold.</p></div><div><span class="ts-manual-kw  ts-kw-wages">Wages (X)</span><p>Costs X gold each time you deploy it. Without the gold, it stays in your hand.</p></div><div><span class="ts-manual-kw  ts-kw-last-stand">Last Stand</span><p>Active only while this is your only unit on the field.</p></div><div><span class="ts-manual-kw  ts-kw-desertion">Desertion</span><p>This unit leaves the battle if your captain falls below half health.</p></div><div><span class="ts-manual-kw  ts-kw-stitch">Stitch</span><p>On deploy, you may sacrifice an adjacent ally; this unit gains its Attack and Health.</p></div><div><span class="ts-manual-kw  ts-kw-penance">Penance</span><p>At the start of your turn, this unit loses Health to power its effect.</p></div></div><h3>Elite rites</h3><p>Elites and named mercenaries never train at Inns. Each has three upgrades: a rite of their own and two side roads, earned by what you do on the road. Only one upgrade per elite per run. The Elite Rites panel beside the map shows every road and your progress; Inns offer elite services and settle old rivalries.</p><h3>Positioning &amp; card types</h3><p>Each side has six unit positions. You choose an empty slot when deploying a unit; existing units retain their positions when another unit leaves. Summoned units use an available slot automatically. Animal subtypes such as Wolf, Bear, and Raven identify card families and may matter for synergies.</p><h3>Other effects</h3><p>Rituals and tactics may target allies or enemies, deal damage, grant armour, draw cards, or sacrifice units. Beast commands require a living Handler. Buffs and equipment persist as described on their cards, normally until the unit falls or the battle ends.</p><h3>Between battles</h3><p>Use camps to recover, train, or remove cards; merchants offer purchases. Units return for the next battle even if they fell in the previous one. Act finales restore 10 health. Card discoveries and captain unlocks are retained across runs.</p><h3>Codex &amp; testing</h3><p>The normal Codex hides undiscovered cards. Under Options → Developer Mode, you can open the full card library and test encounters without affecting your saved journey.</p><div class="actions"><button onclick="options()">← Back to Options</button></div></div>`,
+    `<div class="ts-field-manual"><small>FIELD MANUAL · TALES OF TSARAGOR</small><h2>How to Play</h2><img class="ts-manual-art" alt="Illustrated field manual of battlefield formations and equipment" src="assets/60c7d538cfb9.png"><h3>Leading a company</h3><p>Choose one of four mercenary companies and a captain. Travel across three acts, choosing a route through battles, story encounters, camps, and merchants. Your captain's health persists between encounters; losing it ends the run.</p><h3>Cards &amp; combat</h3><p>Cards cost energy (the number in the top-left circle). Energy refills each turn. Units have attack (crossed swords) and health (heart); tactics resolve their effects when played. Select a unit card from your hand, then click an empty one of your six formation slots to choose where it deploys. Select a ready ally and then its target to attack. Most newly deployed units cannot attack until your next turn.</p><h3>Drawing &amp; your hand</h3><p>You start each battle with 5 cards and draw 3 at the start of every turn after that. Your hand holds up to 7 cards. At the end of your turn you choose up to 2 cards to keep; the rest go to your discard pile, which is shuffled back into your deck when it runs out. Energy is your real limit: it refills to 3 each turn, and War Preparations can raise it to 6.</p><h3>Keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw guard ts-kw-guard">Guard</span><p>Enemy units must attack your Guard units before attacking other protected targets. Direct damage from tactics can bypass Guard.</p></div><div><span class="ts-manual-kw ts-keyword-sneak ts-kw-sneak">Sneak</span><p>A unit with Sneak ignores enemy Guard when attacking.</p></div><div><span class="ts-manual-kw deploy ts-kw-deploy">Deploy</span><p>Triggers the stated effect when this unit enters the battlefield.</p></div><div><span class="ts-manual-kw charge ts-kw-charge">Charge</span><p>This unit can attack immediately on the turn it is deployed.</p></div><div><span class="ts-manual-kw deathrattle ts-kw-deathrattle">Deathrattle</span><p>Triggers the stated effect when this unit dies or is sacrificed.</p></div><div><span class="ts-manual-kw hunt ts-kw-hunt">Hunt</span><p>Ignores Guard and targets the living enemy unit with the lowest Health. Your ready Hunt units attack automatically at the end of your turn. If no enemy units remain, they attack the enemy captain.</p></div><div><span class="ts-manual-kw devour ts-kw-devour">Devour (X)</span><p>Whenever this unit kills an enemy unit, heal its commander for X Health, up to its maximum Health. X is specified on each card.</p></div><div><span class="ts-manual-kw vulnerable ts-kw-vulnerable">Vulnerable</span><p>A marked unit takes double damage from Wolves during the Black-Maw Matriarch encounter.</p></div></div><h3>Elite keywords</h3><div class="ts-manual-keywords"><div><span class="ts-manual-kw  ts-kw-toll">Toll (X)</span><p>An enemy unit that attacks this unit takes X damage first. If that kills it, the attack never lands.</p></div><div><span class="ts-manual-kw  ts-kw-snare">Snare</span><p>The snared enemy unit skips its next attack.</p></div><div><span class="ts-manual-kw  ts-kw-hymn">Hymn</span><p>Silences an enemy unit: it cannot attack this round.</p></div><div><span class="ts-manual-kw  ts-kw-fuse">Fuse (X)</span><p>Plants a charge on an enemy unit. After X turns it explodes, damaging the unit and its neighbours.</p></div><div><span class="ts-manual-kw  ts-kw-rise">Rise</span><p>The first time this unit dies in a battle, it returns at the start of your next turn with 1 Health.</p></div><div><span class="ts-manual-kw  ts-kw-rally">Rally</span><p>Triggers whenever you deploy a unit in a slot next to this one.</p></div><div><span class="ts-manual-kw  ts-kw-kinship">Kinship (name)</span><p>A bonus that applies while the named character is also on the field.</p></div><div><span class="ts-manual-kw  ts-kw-bounty">Bounty (X)</span><p>While this unit lives, every enemy unit you defeat pays X gold.</p></div><div><span class="ts-manual-kw  ts-kw-wages">Wages (X)</span><p>Costs X gold each time you deploy it. Without the gold, it stays in your hand.</p></div><div><span class="ts-manual-kw  ts-kw-last-stand">Last Stand</span><p>Active only while this is your only unit on the field.</p></div><div><span class="ts-manual-kw  ts-kw-desertion">Desertion</span><p>This unit leaves the battle if your captain falls below half health.</p></div><div><span class="ts-manual-kw  ts-kw-stitch">Stitch</span><p>On deploy, you may sacrifice an adjacent ally; this unit gains its Attack and Health.</p></div><div><span class="ts-manual-kw  ts-kw-penance">Penance</span><p>At the start of your turn, this unit loses Health to power its effect.</p></div></div><h3>Elite rites</h3><p>Elites and named mercenaries never train at Inns. Each has three upgrades: a rite of their own and two side roads, earned by what you do on the road. Only one upgrade per elite per run. The Elite Rites panel beside the map shows every road and your progress; Inns offer elite services and settle old rivalries.</p><h3>Positioning &amp; card types</h3><p>Each side has six unit positions. You choose an empty slot when deploying a unit; existing units retain their positions when another unit leaves. Summoned units use an available slot automatically. Animal subtypes such as Wolf, Bear, and Raven identify card families and may matter for synergies.</p><h3>Other effects</h3><p>Rituals and tactics may target allies or enemies, deal damage, grant armour, draw cards, or sacrifice units. Beast commands require a living Handler. Buffs and equipment persist as described on their cards, normally until the unit falls or the battle ends.</p><h3>Between battles</h3><p>Use camps to recover, train, or remove cards; merchants offer purchases. Units return for the next battle even if they fell in the previous one. Act finales restore 10 health. Card discoveries and captain unlocks are retained across runs.</p><h3>Codex &amp; testing</h3><p>The normal Codex hides undiscovered cards. Under Options → Developer Mode, you can open the full card library and test encounters without affecting your saved journey.</p><div class="actions"><button onclick="options()">← Back to Options</button></div></div>`,
   );
 }
 function musicEndBase() {
@@ -1872,8 +1872,8 @@ function takeFromPiles(pred) {
   return null;
 }
 function tutor(pred) {
-  if (B.hand.length >= 6) {
-    addLog("Hand full (6 cards): play or cycle a card before searching.");
+  if (B.hand.length >= HAND_MAX) {
+    addLog("Hand full (" + HAND_MAX + " cards): play or cycle a card before searching.");
     return false;
   }
   const id = takeFromPiles(pred);
@@ -1884,11 +1884,13 @@ function tutor(pred) {
   }
   return false;
 }
+const HAND_MAX = 7; // hand limit
+const HAND_KEEP = 2; // cards you may keep at the end of your turn
 function draw(n) {
   let got = 0;
   while (n-- > 0) {
-    if (B.hand.length >= 6) {
-      addLog("Hand full (6 cards). Play or cycle cards to make room.");
+    if (B.hand.length >= HAND_MAX) {
+      addLog("Hand full (" + HAND_MAX + " cards). Play or cycle cards to make room.");
       break;
     }
     if (!B.pile.length) {
@@ -1951,14 +1953,14 @@ function relicNewTurn() {
   });
   if (tsOldT("badge") && B.allies.length > 0 && B.allies.length <= 2) tsGrantArmor(3);
   draw(
-    (B.turn === 1 ? 6 : 2) +
+    (B.turn === 1 ? 5 : 3) +
       (tsOldT("signet") && B.turn === 1 ? 2 : 0) +
       (tsOldT("collar") && B.allies.filter((u) => C[u.id].beast).length >= 2 ? 1 : 0),
   );
   if (R.company === 3 && B.turn === 1 && !B.hand.some((id) => C[id].handler)) {
     const id = takeFromPiles((c) => c.handler);
     if (id) {
-      if (B.hand.length >= 6) B.pile.push(B.hand.pop());
+      if (B.hand.length >= HAND_MAX) B.pile.push(B.hand.pop());
       B.hand.push(id);
     }
   }
@@ -2547,7 +2549,7 @@ function relicRender() {
   document.body.dataset.act = R.act;
   const selection = targeting ? C[B.hand[targeting.i]] : null;
   $("#app").innerHTML =
-    `<section class="battle act-battle ts-act-${R.act + 1}"><div class="battle-head"><div><small>${ACTS[R.act].name} · TURN ${B.turn}</small><h2>${B.name}</h2></div><button onclick="abandon()">Abandon run</button></div><div class="enemy-plan"><div class="portrait">${enemyCommanderHTML()}</div></div><div class="battle-field-label enemy-formation-label"><span>ENEMY FORMATION${B.archerShots && B.foes.some((u) => u.hp > 0) ? " · " + archerDeployPrompt() : B.fieldVolley ? (baseCardId(B.fieldVolley.id) === "ts_crossroads" ? " · Crossroads: choose the center field" : " · Volley: choose " + ((C[B.fieldVolley.id].effect === "rainshower" ? 3 : 2) - (B.fieldVolley.fields?.length || 0)) + " more field(s)") : ""}</span><strong>${B.foes.length} / 6</strong></div><div class="board formation-board enemy-formation">${formationSlots(B.foes, false)}</div><div class="battle-field-label allied-formation-label"><span>YOUR FORMATION</span><strong>${B.allies.length} / 6</strong></div><div class="board formation-board allied-formation">${formationSlots(B.allies, true)}</div><div class="battlebar"><div><strong>♥ ${B.hp}/${R.max} · ✣ ${B.energy} / ${Math.min(6, 3 + (B.warPreparations || 0))} energy</strong><p class="hint">${tsDeployChoice !== null && B.hand[tsDeployChoice] ? "Choose an empty highlighted slot for " + C[B.hand[tsDeployChoice]].name + "." : selection ? (selection.effect === "wideSwing" || selection.effect === "holdTogether" ? "Choose " + (targeting.firstUid != null ? "a second" : "the first") + " " + (isAllyEffect(selection) ? "allied" : "enemy") + " unit." : "Choose " + (isAllyEffect(selection) ? "an allied unit" : "an enemy target") + ".") : attack !== null ? "Choose an enemy. Guards protect other targets." : "Unplayed cards stay in your hand. Draw 2 cards each turn."}</p><small>${CO[R.company].caps[R.captain][0]} · ${CO[R.company].caps[R.captain][1]}</small></div><div class="battle-actions"><button onclick="showTrinkets()">◇ ${R.trinkets.length} trinkets</button>${tsDeployChoice !== null ? '<button onclick="tsCancelDeployment()">Cancel deployment</button>' : selection || attack !== null ? '<button onclick="cancelTarget()">Cancel</button>' : '<button class="ts-cancel-placeholder" disabled aria-hidden="true" tabindex="-1">Cancel</button>'}<button class="primary" onclick="endTurn()">End Turn →</button></div></div><div class="hand${B.hand.length === 6 ? " ts-six-card-hand" : ""}">${B.hand.map((id, i) => `<div class="hand-card"><button class="unit-button" onclick="play(${i})">${battleHandCard(id, i)}</button><button class="cycle" onclick="cycleCard(${i})" ${B.cycles <= 0 ? "disabled" : ""}>Cycle · ${B.cycles} left</button></div>`).join("")}<div class="war-preparations-control"><div class="war-preparations-heading">WAR PREPARATIONS</div><button type="button" class="war-preparations-button" onclick="tsWarPrepare()" ${B.warPreparedThisTurn || (B.warPreparations || 0) >= 3 || B.energy < 2 ? "disabled" : ""}><span class="war-preparations-icon">⚡</span><span>Increase max energy <strong>+1</strong></span><small>Costs 2 energy · next turn</small></button><div class="war-preparations-status">⚡ ${B.energy} / ${Math.min(6, 3 + (B.warPreparations || 0))} energy available ${B.warPreparedThisTurn ? "· Prepared this turn" : ""}</div><div class="war-preparations-deck">Deck ${B.pile.length} · Discard ${B.discard.length}</div></div></div><div class="combatlog">${B.log.slice(0, 5).join("<br>")}</div><p class="hint">Draw ${B.pile.length} · Discard ${B.discard.length} · Free cycle: discard one card and draw a replacement on turn 1 only. Units and equipment reset after battle.</p></section>`;
+    `<section class="battle act-battle ts-act-${R.act + 1}"><div class="battle-head"><div><small>${ACTS[R.act].name} · TURN ${B.turn}</small><h2>${B.name}</h2></div><button onclick="abandon()">Abandon run</button></div><div class="enemy-plan"><div class="portrait">${enemyCommanderHTML()}</div></div><div class="battle-field-label enemy-formation-label"><span>ENEMY FORMATION${B.archerShots && B.foes.some((u) => u.hp > 0) ? " · " + archerDeployPrompt() : B.fieldVolley ? (baseCardId(B.fieldVolley.id) === "ts_crossroads" ? " · Crossroads: choose the center field" : " · Volley: choose " + ((C[B.fieldVolley.id].effect === "rainshower" ? 3 : 2) - (B.fieldVolley.fields?.length || 0)) + " more field(s)") : ""}</span><strong>${B.foes.length} / 6</strong></div><div class="board formation-board enemy-formation">${formationSlots(B.foes, false)}</div><div class="battle-field-label allied-formation-label"><span>YOUR FORMATION</span><strong>${B.allies.length} / 6</strong></div><div class="board formation-board allied-formation">${formationSlots(B.allies, true)}</div><div class="battlebar"><div><strong>♥ ${B.hp}/${R.max} · ✣ ${B.energy} / ${Math.min(6, 3 + (B.warPreparations || 0))} energy</strong><p class="hint">${tsDeployChoice !== null && B.hand[tsDeployChoice] ? "Choose an empty highlighted slot for " + C[B.hand[tsDeployChoice]].name + "." : selection ? (selection.effect === "wideSwing" || selection.effect === "holdTogether" ? "Choose " + (targeting.firstUid != null ? "a second" : "the first") + " " + (isAllyEffect(selection) ? "allied" : "enemy") + " unit." : "Choose " + (isAllyEffect(selection) ? "an allied unit" : "an enemy target") + ".") : attack !== null ? "Choose an enemy. Guards protect other targets." : "Draw 3 cards each turn. At the end of your turn, keep up to 2 cards; the rest are discarded."}</p><small>${CO[R.company].caps[R.captain][0]} · ${CO[R.company].caps[R.captain][1]}</small></div><div class="battle-actions"><button onclick="showTrinkets()">◇ ${R.trinkets.length} trinkets</button>${tsDeployChoice !== null ? '<button onclick="tsCancelDeployment()">Cancel deployment</button>' : selection || attack !== null ? '<button onclick="cancelTarget()">Cancel</button>' : '<button class="ts-cancel-placeholder" disabled aria-hidden="true" tabindex="-1">Cancel</button>'}<button class="primary" onclick="endTurn()">End Turn →</button></div></div><div class="hand${B.hand.length >= 6 ? " ts-six-card-hand" : ""}">${B.hand.map((id, i) => `<div class="hand-card"><button class="unit-button" onclick="play(${i})">${battleHandCard(id, i)}</button><button class="cycle" onclick="cycleCard(${i})" ${B.cycles <= 0 ? "disabled" : ""}>Cycle · ${B.cycles} left</button></div>`).join("")}<div class="war-preparations-control"><div class="war-preparations-heading">WAR PREPARATIONS</div><button type="button" class="war-preparations-button" onclick="tsWarPrepare()" ${B.warPreparedThisTurn || (B.warPreparations || 0) >= 3 || B.energy < 2 ? "disabled" : ""}><span class="war-preparations-icon">⚡</span><span>Increase max energy <strong>+1</strong></span><small>Costs 2 energy · next turn</small></button><div class="war-preparations-status">⚡ ${B.energy} / ${Math.min(6, 3 + (B.warPreparations || 0))} energy available ${B.warPreparedThisTurn ? "· Prepared this turn" : ""}</div><div class="war-preparations-deck">Deck ${B.pile.length} · Discard ${B.discard.length}</div></div></div><div class="combatlog">${B.log.slice(0, 5).join("<br>")}</div><p class="hint">Draw ${B.pile.length} · Discard ${B.discard.length} · Free cycle on turn 1. Keep up to 2 cards at the end of each turn. Units and equipment reset after battle.</p></section>`;
 }
 function cardChoices(rare = false) {
   let pool = REWARDS[R.company].filter((id) => (!rare || C[id].rare) && !tsNamedOwned(id));
@@ -7800,7 +7802,7 @@ function tsRewardClick(event, kind, id) {
     } else if ([2, 9, 18].includes(index)) {
       tsGrantArmor(3, u);
     } else if ([3, 13, 23].includes(index)) {
-      if (B.hand.length < 6) B.hand.push("recruit");
+      if (B.hand.length < HAND_MAX) B.hand.push("recruit");
     } else if ([4, 16, 22].includes(index)) {
       draw(1);
     } else if ([5, 12, 21].includes(index)) {
@@ -7833,7 +7835,7 @@ function tsRewardClick(event, kind, id) {
       } else if ([1, 8, 10, 20].includes(m)) B.enemy = Math.max(1, B.enemy - 2);
       else if ([2, 9, 18].includes(m)) tsGrantArmor(3);
       else if ([3, 13, 23].includes(m)) {
-        if (B.hand.length < 6) B.hand.push("recruit");
+        if (B.hand.length < HAND_MAX) B.hand.push("recruit");
       } else if ([4, 16, 22].includes(m)) draw(1);
       else if ([5, 12, 21].includes(m))
         B.tsEliteFirstUnitBuff = (B.tsEliteFirstUnitBuff || []).concat("attack2");
@@ -11585,7 +11587,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
   cleanup = function () {
     if (isRecruiter() && B.tsRecruitDeathTurn !== B.turn && B.allies.some((u) => u.hp <= 0)) {
       B.tsRecruitDeathTurn = B.turn;
-      if (B.hand.length < 6) {
+      if (B.hand.length < HAND_MAX) {
         B.hand.push("recruit");
         addLog("Fresh Blood: a Recruit joins your hand.");
       } else addLog("Fresh Blood: your hand is full.");
@@ -17630,7 +17632,7 @@ newTurn = function () {
     if (u && n > 0) u.armor = Math.max(0, Math.min(20, (u.armor || 0) + n));
   };
   const addHand = (id) => {
-    if (B.hand.length < 6) B.hand.push(id);
+    if (B.hand.length < HAND_MAX) B.hand.push(id);
   };
   const shuffleIn = (id, n) => {
     for (let i = 0; i < n; i++) B.pile.splice(Math.floor(Math.random() * (B.pile.length + 1)), 0, id);
@@ -19770,7 +19772,7 @@ newTurn = function () {
   const isWolf = (u) => !!(C[u.id]?.wolf || card(u).wolf);
   const isRecruit = (u) => u && (u.id === "free_recruit" || baseCardId(K(u)) === "recruit");
   const log = (t) => typeof addLog === "function" && addLog(t);
-  const addHand = (id) => B.hand.length < 6 && B.hand.push(id);
+  const addHand = (id) => B.hand.length < HAND_MAX && B.hand.push(id);
   const armor = (u, n) => u && n > 0 && (u.armor = Math.min(20, (u.armor || 0) + n));
   const temp = (u, n) => {
     u.atk += n;
@@ -20420,3 +20422,94 @@ newTurn = function () {
   window.trinketCard = trinketCard;
 })();
 /* ── end ts-trinkets-v2 ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-hand-v2 — draw 3, open with 5, hand limit 7, keep up to 2 cards
+   at the end of your turn (the rest go to the discard pile)
+   ════════════════════════════════════════════════════════════════════ */
+(function () {
+  window.tsKeepLimit = () => HAND_KEEP;
+  const blocked = () =>
+    !B ||
+    targeting ||
+    (typeof tsDeployChoice !== "undefined" && tsDeployChoice !== null) ||
+    B.archerShots > 0 ||
+    B.fieldVolley ||
+    B.tsPicks?.length;
+  function settle(keepIdx) {
+    const keep = B.hand.filter((_, i) => keepIdx.includes(i));
+    const gone = B.hand.filter((_, i) => !keepIdx.includes(i));
+    B.discard.push(...gone);
+    B.hand = keep;
+    if (gone.length) addLog("End of turn: kept " + keep.length + ", discarded " + gone.length + ".");
+  }
+  const priorEnd = window.endTurn;
+  window.endTurn = endTurn = function () {
+    if (blocked() || B.tsKeepDone === B.turn) return priorEnd.apply(this, arguments);
+    const lim = window.tsKeepLimit();
+    if (B.hand.length <= lim) {
+      B.tsKeepDone = B.turn;
+      return priorEnd.apply(this, arguments);
+    }
+    if (window.__autoKeep) {
+      const order = B.hand.map((id, i) => [battleCardCost(id), i]).sort((a, b) => a[0] - b[0]);
+      settle(order.slice(0, lim).map((x) => x[1]));
+      B.tsKeepDone = B.turn;
+      return priorEnd.apply(this, arguments);
+    }
+    if (!B.tsKeepMode) {
+      B.tsKeepMode = true;
+      B.tsKeepSel = [];
+      return renderBattle();
+    }
+    settle(B.tsKeepSel || []);
+    B.tsKeepMode = false;
+    B.tsKeepSel = [];
+    B.tsKeepDone = B.turn;
+    return priorEnd.apply(this, arguments);
+  };
+  window.tsKeepCancel = function () {
+    if (!B) return;
+    B.tsKeepMode = false;
+    B.tsKeepSel = [];
+    renderBattle();
+  };
+  const priorPlay = play;
+  play = function (i) {
+    if (B?.tsKeepMode) {
+      const sel = (B.tsKeepSel ||= []);
+      const at = sel.indexOf(i);
+      if (at >= 0) sel.splice(at, 1);
+      else if (sel.length < window.tsKeepLimit()) sel.push(i);
+      else toast("You can keep " + window.tsKeepLimit() + " cards. Tap a kept card to let it go.");
+      return renderBattle();
+    }
+    return priorPlay.apply(this, arguments);
+  };
+  const priorCycle = cycleCard;
+  cycleCard = function () {
+    if (B?.tsKeepMode) return toast("Choose the cards to keep first, or go back.");
+    return priorCycle.apply(this, arguments);
+  };
+  const priorRender = window.renderBattle;
+  window.renderBattle = renderBattle = function () {
+    const r = priorRender.apply(this, arguments);
+    if (!B) return r;
+    document.querySelector("#app .tsr-keep-bar")?.remove();
+    document.querySelector("#app .hand")?.classList.toggle("ts-seven-card-hand", B.hand.length >= 7);
+    if (!B.tsKeepMode) return r;
+    const lim = window.tsKeepLimit();
+    const sel = B.tsKeepSel || [];
+    document.querySelectorAll("#app .hand .hand-card").forEach((el, i) => {
+      el.classList.add(sel.includes(i) ? "tsr-kept" : "tsr-letgo");
+    });
+    const bar = document.createElement("div");
+    bar.className = "tsr-keep-bar";
+    bar.innerHTML = `<b>End of turn · keep up to ${lim} card${lim === 1 ? "" : "s"}</b><span>Tap cards to keep them. The rest go to your discard pile. Kept: ${sel.length}/${lim}</span><button class="primary" onclick="endTurn()">Keep ${sel.length} and end turn →</button><button onclick="tsKeepCancel()">Back</button>`;
+    (document.querySelector(".battle") || document.querySelector("#app")).appendChild(bar);
+    const endBtn = document.querySelector(".battle-actions .primary");
+    if (endBtn) endBtn.textContent = "Keep " + sel.length + " · End Turn →";
+    return r;
+  };
+})();
+/* ── end ts-hand-v2 ── */

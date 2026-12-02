@@ -9682,3 +9682,17 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-vulnerable, .ts-manual-kw.ts-k
 .tsr-tr-tag { display: inline-block; margin-top: 6px; padding: 2px 7px; background: #1d1710; color: #e8d6b2; font: 600 10px/1.2 "TS Crimson", Georgia, serif; letter-spacing: .12em; text-transform: uppercase; }
 .tsr-shop-only .tsr-tr-tag { background: #80601f; }
 /* ── end ts-trinkets-v2 ── */
+
+/* ── ts-hand-v2: keep cards at end of turn ── */
+html body #app .tsr-keep-bar { position: fixed; left: 50%; bottom: 300px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(94vw, 820px); padding: 12px 18px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
+html body #app .tsr-keep-bar b { font-family: "TS Cardo", Georgia, serif; font-size: 17px; font-variant: small-caps; }
+html body #app .tsr-keep-bar span { font-size: 15px; }
+html body #app .tsr-keep-bar button { background: transparent !important; color: #1d1710 !important; border: 1px solid #1d1710 !important; padding: 7px 14px !important; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; cursor: pointer; }
+html body #app .tsr-keep-bar button.primary { background: #1d1710 !important; color: #efe2c8 !important; }
+html body #app .hand .hand-card.tsr-letgo { opacity: .45; filter: grayscale(.6); transition: opacity .15s; }
+html body #app .hand .hand-card.tsr-kept { transform: translateY(-14px); }
+html body #app .hand .hand-card.tsr-kept::after { content: "KEEP"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 2px 9px; background: #2e4429; color: #f1e4c8; font: 600 11px/1.2 "TS Crimson", Georgia, serif; letter-spacing: .16em; border: 1px solid #1d1710; }
+html body #app .hand .hand-card { position: relative; }
+html body #app .hand.ts-seven-card-hand { gap: 0 !important; }
+html body #app .hand.ts-seven-card-hand .hand-card + .hand-card { margin-left: -22px !important; }
+/* ── end ts-hand-v2 ── */
