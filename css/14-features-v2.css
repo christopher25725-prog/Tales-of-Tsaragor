@@ -124,7 +124,6 @@ html body #app .ts-contract-offer.tsc-stage::before { width: 26px; height: 26px;
 
 /* ── contracts v3: monster lairs, hunts, challenges ── */
 html body #app .campaign-node.tsm-lair .campaign-marker { background: #3a0805 !important; color: #f3dfc6 !important; box-shadow: 0 0 0 1.5px #1d1710, 0 0 0 4px rgba(192, 57, 43, .35), 0 0 16px 4px rgba(192, 57, 43, .45) !important; }
-html body #app .campaign-node .tsm-stake { }
 html body #app .ts-contract-offer.tsc-hunt { background: #e3d3b8 !important; }
 html body #app .ts-contract-offer.tsc-hunt small, html body #app .ts-contract-offer.tsc-challenge small { color: #8a2116 !important; }
 html body #app .ts-contract-offer .tsc-monster { filter: sepia(.35) saturate(.7) contrast(1.15) brightness(.85); }
@@ -167,7 +166,7 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kwref {
   border-radius: 2px !important;
   background: #6b1a12 !important;
   color: #f1e4c8 !important;
-  -webkit-text-fill-color: #f1e4c8 !important;
+  -webkit-text-fill-color: #f1e4c8;
   font: 600 12px/1.15 "TS Crimson", "Crimson Text", Georgia, serif !important;
   font-variant-caps: small-caps !important;
   font-style: normal !important;

@@ -416,7 +416,6 @@
 .card.legendary-card .type {
   background: linear-gradient(90deg,#66441e,#bb8a39,#66441e) !important;
   color: #fff0c8 !important;
-  font-weight: 700;
 }
 .card.legendary-card h3 {
   color: #4c2c0b;
@@ -444,7 +443,7 @@
 }
 .card.ts-matriarch-legendary .ts-card-info .ts-keyword {
   display: inline-flex !important;
-  visibility: visible !important;
+  visibility: visible;
   opacity: 1 !important;
 }
 .card.ts-matriarch-legendary .type {

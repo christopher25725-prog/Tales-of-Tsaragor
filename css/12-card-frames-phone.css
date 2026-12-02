@@ -151,11 +151,11 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-card-info .ts-card-rules,
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-card-info .ts-deploy-copy {
   text-align: center;
   color: var(--vel-ink) !important;
-  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-fill-color: currentColor;
   font: inherit !important;
 }
 /* keywords: inked small capitals instead of coloured pills */
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keywords { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 0 6px !important; text-align: center !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keywords { display: flex !important; flex-wrap: wrap !important; justify-content: center !important;  text-align: center !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keyword {
   background: none !important;
   border: 0 !important;
@@ -167,7 +167,7 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keyword {
   font-variant-caps: small-caps !important;
   letter-spacing: .3px;
   text-shadow: none !important;
-  -webkit-text-fill-color: currentColor !important;
+  -webkit-text-fill-color: currentColor;
 }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-card-info .ts-keyword-deploy::after { content: none !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .card-lore { order: 3; margin-top: -1px !important; margin-bottom: 0 !important; padding: 6px 10px 2px !important; border-top: 1px solid rgba(60, 45, 25, .3) !important; }
@@ -190,7 +190,7 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk, html :is(#app, body) .card.
   min-width: 0; height: auto; padding: 0;
   background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
   color: var(--vel-ink) !important; text-shadow: none !important;
-  font-size: inherit !important; -webkit-text-fill-color: currentColor !important;
+  font-size: inherit !important; -webkit-text-fill-color: currentColor;
 }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .ts-card-info:empty { display: none !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk i, html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-hp i { font-style: normal; font-size: 11px; margin-right: 1px; opacity: .9; }
@@ -294,13 +294,13 @@ html body #art-preview .card.tsf.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size
     width: 22vw !important; height: 64px !important; display: flex !important; flex-direction: column !important; gap: 0 !important; z-index: 41 !important;
   }
   .tsx-tabs button {
-    writing-mode: horizontal-tb !important; width: 100% !important; height: 32px !important; padding: 0 !important;
+    writing-mode: horizontal-tb; width: 100% !important; height: 32px !important; padding: 0 !important;
     border-radius: 0 !important; border: 1px solid #514738 !important; font-size: 11px !important; background: rgba(16, 14, 11, .97) !important;
   }
   #app section.battle.tsx { grid-template-areas:
       "foe foe" "elab elab" "eboard eboard" "alab alab" "aboard aboard" "you you"
-      "left2 left2" "hand hand" "piles piles" !important; }
-  #app section.battle.tsx .formation-board { grid-template-rows: none !important; grid-auto-rows: 96px !important; height: auto !important; }
+      "left2 left2" "hand hand" "piles piles"; }
+  #app section.battle.tsx .formation-board { grid-template-rows: none !important; grid-auto-rows: 96px; height: auto !important; }
   #app section.battle.tsx .formation-slot { height: 96px !important; min-height: 0 !important; max-height: 96px !important; }
   #app section.battle.tsx .formation-slot.vacant { opacity: .7; }
   /* piles row: trinkets · war prep · discard · deck */
@@ -317,7 +317,7 @@ html body #art-preview .card.tsf.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size
   #app section.battle.tsx .war-preparations-button small { font-size: 8.5px !important; }
   #app section.battle.tsx > .hand > .hand-card { zoom: .9; }
   /* units on the board become compact tiles: art, name and stats */
-  #app section.battle.tsx .formation-slot > .unit-button { zoom: 1 !important; position: relative !important; inset: auto !important; width: 100% !important; height: 96px !important; max-height: 96px !important; min-height: 0 !important; display: block !important; margin: 0 !important; padding: 0 !important; }
+  #app section.battle.tsx .formation-slot > .unit-button { zoom: 1; position: relative !important; inset: auto !important; width: 100% !important; height: 96px !important; max-height: 96px !important; min-height: 0 !important; display: block !important; margin: 0 !important; padding: 0 !important; }
   #app section.battle.tsx .formation-slot .card.tsf.tsf.tsf.tsf {
     width: 100% !important; height: 96px !important; max-height: 96px !important; min-height: 0 !important; display: flex !important; flex-direction: column !important;
     border-width: 0 !important; box-sizing: border-box !important; border-radius: 3px !important;

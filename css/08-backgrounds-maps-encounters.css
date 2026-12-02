@@ -46,20 +46,11 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   gap: 5px;
   pointer-events: auto;
 }
-.battle.act-battle .ts-pile-dock.ts-discard {
-  left: 18px;
-}
-.battle.act-battle .ts-pile-dock.ts-draw {
-  right: 18px;
-}
 .battle.act-battle .ts-pile-dock button {
   background: linear-gradient(145deg,#342e24,#171d17);
   border: 1px solid #a28a5c;
   border-radius: 5px;
   color: #e9d7ac;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   cursor: pointer;
   box-shadow: 0 4px 12px #000b;
   font-size: 12px;
@@ -77,7 +68,6 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   color: #f6dfab;
 }
 .battle.act-battle .ts-pile-dock small {
-  font-size: 10px;
   letter-spacing: .12em;
   color: #e0c99b;
 }
@@ -96,13 +86,6 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 }
 
 /* ── ts-safe-cardbacks-music-v10 ── */
-.battle.act-battle .ts-pile-dock button {
-  min-width: 92px;
-  min-height: 142px;
-  padding: 6px 5px;
-  gap: 3px;
-  justify-content: flex-start;
-}
 .battle.act-battle .ts-pile-dock .ts-pile-symbol {
   display: block !important;
   width: 76px !important;
@@ -156,7 +139,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 }
 @media(min-width:1100px) {
   body.ts-battle-screen #music-dock {
-    visibility: visible !important;
+    visibility: visible;
     opacity: 1 !important;
     top: 7px !important;
     z-index: 105 !important;
@@ -164,7 +147,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   }
   body.ts-battle-screen #music-dock #music-toggle {
     display: inline-block !important;
-    visibility: visible !important;
+    visibility: visible;
     pointer-events: auto !important;
   }
 }
@@ -172,7 +155,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 /* ── ts-character-portrait-framing-v2 ── */
 .hv-entry .hv-portrait {
   height: auto !important;
-  aspect-ratio: 4/3 !important;
+  aspect-ratio: 4/3;
   background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
@@ -218,7 +201,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   min-height: 94px !important;
   max-height: 94px !important;
   flex: 0 0 94px !important;
-  aspect-ratio: auto !important;
+  aspect-ratio: auto;
   object-fit: cover !important;
   object-position: center 34% !important;
   margin: 0 !important;
@@ -255,20 +238,20 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   overflow: visible !important;
 }
 .ts-campaign-map .campaign-road-network .journey-road-outline {
-  fill: none !important;
-  stroke-linecap: round !important;
-  stroke-linejoin: round !important;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   filter: drop-shadow(0 1px 2px #000) !important;
 }
 .ts-campaign-map .campaign-road-network .journey-road {
-  fill: none !important;
+  fill: none;
   stroke: #e3c28b !important;
-  stroke-width: 4px !important;
+  stroke-width: 4px;
   stroke-dasharray: 9 7 !important;
-  stroke-linecap: round !important;
-  stroke-linejoin: round !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   opacity: .95 !important;
-  vector-effect: non-scaling-stroke !important;
+  vector-effect: non-scaling-stroke;
   filter: none !important;
 }
 .ts-campaign-map .campaign-road-network .journey-road.open {
@@ -318,26 +301,26 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   display: none !important;
 }
 .ts-campaign-map .campaign-road-network .journey-road-outline {
-  vector-effect: non-scaling-stroke !important;
+  vector-effect: non-scaling-stroke;
 }
 .ts-campaign-map .campaign-road-network .journey-road.future {
-  stroke-width: 2.8px !important;
+  stroke-width: 2.8px;
   stroke-dasharray: 7 7 !important;
-  vector-effect: non-scaling-stroke !important;
+  vector-effect: non-scaling-stroke;
 }
 .ts-campaign-map .campaign-road-network .journey-road.open {
   stroke: #fff1b6 !important;
-  stroke-width: 4px !important;
+  stroke-width: 4px;
   stroke-dasharray: none !important;
   opacity: 1 !important;
-  vector-effect: non-scaling-stroke !important;
+  vector-effect: non-scaling-stroke;
 }
 .ts-campaign-map .campaign-road-network .journey-road.taken {
   stroke: #eaa548 !important;
-  stroke-width: 4px !important;
+  stroke-width: 4px;
   stroke-dasharray: none !important;
   opacity: 1 !important;
-  vector-effect: non-scaling-stroke !important;
+  vector-effect: non-scaling-stroke;
 }
 @media(max-width:900px) {
   .ts-campaign-map .campaign-parchment {
@@ -381,7 +364,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 }
 .ts-campaign-map .campaign-road-network .journey-road-outline {
   stroke: #090c0b !important;
-  stroke-width: 8px !important;
+  stroke-width: 8px;
   opacity: .92 !important;
 }
 .ts-campaign-map .campaign-road-network .journey-road.future {
@@ -415,7 +398,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 .road.ts-campaign-map.ts-act-3 {
   background-size: cover !important;
   background-position: center center !important;
-  image-rendering: auto !important;
+  image-rendering: auto;
   filter: none !important;
 }
 

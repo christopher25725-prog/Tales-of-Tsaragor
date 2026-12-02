@@ -20,7 +20,7 @@ html body #app .tsb-seat { display: flex; gap: 12px; align-items: center; text-a
 html body #app .tsb-seat:hover { border-color: #e7c873 !important; background: rgba(40, 30, 20, .9) !important; }
 html body #app .tsb-seat b { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 17px; }
 html body #app .tsb-seat i { display: block; font-size: 13px; opacity: .75; }
-html .tsb-face { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #c9a86a; box-shadow: 0 2px 8px rgba(0,0,0,.6); overflow: hidden; }
+html .tsb-face { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 50%; object-fit: cover;  border: 2px solid #c9a86a; box-shadow: 0 2px 8px rgba(0,0,0,.6); overflow: hidden; }
 html .tsb-face img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 html .tsb-mono { display: inline-flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tone) 70%, #fff 10%), var(--tone) 55%, #120d09); color: #f1e4c8; font-size: 28px; }
 html body #app .tsb-wrenrow { display: flex; gap: 14px; align-items: center; }

@@ -37,7 +37,7 @@
 }
 .ts-company-body {
   grid-template-rows: auto auto auto minmax(94px,auto) 1fr !important;
-  align-content: stretch !important;
+  align-content: stretch;
 }
 .ts-company-body>.ts-company-captains {
   margin-top: 0 !important;
@@ -270,7 +270,6 @@
   position: relative !important;
   inset: auto !important;
   transform: none !important;
-  width: min(250px,100%) !important;
   min-width: 0 !important;
   max-height: 220px !important;
   box-sizing: border-box !important;
@@ -484,7 +483,7 @@
   padding: 3px 6px !important;
   min-height: 17px !important;
   display: block !important;
-  visibility: visible !important;
+  visibility: visible;
   opacity: 1 !important;
   background: #d1c09c !important;
   color: #21180f !important;
@@ -526,7 +525,7 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   min-width: 0 !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
-  scrollbar-width: none !important;
+  scrollbar-width: none;
   white-space: nowrap !important;
 }
 .battle .formation-slot .card .power .ts-footer-buffs::-webkit-scrollbar {
@@ -981,7 +980,7 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
 
 /* ── ts-permanent-selected-board-layout ── */
 .battle.act-battle .battle-actions .ts-cancel-placeholder {
-  visibility: hidden !important;
+  visibility: hidden;
   pointer-events: none !important;
   opacity: 0 !important;
 }

@@ -24,7 +24,7 @@ body.ts-battle-screen { overflow: hidden; }
     "aboard aboard aboard aboard"
     "left1 hand hand right1"
     "left2 hand hand right2"
-    "left3 hand hand right3" !important;
+    "left3 hand hand right3";
   column-gap: 20px !important;
   row-gap: 4px !important;
   overflow: hidden;
@@ -230,7 +230,7 @@ body.ts-battle-screen { overflow: hidden; }
 }
 #app section.battle.tsx > .hand > .hand-card {
   --k: 0;
-  position: relative; flex: none; margin: 0 -16px !important;
+  position: relative;  margin: 0 -16px !important;
   transform-origin: 50% 120%;
   transform: translateY(calc(var(--k) * var(--k) * 2px)) rotate(calc(var(--k) * 2deg));
   transition: transform .18s ease, filter .18s ease;
@@ -358,10 +358,10 @@ body.ts-battle-screen { overflow: hidden; }
     height: auto !important; min-height: 100vh !important; overflow: visible; padding: 8px 10px 0 !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     grid-template-rows: none !important;
-    grid-auto-rows: auto !important;
+    grid-auto-rows: auto;
     grid-template-areas:
       "foe foe" "elab elab" "eboard eboard" "alab alab" "aboard aboard" "you you"
-      "left2 left2" "hand hand" "piles piles" "left1 right1" !important;
+      "left2 left2" "hand hand" "piles piles" "left1 right1";
     row-gap: 8px !important; column-gap: 10px !important;
     background-size: 100% 100%, 100% 100%, cover !important; background-attachment: scroll, scroll, fixed !important;
   }
@@ -377,40 +377,35 @@ body.ts-battle-screen { overflow: hidden; }
   #app section.battle.tsx .enemy-vitals > small, .tsx-name { font-size: 18px !important; }
   #app section.battle.tsx .enemy-vitals > p { display: none !important; }
   #app section.battle.tsx .formation-board {
-    height: auto !important; max-height: none !important; overflow: visible !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-auto-rows: 104px !important; gap: 6px !important;
+     max-height: none !important; overflow: visible !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;  gap: 6px !important;
   }
-  #app section.battle.tsx .formation-slot { height: 104px !important; max-height: none !important; overflow: hidden; justify-content: flex-end !important; padding-bottom: 4px; }
-  #app section.battle.tsx .formation-slot > .unit-button { zoom: .5; }
-  .tsx-intent { font-size: 10.5px; padding: 2px 4px; }
+  #app section.battle.tsx .formation-slot {   overflow: hidden; justify-content: flex-end !important; padding-bottom: 4px; }
   #app section.battle.tsx > .hand {
     height: auto !important; overflow-x: auto !important; overflow-y: visible !important;
     justify-content: flex-start !important; align-items: flex-end; padding: 6px 2px 8px !important;
     scroll-snap-type: x proximity;
   }
-  #app section.battle.tsx > .hand > .hand-card { transform: none !important; margin: 0 4px !important; zoom: .86; scroll-snap-align: start; }
+  #app section.battle.tsx > .hand > .hand-card { transform: none !important; margin: 0 4px !important;  scroll-snap-align: start; }
   #app section.battle.tsx > .hand > .hand-card:hover, #app section.battle.tsx > .hand > .hand-card:focus-within { transform: translateY(-6px) !important; }
   #app section.battle.tsx > .hand > .hand-card > .cycle { opacity: 1; }
   #app section.battle.tsx .ts-cap-panel { justify-self: stretch; }
-  #app section.battle.tsx .battle-actions > button[onclick^="showTrinkets"] { grid-area: piles !important; justify-self: start; align-self: center; }
-  #app section.battle.tsx > .ts-pile-rail { position: static !important; grid-area: piles !important; justify-self: end; padding: 14px 0 22px !important; }
-  #app section.battle.tsx .war-preparations-control { position: absolute !important; left: 50%; right: auto; bottom: 88px; transform: translateX(-50%) !important; }
+  #app section.battle.tsx .battle-actions > button[onclick^="showTrinkets"] { grid-area: piles !important;   }
+  #app section.battle.tsx > .ts-pile-rail { position: static !important; grid-area: piles !important;   }
   body.ts-battle-screen:not(.tsx-menu-open) #music-dock { display: none !important; }
   html body.ts-battle-screen.tsx-menu-open #music-dock { display: flex !important; position: fixed !important; inset: auto 20px 24px auto !important; z-index: 47 !important; }
   #app section.battle.tsx.tsx-open-menu .battle-head { bottom: 84px !important; }
   /* the bottom bar: energy and End Turn stay in reach */
   .tsx-energy, #app section.battle.tsx .battle-actions > button.primary {
-    position: sticky; bottom: 0; z-index: 20; margin: 0 -10px !important; align-self: stretch !important;
+        align-self: stretch !important;
     background: rgba(10, 9, 7, .96); border-top: 1px solid #514738;
   }
-  .tsx-energy { display: flex; align-items: center; gap: 10px; justify-content: flex-start; padding: 10px 12px !important; margin-right: 0 !important; }
-  .tsx-energy .tsx-gems i { width: 16px; height: 16px; }
+  .tsx-energy { display: flex; align-items: center;  justify-content: flex-start;  margin-right: 0 !important; }
   .tsx-energy b { font-size: 16px; }
   #app section.battle.tsx .battle-actions > button.primary {
     margin-left: 0 !important; margin-top: 0 !important; height: auto !important; min-height: 58px; border-radius: 0 !important;
-    padding: 0 12px !important; box-shadow: none !important; font-size: 17px !important;
+    padding: 0 12px !important; box-shadow: none !important; 
   }
-  .tsx-tabs { top: auto; bottom: 90px; }
   .tsx-drawer { width: min(340px, 92vw); }
   #app section.battle.tsx.tsx-open-menu .ts-battle-navigation,
   #app section.battle.tsx.tsx-open-menu .battle-head,

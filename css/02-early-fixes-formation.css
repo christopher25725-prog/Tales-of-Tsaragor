@@ -366,7 +366,7 @@
   }
   .battle.act-battle>.formation-board {
     grid-template-rows: 205px !important;
-    grid-auto-rows: 205px !important;
+    grid-auto-rows: 205px;
     height: 211px !important;
     min-height: 211px !important;
     max-height: 211px !important;
@@ -460,7 +460,7 @@
   }
   body.ts-battle-screen .battle.act-battle .formation-slot .card p {
     -webkit-line-clamp: 4 !important;
-    line-clamp: 4 !important;
+    line-clamp: 4;
     max-height: 52px !important;
   }
   body.ts-battle-screen .battle.act-battle .enemy-formation-label .ts-attack-commander {

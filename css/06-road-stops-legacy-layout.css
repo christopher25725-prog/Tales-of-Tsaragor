@@ -77,7 +77,7 @@ html {
 }
 .battle .formation-board {
   align-items: stretch !important;
-  align-content: start !important;
+  align-content: start;
 }
 .battle .formation-slot.occupied .unit-button {
   width: 100%;
@@ -177,7 +177,7 @@ html {
 }
 .battle .formation-board {
   grid-template-rows: 270px !important;
-  grid-auto-rows: 270px !important;
+  grid-auto-rows: 270px;
   height: 290px !important;
   min-height: 290px !important;
   max-height: 290px !important;
@@ -238,7 +238,7 @@ html {
 @media(max-width:720px) {
   .battle .formation-board {
     grid-template-rows: 242px !important;
-    grid-auto-rows: 242px !important;
+    grid-auto-rows: 242px;
     height: 260px !important;
     min-height: 260px !important;
     max-height: 260px !important;

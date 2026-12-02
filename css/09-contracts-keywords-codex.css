@@ -98,9 +98,6 @@
   justify-content: center;
   line-height: 1.15;
 }
-.ts-keyword {
-  font-size: clamp(9px,.65vw,12px);
-}
 .ts-keyword>span {
   font-size: 1.15em;
   line-height: 1;
@@ -149,12 +146,12 @@
   background-origin: content-box !important;
   background-clip: content-box !important;
   box-shadow: 0 0 0 1px #16110c,inset 0 0 0 1px #211b15,0 1px 2px #000 !important;
-  -webkit-mask-size: 11px 11px !important;
-  mask-size: 11px 11px !important;
-  -webkit-mask-position: center !important;
-  mask-position: center !important;
-  -webkit-mask-repeat: no-repeat !important;
-  mask-repeat: no-repeat !important;
+  -webkit-mask-size: 11px 11px;
+  mask-size: 11px 11px;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   filter: drop-shadow(0 1px 1px #000) !important;
 }
 .ts-keyword-guard {
@@ -390,7 +387,6 @@
 }
 .ts-company-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(215px,1fr));
   gap: 15px;
   margin: 18px 0;
 }
@@ -532,7 +528,7 @@
   display: grid !important;
   grid-template-columns: minmax(0,1fr) !important;
   grid-template-rows: 18px 56px 48px 105px minmax(0,1fr) !important;
-  align-content: start !important;
+  align-content: start;
   flex: 1 1 auto !important;
   row-gap: 0 !important;
   min-width: 0 !important;
@@ -570,7 +566,7 @@
   box-sizing: border-box !important;
   margin: 0 !important;
   min-height: 122px !important;
-  align-content: start !important;
+  align-content: start;
 }
 @media(max-width:560px) {
   .ts-company-body>p:not(.ts-company-motto) {
@@ -586,12 +582,10 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card {
   overflow: hidden !important;
 }
 body.ts-battle-screen .battle.act-battle .hand .card img {
-  height: clamp(58px,8vh,78px) !important;
   min-height: 0 !important;
   flex: 0 0 auto !important;
 }
 body.ts-battle-screen .battle.act-battle .formation-slot .card img {
-  height: clamp(54px,8vh,80px) !important;
   min-height: 0 !important;
   flex: 0 0 auto !important;
 }
@@ -602,14 +596,14 @@ body.ts-battle-screen .battle.act-battle .card .ts-card-info {
   overflow-y: auto !important;
   overflow-x: hidden !important;
   padding: 5px 7px 3px !important;
-  visibility: visible !important;
+  visibility: visible;
 }
 body.ts-battle-screen .battle.act-battle .card .ts-card-info .ts-card-rules {
   display: block !important;
   overflow: visible !important;
   max-height: none !important;
   -webkit-line-clamp: unset !important;
-  line-clamp: unset !important;
+  line-clamp: unset;
   margin: 3px 0 !important;
   font: 11px/1.35 Inter,Arial,sans-serif !important;
 }
@@ -684,7 +678,7 @@ body.ts-battle-screen .battle.act-battle .card>img {
 .card .ts-card-info .ts-keyword,
 body.ts-battle-screen .battle.act-battle .card .ts-keyword {
   color: #e5d6b8 !important;
-  -webkit-text-fill-color: #e5d6b8 !important;
+  -webkit-text-fill-color: #e5d6b8;
   text-shadow: none !important;
 }
 .card .ts-card-info .ts-keyword-guard {
@@ -948,7 +942,7 @@ body.ts-battle-screen .battle.act-battle .card .ts-keyword {
 /* ── ts-final-keyword-visibility ── */
 .ts-keyword {
   display: inline-block !important;
-  visibility: visible !important;
+  visibility: visible;
   opacity: 1 !important;
   color: #f1dfbd !important;
   font-weight: 800 !important;
@@ -1105,7 +1099,7 @@ body.ts-battle-screen .battle.act-battle .card .ts-keyword {
 /* ── ts-pile-window-and-right-docks-fix ── */
 body:has(#modal:not(.hidden)) .battle.act-battle .formation-slot .card .cost,
 body:has(#modal:not(.hidden)) .battle.act-battle .formation-slot .cost {
-  visibility: hidden !important;
+  visibility: hidden;
 }
 body.ts-battle-screen .battle.act-battle .ts-pile-dock.ts-draw {
   right: 16px !important;
@@ -1352,7 +1346,7 @@ body.ts-battle-screen .battle.act-battle .ts-pile-dock button {
 }
 .card.legendary-card:has(.ts-keyword-hunt) .ts-card-info .ts-keyword {
   display: inline-flex !important;
-  visibility: visible !important;
+  visibility: visible;
   opacity: 1 !important;
   position: static !important;
   transform: none !important;
@@ -1372,7 +1366,7 @@ body.ts-battle-screen .battle.act-battle .ts-pile-dock button {
 }
 .card.legendary-card .ts-card-info .ts-keyword {
   display: inline-block !important;
-  visibility: visible !important;
+  visibility: visible;
   opacity: 1 !important;
   max-height: none !important;
   max-width: none !important;
