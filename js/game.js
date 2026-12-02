@@ -9675,6 +9675,21 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
       "occrelic",
     ],
   ];
+  // Monster hunts, challenges and the special mercenaries' own contracts
+  CONTRACTS.push(
+    ["hunt_wyrm", "The Bog Wyrm", "Slay the Bog Wyrm in its lair. Its lair appears on the wild road.", "Monster hunt", "monster", 1, "trinket:ts_t_scale"],
+    ["hunt_hound", "The Gallows Hound", "Slay the Gallows Hound in its lair. Its lair appears on the wild road.", "Monster hunt", "monster", 1, "trinket:ts_t_tooth"],
+    ["hunt_golem", "The Ash Golem", "Slay the Ash Golem in its kiln. Its lair appears on the wild road.", "Monster hunt", "monster", 1, "trinket:ts_t_heart"],
+    ["hunt_belleater", "The Bell-Eater", "Slay the Bell-Eater in the drowned belfry. Its lair appears on the wild road.", "Monster hunt", "monster", 1, "trinket:ts_t_clapper"],
+    ["lean", "The Lean March", "Finish the act with ten or fewer cards in your deck.", "Challenge", "leanEnd", 1, "trinket:ts_t_satchel"],
+    ["swift", "Swift Steel", "Win three battles by your fourth turn.", "Challenge", "fast", 3, "trinket:ts_t_ring"],
+    ["fogwalk", "Into the Fog", "Visit three stops hidden in fog.", "Challenge", "fogStops", 3, "trinket:ts_t_compass"],
+    ["bloodsport", "Blood Sport", "Defeat twenty enemy units.", "Challenge", "kills", 20, "trinket:ts_t_hook"],
+    ["hardroad", "The Hard Road", "Clear four stops on the hard road.", "Challenge", "hardStops", 4, "goldrare"],
+    ["merra", "Merra's Survey", "Complete three encounters.", "Ally", "events", 3, "ally"],
+    ["hale", "Sister Hale's Ward", "Win three battles ending above half health.", "Ally", "healthy", 3, "ally"],
+    ["gorm", "Gorm's Wager", "Defeat fifteen enemy units.", "Ally", "kills", 15, "ally"],
+  );
   // The Sealed Account Book: one contract for the whole road, one stage per act
   CONTRACTS.push(
     ["account1", "The Sealed Account Book · I", "Follow the missing escort's trail: complete two encounters.", "Campaign", "events", 2, "stage1"],
@@ -9697,7 +9712,7 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     scavenger: ["map", "The Rag-Pickers of Faraday", "“Bring us salvage. We'll stash the best of it where you'll need it.”", "cache"],
     corpses: ["map", "The Faraday Watch", "“Clear the road of bandits and our scouts will clear the next one.”", "informant"],
     tithe: ["coin", "The King's Tax-Reeve", "“The crown is owed. Arrive with your purse full.”"],
-    butcher: ["coin", "Gorm, the Butcher of Faraday", "“A wager: twelve of theirs before the act is out.”"],
+    butcher: ["coin", "A Greyford bookmaker", "“A wager: twelve of theirs before the act is out.”"],
     coin: ["coin", "A Nameless Moneylender", "“Bleed for me. I pay well for blood.”"],
     collector: ["coin", "The Curio Dealer", "“Find me curiosities. I collect them.”"],
     grave: ["coin", "The Grave Robbers' Pact", "“Lighten your load. The dead don't mind.”"],
@@ -9705,11 +9720,28 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     red: ["coin", "The Red Standard", "“Kill a champion and keep your coin. The Standard pays the bold.”"],
     blood: ["coin", "The Price of Blood", "“Two champions. Then we talk payment.”"],
     flawless: ["coin", "", ""],
+    hunt_wyrm: ["hunt", "The Reedfolk of Hollowmere", "“It took the children's ferry and the ferryman. Bring us its scales.”"],
+    hunt_hound: ["hunt", "The Hangman of Greyford", "“My dog got loose. It has not stopped hanging people since.”"],
+    hunt_golem: ["hunt", "Brother Fennick, the alchemist", "“I built it to carry ash. Please. Make it stop carrying things.”"],
+    hunt_belleater: ["hunt", "The Last Bell-Ringer", "“It ate the bells. Then the ringers. I am the last. Kill it.”"],
+    lean: ["challenge", "The Quartermaster of Faraday", "“Travel light. I'll give you a satchel worth the weight.”"],
+    swift: ["challenge", "Captain Orsa of the Swift Blades", "“Win fast or don't bother winning. Prove it, and wear our signet.”"],
+    fogwalk: ["challenge", "The Mapmakers' Guild", "“Walk where our maps go blank. Bring back what you saw.”"],
+    bloodsport: ["challenge", "The Pit-Master of Greyford", "“Twenty kills and the hook is yours. The crowd wants blood.”"],
+    hardroad: ["challenge", "The Iron Brotherhood", "“Only the hard road makes hard men. Take it.”"],
+    merra: ["ally", "Merra the Pathfinder", "“Walk the strange roads with me for a while. Then I'll walk with you.”"],
+    hale: ["ally", "Sister Hale, field surgeon", "“Keep your people standing and I'll keep them standing longer.”"],
+    gorm: ["ally", "Gorm the Butcher", "“Fifteen of theirs. Win my wager and I'll carry a cleaver for you.”"],
     account1: ["stage", "Stravos the caravan factor", "“My escort vanished with a sealed account book. Find it, whatever it takes, however long it takes.”"],
     account2: ["stage", "Stravos the caravan factor", "“The deserters have my book. Take it back.”"],
     account3: ["stage", "Stravos the caravan factor", "“The pages lead to the abbey. Bring the book there and read what was hidden.”"],
   };
   for (const [id, m] of Object.entries(META)) if (m[3] && BYID[id]) BYID[id][6] = m[3];
+  // these patrons join you themselves
+  const FIXED_ALLY = { merra: "ts_merc_merra", iron: "ts_merc_brannoc", hale: "ts_merc_hale", gorm: "ts_merc_gorm" };
+  // hunts and challenges that only fit some acts
+  const ACT_ONLY = { hunt_wyrm: [0], hunt_hound: [1], hunt_golem: [1, 2], hunt_belleater: [2], fogwalk: [0, 1, 2] };
+  const MONSTER_OF = { hunt_wyrm: "wyrm", hunt_hound: "hound", hunt_golem: "golem", hunt_belleater: "belleater" };
   for (const id of Object.keys(META)) if (META[id][0] === "ally" && BYID[id]) BYID[id][6] = "ally";
   const kindOf = (c) => (META[c[0]] || ["coin"])[0];
   // the legendary payoff of the whole-road contract
@@ -9772,6 +9804,10 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
       return id && C[id] ? C[id].name + " joins your company" : "A named sword joins your company";
     }
     if (BOON_TEXT[k]) return BOON_TEXT[k];
+    if (/^trinket:/.test(k)) {
+      const t = T[k.slice(8)];
+      return t ? t.name + " (trinket): " + t.text : "A rare trinket";
+    }
     if (k === "stage1") return "80 gold · the trail continues in Act II";
     if (k === "stage2") return "A rare card · the trail continues in Act III";
     if (k === "stage3") return "The Missing Pages (legendary trinket) + 100 gold";
@@ -9821,6 +9857,8 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
         return m.boss && m.battles >= 4 && R.hp < R.max / 2 ? 4 : Math.min(4, m.battles);
       case "sacrificeEvents":
         return m.events >= 2 && m.sacrifice ? 2 : Math.min(1, m.events);
+      case "leanEnd":
+        return R.deck.length <= 10 ? 1 : 0;
       default:
         return m[c[4]] || 0;
     }
@@ -9837,6 +9875,10 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
       }
       return Math.max(...best);
     };
+    if (ACT_ONLY[c[0]] && !ACT_ONLY[c[0]].includes(R.act)) return false;
+    if (c[0] === "fogwalk") return R.route.flat().filter((n) => n.fog).length >= 3;
+    if (c[0] === "hardroad") return R.route.flat().some((n) => n.road === "hard");
+    if (c[0] === "lean") return R.deck.length <= 13;
     switch (c[4]) {
       case "elite":
         return count("elite") >= c[5];
@@ -9859,10 +9901,11 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     const s = state();
     if (s.offers.length) return s.offers;
     let pool = CONTRACTS.filter((c) => kindOf(c) !== "stage").filter(eligible),
+      of = (...kinds) => pool.filter((c) => kinds.includes(kindOf(c))),
       groups = [
-        pool.filter((c) => kindOf(c) === "ally"),
-        R.act < 2 ? pool.filter((c) => kindOf(c) === "map") : pool.filter((c) => kindOf(c) === "coin"),
-        R.act === 0 && !R.tsCampaign ? [BYID.account1] : pool.filter((c) => kindOf(c) === "coin"),
+        of("ally"),
+        R.act < 2 ? (Math.random() < 0.5 ? of("map") : of("hunt")) : of("hunt", "challenge"),
+        R.act === 0 && !R.tsCampaign ? [BYID.account1] : Math.random() < 0.6 ? of("challenge", "hunt") : of("coin", "challenge"),
       ];
     s.offers = [];
     for (const g of groups) {
@@ -9870,7 +9913,9 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
       if (left.length) s.offers.push(left[Math.floor(Math.random() * left.length)][0]);
     }
     s.allies = s.allies || {};
-    for (const id of s.offers) if (BYID[id][6] === "ally") s.allies[id] = pickAlly(Object.values(s.allies));
+    for (const id of s.offers)
+      if (BYID[id][6] === "ally")
+        s.allies[id] = FIXED_ALLY[id] && C[FIXED_ALLY[id]] && !R.deck.includes(FIXED_ALLY[id]) ? FIXED_ALLY[id] : pickAlly(Object.values(s.allies));
     while (s.offers.length < 3) {
       const available = pool.filter((c) => !s.offers.includes(c[0]));
       if (!available.length) break;
@@ -9892,14 +9937,16 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
   function offerHTML(c) {
     const meta = META[c[0]] || [];
     const kind = kindOf(c);
-    const label = { ally: "AN ALLY", map: "SCOUTING · NEXT ACT", coin: c[3].toUpperCase(), stage: "A CONTRACT FOR THE WHOLE ROAD" }[kind] || c[3].toUpperCase();
+    const label = { ally: "AN ALLY", map: "SCOUTING · NEXT ACT", hunt: "MONSTER HUNT", challenge: "A CHALLENGE", coin: c[3].toUpperCase(), stage: "A CONTRACT FOR THE WHOLE ROAD" }[kind] || c[3].toUpperCase();
+    const mon = kind === "hunt" && window.tsMonsters?.[MONSTER_OF[c[0]]];
+    const monArt = mon && CARD_ART[mon.unit] ? `<img class="tsc-ally tsc-monster" src="${CARD_ART[mon.unit]}" alt="${mon.name}">` : "";
     const ally = kind === "ally" ? s0().allies?.[c[0]] : null;
     const art = ally && CARD_ART[ally] ? `<img class="tsc-ally" src="${CARD_ART[ally]}" alt="${C[ally].name}">` : "";
     const chain =
       kind === "stage"
         ? `<p class="tsc-chain">Three stages, one per act. It takes your contract slot each act. Finish all three for <b>The Missing Pages</b>: +1 energy and +1 card at the start of every battle.</p>`
         : "";
-    return `<article class="ts-contract-offer tsc-${kind}"><small>${label}</small><h2>${c[1]}</h2>${meta[1] ? `<p class="tsc-patron">${meta[1]}</p>` : ""}${meta[2] ? `<p class="tsc-quote">${meta[2]}</p>` : ""}${art}<p>${c[2]}</p>${chain}<p><strong>PAY:</strong> ${payLabel(c)}</p><button onclick="tsAcceptContract('${c[0]}')">Accept commission →</button></article>`;
+    return `<article class="ts-contract-offer tsc-${kind}"><small>${label}</small><h2>${c[1]}</h2>${meta[1] ? `<p class="tsc-patron">${meta[1]}</p>` : ""}${meta[2] ? `<p class="tsc-quote">${meta[2]}</p>` : ""}${art}${monArt}<p>${c[2]}</p>${chain}<p><strong>PAY:</strong> ${payLabel(c)}</p><button onclick="tsAcceptContract('${c[0]}')">Accept commission →</button></article>`;
   }
   const s0 = () => state();
   window.tsAcceptContract = function (id) {
@@ -9907,6 +9954,10 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     if (s.id || !s.offers.includes(id)) return;
     s.id = id;
     if (id === "account1") R.tsCampaign = { alive: true, stage: 0 };
+    if (MONSTER_OF[id] && typeof window.tsPlaceMonster === "function") {
+      const node = window.tsPlaceMonster(MONSTER_OF[id]);
+      if (node) R.journal.push("The lair of " + window.tsMonsters[MONSTER_OF[id]].name + " is marked on your map.");
+    }
     R.journal.push("Accepted " + BYID[id][1] + " in Act " + (R.act + 1) + ".");
     save();
     map();
@@ -9958,6 +10009,16 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
   }
   function reward(kind) {
     const c = cdef();
+    if (/^trinket:/.test(kind)) {
+      const id = kind.slice(8);
+      R.trinkets = R.trinkets || [];
+      if (T[id] && !R.trinkets.includes(id)) {
+        R.trinkets.push(id);
+        M.seenTrinkets = M.seenTrinkets || [];
+        if (!M.seenTrinkets.includes(id)) M.seenTrinkets.push(id);
+      } else R.gold += 80;
+      return;
+    }
     switch (kind) {
       case "ally": {
         const id = R.tsContract?.allies?.[c?.[0]] || pickAlly([]);
@@ -9969,6 +10030,8 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
         } else R.gold += 100;
         break;
       }
+      case "trinket":
+        break;
       case "safehouse":
       case "informant":
       case "cache":
@@ -10049,7 +10112,7 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     const progress = value(c);
     if (
       progress >= c[5] &&
-      (!["goldAtEnd", "bossNoRest", "bossNoHeal", "bossFlawless", "lowHpBoss"].includes(c[4]) || s.m.boss)
+      (!["goldAtEnd", "bossNoRest", "bossNoHeal", "bossFlawless", "lowHpBoss", "leanEnd"].includes(c[4]) || s.m.boss)
     ) {
       s.done = true;
       reward(c[6]);
@@ -10157,6 +10220,8 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
       m.battles++;
       if (type === "elite") m.elite++;
       if (type === "battle") m.normal++;
+      if (R.active?.monster) m.monster = (m.monster || 0) + 1;
+      if (b && b.turn <= 4) m.fast = (m.fast || 0) + 1;
       if (b?.allies >= 2) m.survivors++;
       if (b?.hp > R.max / 2) m.healthy++;
       if (b?.hp >= oldhp) m.unhurt++;
@@ -10202,6 +10267,8 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
         if (typeof toast === "function") toast(got ? "Supply cache: " + T[got].name : "Supply cache: 60 gold");
       }
     }
+    if (R?.active?.fog) inc("fogStops");
+    if (R?.active?.road === "hard") inc("hardStops");
     if (type === "event") inc("events");
     return oldComplete();
   };
@@ -16733,6 +16800,383 @@ newTurn = function () {
 /* ── end ts-boss-art-v2 ── */
 
 /* ════════════════════════════════════════════════════════════════════
+   ts-monsters-v1 — monster hunts, special mercenaries, contract trinkets
+   ════════════════════════════════════════════════════════════════════
+   Monster hunts: a contract places a monster's lair on the map (a battle
+   stop with node.monster). The monster fights as a unit; the enemy health
+   bar is the monster's health, every hit aimed at the enemy captain lands on
+   the monster, and the fight ends when it dies. Monsters are never
+   recruited (no fate screen) and pay a rare card choice. Each has one
+   mechanic on a visible countdown.
+   Special mercenaries: four patrons who join you through their contracts.
+   Contract trinkets: eight trinkets that only contracts give.
+   Contracts themselves live in ts-contract-system-v1. */
+(function () {
+  const art = (k) => (typeof CARD_ART !== "undefined" && (CARD_ART[k] || (typeof EMBEDDED_ASSETS !== "undefined" && EMBEDDED_ASSETS[k]))) || "";
+  const live = (list) => (list || []).filter((u) => u.hp > 0);
+  const name = (u) => C[u?.cardId || u?.id]?.name || "a unit";
+
+  /* ── special mercenaries ──────────────────────────────────────────── */
+  function merc(id, nm, cost, atk, hp, artKey, role, extra, lore) {
+    troop(id, nm, cost, atk, hp, "soldier", role, { unique: true, eventOnly: true, ...extra });
+    Object.assign(C[id], { rarity: "rare", rare: true, uncommon: false });
+    CARD_ART[id] = art(artKey) || art("soldier");
+    CARD_LORE[id] = lore;
+  }
+  merc("ts_merc_merra", "Merra the Pathfinder", 2, 2, 3, "scout", "archer",
+    { text: "Deploy: draw 2 cards.", rw: { deploy: [["draw", 2]] } },
+    "She has walked every road in Tsaragor twice, and some of them three times on purpose.");
+  merc("ts_merc_brannoc", "Old Brannoc", 3, 2, 5, "sergeant", "support",
+    { text: "At the start of your turn, your units gain +1 Attack this turn.", rw: { turn: [["tempAllies", 1]] } },
+    "Retired, he says. Then he corrects your grip.");
+  merc("ts_merc_hale", "Sister Hale", 2, 1, 5, "medic", "support",
+    { text: "At the start of your turn, heal all your units for 2.", rw: { turn: [["healAllies", 2]] } },
+    "She has buried more soldiers than most captains have led. She would rather not bury yours.");
+  merc("ts_merc_gorm", "Gorm the Butcher", 4, 6, 6, "marauder", "infantry",
+    { entry: "ready", text: "Charge. Deals +2 damage to wounded enemy units.", rw: { vsWounded: 2 } },
+    "He settled his wager with you in coin. Then he asked if he could come along.");
+
+  /* ── contract trinkets ────────────────────────────────────────────── */
+  const TR = {
+    ts_t_scale: ["Bog Wyrm Scale", "The first unit you deploy in each battle gains 4 Armor.", "t_pennant"],
+    ts_t_tooth: ["Gallows Hound Tooth", "After each victory, heal 4 health.", "t_blackcoin"],
+    ts_t_heart: ["Ash Golem Heart", "Begin every battle with +1 maximum energy, as if prepared for war.", "t_heirloom"],
+    ts_t_clapper: ["The Bell-Eater's Clapper", "Every third turn, deal 2 damage to all enemy units.", "t_paybook"],
+    ts_t_compass: ["Mapmaker's Compass", "Fog never hides your road, and every encounter pays 12 gold.", "t_paybook"],
+    ts_t_hook: ["The Pit-Master's Hook", "Each enemy unit you defeat pays 1 gold.", "t_blackcoin"],
+    ts_t_ring: ["Swift Blade Signet", "The first unit you deploy each turn gains +1 Attack.", "t_heirloom"],
+    ts_t_satchel: ["Quartermaster's Satchel", "Gain 1 extra cycle every turn.", "t_pennant"],
+  };
+  for (const [id, [nm, text, artKey]] of Object.entries(TR)) {
+    T[id] = { name: nm, text, rare: true, contract: true };
+    if (typeof PORTRAIT_ART !== "undefined") PORTRAIT_ART["t_" + id] = PORTRAIT_ART[artKey] || PORTRAIT_ART.t_paybook;
+  }
+  window.tsContractTrinkets = Object.keys(TR);
+
+  /* ── monster units ────────────────────────────────────────────────── */
+  function monsterCard(id, nm, atk, hp, artKey, extra, lore) {
+    troop(id, nm, 0, atk, hp, "soldier", "monster", { enemy: true, eventOnly: true, ...extra });
+    Object.assign(C[id], { rarity: "legendary", rare: true });
+    CARD_ART[id] = art(artKey) || art("abomination");
+    CARD_LORE[id] = lore;
+  }
+  monsterCard("ts_mon_wyrm", "The Bog Wyrm", 4, 26, "abomination",
+    { guard: true, text: "Guard. Regenerates 3 health each enemy turn. Every second enemy turn it swallows at your weakest unit (5 damage)." },
+    "The reedfolk leave it a sheep at midsummer. This year, it did not wait.");
+  monsterCard("ts_mon_hatchling", "Bog Hatchling", 2, 2, "raven", { text: "" }, "Small, wet and mostly teeth.");
+  monsterCard("ts_mon_hound", "The Gallows Hound", 5, 22, "warhound",
+    { text: "Attacks twice each enemy turn. Gains +1 Attack whenever it kills a unit. Every second enemy turn a war hound answers its howl." },
+    "It was the hangman's dog. Now it is the hangman.");
+  monsterCard("ts_mon_golem", "The Ash Golem", 3, 30, "abomination",
+    { guard: true, text: "Guard. Gains 4 Armor each enemy turn. Every third enemy turn it slams the ground: 3 damage to all your units." },
+    "Fennick built it to carry ash. It decided to carry more.");
+  monsterCard("ts_mon_belleater", "The Bell-Eater", 6, 26, "shade",
+    { text: "Every third enemy turn it swallows your weakest unit whole and heals 6." },
+    "It ate the bells first. The ringers took a little longer.");
+
+  const MONSTERS = {
+    wyrm: {
+      name: "The Bog Wyrm", unit: "ts_mon_wyrm", lair: "Hollowmere Fen",
+      rule: "Slay the Wyrm to win. It regenerates 3 each turn and swallows at your weakest unit every second turn.",
+      waves: [["ts_mon_hatchling"], ["ts_mon_hatchling", "ts_mon_hatchling"], []],
+      pre(m) {
+        m.hp = Math.min(m.max, m.hp + 3);
+        if (B.turn % 2 === 0) {
+          const t = live(B.allies).sort((a, b) => a.hp - b.hp)[0];
+          if (t) { tsDamageUnit(t, 5); addLog("THE WYRM SWALLOWS at " + name(t) + " for 5."); pop(t, true, "Swallow −5"); }
+        }
+      },
+      danger: () => (B.turn % 2 === 0 ? "Swallow this enemy turn (weakest unit, 5)" : "Swallow next enemy turn · regenerates 3"),
+    },
+    hound: {
+      name: "The Gallows Hound", unit: "ts_mon_hound", lair: "Greyford Gallows",
+      rule: "Slay the Hound to win. It attacks twice, grows on every kill, and howls for help every second turn.",
+      waves: [["warhound"], [], ["poacher"]],
+      pre(m) {
+        const t = typeof window.tsEnemyCombatTargetFor === "function" ? window.tsEnemyCombatTargetFor(m) : null;
+        if (t) {
+          const back = effectiveAttack(t);
+          hitAllyFromEnemy(m, t, enemyAttack(m));
+          hitEnemyWithDevour(t, m, back);
+          addLog("The Gallows Hound lunges at " + name(t) + ".");
+        } else B.hp -= enemyAttack(m);
+        if (B.turn % 2 === 0 && B.foes.length < 6) {
+          const u = unit("warhound");
+          u.slot = [0, 1, 3, 4, 5, 2].find((i) => !B.foes.some((f) => f.hp > 0 && f.slot === i));
+          B.foes.push(u);
+          addLog("HOWL: a war hound answers.");
+        }
+      },
+      danger: () => (B.turn % 2 === 0 ? "Howl this enemy turn · attacks twice" : "Attacks twice · Howl next enemy turn"),
+    },
+    golem: {
+      name: "The Ash Golem", unit: "ts_mon_golem", lair: "Fennick's Kiln",
+      rule: "Slay the Golem to win. It gains 4 Armor every turn and slams all your units for 3 every third turn.",
+      waves: [["ashpike"], ["asharcher"], []],
+      pre(m) {
+        m.armor = Math.min(20, (m.armor || 0) + 4);
+        if (B.turn % 3 === 0) {
+          live(B.allies).forEach((u) => tsDamageUnit(u, 3));
+          addLog("THE GOLEM SLAMS: 3 damage to all your units.");
+          pop(null, true, "Slam −3");
+        }
+      },
+      danger: () => {
+        const r = 3 - (B.turn % 3 || 3);
+        return (r === 0 ? "Slam this enemy turn" : "Slam in " + r + " enemy turn" + (r > 1 ? "s" : "")) + " · Armor " + (mon()?.armor || 0);
+      },
+    },
+    belleater: {
+      name: "The Bell-Eater", unit: "ts_mon_belleater", lair: "The Drowned Belfry",
+      rule: "Slay the Bell-Eater to win. Every third turn it swallows your weakest unit whole and heals 6.",
+      waves: [["shade"], ["choir"], ["shade"]],
+      pre(m) {
+        if (B.turn % 3 !== 0) return;
+        const t = live(B.allies).sort((a, b) => a.hp - b.hp)[0];
+        if (t) {
+          pop(t, true, "Swallowed");
+          t.hp = 0;
+          m.hp = Math.min(m.max, m.hp + 6);
+          addLog("THE BELL-EATER swallows " + name(t) + " whole.");
+        }
+      },
+      danger: () => {
+        const r = 3 - (B.turn % 3 || 3);
+        return r === 0 ? "Swallows your weakest unit this enemy turn" : "Swallow in " + r + " enemy turn" + (r > 1 ? "s" : "");
+      },
+    },
+  };
+  window.tsMonsters = MONSTERS;
+  const mon = () => (B?.tsMonster ? B.foes.find((f) => f.id === MONSTERS[B.tsMonster.id]?.unit && f.hp > 0) : null);
+
+  function pop(u, allied, text) {
+    setTimeout(() => {
+      const el = u ? document.querySelectorAll(".battle " + (allied ? ".allied-formation" : ".enemy-formation") + " .formation-slot")[u.slot] : document.querySelector(".battle .allied-formation");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const n = document.createElement("div");
+      n.className = "tsb-pop";
+      n.textContent = text;
+      n.style.left = r.left + r.width / 2 + "px";
+      n.style.top = r.top + r.height * 0.4 + "px";
+      document.body.appendChild(n);
+      setTimeout(() => n.remove(), 1700);
+    }, 30);
+  }
+
+  /* ── placing a lair on the map (called by the contract module) ────── */
+  window.tsPlaceMonster = function (id) {
+    if (!R?.route || !MONSTERS[id]) return null;
+    const rows = R.route;
+    const row = rows[6] && rows[6].length === 3 ? 6 : Math.min(rows.length - 2, 5);
+    const roadLane = rows[row].findIndex((n) => n.road === "wild");
+    const node = rows[row][roadLane >= 0 ? roadLane : 1];
+    if (!node || node.done) return null;
+    Object.assign(node, { type: "battle", monster: id, mod: null, fog: false, mercenary: false });
+    return node;
+  };
+
+  /* ── the fight ────────────────────────────────────────────────────── */
+  const priorBegin = window.beginBattle;
+  window.beginBattle = beginBattle = function () {
+    const id = R?.active?.monster;
+    const d = id && MONSTERS[id];
+    if (d && !R.active.encounter) {
+      R.active.encounter = { name: d.name, hp: C[d.unit].hp, kind: "ts_monster_" + id, rule: d.rule, plan: d.waves.map((w) => w.slice()) };
+    }
+    const r = priorBegin.apply(this, arguments);
+    if (B && d && !B.tsMonster) {
+      B.tsMonster = { id };
+      const u = unit(d.unit);
+      u.slot = 2;
+      B.foes = B.foes.filter((f) => f.slot !== 2);
+      B.foes.push(u);
+      B.name = d.name;
+      B.enemy = u.hp;
+      B.enemyMax = u.max;
+      B.tsMonster.last = B.enemy;
+      addLog("THE HUNT: " + d.name + " — slay it to win.");
+      renderBattle();
+    }
+    return r;
+  };
+  function msync() {
+    if (!B?.tsMonster) return;
+    const s = B.tsMonster, m = mon();
+    if (m && Number.isFinite(s.last) && B.enemy < s.last) tsDamageUnit(m, s.last - B.enemy);
+    const m2 = mon();
+    B.enemy = m2 ? Math.max(1, m2.hp) : 0;
+    if (m2) B.enemyMax = Math.max(m2.max, 1);
+    s.last = B.enemy;
+  }
+  const priorCleanup = window.cleanup;
+  window.cleanup = cleanup = function () {
+    const r = priorCleanup.apply(this, arguments);
+    msync();
+    return r;
+  };
+  const priorCheck = checkEnd;
+  checkEnd = window.checkEnd = function () {
+    msync();
+    return priorCheck.apply(this, arguments);
+  };
+  const priorTarget = enemyTarget;
+  enemyTarget = window.enemyTarget = function (i) {
+    if (B?.tsMonster && i === -1) {
+      const m = mon();
+      if (m) i = B.foes.indexOf(m);
+    }
+    return priorTarget.call(this, i);
+  };
+  const priorHit = hitAllyFromEnemy;
+  hitAllyFromEnemy = function (attacker, target) {
+    const r = priorHit.apply(this, arguments);
+    if (attacker?.id === "ts_mon_hound" && target && target.hp <= 0) {
+      attacker.atk++;
+      addLog("The Gallows Hound grows stronger (+1 Attack).");
+    }
+    return r;
+  };
+  const priorIntent = window.intent;
+  window.intent = intent = function () {
+    if (!B?.tsMonster) return priorIntent.apply(this, arguments);
+    const w = MONSTERS[B.tsMonster.id].waves;
+    return (w[(B.turn - 1) % w.length] || []).filter((id) => C[id]).slice(0, Math.max(0, 6 - B.foes.length));
+  };
+  const priorEnd = window.endTurn;
+  window.endTurn = endTurn = function () {
+    if (B?.tsMonster && B.tsMonster.preTurn !== B.turn && !targeting && (typeof tsDeployChoice === "undefined" || tsDeployChoice === null) && !(B.archerShots > 0)) {
+      B.tsMonster.preTurn = B.turn;
+      const m = mon();
+      try {
+        if (m) MONSTERS[B.tsMonster.id].pre(m);
+      } catch (e) {
+        console.warn("ts-monsters-v1", e);
+      }
+      cleanup();
+      if (checkEnd()) return;
+      renderBattle();
+    }
+    return priorEnd.apply(this, arguments);
+  };
+  const priorVictory = window.victory;
+  window.victory = victory = function () {
+    const wasMonster = !!B?.tsMonster;
+    const r = priorVictory.apply(this, arguments);
+    if (wasMonster && R?.reward && R.reward.stage === "card") {
+      const rare = cardChoices(true);
+      if (rare.length) R.reward.ids = rare;
+      R.journal.push("The hunt is over. The beast is dead.");
+      save();
+      rewards();
+    }
+    return r;
+  };
+  // the enemy portrait and banner
+  const priorInfo = enemyCommanderInfo;
+  enemyCommanderInfo = function (kind) {
+    const id = String(kind || "").replace(/^ts_monster_/, "");
+    const d = /^ts_monster_/.test(kind || "") && MONSTERS[id];
+    if (!d) return priorInfo.apply(this, arguments);
+    return { name: d.name, rule: d.rule, image: CARD_ART[d.unit], boss: false, lore: CARD_LORE[d.unit] || "" };
+  };
+  const priorRender = window.renderBattle;
+  window.renderBattle = renderBattle = function () {
+    msync();
+    const r = priorRender.apply(this, arguments);
+    if (B?.tsMonster) {
+      const d = MONSTERS[B.tsMonster.id];
+      const head = document.querySelector(".battle-head") || document.querySelector("section.battle");
+      let box = document.querySelector("#app .ts-boss-phase");
+      if (!box && head) {
+        box = document.createElement("div");
+        box.className = "ts-boss-phase";
+        head.appendChild(box);
+      }
+      const html = "<b>MONSTER HUNT · " + d.lair + "</b><span>Next danger: " + d.danger() + "</span><span>" + d.rule + "</span>";
+      if (box && box.innerHTML !== html) box.innerHTML = html;
+    }
+    return r;
+  };
+
+  /* ── contract trinket effects ─────────────────────────────────────── */
+  const has = (id) => typeof hasT === "function" && hasT(id);
+  const priorSummon = summon;
+  summon = function () {
+    const before = B ? new Set(B.allies) : null;
+    const r = priorSummon.apply(this, arguments);
+    if (B && before) {
+      const u = B.allies.find((x) => !before.has(x));
+      if (u) {
+        if (has("ts_t_scale") && !B.tsScaleUsed) {
+          B.tsScaleUsed = true;
+          u.armor = (u.armor || 0) + 4;
+          addLog("Bog Wyrm Scale: " + name(u) + " gains 4 Armor.");
+        }
+        if (has("ts_t_ring") && B.tsRingTurn !== B.turn) {
+          B.tsRingTurn = B.turn;
+          u.atk++;
+        }
+      }
+    }
+    return r;
+  };
+  const priorBegin2 = window.beginBattle;
+  window.beginBattle = beginBattle = function () {
+    const r = priorBegin2.apply(this, arguments);
+    if (B && has("ts_t_heart") && !B.tsHeart) {
+      B.tsHeart = true;
+      B.warPreparations = (B.warPreparations || 0) + 1;
+      B.energy++;
+      addLog("Ash Golem Heart: +1 maximum energy this battle.");
+      renderBattle();
+    }
+    return r;
+  };
+  const priorNewTurn = newTurn;
+  newTurn = function () {
+    const r = priorNewTurn.apply(this, arguments);
+    if (!B) return r;
+    if (has("ts_t_satchel")) B.cycles = (B.cycles || 0) + 1;
+    if (has("ts_t_clapper") && B.turn % 3 === 0 && live(B.foes).length) {
+      live(B.foes).forEach((f) => tsDamageUnit(f, 2));
+      addLog("The Bell-Eater's Clapper tolls: 2 damage to all enemy units.");
+      cleanup();
+    }
+    return r;
+  };
+  const priorVictory2 = window.victory;
+  window.victory = victory = function () {
+    const r = priorVictory2.apply(this, arguments);
+    if (R && has("ts_t_tooth")) R.hp = Math.min(R.max, R.hp + 4);
+    return r;
+  };
+  const priorCleanup2 = window.cleanup;
+  window.cleanup = cleanup = function () {
+    if (B && R && has("ts_t_hook")) {
+      const dead = B.foes.filter((f) => f.hp <= 0 && !f.tsHooked);
+      dead.forEach((f) => (f.tsHooked = true));
+      if (dead.length) R.gold += dead.length;
+    }
+    return priorCleanup2.apply(this, arguments);
+  };
+  const priorComplete = completeStop;
+  completeStop = function () {
+    if (R?.active?.type === "event" && has("ts_t_compass")) {
+      R.gold += 12;
+      R.journal.push("Mapmaker's Compass: 12 gold from the encounter.");
+    }
+    return priorComplete.apply(this, arguments);
+  };
+  const priorMap = window.map;
+  window.map = map = function () {
+    if (R?.route && has("ts_t_compass")) R.route.flat().forEach((n) => (n.fog = false));
+    return priorMap.apply(this, arguments);
+  };
+})();
+/* ── end ts-monsters-v1 ── */
+
+/* ════════════════════════════════════════════════════════════════════
    ts-hunt-fx — your Hunt units strike one by one at the end of your turn
    ════════════════════════════════════════════════════════════════════
    Hunt used to resolve instantly as you ended the turn, so it was easy to
@@ -16975,6 +17419,7 @@ newTurn = function () {
   }
   function stakes(n) {
     if (n && n.type === "boss") return n.tsBossId ? bossName(n.tsBossId) + " waits" : "";
+    if (n && n.monster && !n.done) return "Hunt: " + (window.tsMonsters?.[n.monster]?.name || "a monster");
     if (n && n.safehouse && !n.done) return "Safe House · full heal";
     if (n && n.cache && !n.cacheTaken) return (stakesBase(n) ? stakesBase(n) + " · " : "") + "+ a trinket";
     return stakesBase(n);
@@ -17043,6 +17488,13 @@ newTurn = function () {
       const id = (btn.getAttribute("onclick") || "").match(/travel\('([^']+)'\)/)?.[1];
       const n = nodeById(id);
       if (!n) return;
+      if (n.monster && !n.done) {
+        const m = btn.querySelector(".campaign-marker");
+        const nm = btn.querySelector(".campaign-node-name");
+        if (m) m.textContent = "☠";
+        if (nm) nm.textContent = "Lair";
+        btn.classList.add("tsm-lair");
+      }
       if (n.fog && !n.done) {
         const m = btn.querySelector(".campaign-marker");
         const nm = btn.querySelector(".campaign-node-name");
@@ -17095,6 +17547,7 @@ newTurn = function () {
   function stopLabel(n) {
     if (n.fog && !n.done) return "Fog";
     if (n.safehouse) return "Safe House";
+    if (n.monster && !n.done) return "Monster lair";
     const base = n.type === "event" ? (n.mercenary && canMeetMercenary() ? "Mercenary" : "Encounter") : TYPES[n.type][1];
     const st = (n.mod === "bounty" ? " (+20 gold)" : n.mod === "ambush" ? " (ambush)" : n.mod === "mend" ? " (heals)" : "") + (n.cache && !n.cacheTaken ? " (+ trinket)" : "");
     return base + st;

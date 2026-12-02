@@ -9590,3 +9590,11 @@ html body #app .ts-contract-offer .tsc-chain { font: 15px/1.35 "TS Crimson", Geo
 html body #app .ts-contract-offer.tsc-stage { background: #e9d9b4 !important; box-shadow: 0 6px 16px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(138, 33, 22, .35) !important; }
 html body #app .ts-contract-offer.tsc-stage::before { width: 26px; height: 26px; top: -13px; }
 /* ── end contracts v2 ── */
+
+/* ── contracts v3: monster lairs, hunts, challenges ── */
+html body #app .campaign-node.tsm-lair .campaign-marker { background: #3a0805 !important; color: #f3dfc6 !important; box-shadow: 0 0 0 1.5px #1d1710, 0 0 0 4px rgba(192, 57, 43, .35), 0 0 16px 4px rgba(192, 57, 43, .45) !important; }
+html body #app .campaign-node .tsm-stake { }
+html body #app .ts-contract-offer.tsc-hunt { background: #e3d3b8 !important; }
+html body #app .ts-contract-offer.tsc-hunt small, html body #app .ts-contract-offer.tsc-challenge small { color: #8a2116 !important; }
+html body #app .ts-contract-offer .tsc-monster { filter: sepia(.35) saturate(.7) contrast(1.15) brightness(.85); }
+/* ── end contracts v3 ── */
