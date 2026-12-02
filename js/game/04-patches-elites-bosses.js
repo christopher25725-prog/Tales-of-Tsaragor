@@ -1309,10 +1309,10 @@
     }
     return ret;
   };
-  const oldRender = window.renderBattle;
-  window.renderBattle = function () {
+  TS_RENDER.battle.step("boss-rework-act-one-v1", {
+    around(next) {
     if (boss()) refresh();
-    const result = oldRender.apply(this, arguments);
+    const result = next();
     const d = boss();
     if (d) {
       const el = document.querySelector(".battle-head");
@@ -1336,7 +1336,8 @@
       }
     }
     return result;
-  };
+  }
+  });
   const oldIntent = window.intent;
   window.intent = function () {
     const d = boss();
@@ -1456,9 +1457,9 @@
     if (typeof CARD_ART !== "undefined" && id.startsWith("ts_")) CARD_ART[id] = src;
   }
   window.tsActOneBossArt = art;
-  const previous = window.renderBattle;
-  window.renderBattle = function () {
-    const result = previous.apply(this, arguments);
+  TS_RENDER.battle.step("boss-artwork-act-one", {
+    after() {
+    const result = undefined;
     const d = B?.tsBoss?.id && art[B.tsBoss.id];
     if (d) {
       const head = document.querySelector(".battle-head");
@@ -1471,7 +1472,8 @@
       }
     }
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1546,9 +1548,9 @@
    ts-boss-commander-layout-fix-v1
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const previous = window.renderBattle;
-  window.renderBattle = function () {
-    const result = previous.apply(this, arguments);
+  TS_RENDER.battle.step("boss-commander-layout-fix-v1", {
+    after() {
+    const result = undefined;
     const bossId = B?.tsBoss?.id;
     if (!bossId || R?.active?.type !== "boss") return result;
     const d = (window.tsBossActOneDefinitions || []).find((x) => x.id === bossId);
@@ -1575,7 +1577,8 @@
     // Older boss-art script also injects a second portrait at the far left.
     document.querySelectorAll(".battle-head>.ts-boss-portrait").forEach((el) => el.remove());
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1639,9 +1642,9 @@
     }
     return oldCleanup.apply(this, arguments);
   };
-  const previousRender = window.renderBattle;
-  window.renderBattle = function () {
-    const result = previousRender.apply(this, arguments);
+  TS_RENDER.battle.step("matriarch-vulnerable-interface-v1", {
+    after() {
+    const result = undefined;
     if (B?.tsBoss?.id !== "matriarch") return result;
     const phase = B.enemy <= B.enemyMax * 0.3 ? 2 : B.enemy <= B.enemyMax * 0.65 ? 1 : 0;
     const next = B.turn % 2 === 0 ? "Pack Frenzy this enemy turn" : "Pack Frenzy next enemy turn";
@@ -1665,7 +1668,8 @@
       }
     }
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1735,9 +1739,9 @@
    ts-captain-compact-universal-script-v1
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const old = window.renderBattle;
-  window.renderBattle = function () {
-    const result = old.apply(this, arguments);
+  TS_RENDER.battle.step("captain-compact-universal-script-v1", {
+    after() {
+    const result = undefined;
     const panel = document.querySelector(".battle .ts-cap-panel");
     if (!panel || !R || !B) return result;
     panel.classList.add("ts-cap-compact");
@@ -1785,7 +1789,8 @@
     }
     if (title) title.title = "Hover to read captain abilities";
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════

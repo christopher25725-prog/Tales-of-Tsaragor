@@ -737,15 +737,16 @@ cleanup = function () {
   endTurn = blockWhileChoosing(endTurn);
   enemyTarget = blockWhileChoosing(enemyTarget);
   window.tsCaptainPower = blockWhileChoosing(window.tsCaptainPower);
-  const priorRender = renderBattle;
-  renderBattle = function () {
-    const result = priorRender.apply(this, arguments);
+  TS_RENDER.battle.step("inn-card-training", {
+    after() {
+    const result = undefined;
     if (pendingSource()) {
       const label = document.querySelector(".allied-formation-label span");
       if (label) label.textContent = prompt;
     }
     return result;
-  };
+  }
+  });
 })();
 
 (function () {
@@ -782,15 +783,16 @@ cleanup = function () {
   endTurn = blockDuringDuel(endTurn);
   withdraw = blockDuringDuel(withdraw);
   window.tsCaptainPower = blockDuringDuel(window.tsCaptainPower);
-  const priorRender = renderBattle;
-  renderBattle = function () {
-    const result = priorRender.apply(this, arguments);
+  TS_RENDER.battle.step("inn-card-training #2", {
+    after() {
+    const result = undefined;
     if (duelist()) {
       const label = document.querySelector(".enemy-formation-label span");
       if (label) label.textContent = prompt;
     }
     return result;
-  };
+  }
+  });
 })();
 
 function showMaraUpgradeOffer(path = R?.maraUpgradeOffer) {
@@ -1009,10 +1011,10 @@ newTurn = function () {
   enemyTarget = blockWhileRelocating(enemyTarget);
   withdraw = blockWhileRelocating(withdraw);
   window.tsCaptainPower = blockWhileRelocating(window.tsCaptainPower);
-  const priorRender = renderBattle;
-  renderBattle = function () {
+  TS_RENDER.battle.step("inn-card-training #3", {
+    around(next) {
     const pending = reliefOrder();
-    const result = priorRender.apply(this, arguments);
+    const result = next();
     if (pending) {
       const label = document.querySelector(".allied-formation-label span");
       const name = C[pending.source.cardId || pending.source.id].name;
@@ -1029,7 +1031,8 @@ newTurn = function () {
           ' <button type="button" onclick="skipReliefMove()">Skip move</button>';
     }
     return result;
-  };
+  }
+  });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -2198,9 +2201,9 @@ newTurn = function () {
   };
 
   /* battle panel text and targeting hint */
-  const priorRender = renderBattle;
-  renderBattle = function () {
-    const r = priorRender.apply(this, arguments);
+  TS_RENDER.battle.step("balance-pass-v1", {
+    after() {
+    const r = undefined;
     const k = capIndex();
     const def = CAPTAINS[k];
     if (!def) return r;
@@ -2215,5 +2218,6 @@ newTurn = function () {
       btn.after(note);
     }
     return r;
-  };
+  }
+  });
 })();

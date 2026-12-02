@@ -3191,7 +3191,7 @@ function loreTrinketBase(id) {
   return `<article class="trinket-card ${t.rare ? "rare-trinket" : ""}"><small>${t.rare ? "RARE" : "COMMON"} TRINKET · ${t.company === undefined ? "ANY COMPANY" : CO[t.company].name}</small><img class="trinket-art" src="${PORTRAIT_ART["t_" + id]}" alt="${t.name}"><h3>${t.name}</h3><p>${t.text}</p>${B && hasT(id) ? '<p class="relic-status">' + relicStatus(id) + "</p>" : ""}<p class="relic-flavour">${RELIC_LORE[id] || ""}</p></article>`;
 }
 
-function renderBattle() {
+function drawBattle() {
   relicRender();
   if (!B) return;
   const player = document.querySelector(".battlebar > div:first-child");
@@ -3205,6 +3205,13 @@ function renderBattle() {
       "beforebegin",
       `<div class="owned-relics">${(R.trinkets || []).map((id) => `<button onclick="inspectTrinket('${id}')" title="${T[id].name}: ${T[id].text} · ${relicStatus(id)}" aria-label="Inspect ${T[id].name}"><img src="${PORTRAIT_ART["t_" + id]}" alt=""></button>`).join("")}</div>`,
     );
+}
+// The battle screen = drawBattle() plus the named steps features add with
+// TS_RENDER.battle.step(name, { before | after | around }) (js/render.js).
+// TS_RENDER.battle.list() shows them in order.
+const TS_RENDER = (window.TS_RENDER = { battle: TS_PIPELINE("battle", () => drawBattle()) });
+function renderBattle() {
+  return TS_RENDER.battle.run();
 }
 function inspectTrinket(id) {
   if (!T[id] || !hasT(id)) return;

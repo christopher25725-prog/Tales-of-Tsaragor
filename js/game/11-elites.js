@@ -1184,9 +1184,9 @@
     return r;
   };
   // render: picker banner, candle chips, rite badges
-  const priorRender = window.renderBattle;
-  window.renderBattle = renderBattle = function () {
-    const r = priorRender.apply(this, arguments);
+  TS_RENDER.battle.step("elites-v2", {
+    after() {
+    const r = undefined;
     if (!B) return r;
     B.tsMinHp = Math.min(B.tsMinHp ?? B.hp, B.hp);
     document.querySelector("#app .tsr-pick")?.remove();
@@ -1230,7 +1230,8 @@
       if (box) box.innerHTML = "<b>HOLD THE PASS</b><span>Survive " + Math.max(0, 7 - B.turn) + " more enemy turn" + (7 - B.turn === 1 ? "" : "s") + ". Edris is watching.</span>";
     }
     return r;
-  };
+  }
+  });
 
   /* ════════════════════════════════════════════════════════════════
      4. RITES — earning upgrades

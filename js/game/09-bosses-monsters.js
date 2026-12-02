@@ -608,10 +608,10 @@
   };
 
   /* ── the phase banner, marks, relics and silence on the board ─────── */
-  const priorRender = window.renderBattle;
-  window.renderBattle = renderBattle = function () {
+  TS_RENDER.battle.step("bosses-v2", {
+    around(next) {
     sync();
-    const result = priorRender.apply(this, arguments);
+    const result = next();
     const d = def();
     if (!d) return result;
     const s = B.tsBoss;
@@ -644,7 +644,8 @@
     });
     enemy.forEach((el, i) => el.classList.toggle("tsb-relic", s.id === "warden" && (s.relics || []).includes(i) && !live(B.foes).some((f) => f.slot === i)));
     return result;
-  };
+  }
+  });
 
   window.tsBossDefinitionsV2 = ALL;
 })();
@@ -973,10 +974,10 @@
     if (!d) return priorInfo.apply(this, arguments);
     return { name: d.name, rule: d.rule, image: CARD_ART[d.unit], boss: false, lore: CARD_LORE[d.unit] || "" };
   };
-  const priorRender = window.renderBattle;
-  window.renderBattle = renderBattle = function () {
+  TS_RENDER.battle.step("monsters-v1", {
+    around(next) {
     msync();
-    const r = priorRender.apply(this, arguments);
+    const r = next();
     if (B?.tsMonster) {
       const d = MONSTERS[B.tsMonster.id];
       const head = document.querySelector(".battle-head") || document.querySelector("section.battle");
@@ -990,7 +991,8 @@
       if (box && box.innerHTML !== html) box.innerHTML = html;
     }
     return r;
-  };
+  }
+  });
 
   /* ── contract trinket effects ─────────────────────────────────────── */
   const has = (id) => typeof hasT === "function" && hasT(id);

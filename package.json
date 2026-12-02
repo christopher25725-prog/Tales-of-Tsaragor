@@ -5,7 +5,8 @@
   "scripts": {
     "test": "node tools/check-syntax.js && node tools/smoke.js",
     "test:runs": "node tools/runbot.js",
-    "test:all": "npm test && GUIDED=1 node tools/runbot.js"
+    "test:all": "npm test && npm run test:render && GUIDED=1 node tools/runbot.js",
+    "test:render": "node tools/render-snapshot.js --check"
   },
   "devDependencies": {
     "playwright": "^1.48.0"

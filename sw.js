@@ -1,9 +1,9 @@
 // Tales of Tsaragor service worker: makes the game installable, works offline, updates itself.
 // The game code is fetched fresh when online (network first); art and music are kept the first
 // time they are shown (cache first), so the 70 MB of assets are never downloaded all at once.
-const SHELL = 'tsaragor-shell-v7';
+const SHELL = 'tsaragor-shell-v8';
 const ASSETS = 'tsaragor-assets-v1';
-const CORE = ['./', './index.html', './css/styles.css', './js/data.js', './js/events.js', './js/storage.js', './js/game/01-core.js', './js/game/02-patches-ui-encounters.js', './js/game/03-patches-combat.js', './js/game/04-patches-elites-bosses.js', './js/game/05-dev-contracts.js', './js/game/06-patches-enemies-turns.js', './js/game/07-inn-training-balance.js', './js/game/08-display.js', './js/game/09-bosses-monsters.js', './js/game/10-map.js', './js/game/11-elites.js', './js/game/12-trinkets-hand.js', './js/game/13-records.js', './js/game/14-drag-input.js', './js/game/15-road-stops-shop.js', './js/game/16-story.js', './js/game/17-ui-extras.js', './js/game/18-elite-stories.js', './js/game/19-codex.js', './js/game/20-events-emitters.js', './manifest.webmanifest',
+const CORE = ['./', './index.html', './css/styles.css', './js/data.js', './js/events.js', './js/storage.js', './js/render.js', './js/game/01-core.js', './js/game/02-patches-ui-encounters.js', './js/game/03-patches-combat.js', './js/game/04-patches-elites-bosses.js', './js/game/05-dev-contracts.js', './js/game/06-patches-enemies-turns.js', './js/game/07-inn-training-balance.js', './js/game/08-display.js', './js/game/09-bosses-monsters.js', './js/game/10-map.js', './js/game/11-elites.js', './js/game/12-trinkets-hand.js', './js/game/13-records.js', './js/game/14-drag-input.js', './js/game/15-road-stops-shop.js', './js/game/16-story.js', './js/game/17-ui-extras.js', './js/game/18-elite-stories.js', './js/game/19-codex.js', './js/game/20-events-emitters.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './fonts/Cardo-Regular.woff', './fonts/CrimsonText-Italic.woff', './fonts/CrimsonText-SemiBold.woff', './fonts/CrimsonText-Regular.woff'];
 

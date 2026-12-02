@@ -752,9 +752,9 @@
     if (B?.tsKeepMode) return;
     return priorCycle.apply(this, arguments);
   };
-  const priorRender = window.renderBattle;
-  window.renderBattle = renderBattle = function () {
-    const r = priorRender.apply(this, arguments);
+  TS_RENDER.battle.step("hand-v2", {
+    after() {
+    const r = undefined;
     if (!B) return r;
     document.querySelector("#app .tsr-keep-bar")?.remove();
     document.querySelector("#app .hand")?.classList.toggle("ts-seven-card-hand", B.hand.length >= 7);
@@ -771,7 +771,8 @@
     const endBtn = document.querySelector(".battle-actions .primary");
     if (endBtn) endBtn.textContent = "Keep " + sel.length + " · End Turn →";
     return r;
-  };
+  }
+  });
 })();
 (function () {
   // Retain: big or situational tactics worth holding for the right turn
