@@ -13,7 +13,27 @@
 <script src="js/data.js"></script>
 <script src="js/events.js"></script>
 <script src="js/storage.js"></script>
-<script src="js/game.js"></script>
+<!-- the game, in load order: later parts extend earlier ones -->
+<script src="js/game/01-core.js"></script>
+<script src="js/game/02-patches-ui-encounters.js"></script>
+<script src="js/game/03-patches-combat.js"></script>
+<script src="js/game/04-patches-elites-bosses.js"></script>
+<script src="js/game/05-dev-contracts.js"></script>
+<script src="js/game/06-patches-enemies-turns.js"></script>
+<script src="js/game/07-inn-training-balance.js"></script>
+<script src="js/game/08-display.js"></script>
+<script src="js/game/09-bosses-monsters.js"></script>
+<script src="js/game/10-map.js"></script>
+<script src="js/game/11-elites.js"></script>
+<script src="js/game/12-trinkets-hand.js"></script>
+<script src="js/game/13-records.js"></script>
+<script src="js/game/14-drag-input.js"></script>
+<script src="js/game/15-road-stops-shop.js"></script>
+<script src="js/game/16-story.js"></script>
+<script src="js/game/17-ui-extras.js"></script>
+<script src="js/game/18-elite-stories.js"></script>
+<script src="js/game/19-codex.js"></script>
+<script src="js/game/20-events-emitters.js"></script>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});</script>
 </body>
 </html>

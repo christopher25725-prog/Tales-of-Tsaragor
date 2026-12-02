@@ -8,12 +8,21 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 
 | Path | What it is |
 |---|---|
-| `index.html` | The page shell: header, game area, and links to the stylesheet and script. |
+| `index.html` | The page shell: header, game area, the stylesheet, and the scripts **in load order**. |
 | `css/styles.css` | All styles, in one sheet. Sections are labelled with the feature they came from. |
-| `js/game.js` | The whole game. It starts with the **core game** section (data, state, screens, battle engine), followed by feature sections in load order. |
+| `js/data.js` | Shared names and story text (`TS_DATA`): acts, captains, boss lines, monsters, elite bios. |
+| `js/events.js` | The game events (`TS_EVENTS`) and their payloads. |
+| `js/storage.js` | Every save (`TS_STORE`). |
+| `js/game/01-core.js` | The core game: cards, companies, the run, the road, battles, rewards, rendering. |
+| `js/game/02-…` to `19-…` | Features in the order they extend the core: combat, elites and bosses, contracts, enemies, inn training and balance, display, bosses v2 and monsters (with the `TS_BOSSES` registry), the map, elites v2, trinkets and the hand, records, drag input, road stops and the shop, the story, elite stories, the codex. Each file's header says what it holds. |
+| `js/game/20-events-emitters.js` | Emits the game events. **Must load last.** |
 | `assets/` | Card art, portraits, backgrounds and music. Files are named by a short content id. |
 
-**Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are the last section of `js/game.js`. Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
+**Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are `js/game/20-events-emitters.js`, which must stay the last script. Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
+
+**Load order matters.** The `js/game/` files are plain scripts that share globals, so they work like one long file split into parts: keep their order in `index.html` (and the list in `sw.js`). `node tools/fingerprint.js` records how every global function is wired after load; compare it before and after any reshuffle.
+
+**Bosses.** Look bosses up through `TS_BOSSES` (`get`, `name`, `forAct`, `pick`, `ids`), not through the two definition tables behind it.
 
 Many older feature sections extend core functions by wrapping them (`const old = F; F = function () { … old() … }`). For any given function, the last section that wraps it runs first. The project notes ("Tales of Tsaragor — code map") list every remaining wrapper chain.
 
