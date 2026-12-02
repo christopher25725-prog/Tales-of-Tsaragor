@@ -30,6 +30,15 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     }
     for (const [id, x] of Object.entries(D.elites)) if (!C[x.card]) out.push('elite card missing: ' + x.card);
     D.captains.forEach((co, i) => co.forEach((c, k) => { if (!CO[i]?.caps?.[k]) out.push('captain without company slot ' + i + ':' + k); if (window.tsCaptainName(i, k) !== c.name) out.push('captain name mismatch ' + c.name); }));
+    // captain threads: one per captain, three steps, a valid trigger and two choices
+    D.captainThreads.forEach((co, i) => co.forEach((t, k) => {
+      const who = D.captains[i]?.[k]?.name || i + ':' + k;
+      if (!t.why?.length || !t.reckoning?.length || !t.end?.intro?.length) out.push('captain thread incomplete: ' + who);
+      if (!(t.end?.choices?.length === 2)) out.push('captain thread needs two choices: ' + who);
+      const at = t.end?.at || '';
+      if (!(at === 'act3' || (at.startsWith('boss:') && TS_BOSSES.get(at.slice(5))))) out.push('captain thread has a bad trigger: ' + who + ' ' + at);
+    }));
+    if (D.captainThreads.flat().length !== 12) out.push('expected 12 captain threads');
     const text = document.documentElement.innerHTML + Object.values(C).map((c) => (c.text || '') + (c.lore || '')).join(' ') + JSON.stringify(window.tsEliteRoster);
     for (const bad of D.retiredNames) if (text.includes(bad)) out.push('retired name still used: ' + bad);
     return out;

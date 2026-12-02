@@ -1,6 +1,6 @@
-/* Tales of Tsaragor — js/game/19-codex.js
+/* Tales of Tsaragor — js/game/20-codex.js
    Codex v2: Companies & Captains, Heroes & Villains, Enemies.
-   Part 19 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 20 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 23458–23657 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-codex-v2 — Companies & Captains, Heroes & Villains, Enemies
@@ -40,7 +40,13 @@
               <small>${esc(cap[0])}</small><h4>${esc(window.tsCaptainName(i, k))}</h4>
               <p class="cx-who">${esc(bio[0] || "")}</p>
               <p><b>On the road:</b> ${esc(bio[1] || "")}</p>
-              ${r.bestAct >= 2 ? `<p class="cx-reck"><b>The reckoning:</b> ${esc(bio[2] || "")}</p>` : `<p class="cx-locked">Reach Act II with this captain to learn more.</p>`}
+              ${(() => {
+                const th = window.tsCaptainThread ? window.tsCaptainThread(i, k) : { step: 0 };
+                const dots = [1, 2, 3].map((n) => `<i class="${th.step >= n ? "on" : ""}"></i>`).join("");
+                return `<div class="cx-prog"><span class="cx-dots" title="Their story: one step per run with them">${dots}</span></div>` +
+                  (th.step >= 2 || r.bestAct >= 2 ? `<p class="cx-reck"><b>The reckoning:</b> ${esc(bio[2] || "")}</p>` : `<p class="cx-locked">Lead this captain to learn more.</p>`) +
+                  (th.step >= 3 && th.summary ? `<p class="cx-after"><b>How it ended:</b> ${esc(th.summary)}</p>` : "");
+              })()}
               <div class="cx-rules"><p><b>Passive</b> ${esc(passive)}</p>${active ? `<p><b>${esc(active.split(":")[0])}</b> ${esc(active.split(":").slice(1).join(":").trim())}</p>` : ""}</div>
               <p class="cx-rec">${r.runs ? `Led ${r.runs} time${r.runs > 1 ? "s" : ""} · best: Act ${ROMAN[Math.max(0, (r.bestAct || 1) - 1)] || r.bestAct}${r.wins ? ` · ${r.wins} victor${r.wins > 1 ? "ies" : "y"}` : ""}` : "Not yet led"}</p>
             </div></article>`;

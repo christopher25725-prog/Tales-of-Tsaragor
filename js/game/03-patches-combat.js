@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/03-patches-combat.js
    Combat extensions: act enemy effects, armor, captain specialisations, captain card art, combat clarity and cinematics, Breakthrough, Drillmaster highlights, enemy health recovery.
-   Part 3 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 3 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 4862–7103 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-act-enemy-effects

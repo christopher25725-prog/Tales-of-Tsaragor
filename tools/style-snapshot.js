@@ -107,6 +107,9 @@ async function capture(browser, name, code, vp, probe) {
     }
     return out;
   });
+  // absolute file paths differ per checkout: record them relative to the game folder
+  const root = 'file://' + path.join(__dirname, '..') + '/';
+  for (const st of styles) st[2] = st[2].split(root).join('<game>/');
   const png = await p.screenshot();
   const extra = probe ? await p.evaluate(probe) : null;
   await p.close();

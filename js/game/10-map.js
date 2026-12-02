@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/10-map.js
    The road map v2: roads worth choosing.
-   Part 10 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 10 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 17278–17680 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-map-v2 — roads worth choosing

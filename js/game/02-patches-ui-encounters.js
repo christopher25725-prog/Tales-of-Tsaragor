@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/02-patches-ui-encounters.js
    Early extensions: named mercenaries, card piles, battle render post-processing, reward selection, expanded road encounters, codex navigation, the player profile tracker.
-   Part 2 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 2 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 3747–4861 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-named-mercenaries-v1

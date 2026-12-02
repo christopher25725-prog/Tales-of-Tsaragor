@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/01-core.js
    The core game: cards, companies, the run, the road, battles, rewards, rendering. Everything after this file extends it.
-   Part 1 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 1 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 1–3746 of js/game.js. */
 /* ═══════════════════════════════════════════════════════════════════════════
    TALES OF TSARAGOR — game script

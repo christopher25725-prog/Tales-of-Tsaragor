@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/13-records.js
    Chronicles of the Fallen, records and achievements.
-   Part 13 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 13 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 20761–21160 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-records-v2 — richer Chronicles of the Fallen, a fuller profile and

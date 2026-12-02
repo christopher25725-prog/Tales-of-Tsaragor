@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/04-patches-elites-bosses.js
    Elite fates, elite portraits and signature art, the Act I boss rework and art, trinket art v1, rarity frames, captain layout, heirloom art, recruitable elites, named character art.
-   Part 4 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 4 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 7104–9305 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-elite-fates-rework-v2

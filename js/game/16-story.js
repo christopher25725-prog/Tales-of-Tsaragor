@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/16-story.js
    The Horned Boar, the story on the road, Draghul, Helion, Skrall and Brakkus, the inn's art.
-   Part 16 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 16 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 21948–22735 of js/game.js. */
 /* ── ts-horned-boar: the hub between runs (story v1) ──
    Every new contract starts at the Horned Boar in Faraday and every run
@@ -236,7 +236,8 @@
       box = document.createElement("div");
       box.className = "tsb-talk";
       box.onclick = (e) => { if (!e.target.closest(".tsb-skip")) next(); };
-      (document.getElementById("app") || document.body).appendChild(box);
+      // on the page itself, not inside #app: a screen redraw must not wipe a scene mid-way
+      document.body.appendChild(box);
     }
     box.innerHTML = `${portrait(who)}<div class="tsb-say"><b>${esc(nameOf(who))}</b><p>${esc(text)}</p><small>${Q.length ? "Click to continue" : "Click to close"}</small></div><button class="tsb-skip" onclick="tsBoarSkip()">Skip</button>`;
   }

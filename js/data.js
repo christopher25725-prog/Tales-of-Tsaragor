@@ -98,4 +98,129 @@ window.TS_DATA = {
     nara: { card: "nara_fen", named: true, title: "Nara Fen, Wolf-Sister", bio: "A Beastmaster wolf-sister who shares her meat with whatever beast is nearest.", tie: "She believes beasts are worth more than coin, which makes her the only person on the road who can't be bought. That makes her dangerous to Wren." },
     brakkus: { card: "ts_brakkus", named: true, title: "Brakkus, the Waterboy", bio: "A young man with iron runes on his arm, who knew Skrall before Skrall became what he is.", tie: "The waterboy of Helion's company, hunting the people who were his family. Draghul's runes are on his arm too." },
   },
+
+  // Each captain's own thread: one step per run with that captain.
+  //   why:       first run with them, once the map is clear
+  //   reckoning: a later run, on reaching Act II
+  //   end:       a later run again. at "act3" = start of Act III; at "boss:<id>" = after beating that
+  //              boss (the run is given that boss). Two choices; `cost: "gold"` spends the purse.
+  // Speakers: "captain" (the captain leading), "keeper", "narrator", "boss" (the boss just fought).
+  captainThreads: [
+    [
+      { // Edric Murrow, the Commander
+        why: [["captain", "Murrow's Wings. My grandfather raised the first banner in a barn outside Faraday. We've never once missed a payday."], ["captain", "Forty soldiers, and I know every one of their mothers. That's how you run a company. Like a household."], ["narrator", "He says household the way other captains say fortress."]],
+        reckoning: [["narrator", "The Oath Collector's ledger travels with the company now. Edric reads it at night, because somebody should."], ["captain", "'Aldric Murrow. Debtor. Sold on, Faraday to the abbey road.' Nine years ago."], ["captain", "We buried him. There was a coffin. My mother wore black for a year."], ["captain", "There was a coffin, and nobody looked inside it."]],
+        end: { at: "act3",
+          intro: [["narrator", "The black water under the abbey is still as glass. Edric kneels at the edge with a lantern."], ["captain", "Aldric."], ["narrator", "Something in the water turns its face towards the light. Its mouth opens. No sound comes out at all."], ["captain", "If anyone ever rang the bells, they'd all wake. Every one of them. Him too."]],
+          choices: [
+            { label: "Promise him the bells", lines: [["captain", "I'll ring for you. I don't know how yet. I'll ring."], ["narrator", "Edric leaves the lantern burning at the water's edge."]], summary: "He promised Aldric the bells." },
+            { label: "Let him rest", lines: [["captain", "You were always the quiet one."], ["narrator", "Edric puts out the lantern and doesn't look back. He doesn't sleep that night, or the next."]], summary: "He let his brother rest in the silence." },
+          ] } },
+      { // Mother Hettie Pratt, the Recruiter
+        why: [["captain", "Two silver a head, that's what Wren pays. Three if they can hold a spear the right way round."], ["captain", "I've filled more companies than any woman in Faraday. Don't look at me like that, dearie. Somebody has to."], ["keeper", "Hettie Pratt. She's sat at my corner table more often than Wren has."]],
+        reckoning: [["captain", "I counted 'em, you know. Every head. Wrote 'em down neat in my rolls."], ["narrator", "The Collector's ledger has the same names in the same order, each one a day after hers."], ["captain", "Every recruit I ever sent down this road. He bought them all from Wren."], ["captain", "Two silver a head. That's what I got for them."]],
+        end: { at: "act3",
+          intro: [["narrator", "Hettie spreads her recruiting rolls on a drumhead by the fire. Thirty years of names."], ["captain", "Wren'll want these back. He pays a bonus for the full set."]],
+          choices: [
+            { label: "Burn the rolls", lines: [["captain", "There. Let him count that."], ["narrator", "The names go up one by one. Hettie reads each aloud before it burns. It takes until dawn."]], summary: "She burned her rolls and read every name aloud." },
+            { label: "Ask Wren for a raise", lines: [["captain", "If I'm selling 'em, I'll sell 'em proper. Five a head, or he can find another Hettie."], ["keeper", "Wren paid it. That's the part I tell, when people ask me how bad it got."]], summary: "She asked Wren for five a head. He paid." },
+          ] } },
+      { // Sergeant Ober Kael, the Drillmaster
+        why: [["captain", "I drilled the Ninth for six years. Best formation in the Ashen March."], ["captain", "We lost anyway. Formation doesn't help when your own commander sells the field."], ["captain", "One command. One. That doesn't end in a rout. That's all I want before I'm done."]],
+        reckoning: [["narrator", "A torn standard by the roadside, the Ninth's colours under the ash."], ["captain", "The Ash Marshal. They say he marched his own army into the Collector's camp, on purpose."], ["captain", "Hadrin. That's his name. Best I ever trained. Kept his spacing perfect, even running."], ["captain", "I taught him that."]],
+        end: { at: "boss:marshal",
+          intro: [["narrator", "The Ash Marshal kneels in the ash with his banner across his knees. He knows the voice before he sees the face."], ["boss", "Sergeant. You always said: hold the line until you're told."], ["captain", "Nobody told you, Hadrin. You told yourself."]],
+          choices: [
+            { label: "Break him", lines: [["captain", "Strip his colours. He doesn't carry a banner again."], ["narrator", "Ober snaps the standard's pole across his knee. It's the first order he's given in years that nobody questions."]], summary: "He broke the Ash Marshal and his banner." },
+            { label: "Offer him the Wings' colours", lines: [["captain", "Get up. Fall in. You march under the Wings now, and you march behind me."], ["narrator", "The Marshal takes his place at the back of the column, and keeps his spacing perfect."]], summary: "He gave the Ash Marshal a place in the Wings." },
+          ] } },
+    ],
+    [
+      { // Vessa Morn, the Ritualist
+        why: [["captain", "Blood is a prayer, captain. The plague is the hymn it answers."], ["captain", "The Crimson One sings louder than any silence. I'm here to prove it, in front of the whole abbey."], ["narrator", "Her followers hum while they march. Nobody has asked them to stop."]],
+        reckoning: [["captain", "The Ashen Abbess taught me every rite I know."], ["captain", "She served two gods at once. The Crimson One in the chapel, the silence in the crypt below."], ["captain", "And the Crimson One knew. It doesn't want the people in that abbey, captain. It wants the abbey."]],
+        end: { at: "act3",
+          intro: [["narrator", "The abbey walls sweat in the heat of Vessa's censers. The plague is close enough to taste."], ["captain", "One hymn, and it walks in through the front door. Every silenced throat in there, rotting and loud."]],
+          choices: [
+            { label: "Sing the plague in", lines: [["captain", "Sing with me, then. Loudly."], ["narrator", "The plague takes the abbey in a night. It is very loud. Nobody who hears it will ever call it a victory."]], summary: "She sang the plague into the abbey." },
+            { label: "Abandon her god", lines: [["captain", "No. It wants the walls, not them. I won't be its door."], ["narrator", "Vessa empties her censers into the ditch. The humming stops. Her followers look at her like orphans."]], summary: "She abandoned the Crimson One." },
+          ] } },
+      { // Brother Holloway, the Martyr
+        why: [["captain", "Everyone dies, captain. I'd like mine to mean something. The road seems as good a place as any to look."], ["narrator", "Holloway walks at the front of every march, where the arrows come first. The company has stopped trying to talk him out of it."]],
+        reckoning: [["captain", "My name is in the book."], ["captain", "Here. 'Holloway, a child, given by his parents in payment of a debt.' Thirty years ago. They signed, and then they… didn't send me."], ["captain", "The goddess is still owed, captain. She's been waiting my whole life. I think I always knew."]],
+        end: { at: "act3",
+          intro: [["narrator", "At the abbey gate, a tongueless monk holds out a bowl of wax. It is meant for Holloway. It always was."], ["captain", "If I go in, the debt is settled, and every name after mine on that page goes free. Seventeen of them. I counted."]],
+          choices: [
+            { label: "Let him go", lines: [["captain", "That's a death that means something. Seventeen. It's a good number."], ["narrator", "Holloway stops his own ears with the wax and walks in. Seventeen debtors wake up free in Faraday, and never learn why."]], summary: "He gave his voice so that seventeen others went free." },
+            { label: "Refuse his sacrifice", lines: [["captain", "…You'd stop me. Of course you would. You're that kind of captain."], ["narrator", "He stays. He doesn't thank you. The bowl of wax is still waiting at the gate when you leave."]], summary: "You refused his sacrifice. The debt is still owed." },
+          ] } },
+      { // Ilse Varro, the Herald
+        why: [["captain", "The abbey silences everyone who walks through its doors. So I'll walk through them talking."], ["captain", "I've preached rot and endings on every street corner in Faraday. People throw things. Silence doesn't throw anything. I find that worse."]],
+        reckoning: [["narrator", "In the Collector's ledger, among the abbey's purchases: 'One abbot, voluntary. Vow of silence, from the day of his daughter's birth.'"], ["captain", "…Varro. He signed it Varro."], ["captain", "My father didn't die, captain. He went silent on purpose. The day I was born."], ["captain", "So I never stop talking. I suppose you've noticed."]],
+        end: { at: "boss:abbot",
+          intro: [["narrator", "The Silent Abbot lies on the chapel floor. His lips move once. A woman's name."], ["captain", "Ilse. That's me. He said my name."], ["narrator", "On the lectern beside him lies the book: every name the abbey has silenced."]],
+          choices: [
+            { label: "Read every name aloud", lines: [["captain", "If he can say one name, I can say all of them."], ["narrator", "Ilse reads until her voice breaks, and then she reads in a whisper. It takes three days. The abbey has never been so loud."]], summary: "She read every name in the book aloud." },
+            { label: "Read only his", lines: [["captain", "Berthold Varro. Father. There. Now somebody's said it."], ["narrator", "She closes the book. The other names will have to wait for someone with more voice left."]], summary: "She spoke her father's name and closed the book." },
+          ] } },
+    ],
+    [
+      { // Greta Marl, the Veteran
+        why: [["captain", "This is the paybook of the Grey Fourth. Two hundred and twelve names. I was the paymaster's clerk."], ["captain", "None of them were ever paid. I owe the dead their wages, and I mean to settle."]],
+        reckoning: [["narrator", "A field off the march road, ankle-deep in old helmets. The locals call it the Field of Unburied Names."], ["captain", "Grey Fourth. These are the Grey Fourth. The paymaster told us they deserted."], ["captain", "He sold them, captain. The whole regiment. And kept their wages twice."]],
+        end: { at: "act3",
+          intro: [["captain", "I know what they're owed now. Two hundred and twelve, at a silver a month, for nine months."], ["narrator", "She looks at the company's purse, and then at you."]],
+          choices: [
+            { label: "Pay the dead in full (spend all your gold)", cost: "gold", lines: [["narrator", "Greta digs a grave for every name in the paybook and puts a silver coin in each. It is the first true burial on the Riverside road."], ["narrator", "The company goes hungry for a week, and nobody complains."]], summary: "She paid the Grey Fourth in full and buried them." },
+            { label: "Keep the gold for the living", lines: [["captain", "…The living are owed too. I know. I know."], ["narrator", "She closes the paybook. She never opens it again, but she never puts it down either."]], summary: "She kept the wages for the living." },
+          ] } },
+      { // Tariq al-Sahir, the Exile
+        why: [["captain", "In Basharra they cut the ears from people who talk too much. I talked too much."], ["captain", "So I ran north. Far enough, I thought, that nobody here would know the word Ca'lestra."]],
+        reckoning: [["narrator", "The prayer cut into the abbey road's milestones is in Basharran script."], ["captain", "The same cult. The same silencers Khaled hunts in the Basharran streets. I thought I had left them behind."], ["captain", "My old captain knew. He sold our company to them for passage north. I was the only one who got off the boat."]],
+        end: { at: "act3",
+          intro: [["captain", "I wasn't running away from them, captain. I was running ahead of them. They were always coming here."], ["narrator", "That night Tariq writes a letter to a guardsman in Basharra named Khaled al-Kazim. He holds it over the fire for a long time."]],
+          choices: [
+            { label: "Send the letter", lines: [["captain", "Tell him everything. The abbey, the wax, the road. Let them be hunted at both ends."]], summary: "He wrote to Khaled. The cult is hunted at both ends now." },
+            { label: "Burn it and stand here", lines: [["captain", "No. If I write, they'll know where I am. Let them come. I'm done running."], ["narrator", "The letter curls in the fire. Tariq sharpens his sword until morning."]], summary: "He stopped running and stayed to fight." },
+          ] } },
+      { // Old Mercy, the Undying
+        why: [["captain", "Seventy-one years old. Stabbed nine times, hanged once, drowned twice. Still here."], ["captain", "Something keeps refusing me, captain. I'd like to meet it and ask why."]],
+        reckoning: [["captain", "Forty years ago a handsome young captain came to my camp. Golden hair. Offered me iron for blood."], ["captain", "Helion. I told him no. Then the abbey offered me silence, and I told it no as well."], ["captain", "Neither god wants a man who's said no to both. That's what keeps refusing me. Isn't that a joke."]],
+        end: { at: "act3",
+          intro: [["narrator", "At the edge of the black water, Old Mercy wades in up to his knees. Nothing reaches for him. Nothing ever has."], ["captain", "Neither of them can touch me, so I can stand where they can't. If anyone ever rings those bells, you'll want a man in the water who can't drown."]],
+          choices: [
+            { label: "Ask him to stand in the water", lines: [["captain", "Then I'll wait here. I'm good at waiting."]], summary: "He promised to stand in the black water when the bells ring." },
+            { label: "Let him walk away", lines: [["captain", "Seventy-one years. Maybe it's time something got to refuse me."], ["narrator", "He wades out and wrings out his socks, and doesn't look at the water again."]], summary: "He walked away from the water." },
+          ] } },
+    ],
+    [
+      { // Tova Halden, the Packleader
+        why: [["captain", "See this collar? Black-Maw cub, all paws and teeth. I raised her on goat's milk."], ["captain", "The collectors took her. I'm going to bring my wolf home. Or put her down. I'll know which when I see her eyes."]],
+        reckoning: [["captain", "The pack was fed on abbey corpses, captain. Not by chance. On purpose."], ["captain", "The collectors breed them. Grow them big on the dead, then sell them to the abbey's kennels. My girl was the first."]],
+        end: { at: "boss:matriarch",
+          intro: [["narrator", "The Matriarch lies in the pines, breathing slow. Behind her, in the den: three pups."], ["captain", "Easy, girl. Easy. It's me."], ["narrator", "The great wolf looks at the collar on Tova's belt, and closes her eyes."]],
+          choices: [
+            { label: "End the Black-Maw line", lines: [["captain", "No more. Not one more of them fed on the dead."], ["narrator", "Tova does it quickly, all four, and buries them under the pines. She keeps the collar."]], summary: "She ended the Black-Maw line." },
+            { label: "Take the pups and lead them", lines: [["captain", "They'll eat what I give them. Goat's milk. Same as she did."], ["narrator", "Three black pups follow the company out of the pines. The collectors will want them back. Let them try."]], summary: "She took the Matriarch's pups and leads the Black-Maw line." },
+          ] } },
+      { // Abram Odell, the Keeper
+        why: [["captain", "Healed beasts for fifty years. Horses, hounds, one very bad-tempered bear."], ["captain", "The collectors took my apprentices. Two boys and a girl. Good with the animals. That's why they were taken."]],
+        reckoning: [["narrator", "In the Collector's ledger: 'Three apprentices, beast-trained. Sold to the abbey kennels. For the surgeon's use.'"], ["captain", "The surgeon. Othren."], ["captain", "He stitches people into the dogs, captain. Or the dogs into people. I'd heard the stories. I didn't believe them."]],
+        end: { at: "act3",
+          intro: [["narrator", "The abbey kennels stink of wax and wet fur. In the cages: stitched beasts, and three young people who still flinch at their own names."], ["captain", "I can lead the beasts out quietly, or I can carry the children. Not both. Othren's watchers will hear the cages."]],
+          choices: [
+            { label: "Save the beasts", lines: [["captain", "The children are past saving. I know what stitching does. The beasts can still run."], ["narrator", "The beasts pour out into the dark. Abram doesn't look back at the cages."]], summary: "He freed the beasts and left his apprentices." },
+            { label: "Save the children", lines: [["captain", "Whatever's left of them, it's theirs. Help me carry them."], ["narrator", "The beasts howl as the cages close behind them. Abram hears it for the rest of his life."]], summary: "He carried his apprentices out and left the beasts." },
+          ] } },
+      { // Sef, the Wildcaller (her thread is needed for the true ending)
+        why: [["captain", "The river talks. Not to everyone. To me."], ["captain", "It said my name. My old name, from before the antlers. Then it said: come down the Riverside road."]],
+        reckoning: [["captain", "The voices in the water. I know what they are now."], ["captain", "They're the silenced. All of them, singing under the water where nobody can hear."], ["captain", "They want the bells, captain. They're asking me to ring the bells."]],
+        end: { at: "act3",
+          intro: [["narrator", "Sef lies on the bank of the black water with one ear pressed to the surface, for a long time."], ["captain", "I hear what the bells will do. All of it. The voices, the goddess, Faraday. And us."], ["captain", "When the bells ring, somebody has to keep ringing them. For ever."]],
+          choices: [
+            { label: "Ask her who", lines: [["captain", "Us, captain. The whole company. I can hear our voices in the water too, ringing."]], summary: "Sef heard what the bells will cost: the whole company." },
+            { label: "Tell her to stop listening", lines: [["captain", "Too late. You can't unhear a river."], ["narrator", "She doesn't say what she heard. She doesn't have to. She starts teaching the company the old bell-ringers' changes, in the evenings."]], summary: "Sef heard what the bells will cost, and started teaching the company to ring." },
+          ] } },
+    ],
+  ],
 };

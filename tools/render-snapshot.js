@@ -46,7 +46,7 @@ SCENARIOS.push({ name: 'elite-0', co: 1, cap: 0, act: 0, type: 'elite' }, { name
     await p.goto(INDEX);
     await p.clock.runFor(1500);
     const snap = async (step) => {
-      const s = await p.evaluate(() => (document.querySelector('#app')?.innerHTML || '') + '\n<!--modal-->' + (document.querySelector('#modal')?.innerHTML || '') + '\n<!--body-->' + document.body.className);
+      const s = await p.evaluate(() => (document.querySelector('#app')?.innerHTML || '') + '\n<!--modal-->' + (document.querySelector('#modal')?.innerHTML || '') + '\n<!--talk-->' + (document.querySelector('body > .tsb-talk')?.outerHTML || '') + '\n<!--body-->' + document.body.className);
       shots[sc.name + '/' + step] = { hash: crypto.createHash('sha1').update(s).digest('hex').slice(0, 16), html: s };
     };
     const run = async (fn, ms = 400) => { try { await p.evaluate(fn, sc); } catch (e) { errors.push(sc.name + ': ' + e.message.split('\n')[0]); } await p.clock.runFor(ms); };

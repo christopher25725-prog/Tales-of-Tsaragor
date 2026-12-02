@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/18-elite-stories.js
    Every elite's story: the engine, the Act I–III and named-mercenary stories, connection scenes.
-   Part 18 of 20. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 18 of 21. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 22804–23457 of js/game.js. */
 /* ── ts-elite-stories: every elite's story (engine) ──
    Story data lives in window.TS_ELITE_STORY (one entry per elite) and
