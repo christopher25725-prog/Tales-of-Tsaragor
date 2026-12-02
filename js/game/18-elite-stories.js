@@ -275,11 +275,13 @@
   }
   window.tsEliteSay = captionAs;
   const inDeck = () => [...new Set((R?.deck || []).map(eidOf).filter(Boolean))].filter((id) => STORY[id]);
+  // a reaction: the elite's own, or (for pacts) the main-story line further down
+  const reactOf = (id, key, sub) => (sub ? STORY[id].react?.[key]?.[sub] : STORY[id].react?.[key] ?? (key === "pact" ? IN.pact?.[id] : undefined));
   const pick = (key, sub) => {
-    const c = inDeck().filter((id) => (sub ? STORY[id].react?.[key]?.[sub] : STORY[id].react?.[key]));
+    const c = inDeck().filter((id) => reactOf(id, key, sub));
     if (!c.length) return null;
     const id = rnd(c);
-    const v = sub ? STORY[id].react[key][sub] : STORY[id].react[key];
+    const v = reactOf(id, key, sub);
     return [Array.isArray(v) ? rnd(v) : v, id];
   };
   TS_EVENTS.on("unit:deployed", ({ unit }) => {
@@ -313,6 +315,37 @@
     if (kind === "shrine" && opt === "bleed") setTimeout(() => react("bleed", 200), 1500);
   });
   TS_EVENTS.on("shop:removed", () => react("burn", 500));
+
+  /* ── the elites in the main story (text: TS_DATA.eliteInStory) ──
+     Pact lines for everyone who lacked one; a line after a chapter's reveal at the Boar;
+     one voice from your deck after Helion at the final choice; lines while the bells are
+     rung; and, on a victory, what became of every elite who was with you. Rimefang, Grond
+     and Sister Vale don't speak: the narrator tells theirs. */
+  const IN = TS_DATA.eliteInStory || {};
+  const SILENT = new Set(["varric", "halvek", "sistervale"]);
+  const voice = (id, text) => [speaker(SILENT.has(id) ? "narrator" : "elite:" + id, id), text];
+  window.tsEliteChapterLines = (n) => {
+    for (const [id, q] of (IN.chapters || {})[n] || []) if (STORY[id] && met(id) >= 1 && !killed(id)) return lines(q, id);
+    return [];
+  };
+  TS_EVENTS.on("final:choice", () => {
+    if (!R || R.tsEliteFinal) return;
+    const c = inDeck().filter((id) => IN.final?.[id]);
+    if (!c.length) return;
+    R.tsEliteFinal = true;
+    const id = rnd(c);
+    setTimeout(() => say([voice(id, IN.final[id])]), 700); // after Helion (queued)
+  });
+  window.tsEliteRingLines = () =>
+    inDeck().filter((id) => IN.ring?.[id]).sort(() => Math.random() - 0.5).slice(0, 2).map((id) => voice(id, IN.ring[id]));
+  TS_EVENTS.on("run:end", ({ win, ending }) => {
+    if (!win || !R) return;
+    const ids = inDeck().filter((id) => IN.epilogue?.[id]?.[ending]);
+    const art = document.querySelector("#app .journey-stop article");
+    if (!ids.length || !art || art.querySelector(".tse-epilogue")) return;
+    const row = (id) => { const sp = SPK[speaker("elite:" + id, id)]; return `<li>${sp?.img ? `<img src="${sp.img}" alt="${esc(sp?.name || id)}" title="${esc(sp?.name || id)}">` : ""}<span>${esc(IN.epilogue[id][ending])}</span></li>`; };
+    art.querySelector(":scope > .actions")?.insertAdjacentHTML("beforebegin", `<div class="tse-epilogue"><small>WHAT BECAME OF THEM</small><ul>${ids.map(row).join("")}</ul></div>`);
+  });
   TS_EVENTS.on("stop:shown", ({ type, node }) => {
     if (type !== "camp" || node.tsEliteInn) return;
     node.tsEliteInn = true;

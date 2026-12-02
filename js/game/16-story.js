@@ -345,7 +345,7 @@
       ST.seen[n] = true;
       store();
       const scene = typeof REVEAL[n] === "function" ? REVEAL[n]() : REVEAL[n];
-      return say([["keeper", `Chapter ${n}: ${CHAPTERS[n - 1].title}.`], ...scene]);
+      return say([["keeper", `Chapter ${n}: ${CHAPTERS[n - 1].title}.`], ...scene, ...(window.tsEliteChapterLines?.(n) || [])]);
     }
     store();
   };

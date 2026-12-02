@@ -156,3 +156,10 @@ html body #modal .tsf-faces > :last-child { margin-left: -12px; }
 html body #modal .tsf-pair b { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 16px; line-height: 1.2; }
 html body #modal .tsf-pair i { display: block; font-size: 13px; opacity: .75; margin-top: 2px; }
 html body #modal .tsf-pair.tsf-story i { color: #e7c873; opacity: 1; }
+/* what became of them: elite epilogues on a victory (18-elite-stories.js) */
+html body #app .tse-epilogue { margin: 14px 0 6px; padding-top: 10px; border-top: 1px solid rgba(80, 60, 30, .35); }
+html body #app .tse-epilogue small { display: block; letter-spacing: .16em; font-size: 11px; color: #5a4630; margin-bottom: 8px; }
+html body #app .tse-epilogue ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+html body #app .tse-epilogue li { display: flex; gap: 10px; align-items: flex-start; font-family: "TS Crimson", Georgia, serif; font-size: 16px; line-height: 1.4; color: #2b2116; }
+html body #app .tse-epilogue img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; border: 1px solid rgba(80, 60, 30, .5); }
+html body #app .tse-epilogue b { font-family: "TS Cardo", Georgia, serif; }

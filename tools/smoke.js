@@ -59,6 +59,11 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       for (const [who] of [...A.meet, ...A.rift, ...A.ends.flatMap((e) => e.lines)])
         if (!(SPEAK.has(who) || (who.startsWith('elite:') && D.elites[who.slice(6)]))) out.push('arc speaker unknown: ' + tag + ' ' + who);
     }
+    // elites in the main story: every elite has all four epilogues; every key is a real elite
+    const IS = D.eliteInStory || {};
+    for (const id of Object.keys(D.elites)) for (const e of ['expose', 'sell', 'helion', 'bells']) if (!IS.epilogue?.[id]?.[e]) out.push('no ' + e + ' epilogue for ' + id);
+    for (const part of ['pact', 'final', 'ring', 'epilogue']) for (const id of Object.keys(IS[part] || {})) if (!D.elites[id]) out.push(part + ' line for unknown elite ' + id);
+    for (const [n, list] of Object.entries(IS.chapters || {})) for (const [id] of list) if (!D.elites[id]) out.push('chapter ' + n + ' line for unknown elite ' + id);
     // the true ending: chapter 8, a ghost card for every captain, and what it needs
     if (window.tsStoryChapter === undefined || typeof window.tsBells !== 'function' || typeof window.tsRingTheBells !== 'function') out.push('Ring the Bells is not wired');
     CO.forEach((c, i) => c.caps.forEach((_, k) => { if (!C['ts_ghost_' + i + '_' + k]?.tsGhost || !CARD_ART['ts_ghost_' + i + '_' + k]) out.push('no ghost card for captain ' + i + ':' + k); }));
