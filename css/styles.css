@@ -9766,3 +9766,13 @@ html :is(#app, body) .card .ts-card-info .ts-keywords {
   align-items: center !important;
   gap: 3px 5px !important;
 }
+
+/* ── ts-drag-play ── */
+html body #app .hand .hand-card { touch-action: none; }
+html body #app .hand .hand-card.tsr-dragging { opacity: .25 !important; }
+.tsr-drag-ghost { position: fixed !important; z-index: 9999 !important; pointer-events: none !important; margin: 0 !important; transform: translate(-50%, -55%) rotate(-3deg) scale(1.04) !important; box-shadow: 0 18px 40px rgba(0,0,0,.6) !important; transition: none !important; opacity: .96; }
+body.tsr-drag-active #art-preview { display: none !important; }
+body.tsr-drag-active, body.tsr-drag-active * { cursor: grabbing !important; }
+html body #app .tsr-drop-hover { outline: 3px solid #e7c873 !important; outline-offset: 2px; box-shadow: 0 0 22px rgba(231,200,115,.55) !important; }
+body.tsr-drop-free .tsr-drag-ghost { box-shadow: 0 0 0 3px #e7c873, 0 18px 40px rgba(0,0,0,.6) !important; }
+/* ── end ts-drag-play ── */
