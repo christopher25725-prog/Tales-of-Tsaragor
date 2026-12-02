@@ -1,0 +1,1001 @@
+/* Tales of Tsaragor — css/07-battle-layout.css: The consolidated battle layout.
+   Part 7 of 15; the parts load in order (see index.html). Formerly lines 4764–5762 of css/styles.css. */
+/* ── ts-battle-layout-consolidated ── */
+.battle.act-battle .enemy-plan {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0 !important;
+  margin: 2px auto 4px !important;
+  padding: 0 !important;
+  max-width: 920px !important;
+}
+.battle.act-battle .enemy-plan>.portrait {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.battle.act-battle .enemy-commander {
+  gap: 12px !important;
+}
+.battle.act-battle .enemy-leader-portrait {
+  cursor: crosshair !important;
+}
+.battle.act-battle .enemy-leader-portrait:hover {
+  outline: 2px solid #e4c17e;
+  outline-offset: 2px;
+  filter: brightness(1.13);
+}
+.battle.act-battle .enemy-vitals p {
+  display: none !important;
+}
+.battle.act-battle .enemy-leader-portrait img {
+  width: 58px !important;
+  height: 65px !important;
+}
+.battle.act-battle .enemy-vitals>button {
+  padding: 5px 9px !important;
+  font-size: 11px !important;
+}
+.battle.act-battle .battle-head {
+  margin-bottom: 2px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+.battle.act-battle .battle-head h2 {
+  font-size: 19px !important;
+  margin: 2px 0 !important;
+}
+.battle.act-battle .battle-field-label {
+  margin: 3px auto 2px !important;
+}
+.battle.act-battle .formation-slot.occupied>.unit-button {
+  height: 151px !important;
+  min-height: 151px !important;
+  max-height: 151px !important;
+  flex-basis: 151px !important;
+}
+.battle.act-battle .formation-slot.occupied>.unit-button>.card {
+  height: 151px !important;
+  min-height: 151px !important;
+  max-height: 151px !important;
+}
+.battle.act-battle .formation-slot .card h3 {
+  line-height: 1.1 !important;
+  min-height: 0 !important;
+}
+.battle.act-battle .formation-slot .card p {
+  margin: 4px 6px !important;
+}
+.battle.act-battle .formation-slot .card .type {
+  padding: 3px 5px !important;
+}
+.battle.act-battle .formation-slot .card .power {
+  font-size: 11px !important;
+}
+.battle.act-battle .formation-slot.occupied>.withdraw {
+  margin: 2px auto 0 !important;
+  padding: 1px 5px !important;
+  font-size: 9px !important;
+}
+.battle.act-battle .battlebar {
+  margin: 2px auto !important;
+  padding: 5px 10px !important;
+  min-height: 0 !important;
+}
+.battle.act-battle .battlebar p.hint {
+  margin: 2px 0 !important;
+  font-size: 10px !important;
+}
+.battle.act-battle .battlebar small {
+  line-height: 1.2 !important;
+}
+.battle.act-battle .battle-actions button {
+  padding: 5px 9px !important;
+}
+.battle.act-battle .hand {
+  margin: 3px auto 0 !important;
+  padding: 5px 6px 7px !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  justify-content: flex-start !important;
+}
+.battle.act-battle .hand>.hand-card {
+  gap: 3px !important;
+}
+.battle.act-battle .hand .card h3 {
+  line-height: 1.1 !important;
+}
+.battle.act-battle .hand .card p {
+  margin: 3px 6px !important;
+}
+.battle.act-battle .hand .cycle {
+  min-height: 19px !important;
+  padding: 2px 4px !important;
+  font-size: 9px !important;
+}
+.battle.act-battle .combatlog {
+  max-height: 26px !important;
+  overflow: auto !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  margin: 3px 0 !important;
+}
+.battle.act-battle>p.hint {
+  font-size: 9px !important;
+  margin: 2px 0 !important;
+}
+@media(max-width:749px) {
+  .battle.act-battle .hand {
+    overflow-x: auto !important;
+  }
+}
+.battle.act-battle .formation-slot .card img,
+.battle.act-battle .hand .card img {
+  display: block !important;
+  width: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #181b19 !important;
+  flex-shrink: 0 !important;
+}
+.battle.act-battle .formation-slot .card p,
+.battle.act-battle .hand .card p {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  overflow: hidden !important;
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+}
+.battle.act-battle .formation-slot .card .type,
+.battle.act-battle .hand .card .type {
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+.battle.act-battle .formation-board {
+  grid-template-rows: 216px !important;
+  grid-auto-rows: 216px !important;
+  height: 229px !important;
+  min-height: 229px !important;
+  max-height: 229px !important;
+  gap: 9px !important;
+  padding: 5px 9px !important;
+}
+.battle.act-battle .formation-board>.formation-slot {
+  height: 216px !important;
+  min-height: 216px !important;
+  max-height: 216px !important;
+}
+.battle.act-battle .formation-slot.occupied>.unit-button,
+.battle.act-battle .formation-slot.occupied>.unit-button>.card {
+  height: 190px !important;
+  min-height: 190px !important;
+  max-height: 190px !important;
+  flex-basis: 190px !important;
+}
+.battle.act-battle .formation-slot .card img {
+  height: 100px !important;
+  min-height: 100px !important;
+  object-fit: contain !important;
+  background: #171917 !important;
+}
+.battle.act-battle .formation-slot .card h3 {
+  font-size: 13px !important;
+  margin: 5px 7px 3px !important;
+}
+.battle.act-battle .formation-slot .card .type {
+  font-size: 9px !important;
+}
+.battle.act-battle .formation-slot .card p {
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+}
+.battle.act-battle .formation-slot.occupied>.withdraw {
+  height: 19px !important;
+  max-height: 19px !important;
+  flex-basis: 19px !important;
+}
+.battle.act-battle .hand {
+  max-width: 1100px !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+.battle.act-battle .hand>.hand-card {
+  flex: 0 0 151px !important;
+  width: 151px !important;
+  max-width: 151px !important;
+}
+.battle.act-battle .hand>.hand-card>.unit-button,
+.battle.act-battle .hand>.hand-card>.unit-button>.card {
+  height: 210px !important;
+  min-height: 210px !important;
+  max-height: 210px !important;
+}
+.battle.act-battle .hand .card img {
+  height: 110px !important;
+  min-height: 110px !important;
+  object-fit: contain !important;
+  background: #171917 !important;
+}
+.battle.act-battle .hand .card h3 {
+  font-size: 13px !important;
+  margin: 5px 7px 3px !important;
+}
+.battle.act-battle .hand .card p {
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+}
+@media(max-height:800px) and (min-width:750px) {
+  .battle.act-battle .formation-board {
+    grid-template-rows: 181px !important;
+    grid-auto-rows: 181px !important;
+    height: 193px !important;
+    min-height: 193px !important;
+    max-height: 193px !important;
+  }
+  .battle.act-battle .formation-board>.formation-slot {
+    height: 181px !important;
+    min-height: 181px !important;
+    max-height: 181px !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button,
+  .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: 158px !important;
+    min-height: 158px !important;
+    max-height: 158px !important;
+    flex-basis: 158px !important;
+  }
+  .battle.act-battle .formation-slot .card img {
+    height: 77px !important;
+    min-height: 77px !important;
+  }
+  .battle.act-battle .hand>.hand-card>.unit-button,
+  .battle.act-battle .hand>.hand-card>.unit-button>.card {
+    height: 177px !important;
+    min-height: 177px !important;
+    max-height: 177px !important;
+  }
+  .battle.act-battle .hand .card img {
+    height: 82px !important;
+    min-height: 82px !important;
+  }
+}
+@media(max-width:749px) {
+  .battle.act-battle .formation-board {
+    grid-template-rows: 166px !important;
+    grid-auto-rows: 166px !important;
+    height: 176px !important;
+    min-height: 176px !important;
+    max-height: 176px !important;
+    gap: 3px !important;
+    padding: 3px !important;
+  }
+  .battle.act-battle .formation-board>.formation-slot {
+    height: 166px !important;
+    min-height: 166px !important;
+    max-height: 166px !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button,
+  .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: 145px !important;
+    min-height: 145px !important;
+    max-height: 145px !important;
+    flex-basis: 145px !important;
+  }
+  .battle.act-battle .formation-slot .card img {
+    height: 65px !important;
+    min-height: 65px !important;
+  }
+  .battle.act-battle .hand>.hand-card {
+    flex-basis: 139px !important;
+    width: 139px !important;
+    max-width: 139px !important;
+  }
+  .battle.act-battle .hand>.hand-card>.unit-button,
+  .battle.act-battle .hand>.hand-card>.unit-button>.card {
+    height: 185px !important;
+    min-height: 185px !important;
+    max-height: 185px !important;
+  }
+  .battle.act-battle .hand .card img {
+    height: 91px !important;
+    min-height: 91px !important;
+  }
+}
+@media (min-width:1100px) {
+  .battle.act-battle {
+    display: grid !important;
+    grid-template-columns: minmax(190px,15%) minmax(0,1fr) minmax(190px,15%) !important;
+    grid-template-rows: auto 21px minmax(0,1fr) 21px minmax(0,1fr) auto auto auto !important;
+    column-gap: 16px !important;
+    row-gap: 2px !important;
+    align-items: stretch !important;
+    max-width: none !important;
+    width: 100% !important;
+    padding: 10px 22px 6px !important;
+    box-sizing: border-box !important;
+    min-height: calc(100dvh - 70px) !important;
+  }
+  .battle.act-battle>.battle-head {
+    grid-column: 1/-1 !important;
+    grid-row: 1 !important;
+    min-height: 42px !important;
+    margin: 0 !important;
+  }
+  .battle.act-battle>.enemy-plan {
+    grid-column: 3 !important;
+    grid-row: 2/6 !important;
+    position: static !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    margin: 12px 0 0 !important;
+    padding: 12px !important;
+    min-width: 0 !important;
+    background: linear-gradient(180deg,#0c1010c9,#0c101036) !important;
+    border: 1px solid #bd966944 !important;
+    border-radius: 7px !important;
+  }
+  .battle.act-battle .enemy-commander {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    text-align: center !important;
+  }
+  .battle.act-battle .enemy-leader-portrait img {
+    width: 130px !important;
+    height: 155px !important;
+    object-fit: cover !important;
+  }
+  .battle.act-battle .enemy-vitals {
+    max-width: 205px !important;
+  }
+  .battle.act-battle>.battlebar {
+    grid-column: 1 !important;
+    grid-row: 2/6 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 12px 0 0 !important;
+    padding: 12px !important;
+    background: linear-gradient(180deg,#0c1010da,#0c101042) !important;
+    border: 1px solid #bd966944 !important;
+    border-radius: 7px !important;
+  }
+  .battle.act-battle .battlebar .player-commander {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .battle.act-battle .battlebar .player-portrait img {
+    width: 130px !important;
+    height: 155px !important;
+    object-fit: cover !important;
+  }
+  .battle.act-battle .battlebar .battle-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 5px !important;
+  }
+  .battle.act-battle>.battle-field-label {
+    grid-column: 2 !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 1px 8px !important;
+  }
+  .battle.act-battle>.enemy-formation-label {
+    grid-row: 2 !important;
+  }
+  .battle.act-battle>.allied-formation-label {
+    grid-row: 4 !important;
+  }
+  .battle.act-battle>.enemy-formation {
+    grid-column: 2 !important;
+    grid-row: 3 !important;
+  }
+  .battle.act-battle>.allied-formation {
+    grid-column: 2 !important;
+    grid-row: 5 !important;
+  }
+  .battle.act-battle>.formation-board {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    display: grid !important;
+    grid-template-columns: repeat(6,minmax(0,1fr)) !important;
+    grid-template-rows: 215px !important;
+    grid-auto-rows: 215px !important;
+    height: 226px !important;
+    min-height: 226px !important;
+    max-height: 226px !important;
+    gap: 8px !important;
+    padding: 5px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .battle.act-battle>.formation-board>.formation-slot {
+    height: 215px !important;
+    min-height: 215px !important;
+    max-height: 215px !important;
+    min-width: 0 !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button,
+  .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: 189px !important;
+    min-height: 189px !important;
+    max-height: 189px !important;
+    flex-basis: 189px !important;
+  }
+  .battle.act-battle .formation-slot .card img {
+    height: 91px !important;
+    min-height: 91px !important;
+    max-height: 91px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+  }
+  .battle.act-battle .formation-slot .card h3 {
+    font-size: 13px !important;
+    line-height: 1.12 !important;
+  }
+  .battle.act-battle .formation-slot .card p {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+  }
+  .battle.act-battle>.hand {
+    grid-column: 1/-1 !important;
+    grid-row: 6 !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    margin: 7px 0 0 !important;
+    padding: 6px 10px !important;
+    box-sizing: border-box !important;
+  }
+  .battle.act-battle .hand>.hand-card {
+    width: 162px !important;
+    max-width: 162px !important;
+    flex: 0 0 162px !important;
+  }
+  .battle.act-battle .hand>.hand-card>.unit-button,
+  .battle.act-battle .hand>.hand-card>.unit-button>.card {
+    height: 216px !important;
+    min-height: 216px !important;
+    max-height: 216px !important;
+  }
+  .battle.act-battle .hand .card img {
+    height: 111px !important;
+    min-height: 111px !important;
+    max-height: 111px !important;
+    width: 100% !important;
+    object-fit: contain !important;
+  }
+  .battle.act-battle .hand .card p {
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+  }
+  .battle.act-battle>.owned-relics {
+    grid-column: 1/-1 !important;
+    grid-row: 7 !important;
+    justify-self: center !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+  .battle.act-battle>.combatlog {
+    grid-column: 1/-1 !important;
+    grid-row: 8 !important;
+    max-height: 21px !important;
+    margin: 1px 0 !important;
+  }
+  .battle.act-battle>p.hint {
+    grid-column: 1/-1 !important;
+    grid-row: 9 !important;
+    margin: 0 !important;
+  }
+}
+@media (min-width:1100px) and (max-height:940px) {
+  .battle.act-battle {
+    grid-template-rows: auto 19px 187px 19px 187px auto auto auto !important;
+    min-height: 0 !important;
+  }
+  .battle.act-battle>.formation-board {
+    grid-template-rows: 181px !important;
+    grid-auto-rows: 181px !important;
+    height: 187px !important;
+    min-height: 187px !important;
+    max-height: 187px !important;
+  }
+  .battle.act-battle>.formation-board>.formation-slot {
+    height: 181px !important;
+    min-height: 181px !important;
+    max-height: 181px !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button,
+  .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: 157px !important;
+    min-height: 157px !important;
+    max-height: 157px !important;
+    flex-basis: 157px !important;
+  }
+  .battle.act-battle .formation-slot .card img {
+    height: 76px !important;
+    min-height: 76px !important;
+    max-height: 76px !important;
+  }
+  .battle.act-battle .formation-slot .card p {
+    font-size: 9px !important;
+    -webkit-line-clamp: 1 !important;
+    line-clamp: 1 !important;
+  }
+  .battle.act-battle .hand>.hand-card>.unit-button,
+  .battle.act-battle .hand>.hand-card>.unit-button>.card {
+    height: 196px !important;
+    min-height: 196px !important;
+    max-height: 196px !important;
+  }
+  .battle.act-battle .hand .card img {
+    height: 102px !important;
+    min-height: 102px !important;
+    max-height: 102px !important;
+  }
+}
+@media (min-width:1100px) and (max-height:770px) {
+  .battle.act-battle {
+    grid-template-rows: auto 17px 151px 17px 151px auto auto auto !important;
+  }
+  .battle.act-battle>.formation-board {
+    grid-template-rows: 145px !important;
+    grid-auto-rows: 145px !important;
+    height: 151px !important;
+    min-height: 151px !important;
+    max-height: 151px !important;
+  }
+  .battle.act-battle>.formation-board>.formation-slot {
+    height: 145px !important;
+    min-height: 145px !important;
+    max-height: 145px !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button,
+  .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: 122px !important;
+    min-height: 122px !important;
+    max-height: 122px !important;
+    flex-basis: 122px !important;
+  }
+  .battle.act-battle .formation-slot .card img {
+    height: 55px !important;
+    min-height: 55px !important;
+    max-height: 55px !important;
+  }
+  .battle.act-battle .formation-slot .card p {
+    display: none !important;
+  }
+  .battle.act-battle .hand>.hand-card>.unit-button,
+  .battle.act-battle .hand>.hand-card>.unit-button>.card {
+    height: 176px !important;
+    min-height: 176px !important;
+    max-height: 176px !important;
+  }
+  .battle.act-battle .hand .card img {
+    height: 85px !important;
+    min-height: 85px !important;
+    max-height: 85px !important;
+  }
+}
+@media(min-width:1100px) {
+  .battle.act-battle>.battlebar {
+    position: relative !important;
+    padding-bottom: 90px !important;
+  }
+  .battle.act-battle>.owned-relics {
+    grid-column: 1 !important;
+    grid-row: 2/6 !important;
+    align-self: end !important;
+    justify-self: stretch !important;
+    z-index: 3 !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-content: flex-end !important;
+    gap: 6px !important;
+    margin: 0 8px 54px !important;
+    pointer-events: auto !important;
+  }
+  .battle.act-battle>.owned-relics button {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+  }
+  .battle.act-battle>.enemy-formation-label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  .battle.act-battle .ts-attack-commander {
+    flex: 1 !important;
+    max-width: 390px !important;
+    padding: 5px 14px !important;
+    min-height: 28px !important;
+    cursor: pointer !important;
+    background: linear-gradient(90deg,#40241c,#72382b,#40241c) !important;
+    border: 1px solid #c39a6e !important;
+    color: #f4dcac !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: .08em !important;
+    text-align: center !important;
+  }
+  .battle.act-battle .ts-attack-commander:hover {
+    filter: brightness(1.24) !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button,
+  .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: 185px !important;
+    min-height: 185px !important;
+    max-height: 185px !important;
+    flex-basis: 185px !important;
+  }
+  .battle.act-battle .formation-slot .card p {
+    display: block !important;
+    -webkit-line-clamp: 2 !important;
+  }
+  .battle.act-battle .formation-slot .card .card-lore,
+  .battle.act-battle .formation-slot .card .flavour {
+    display: none !important;
+  }
+  .battle.act-battle .hand>.hand-card {
+    width: clamp(142px,10.5vw,184px) !important;
+    max-width: 184px !important;
+    flex: 0 0 clamp(142px,10.5vw,184px) !important;
+  }
+  .battle.act-battle .hand .card p {
+    display: block !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    -webkit-line-clamp: 3 !important;
+  }
+  .battle.act-battle .hand .card .card-lore,
+  .battle.act-battle .hand .card .flavour {
+    display: none !important;
+  }
+  .battle.act-battle .hand .card .power {
+    flex-shrink: 0 !important;
+  }
+  .battle.act-battle>.combatlog {
+    grid-row: 7 !important;
+  }
+  .battle.act-battle>p.hint {
+    grid-row: 8 !important;
+  }
+}
+@media(min-width:1100px) and (max-height:820px) {
+  .battle.act-battle {
+    grid-template-rows: auto 29px 187px 19px 187px auto 0 0 !important;
+  }
+  .battle.act-battle>.formation-board {
+    grid-template-rows: 179px !important;
+    grid-auto-rows: 179px !important;
+    height: 187px !important;
+    min-height: 187px !important;
+    max-height: 187px !important;
+  }
+  .battle.act-battle>.formation-board>.formation-slot {
+    height: 179px !important;
+    min-height: 179px !important;
+    max-height: 179px !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button,
+  .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: 160px !important;
+    min-height: 160px !important;
+    max-height: 160px !important;
+    flex-basis: 160px !important;
+  }
+  .battle.act-battle .formation-slot .card img {
+    height: 72px !important;
+    min-height: 72px !important;
+    max-height: 72px !important;
+  }
+  .battle.act-battle .hand>.hand-card>.unit-button,
+  .battle.act-battle .hand>.hand-card>.unit-button>.card {
+    height: 220px !important;
+    min-height: 220px !important;
+    max-height: 220px !important;
+  }
+  .battle.act-battle .hand .card img {
+    height: 96px !important;
+    min-height: 96px !important;
+    max-height: 96px !important;
+  }
+}
+@media(min-width:1100px) {
+  .battle.act-battle {
+    grid-template-rows: auto 30px 248px 22px 248px 266px auto auto !important;
+    row-gap: 3px !important;
+    column-gap: 14px !important;
+    padding: 8px 15px 8px !important;
+    align-content: start !important;
+  }
+  .battle.act-battle>.battlebar {
+    grid-row: 2/6 !important;
+    padding: 12px !important;
+    min-height: 0 !important;
+    justify-content: flex-start !important;
+  }
+  .battle.act-battle>.battlebar .battle-actions {
+    margin-top: auto !important;
+    position: static !important;
+  }
+  .battle.act-battle>.battlebar .owned-relics {
+    display: flex !important;
+    position: static !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    margin: 9px 0 12px !important;
+    padding: 8px 0 0 !important;
+    border-top: 1px solid #a88c5640 !important;
+  }
+  .battle.act-battle>.battlebar .owned-relics button {
+    width: 43px !important;
+    height: 43px !important;
+    padding: 0 !important;
+  }
+  .battle.act-battle>.owned-relics {
+    display: none !important;
+  }
+  .battle.act-battle>.enemy-formation {
+    grid-row: 3 !important;
+  }
+  .battle.act-battle>.allied-formation {
+    grid-row: 5 !important;
+  }
+  .battle.act-battle>.formation-board {
+    grid-template-rows: 238px !important;
+    grid-auto-rows: 238px !important;
+    height: 248px !important;
+    min-height: 248px !important;
+    max-height: 248px !important;
+    overflow: visible !important;
+    align-items: start !important;
+  }
+  .battle.act-battle>.formation-board>.formation-slot {
+    height: 238px !important;
+    min-height: 238px !important;
+    max-height: 238px !important;
+    overflow: visible !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button {
+    height: 213px !important;
+    min-height: 213px !important;
+    max-height: 213px !important;
+    flex-basis: 213px !important;
+    overflow: visible !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: 213px !important;
+    min-height: 213px !important;
+    max-height: 213px !important;
+    flex-basis: 213px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .battle.act-battle .formation-slot .card h3 {
+    font-size: 13px !important;
+    line-height: 1.2 !important;
+    margin: 5px 5px 4px !important;
+    padding-left: 22px !important;
+    min-height: 16px !important;
+    flex: 0 0 auto !important;
+  }
+  .battle.act-battle .formation-slot .card img {
+    height: 110px !important;
+    min-height: 110px !important;
+    max-height: 110px !important;
+    object-fit: cover !important;
+    object-position: center 42% !important;
+    flex: 0 0 110px !important;
+  }
+  .battle.act-battle .formation-slot .card .type {
+    flex: 0 0 auto !important;
+    padding: 3px 6px !important;
+  }
+  .battle.act-battle .formation-slot .card p {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
+    overflow: hidden !important;
+    font-size: 10px !important;
+    line-height: 1.25 !important;
+    max-height: 39px !important;
+    margin: 4px 6px 1px !important;
+    flex: 0 1 auto !important;
+  }
+  .battle.act-battle .formation-slot .card .power {
+    margin-top: auto !important;
+    flex: 0 0 auto !important;
+    padding: 2px 6px 4px !important;
+    font-size: 12px !important;
+  }
+  .battle.act-battle .formation-slot.occupied>.withdraw {
+    height: 23px !important;
+    max-height: 23px !important;
+    margin: 3px auto 0 !important;
+  }
+  .battle.act-battle>.hand {
+    grid-row: 6 !important;
+    grid-column: 2 !important;
+    max-height: 266px !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+  }
+  .battle.act-battle .hand>.hand-card>.unit-button,
+  .battle.act-battle .hand>.hand-card>.unit-button>.card {
+    height: 242px !important;
+    min-height: 242px !important;
+    max-height: 242px !important;
+  }
+  .battle.act-battle .hand .card h3 {
+    min-height: 20px !important;
+    line-height: 1.2 !important;
+  }
+  .battle.act-battle .hand .card img {
+    height: 118px !important;
+    min-height: 118px !important;
+    max-height: 118px !important;
+    object-fit: cover !important;
+    object-position: center 43% !important;
+  }
+  .battle.act-battle .hand .card p {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 4 !important;
+    line-clamp: 4 !important;
+    max-height: 56px !important;
+    overflow: hidden !important;
+  }
+  .battle.act-battle .hand .card .power {
+    margin-top: auto !important;
+  }
+}
+body.ts-battle-screen>header {
+  display: none !important;
+}
+body.ts-battle-screen main#app {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+@media(min-width:1100px) {
+  body.ts-battle-screen .battle.act-battle {
+    --ts-formation-card-height: calc(100% - 27px);
+    --ts-formation-art-height: clamp(82px,12vh,125px);
+    min-height: 100vh !important;
+    box-sizing: border-box !important;
+    --ts-battle-grid-rows: 42px 31px minmax(202px,1fr) 23px minmax(202px,1fr) 248px 0 0;
+    grid-template-rows: var(--ts-battle-grid-rows) !important;
+    --ts-hand-card-height: 228px;
+    --ts-hand-art-height: 108px;
+    --ts-hand-rail-height: 248px;
+    row-gap: 3px !important;
+    padding: 6px 14px 6px !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.battlebar {
+    grid-row: 2/6 !important;
+    min-height: 0 !important;
+    padding: 10px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.battle-head {
+    min-height: 0 !important;
+    grid-row: 1 !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.enemy-formation {
+    grid-row: 3 !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.allied-formation {
+    grid-row: 5 !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.formation-board {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    grid-template-rows: minmax(0,1fr) !important;
+    grid-auto-rows: minmax(0,1fr) !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.formation-board>.formation-slot {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  body.ts-battle-screen .battle.act-battle .formation-slot.occupied>.unit-button,
+  body.ts-battle-screen .battle.act-battle .formation-slot.occupied>.unit-button>.card {
+    height: var(--ts-formation-card-height) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex-basis: auto !important;
+  }
+  body.ts-battle-screen .battle.act-battle .formation-slot .card img {
+    height: var(--ts-formation-art-height) !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.hand {
+    grid-row: 6 !important;
+    max-height: var(--ts-hand-rail-height) !important;
+    min-height: 0 !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+  body.ts-battle-screen .battle.act-battle .hand>.hand-card>.unit-button,
+  body.ts-battle-screen .battle.act-battle .hand>.hand-card>.unit-button>.card {
+    height: var(--ts-hand-card-height) !important;
+    min-height: var(--ts-hand-card-height) !important;
+    max-height: var(--ts-hand-card-height) !important;
+  }
+  body.ts-battle-screen .battle.act-battle .hand .card img {
+    height: var(--ts-hand-art-height) !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.battlebar .battle-actions {
+    margin-top: 10px !important;
+  }
+  body.ts-battle-screen .ts-captain-gold {
+    font-weight: 700;
+    color: #f1c87b;
+    font-size: 14px;
+    margin: 5px 0 3px;
+  }
+  body.ts-battle-screen .ts-battle-navigation {
+    margin-top: auto;
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    border-top: 1px solid #ae976044;
+    padding-top: 8px;
+  }
+  body.ts-battle-screen .ts-battle-navigation button {
+    font-size: 10px;
+    padding: 5px 7px;
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  body.ts-battle-screen .ts-battle-brand {
+    font-family: Georgia,serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #dfc28d;
+    margin: 6px 0;
+  }
+}
+@media(min-width:1100px) and (max-height:790px) {
+  body.ts-battle-screen .battle.act-battle {
+    --ts-battle-grid-rows: 35px 28px minmax(175px,1fr) 20px minmax(175px,1fr) 220px 0 0;
+    --ts-hand-card-height: 205px;
+    --ts-hand-rail-height: 220px;
+  }
+}
+@media(max-width:1099px) {
+  body.ts-battle-screen>header {
+    display: flex !important;
+  }
+}
+

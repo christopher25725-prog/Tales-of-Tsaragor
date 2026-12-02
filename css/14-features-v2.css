@@ -1,0 +1,341 @@
+/* Tales of Tsaragor — css/14-features-v2.css: Hunt effects, bosses v2, map v2, contracts, elites v2, keyword seals, trinkets v2, hand v2, records, drag input, the merchant.
+   Part 14 of 15; the parts load in order (see index.html). Formerly lines 9472–9810 of css/styles.css. */
+/* ── ts-hunt-fx: Hunt strikes at the end of your turn ── */
+.tsh-layer { position: fixed; inset: 0; pointer-events: none; z-index: 900; }
+body.tsh-busy section.battle { pointer-events: none; }
+.tsh-line { position: fixed; inset: 0; overflow: visible; }
+.tsh-line path { fill: none; stroke: #c0392b; stroke-width: 3; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(192, 57, 43, .8)) drop-shadow(0 1px 1px #000); }
+.tsh-tag {
+  position: fixed; transform: translate(-50%, -100%); padding: 4px 10px 3px;
+  font: 400 15px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; letter-spacing: 1.5px; color: #f3dfc6;
+  background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 75%); box-shadow: 0 2px 6px rgba(0, 0, 0, .7);
+  animation: tsh-pop .25s ease-out both;
+}
+.tsh-mark {
+  position: fixed; box-sizing: border-box; border-radius: 6px;
+  box-shadow: 0 0 0 2px #c0392b, 0 0 18px 4px rgba(192, 57, 43, .55), inset 0 0 22px rgba(192, 57, 43, .35);
+  animation: tsh-mark .52s ease-out both;
+}
+.tsh-mark::before, .tsh-mark::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
+  border: 2px solid #e8574a; box-shadow: 0 0 8px rgba(0, 0, 0, .6);
+}
+.tsh-mark::after { width: 2px; height: 64px; margin: -32px 0 0 -1px; border: 0; border-radius: 0; background: #e8574a; box-shadow: 31px 31px 0 -0px transparent; transform: rotate(90deg); }
+.battle .formation-slot.tsh-hunter .card { box-shadow: 0 0 0 2px #c0392b, 0 0 16px rgba(192, 57, 43, .6) !important; }
+.tsh-slash { position: fixed; overflow: hidden; }
+.tsh-slash::before, .tsh-slash::after {
+  content: ""; position: absolute; left: -10%; top: 50%; width: 120%; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff3e0 30%, #e8574a 60%, transparent);
+  box-shadow: 0 0 10px rgba(232, 87, 74, .9); transform-origin: center; animation: tsh-slash .32s ease-out both;
+}
+.tsh-slash::before { transform: rotate(-32deg) scaleX(0); }
+.tsh-slash::after { transform: rotate(28deg) scaleX(0); animation-delay: .08s; }
+.tsh-num {
+  position: fixed; transform: translate(-50%, -50%); white-space: nowrap;
+  font: 400 34px/1 "TS Cardo", Georgia, serif; color: #ffe2d6; text-shadow: 0 2px 0 #5c120c, 0 0 10px #000, 0 0 3px #000;
+  animation: tsh-num 1.3s ease-out both;
+}
+.tsh-num.tsh-taken { font-size: 24px; color: #f3c9b8; }
+.tsh-num.tsh-slain { font-size: 20px; font-variant-caps: small-caps; letter-spacing: 2px; color: #f3dfc6; margin-top: 30px; }
+@keyframes tsh-pop { from { opacity: 0; transform: translate(-50%, -60%) scale(.8); } to { opacity: 1; transform: translate(-50%, -100%) scale(1); } }
+@keyframes tsh-mark { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes tsh-slash { from { opacity: 1; } 60% { opacity: 1; } to { opacity: 0; } }
+.tsh-slash::before { animation-name: tsh-slash-a; }
+.tsh-slash::after { animation-name: tsh-slash-b; }
+@keyframes tsh-slash-a { 0% { transform: rotate(-32deg) scaleX(0); opacity: 1; } 55% { transform: rotate(-32deg) scaleX(1); opacity: 1; } 100% { transform: rotate(-32deg) scaleX(1); opacity: 0; } }
+@keyframes tsh-slash-b { 0% { transform: rotate(28deg) scaleX(0); opacity: 1; } 55% { transform: rotate(28deg) scaleX(1); opacity: 1; } 100% { transform: rotate(28deg) scaleX(1); opacity: 0; } }
+@keyframes tsh-num { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.7); } 15% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 30% { transform: translate(-50%, -55%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -140%); } }
+/* ── end ts-hunt-fx ── */
+
+/* ── ts-bosses-v2: marks, relics, silence and callouts ── */
+.battle .allied-formation .formation-slot.tsb-marked { box-shadow: inset 0 0 0 2px #c0392b, inset 0 0 26px rgba(192, 57, 43, .45), 0 0 16px rgba(192, 57, 43, .45) !important; position: relative; }
+.battle .allied-formation .formation-slot.tsb-marked::after {
+  content: "Marked"; position: absolute; left: 50%; top: 6px; transform: translateX(-50%); z-index: 6; pointer-events: none;
+  padding: 2px 8px; font: 400 12px/1.2 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; letter-spacing: 1px; color: #f3dfc6;
+  background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 75%); box-shadow: 0 2px 4px rgba(0, 0, 0, .6);
+}
+.battle .enemy-formation .formation-slot.tsb-relic { position: relative; box-shadow: inset 0 0 0 1px rgba(232, 214, 170, .5), inset 0 0 22px rgba(232, 214, 170, .25) !important; }
+.battle .enemy-formation .formation-slot.tsb-relic::after {
+  content: "✠ Relic"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  font: 400 15px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; letter-spacing: 1px; color: #efe2c3; text-shadow: 0 1px 3px #000;
+}
+.battle .allied-formation .formation-slot.tsb-silenced .card { filter: grayscale(.65) brightness(.8); }
+.battle .allied-formation .formation-slot.tsb-silenced::before {
+  content: "Silenced"; position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 6; pointer-events: none;
+  padding: 2px 8px; font: 400 12px/1.2 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; letter-spacing: 1px; color: #e3d7be; background: rgba(12, 11, 9, .85); border: 1px solid #5b5346;
+}
+.battle .allied-formation .formation-slot.tsb-silenced { position: relative; }
+.tsb-pop {
+  position: fixed; z-index: 950; pointer-events: none; transform: translate(-50%, -50%); white-space: nowrap;
+  font: 400 24px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; letter-spacing: 1px; color: #ffe2d6;
+  text-shadow: 0 2px 0 #5c120c, 0 0 10px #000; animation: tsh-num 1.6s ease-out both;
+}
+/* ── end ts-bosses-v2 ── */
+
+/* ── ts-map-v2: road names, stakes, crossroads, the roads ahead ── */
+html body #app .campaign-node .tsm-stake {
+  display: block; margin-top: 2px; white-space: nowrap; pointer-events: none;
+  font: italic 12px/1.1 "TS Crimson", Georgia, serif; color: #e8dcc2; text-shadow: 0 1px 2px #000, 0 0 6px #000;
+}
+html body #app .campaign-node .tsm-stake.tsm-bounty { color: #f0cf7a; }
+html body #app .campaign-node .tsm-stake.tsm-ambush, html body #app .campaign-node .tsm-stake.tsm-elite { color: #f2a08f; }
+html body #app .campaign-node .tsm-stake.tsm-mend { color: #b9dcae; }
+html body #app .campaign-node.tsm-fog .campaign-marker { background: #a99d86 !important; color: #2e2418 !important; box-shadow: 0 0 0 1.5px #1d1710, 0 0 0 5px rgba(200, 200, 200, .18), 0 0 18px 6px rgba(220, 220, 220, .22) !important; }
+html body #app .campaign-node.tsm-fog.available .campaign-marker { box-shadow: 0 0 0 1.5px #1d1710, 0 0 14px 5px rgba(232, 170, 80, .55), 0 0 22px 8px rgba(220, 220, 220, .25) !important; }
+.tsm-road-label {
+  position: absolute; left: var(--nx); top: var(--ny); transform: translate(-50%, calc(-100% - 44px)); z-index: 3; pointer-events: none; white-space: nowrap;
+  padding: 3px 10px 2px; font: 400 13px/1.2 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; letter-spacing: .8px; color: #1d1710;
+  background: #d9cbab; box-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+}
+.tsm-road-label.tsm-road-safe { background: #cdd6c0; }
+.tsm-road-label.tsm-road-wild { background: #d6cdb3; }
+.tsm-road-label.tsm-road-hard { background: #e0b9a8; }
+.tsm-cross {
+  position: absolute; left: 50%; top: var(--ny); transform: translate(-50%, 0); z-index: 2; pointer-events: none;
+  font: 600 9px/1 Inter, Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #e8dcc2; opacity: .8;
+  text-shadow: 0 1px 3px #000; padding: 3px 10px; border-top: 1px solid rgba(232, 220, 194, .45); border-bottom: 1px solid rgba(232, 220, 194, .45);
+}
+html body #app .campaign-sidebar .tsm-ahead { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; }
+.tsm-roadcard { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px 9px 12px; background: rgba(255, 250, 235, .35); box-shadow: inset 3px 0 0 #6b5838; }
+.tsm-roadcard.tsm-road-safe { box-shadow: inset 3px 0 0 #4f6b45; }
+.tsm-roadcard.tsm-road-wild { box-shadow: inset 3px 0 0 #8a7448; }
+.tsm-roadcard.tsm-road-hard { box-shadow: inset 3px 0 0 #8a2116; }
+.tsm-roadcard b { font: 400 18px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #1d1710; }
+.tsm-roadcard i { font: italic 14px/1.3 "TS Crimson", Georgia, serif; color: #4e3f2a; }
+.tsm-roadcard span { font: 14px/1.35 "TS Crimson", Georgia, serif; color: #2e2418; }
+html body #app .campaign-sidebar .tsm-note, html body #app .campaign-sidebar .tsm-final { font: italic 14px/1.35 "TS Crimson", Georgia, serif !important; color: #4e3f2a !important; margin: 0 !important; }
+html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1320px !important; min-height: 1320px !important; }
+@media (max-width: 700px) {
+  html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1180px !important; min-height: 1180px !important; }
+  .tsm-road-label { font-size: 10px; letter-spacing: .2px; padding: 2px 7px 1px; max-width: 29vw; overflow: hidden; text-overflow: ellipsis; }
+  html body #app .campaign-node .tsm-stake { font-size: 10px; }
+}
+/* ── end ts-map-v2 ── */
+
+/* ── contracts v2: patrons, allies, the whole-road contract ── */
+html body #app .ts-contract-offer .tsc-patron { margin: 2px 0 0 !important; font: 400 15px/1.2 "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps; font-style: normal !important; color: #5c1810 !important; }
+html body #app .ts-contract-offer .tsc-quote { font: italic 15px/1.35 "TS Crimson", Georgia, serif !important; color: #4e3f2a !important; }
+html body #app .ts-contract-offer .tsc-ally { display: block; width: 100%; height: 120px; object-fit: cover; object-position: 50% 25%; margin: 4px 0 2px; filter: sepia(.25) saturate(.8) contrast(1.1); box-shadow: 0 0 0 1px #1d1710, 0 0 0 3px #e6dbc0, 0 0 0 3.6px rgba(29, 23, 16, .5); }
+html body #app .ts-contract-offer .tsc-chain { font: 15px/1.35 "TS Crimson", Georgia, serif !important; font-style: normal !important; color: #2e2418 !important; border-top: 1px solid rgba(60, 45, 25, .25); padding-top: 8px; }
+html body #app .ts-contract-offer.tsc-stage { background: #e9d9b4 !important; box-shadow: 0 6px 16px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(138, 33, 22, .35) !important; }
+html body #app .ts-contract-offer.tsc-stage::before { width: 26px; height: 26px; top: -13px; }
+/* ── end contracts v2 ── */
+
+/* ── contracts v3: monster lairs, hunts, challenges ── */
+html body #app .campaign-node.tsm-lair .campaign-marker { background: #3a0805 !important; color: #f3dfc6 !important; box-shadow: 0 0 0 1.5px #1d1710, 0 0 0 4px rgba(192, 57, 43, .35), 0 0 16px 4px rgba(192, 57, 43, .45) !important; }
+html body #app .campaign-node .tsm-stake { }
+html body #app .ts-contract-offer.tsc-hunt { background: #e3d3b8 !important; }
+html body #app .ts-contract-offer.tsc-hunt small, html body #app .ts-contract-offer.tsc-challenge small { color: #8a2116 !important; }
+html body #app .ts-contract-offer .tsc-monster { filter: sepia(.35) saturate(.7) contrast(1.15) brightness(.85); }
+/* ── end contracts v3 ── */
+
+/* ── ts-elites-v2: rites, pickers, chips ── */
+html body #app .tsr-pick { position: fixed; left: 50%; bottom: 210px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(92vw, 760px); padding: 12px 18px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
+html body #app .tsr-pick b { font-family: "TS Cardo", Georgia, serif; font-size: 17px; }
+html body #app .tsr-pick button { background: #1d1710 !important; color: #efe2c8 !important; border: 0 !important; padding: 7px 14px !important; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; letter-spacing: .04em; cursor: pointer; }
+html body #app .tsr-chip { position: absolute; left: 50%; top: 2px; transform: translate(-50%, -60%); white-space: nowrap; z-index: 5; font: 600 10.5px/1 "TS Crimson", Georgia, serif; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; background: #1d1710; color: #e8d6b2; border: 1px solid #8a6a3c; }
+html body #app .tsr-chip.tsr-foe { background: #3a0805; color: #f3dfc6; }
+html body #app .formation-slot { position: relative; }
+html body #app .tsr-panel { font-family: "TS Crimson", Georgia, serif; }
+html body #app .tsr-panel > small { display: block; margin-bottom: 6px; letter-spacing: .14em; }
+html body #app .tsr-elite { margin: 0 0 12px; }
+html body #app .tsr-elite b { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 15px; color: #6b1a12; }
+html body #app .tsr-elite p { margin: 2px 0; font-size: 13.5px; line-height: 1.25; display: flex; flex-direction: column; }
+html body #app .tsr-elite p em { font-size: 12.5px; opacity: .75; }
+html body #app .tsr-elite p.tsr-declined { opacity: .4; text-decoration: line-through; }
+html body #app .tsr-inn { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid rgba(29,23,16,.35); }
+html body #app .tsr-inn small { letter-spacing: .14em; color: #6b1a12; font-weight: 600; }
+html body #app .tsr-inn button { background: transparent !important; color: #1d1710 !important; border: 1px solid rgba(29,23,16,.45) !important; font-family: "TS Cardo", Georgia, serif !important; font-variant: small-caps; letter-spacing: .03em; font-size: 16px !important; text-align: left !important; padding: 9px 14px !important; box-shadow: none !important; }
+html body #app .tsr-inn button:hover:not(:disabled) { background: rgba(107,26,18,.1) !important; }
+html body #app .tsr-inn button:disabled { opacity: .45; }
+html body #app .campaign-node.tsr-node .campaign-marker { background: #2b2011 !important; color: #f0d9a4 !important; box-shadow: 0 0 0 1.5px #1d1710, 0 0 0 4px rgba(176,128,50,.4), 0 0 16px 4px rgba(176,128,50,.45) !important; }
+#modal .tsr-line { font-family: "TS Crimson", Georgia, serif; font-style: italic; font-size: 18px; line-height: 1.4; }
+#modal .tsr-note { font-size: 14px; opacity: .8; }
+#modal .tsr-bosses { display: grid; gap: 10px; }
+#modal .tsr-bosses button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 4px; padding: 12px 14px; }
+#modal .tsr-bosses button span { font-size: 13px; opacity: .8; }
+#modal .unit-button.chosen { outline: 3px solid #8a2116; }
+/* ── end ts-elites-v2 ── */
+
+/* ── ts-keyword-seals: keywords as coloured wax seals by family ── */
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keywords { gap: 3px !important; margin-bottom: 4px !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keyword,
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kwref {
+  display: inline-block !important;
+  padding: 1px 6px 2px !important;
+  border-radius: 2px !important;
+  background: #6b1a12 !important;
+  color: #f1e4c8 !important;
+  -webkit-text-fill-color: #f1e4c8 !important;
+  font: 600 12px/1.15 "TS Crimson", "Crimson Text", Georgia, serif !important;
+  font-variant-caps: small-caps !important;
+  font-style: normal !important;
+  letter-spacing: .3px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 1px 0 rgba(0, 0, 0, .35) !important;
+  text-shadow: none !important;
+}
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kwref { padding: 0 4px 1px !important; font-size: .92em !important; line-height: 1.1 !important; vertical-align: 1px; }
+/* every keyword its own colour */
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-guard, .ts-manual-kw.ts-kw-guard { background: #3b4148 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-toll, .ts-manual-kw.ts-kw-toll { background: #2a5f86 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-pike-wall, .ts-manual-kw.ts-kw-pike-wall { background: #4e5a66 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-sneak, .ts-manual-kw.ts-kw-sneak { background: #2f4a2a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-hunt, .ts-manual-kw.ts-kw-hunt { background: #5f7020 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-devour, .ts-manual-kw.ts-kw-devour { background: #7d1d3f !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-snare, .ts-manual-kw.ts-kw-snare { background: #1f6058 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-charge, .ts-manual-kw.ts-kw-charge { background: #a3302a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-deploy, .ts-manual-kw.ts-kw-deploy { background: #8a6515 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-rally, .ts-manual-kw.ts-kw-rally { background: #b88d1a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-fuse, .ts-manual-kw.ts-kw-fuse { background: #c2621a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-deathrattle, .ts-manual-kw.ts-kw-deathrattle { background: #4b2b57 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-death, .ts-manual-kw.ts-kw-death { background: #4b2b57 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-sacrifice, .ts-manual-kw.ts-kw-sacrifice { background: #6a0f0f !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-hymn, .ts-manual-kw.ts-kw-hymn { background: #5a3f8a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-rise, .ts-manual-kw.ts-kw-rise { background: #6f8590 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-kinship, .ts-manual-kw.ts-kw-kinship { background: #8f4f7c !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-bounty, .ts-manual-kw.ts-kw-bounty { background: #4d7a3a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-wages, .ts-manual-kw.ts-kw-wages { background: #7a5f3a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-last-stand, .ts-manual-kw.ts-kw-last-stand { background: #2b2320 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-desertion, .ts-manual-kw.ts-kw-desertion { background: #706847 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-stitch, .ts-manual-kw.ts-kw-stitch { background: #a0605a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-penance, .ts-manual-kw.ts-kw-penance { background: #5a3a2a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-banner, .ts-manual-kw.ts-kw-banner { background: #1a2f5e !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-formation, .ts-manual-kw.ts-kw-formation { background: #6a6a2a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-ritual, .ts-manual-kw.ts-kw-ritual { background: #5a1f4a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-erase, .ts-manual-kw.ts-kw-erase { background: #333338 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-wither, .ts-manual-kw.ts-kw-wither { background: #55604a !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-vulnerable, .ts-manual-kw.ts-kw-vulnerable { background: #8a1f1f !important; }
+.ts-manual-kw { color: #f1e4c8 !important; background: #6b1a12; padding: 2px 8px 3px !important; border-radius: 2px; font-variant-caps: small-caps; border: 0 !important; }
+/* ── end ts-keyword-seals ── */
+
+/* ── ts-trinkets-v2: source tag on trinket cards ── */
+.tsr-tr-tag { display: inline-block; margin-top: 6px; padding: 2px 7px; background: #1d1710; color: #e8d6b2; font: 600 10px/1.2 "TS Crimson", Georgia, serif; letter-spacing: .12em; text-transform: uppercase; }
+.tsr-shop-only .tsr-tr-tag { background: #80601f; }
+/* ── end ts-trinkets-v2 ── */
+
+/* ── ts-hand-v2: keep cards at end of turn ── */
+html body #app .tsr-keep-bar { position: fixed; left: 50%; bottom: 300px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(94vw, 720px); padding: 8px 16px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
+html body #app .tsr-keep-bar b { font-family: "TS Cardo", Georgia, serif; font-size: 17px; font-variant: small-caps; }
+html body #app .tsr-keep-bar span { font-size: 15px; }
+html body #app .tsr-keep-bar i { font-size: 13px; opacity: .7; }
+html body #app .tsr-keep-bar button { background: transparent !important; color: #1d1710 !important; border: 1px solid #1d1710 !important; padding: 7px 14px !important; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; cursor: pointer; }
+html body #app .tsr-keep-bar button.primary { background: #1d1710 !important; color: #efe2c8 !important; }
+html body #app .hand .hand-card.tsr-letgo { opacity: .45; filter: grayscale(.6); transition: opacity .15s; }
+html body #app .hand .hand-card.tsr-kept { transform: translateY(-14px); }
+html body #app .hand .hand-card.tsr-kept::after { content: "KEEP"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 2px 9px; background: #2e4429; color: #f1e4c8; font: 600 11px/1.2 "TS Crimson", Georgia, serif; letter-spacing: .16em; border: 1px solid #1d1710; }
+html body #app .hand .hand-card { position: relative; }
+html body #app .hand.ts-seven-card-hand { gap: 0 !important; }
+html body #app .hand.ts-seven-card-hand .hand-card + .hand-card { margin-left: -22px !important; }
+html body #app .hand .hand-card.tsr-retained::after { content: "RETAIN"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 2px 9px; background: #2a5f86; color: #f1e4c8; font: 600 11px/1.2 "TS Crimson", Georgia, serif; letter-spacing: .16em; border: 1px solid #1d1710; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-retain, .ts-manual-kw.ts-kw-retain { background: #2a5f86 !important; }
+/* ── end ts-hand-v2 ── */
+
+/* ── ts-records-v2: chronicles, profile record, achievements ── */
+#modal .dialog.tsr-chronicles { max-width: 1040px; }
+#modal .tsr-sub { opacity: .75; margin-top: -6px; }
+#modal .tsr-chron { margin: 14px 0; padding: 16px 18px; border: 1px solid rgba(214, 196, 160, .25); background: rgba(0, 0, 0, .25); }
+#modal .tsr-chron.win { border-left: 4px solid #b8913f; }
+#modal .tsr-chron.loss { border-left: 4px solid #8a2116; }
+#modal .tsr-chron header { display: flex; gap: 14px; align-items: center; }
+#modal .tsr-chron .tsr-herald { width: 54px; height: 54px; object-fit: contain; }
+#modal .tsr-chron h3 { margin: 2px 0; }
+#modal .tsr-chron h3 span { font-size: .8em; opacity: .7; }
+#modal .tsr-where { margin: 2px 0 0; font-style: italic; }
+#modal .tsr-stats { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 6px; font-size: 14px; opacity: .9; }
+#modal .tsr-stats b { font-size: 16px; }
+#modal .tsr-chron summary { cursor: pointer; font-variant: small-caps; letter-spacing: .04em; margin-top: 6px; }
+#modal .tsr-chron h4 { margin: 12px 0 4px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+#modal .tsr-chron p { margin: 2px 0; }
+#modal .tsr-deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; margin-top: 10px; }
+#modal .tsr-chip-card { display: flex; align-items: center; gap: 8px; padding: 3px 8px 3px 3px; background: rgba(239, 226, 200, .08); border: 1px solid rgba(214, 196, 160, .2); font-size: 13.5px; }
+#modal .tsr-chip-card img { width: 34px; height: 34px; object-fit: cover; }
+#modal .tsr-chip-card em { font-style: normal; width: 18px; height: 18px; border-radius: 50%; background: #6b1a12; color: #f1e4c8; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+#modal .tsr-chip-card b { font-weight: 600; flex: 1; line-height: 1.15; }
+#modal .tsr-chip-card i { font-style: normal; opacity: .8; }
+#modal .tsr-chip-card.r-legendary { border-color: #b8913f; }
+#modal .tsr-chip-card.r-rare { border-color: rgba(184, 145, 63, .5); }
+.tsr-profile .tsr-tabs { display: flex; gap: 8px; margin: 6px 0 18px; }
+.tsr-profile .tsr-tabs button { padding: 9px 18px; font-variant: small-caps; letter-spacing: .05em; opacity: .7; }
+.tsr-profile .tsr-tabs button.on { opacity: 1; border-color: #b8913f !important; box-shadow: inset 0 -3px 0 #b8913f; }
+.tsr-profile .tsr-tabs small { opacity: .7; margin-left: 6px; }
+.tsr-profile .tsr-tiles { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)) !important; }
+.tsr-profile .ts-profile-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important; }
+.tsr-profile .tsr-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.tsr-profile .tsr-table th { text-align: left; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .65; padding: 4px 6px; }
+.tsr-profile .tsr-table td { padding: 5px 6px; border-top: 1px solid rgba(214, 196, 160, .12); }
+.tsr-profile .tsr-table td small { display: block; opacity: .6; font-size: 11.5px; }
+.tsr-profile .tsr-table tr.muted { opacity: .45; }
+.tsr-profile .tsr-list { list-style: none; padding: 0; margin: 0; }
+.tsr-profile .tsr-list li { display: flex; justify-content: space-between; padding: 5px 0; border-top: 1px solid rgba(214, 196, 160, .12); }
+.tsr-profile .tsr-list li.muted { opacity: .45; }
+.tsr-profile .tsr-fav { list-style: none; padding: 0; margin: 0; }
+.tsr-profile .tsr-fav li { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+.tsr-profile .tsr-fav img { width: 38px; height: 38px; object-fit: cover; }
+.tsr-profile .tsr-fav span { flex: 1; }
+.tsr-profile .tsr-ach-cat { margin-top: 16px; }
+.tsr-profile .tsr-prog { height: 4px; background: rgba(214, 196, 160, .15); margin: 6px 0 2px; }
+.tsr-profile .tsr-prog span { display: block; height: 100%; background: #b8913f; }
+.tsr-profile .ts-profile-achievement em { font-style: normal; font-size: 12px; opacity: .7; }
+.tsr-ach-toast { position: fixed; right: 24px; bottom: 24px; z-index: 9999; display: flex; gap: 14px; align-items: center; padding: 14px 20px; max-width: 360px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #b8913f, 0 14px 34px rgba(0,0,0,.6); font-family: "TS Crimson", Georgia, serif; animation: tsrIn .4s ease-out; transition: opacity .5s, transform .5s; }
+.tsr-ach-toast.out { opacity: 0; transform: translateY(16px); }
+.tsr-ach-toast > span { font-size: 30px; color: #8a2116; }
+.tsr-ach-toast small { letter-spacing: .16em; font-size: 10.5px; color: #6b1a12; }
+.tsr-ach-toast b { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 19px; font-variant: small-caps; }
+.tsr-ach-toast p { margin: 2px 0 0; font-size: 14px; }
+@keyframes tsrIn { from { opacity: 0; transform: translateY(20px); } }
+#modal .tsr-chron header { justify-content: flex-start !important; text-align: left !important; background: none !important; padding: 0 !important; border: 0 !important; }
+#modal .tsr-chron header > div { flex: 1; }
+.tsr-profile .ts-profile-achievement em { display: block; margin-bottom: 2px; }
+.tsr-ach-toast p { color: #3a2e20 !important; opacity: 1 !important; }
+/* ── end ts-records-v2 ── */
+
+/* ── ts-keyword-row: several badges sit side by side ── */
+html :is(#app, body) .card .ts-card-info .ts-keywords {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 3px 5px !important;
+}
+
+/* ── ts-drag-play ── */
+html body #app .hand .hand-card { touch-action: none; }
+html body #app .hand .hand-card.tsr-dragging { opacity: .25 !important; }
+.tsr-drag-ghost { position: fixed !important; z-index: 9999 !important; pointer-events: none !important; margin: 0 !important; transform: translate(-50%, -55%) rotate(-3deg) scale(1.04) !important; box-shadow: 0 18px 40px rgba(0,0,0,.6) !important; transition: none !important; opacity: .96; }
+body.tsr-drag-active #art-preview { display: none !important; }
+body.tsr-drag-active, body.tsr-drag-active * { cursor: grabbing !important; }
+html body #app .tsr-drop-hover { outline: 3px solid #e7c873 !important; outline-offset: 2px; box-shadow: 0 0 22px rgba(231,200,115,.55) !important; }
+body.tsr-drop-free .tsr-drag-ghost { box-shadow: 0 0 0 3px #e7c873, 0 18px 40px rgba(0,0,0,.6) !important; }
+/* ── end ts-drag-play ── */
+
+/* ── ts-drag-attack ── */
+html body #app .allied-formation .unit-button { touch-action: none; }
+.tsr-attack-arrow { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9999; pointer-events: none; overflow: visible; }
+.tsr-attack-arrow line { stroke: #e7c873; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 11; filter: drop-shadow(0 0 4px rgba(0,0,0,.8)); }
+.tsr-attack-arrow.on-target line { stroke: #ff7a5c; stroke-dasharray: none; }
+.tsr-attack-arrow.on-target path { fill: #ff7a5c; }
+/* ── end ts-drag-attack ── */
+
+/* ── ts-shop-v2 ── */
+html body #app .tss-shop .selection { max-width: 1180px; }
+html body #app .tss-shop h2 { margin: 22px 0 10px; font-variant: small-caps; letter-spacing: .04em; }
+html body #app .tss-purse { font-size: 17px; }
+html body #app .tss-ware { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+html body #app .tss-tag { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); z-index: 5; white-space: nowrap; padding: 2px 10px; font: 600 11px/1.3 "TS Crimson", Georgia, serif; letter-spacing: .1em; text-transform: uppercase; border: 1px solid #1d1710; color: #f1e4c8; }
+html body #app .tss-sale { background: #8c2a1c; }
+html body #app .tss-seasoned { background: #2e4429; }
+html body #app .tss-services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+html body #app .tss-service { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: rgba(239, 226, 200, .94); color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 3px rgba(239,226,200,.9), 0 0 0 4.5px #1d1710; }
+html body #app .tss-service b { font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; font-size: 18px; }
+html body #app .tss-service p { margin: 0; flex: 1; font-size: 14px; line-height: 1.35; color: #3b3125; }
+html body #app .tss-service button { align-self: flex-start; }
+html body #app .tss-service.tss-used { opacity: .55; }
+html body #app .tss-empty { opacity: .7; font-style: italic; }
+@media (max-width: 900px) { html body #app .tss-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ── end ts-shop-v2 ── */
+html body #app .tss-curios { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(200px, 240px)) !important; gap: 16px !important; justify-content: start; }
+html body #app .tss-curios .trinket-card { padding: 14px !important; }
+html body #app .tss-curios .trinket-card .trinket-art { max-height: 150px; object-fit: contain; }
+html body #app .tss-curios .trinket-card h3 { font-size: 19px !important; }
+html body #app .tss-curios .relic-flavour { display: none; }
+

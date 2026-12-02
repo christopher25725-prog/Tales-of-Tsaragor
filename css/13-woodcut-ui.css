@@ -1,0 +1,433 @@
+/* Tales of Tsaragor — css/13-woodcut-ui.css: Woodcut & Ink menus and screens.
+   Part 13 of 15; the parts load in order (see index.html). Formerly lines 9041–9471 of css/styles.css. */
+/* ── ts-ui-woodcut-v1: "Woodcut & Ink" menus and screens. Dark ground, engraved
+      small capitals, torn vellum pages, red wax seals, thin double ink rules.
+      Markup helpers (tsu-*) come from the ts-ui-woodcut-v1 script. ── */
+@font-face { font-family: "TS Crimson"; font-weight: 400; font-style: normal; src: url("../fonts/CrimsonText-Regular.woff") format("woff"); font-display: swap; }
+:root {
+  --tsu-bg: #0c0b09; --tsu-ivory: #efe6d2; --tsu-parch: #e3d7be; --tsu-muted: #b9aa8c; --tsu-label: #a8946c;
+  --tsu-gold: #c39a45; --tsu-vel: #d9cbab; --tsu-vink: #1d1710; --tsu-vsub: #4e3f2a; --tsu-red: #a3322a; --tsu-line: rgba(201, 180, 138, .25);
+  --tsu-display: "TS Cardo", Cardo, Georgia, serif; --tsu-body: "TS Crimson", "Crimson Text", Georgia, serif; --tsu-sans: Inter, Arial, sans-serif;
+  --tsu-torn: polygon(0 8px, 7% 3px, 15% 7px, 24% 2px, 33% 6px, 45% 1px, 56% 6px, 66% 2px, 77% 7px, 88% 2px, 100% 6px, 100% calc(100% - 6px), 90% calc(100% - 2px), 78% calc(100% - 7px), 66% calc(100% - 3px), 52% 100%, 40% calc(100% - 6px), 27% calc(100% - 2px), 14% calc(100% - 7px), 0 calc(100% - 3px));
+}
+.tsu-seal {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 40px; height: 40px; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+  background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 68%, #3a0805);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .22), 0 2px 4px rgba(0, 0, 0, .8);
+  color: #f3dfc6; font: 400 17px/1 var(--tsu-display);
+}
+
+/* ── top bar ───────────────────────────────────────────────────────── */
+html body > header {
+  display: flex !important; align-items: center !important; gap: 26px !important;
+  min-height: 60px !important; height: auto !important; padding: 10px 36px !important; box-sizing: border-box;
+  background: var(--tsu-bg) !important; border: 0 !important; border-bottom: 1px solid var(--tsu-line) !important; box-shadow: none !important;
+}
+html body > header .brand {
+  display: flex !important; align-items: center !important; gap: 10px !important; white-space: nowrap;
+  font: 400 20px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: 2px !important; color: var(--tsu-ivory) !important; text-transform: none !important;
+}
+html body > header .brand .tsu-mark svg { display: block; }
+html body > header #stats {
+  flex: 1 1 auto !important; display: flex !important; align-items: center !important; gap: 24px !important; min-width: 0;
+  font: 400 15px/1.2 var(--tsu-body) !important; color: var(--tsu-parch) !important; text-align: left !important; letter-spacing: 0 !important; text-transform: none !important;
+}
+.tsu-who { font: italic 15px/1.2 var(--tsu-body); color: var(--tsu-label); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tsu-stats { margin-left: auto; display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+.tsu-stats::after { content: ""; width: 1px; height: 22px; background: rgba(201, 180, 138, .3); margin-left: 4px; }
+.tsu-stat { display: inline-flex; align-items: center; gap: 6px; font: 400 17px/1 var(--tsu-display); color: var(--tsu-parch); }
+.tsu-stat i { font-style: normal; color: #7d7060; }
+.tsu-stat.tsu-act { color: var(--tsu-muted); }
+html body > header nav { display: flex !important; align-items: center !important; gap: 16px !important; margin: 0 !important; }
+html body.menu-open > header, html body.ts-battle-screen > header { display: none !important; }
+html body:not(.menu-open) #music-dock #music-now { display: none !important; }
+html body > header nav button, html body > header nav button.primary {
+  appearance: none; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+  min-height: 0 !important; padding: 10px 2px !important; cursor: pointer;
+  font: 400 16px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .5px !important; text-transform: none !important;
+  color: var(--tsu-muted) !important;
+}
+html body > header nav button:hover, html body > header nav button:focus-visible { color: var(--tsu-ivory) !important; }
+html body > header nav button:focus-visible { outline: 1px solid var(--tsu-gold); outline-offset: 2px; }
+html body > header nav [data-tsu-nav="showDeck"] { order: 1; }
+html body > header nav [data-tsu-nav="journal"] { order: 2; }
+html body > header nav [data-tsu-nav="showTrinkets"] { order: 3; }
+html body > header nav [data-tsu-nav="help"] { order: 4; }
+html body > header nav #sound { order: 5; }
+html body > header nav [data-tsu-nav="requestMenu"] { order: 6; }
+html body > header nav [hidden] { display: none !important; }
+
+/* ── main menu ─────────────────────────────────────────────────────── */
+html body .intro.main-menu {
+  background:
+    linear-gradient(90deg, rgba(12, 11, 9, .94) 0, rgba(12, 11, 9, .78) 30%, rgba(12, 11, 9, .12) 62%, rgba(12, 11, 9, .35) 100%),
+    linear-gradient(180deg, rgba(12, 11, 9, .45), transparent 25%, transparent 72%, rgba(12, 11, 9, .85)),
+    url("../assets/ef7c63dbdc9c.webp") 62% 40% / cover no-repeat, var(--tsu-bg) !important;
+}
+html body .intro.main-menu { position: relative !important; }
+html body .intro.main-menu > .tsu-frame {
+  position: absolute; inset: 14px; z-index: 1; pointer-events: none;
+  border: 1.5px solid #5b5346; box-shadow: inset 0 0 0 4px rgba(12, 11, 9, .85), inset 0 0 0 4.6px rgba(91, 83, 70, .7);
+}
+@media (max-width: 700px) { html body .intro.main-menu > .tsu-frame { inset: 8px; } }
+html body .intro.main-menu > article {
+  max-width: 520px !important; display: flex !important; flex-direction: column !important; gap: 22px !important;
+  background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important;
+}
+html body .intro.main-menu > article > small { font: 600 10px/1 var(--tsu-sans) !important; letter-spacing: 3px !important; text-transform: uppercase; color: var(--tsu-label) !important; margin: 0 !important; }
+html body .intro.main-menu h1 {
+  display: flex !important; flex-direction: column !important; margin: 0 !important;
+  font: 400 84px/.95 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: 7px !important; color: var(--tsu-ivory) !important; text-shadow: 0 2px 10px #000 !important;
+}
+html body .intro.main-menu h1 span { display: block !important; font: inherit !important; font-size: 30px !important; line-height: 1 !important; letter-spacing: 6px !important; color: inherit !important; margin: 0 !important; }
+html body .intro.main-menu h1 span + span { font-size: 84px !important; letter-spacing: 7px !important; line-height: .95 !important; }
+.tsu-rule { display: flex; align-items: center; gap: 10px; color: #8c7a58; margin-top: -8px; }
+.tsu-rule i { flex: 1; height: 1px; background: currentColor; }
+.tsu-rule svg { display: block; }
+html body .intro.main-menu .menu-caption { margin: 0 !important; font: italic 19px/1.4 var(--tsu-body) !important; color: #c9bba0 !important; border: 0 !important; padding: 0 !important; }
+html body .intro.main-menu .menu-buttons { display: flex !important; flex-direction: column !important; gap: 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
+html body .intro.main-menu .menu-buttons > button.tsu-item {
+  appearance: none; display: grid !important; grid-template-columns: 44px 1fr; align-items: center; gap: 12px;
+  width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 11px 0 10px !important; text-align: left !important; cursor: pointer;
+  background: none !important; border: 0 !important; border-bottom: 1px solid rgba(201, 180, 138, .18) !important; border-radius: 0 !important; box-shadow: none !important;
+  max-width: none !important; letter-spacing: 0 !important; text-transform: none !important; font: inherit !important;
+}
+html body .intro.main-menu .menu-buttons > button.tsu-item * { letter-spacing: inherit; }
+html body .intro.main-menu .menu-buttons > button.tsu-item .tsu-seal { font: 400 17px/1 var(--tsu-display) !important; letter-spacing: 0 !important; }
+html body .intro.main-menu .menu-buttons > button.tsu-item .tsu-hint { letter-spacing: 0 !important; }
+.tsu-item .tsu-num { font: 400 15px/1 var(--tsu-display); color: #b04a3a; text-align: right; }
+.tsu-item .tsu-nm-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.tsu-item .tsu-nm { font: 400 25px/1 var(--tsu-display); font-variant-caps: small-caps; letter-spacing: .6px; color: var(--tsu-parch); white-space: nowrap; }
+.tsu-item .tsu-hint { font: italic 15px/1.2 var(--tsu-body); color: #a39579; }
+.tsu-item:hover .tsu-nm, .tsu-item:focus-visible .tsu-nm { color: #fff6e4; }
+.tsu-item:focus-visible { outline: 1px solid var(--tsu-gold); outline-offset: 2px; }
+html body .intro.main-menu .menu-buttons > button.tsu-item.tsu-first { padding: 14px 0 13px !important; }
+.tsu-item.tsu-first .tsu-nm { font-size: 29px; color: #fff3dc; }
+.tsu-item.tsu-first .tsu-hint { color: #c2ad86; }
+html body .intro.main-menu .menu-foot { font: 600 10px/1 var(--tsu-sans) !important; letter-spacing: 3px !important; text-transform: uppercase; color: #6f6450 !important; margin: 4px 0 0 !important; }
+
+/* music dock: a round ink button with a quiet italic line */
+html body #music-dock { background: none !important; border: 0 !important; box-shadow: none !important; gap: 12px !important; align-items: center !important; }
+html body #music-dock button {
+  width: 44px !important; height: 44px !important; padding: 0 !important; border-radius: 50% !important; border: 1.5px solid #8c7a58 !important;
+  background: rgba(12, 11, 9, .7) !important; color: transparent !important; font-size: 0 !important; position: relative; order: 2;
+}
+html body #music-dock button::before { content: "♫"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 18px/1 Georgia, serif; color: var(--tsu-parch); }
+html body #music-dock #music-now { order: 1; font: italic 15px/1 var(--tsu-body) !important; color: #9f927a !important; background: none !important; border: 0 !important; }
+
+/* ── shared screen type ────────────────────────────────────────────── */
+html body #app :is(.selection, .ts-contract-board, .journey-stop article) > small,
+html body #app .campaign-map-heading small, html body #app .captain-panel > small, html body #app .tsu-cap-left > small {
+  font: 600 10px/1 var(--tsu-sans) !important; letter-spacing: 2.6px !important; text-transform: uppercase !important; color: var(--tsu-label) !important;
+}
+html body #app :is(.selection, .ts-contract-board) > h1 {
+  font: 400 44px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .6px !important; color: var(--tsu-ivory) !important; text-shadow: 0 2px 8px #000;
+}
+html body #app :is(.selection, .ts-contract-board) > p { font: italic 17px/1.4 var(--tsu-body) !important; color: #c9bba0 !important; }
+html body #app .selection .actions button, html body #app .selection > div > button, html body #app .selection .grid > div > button,
+html body #app .ts-contract-board button, html body #app .campaign-sidebar button, html body #app .ts-contract-strip button {
+  appearance: none; background: none !important; border: 0 !important; border-bottom: 1px solid rgba(201, 180, 138, .35) !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 9px 2px !important; min-height: 0 !important; cursor: pointer; display: inline-flex !important; align-items: center; gap: 10px;
+  font: 400 18px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .4px !important; text-transform: none !important; color: var(--tsu-muted) !important;
+}
+html body #app .selection .actions button:hover, html body #app .selection .grid > div > button:hover, html body #app .ts-contract-board button:hover { color: var(--tsu-ivory) !important; }
+html body #app .selection .grid > div > button:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ── road encounters, inn and other stops: a torn vellum page ──────── */
+html body #app .journey-stop > article {
+  position: relative; width: min(520px, calc(100% - 24px)) !important; max-width: 520px !important; box-sizing: border-box;
+  margin: 46px 0 40px 64px !important; padding: 34px 34px 22px !important; display: flex !important; flex-direction: column !important; gap: 14px !important;
+  background: var(--tsu-vel) !important; color: var(--tsu-vink) !important; border: 0 !important; border-radius: 0 !important;
+  clip-path: var(--tsu-torn); box-shadow: none !important; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .6));
+  backdrop-filter: none !important;
+}
+html body #app .journey-stop > article > small { color: #6b5838 !important; }
+html body #app .journey-stop > article > h1 {
+  margin: 0 !important; font: 400 38px/1.02 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .5px !important;
+  color: var(--tsu-vink) !important; text-shadow: none !important;
+}
+html body #app .journey-stop > article > p { margin: 0 !important; font: 18px/1.45 var(--tsu-body) !important; color: #2e2418 !important; }
+html body #app .journey-stop > article > p:first-of-type::first-letter { float: left; font: 400 52px/.8 var(--tsu-display); color: #8a2116; padding: 6px 8px 0 0; }
+.tsu-divider { display: flex; align-items: center; gap: 10px; color: #6b5838; margin-top: 2px; }
+.tsu-divider i { flex: 1; height: 1px; background: currentColor; }
+.tsu-divider span { font: 400 14px/1 var(--tsu-display); font-variant-caps: small-caps; letter-spacing: 2px; }
+html body #app .journey-stop > article .actions { display: flex !important; flex-direction: column !important; gap: 0 !important; margin: 0 -14px !important; padding: 0 !important; }
+html body #app .journey-stop .actions > button.tsu-choice {
+  appearance: none; display: grid !important; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px;
+  width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 13px 14px !important; box-sizing: border-box; text-align: left !important; cursor: pointer;
+  background: none !important; border: 0 !important; border-top: 1px solid rgba(60, 45, 25, .28) !important; border-radius: 0 !important; box-shadow: none !important;
+  color: var(--tsu-vink) !important; font: inherit !important; text-transform: none !important; letter-spacing: 0 !important;
+}
+html body #app .journey-stop .actions > button.tsu-choice:hover, html body #app .journey-stop .actions > button.tsu-choice:focus-visible { background: rgba(60, 45, 25, .1) !important; }
+html body #app .journey-stop .actions > button.tsu-choice:focus-visible { outline: 1px solid #6b5838; outline-offset: -2px; }
+html body #app .journey-stop .actions > button.tsu-choice:disabled { opacity: .5; cursor: not-allowed; }
+.tsu-ring { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #3a2e20; display: flex; align-items: center; justify-content: center; font: 400 14px/1 var(--tsu-display); color: #3a2e20; box-sizing: border-box; }
+.tsu-choice:hover .tsu-ring, .tsu-choice:focus-visible .tsu-ring { border: 0; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 68%, #3a0805); color: #f3dfc6; }
+.tsu-ct { font: 400 20px/1.15 var(--tsu-display); font-variant-caps: small-caps; letter-spacing: .3px; color: var(--tsu-vink); }
+.tsu-tags { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+.tsu-cost, .tsu-gain { font: 600 14px/1.15 var(--tsu-body); }
+.tsu-cost { color: #8a2116; }
+.tsu-gain { color: #1d4a32; }
+
+/* ── contracts: pinned notices ─────────────────────────────────────── */
+html body #app .ts-contract-board { background: radial-gradient(ellipse at 50% 0%, #1d1a15, var(--tsu-bg) 70%) !important; border: 0 !important; box-shadow: none !important; }
+html body #app .ts-contract-offers { gap: 28px !important; }
+html body #app .ts-contract-offer {
+  position: relative; background: #e6dbc0 !important; color: var(--tsu-vink) !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .5) !important; padding: 26px 22px 18px !important; transform: rotate(-.8deg);
+}
+html body #app .ts-contract-offer:nth-child(2) { transform: rotate(.7deg); }
+html body #app .ts-contract-offer::before {
+  content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; border-radius: 50%; transform: translateX(-50%);
+  background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 68%); box-shadow: 0 2px 3px rgba(0, 0, 0, .5);
+}
+html body #app .ts-contract-offer small { font: 600 10px/1 var(--tsu-sans) !important; letter-spacing: 2.6px !important; color: #6b5838 !important; }
+html body #app .ts-contract-offer h2 { font: 400 24px/1.05 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-vink) !important; }
+html body #app .ts-contract-offer p { font: italic 16px/1.35 var(--tsu-body) !important; color: var(--tsu-vsub) !important; }
+html body #app .ts-contract-offer p strong { font: 400 15px/1 var(--tsu-display); font-style: normal; font-variant-caps: small-caps; color: #5c1810; }
+html body #app .ts-contract-offer button { color: #5c1810 !important; border-bottom-color: rgba(92, 24, 16, .4) !important; }
+
+/* ── company and captain ───────────────────────────────────────────── */
+html body #app .selection .company-grid { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 18px !important; }
+html body #app .selection .company-tile {
+  position: relative; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 8px !important; text-align: center !important;
+  padding: 18px 12px 36px !important; border: 0 !important; border-radius: 0 !important; min-height: 0 !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 18px), 0 100%);
+  background: linear-gradient(180deg, #24324a, #121a28) !important; box-shadow: inset 0 0 0 1px #5b5346 !important; transform: none !important;
+}
+html body #app .selection .company-tile:nth-child(2) { background: linear-gradient(180deg, #4a1714, #220807) !important; }
+html body #app .selection .company-tile:nth-child(3) { background: linear-gradient(180deg, #34343e, #18181d) !important; }
+html body #app .selection .company-tile:nth-child(4) { background: linear-gradient(180deg, #273a1e, #111a0d) !important; }
+html body #app .selection .company-tile.selected-company { box-shadow: inset 0 0 0 1.5px var(--tsu-gold), inset 0 0 0 4px rgba(12, 11, 9, .55), inset 0 0 0 4.6px rgba(195, 154, 69, .6) !important; }
+html body #app .selection .company-tile .company-sigil { font: 400 24px/1 Georgia, serif !important; color: var(--tsu-parch) !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html body #app .selection .company-tile h3 { margin: 0 !important; font: 400 20px/1.05 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .4px; color: var(--tsu-ivory) !important; }
+html body #app .selection .company-tile p { margin: 0 !important; font: italic 14px/1.25 var(--tsu-body) !important; color: #c9bba0 !important; }
+html body #app .selection .company-tile small { font: 600 10px/1 var(--tsu-sans) !important; letter-spacing: 2.6px !important; color: var(--tsu-label) !important; }
+html body #app .selection .company-tile.selected-company small { color: var(--tsu-gold) !important; }
+html body #app .captain-panel {
+  display: grid !important; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 26px !important; align-items: start;
+  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin-top: 26px !important;
+}
+.tsu-cap-left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+html body #app .tsu-cap-left > h2 { margin: 0 !important; font: 400 28px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-ivory) !important; }
+html body #app .tsu-cap-left > .hint { margin: 0 !important; font: italic 15px/1.35 var(--tsu-body) !important; color: #8c7f68 !important; }
+html body #app .captain-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 14px !important; }
+html body #app .captain-tile {
+  display: flex !important; flex-direction: column !important; padding: 0 0 12px !important; gap: 6px !important; text-align: left !important;
+  background: var(--tsu-bg) !important; border: 0 !important; border-radius: 0 !important; box-shadow: 0 0 0 1px #5b5346 !important; overflow: hidden;
+}
+html body #app .captain-tile.selected-company { box-shadow: 0 0 0 1.5px var(--tsu-gold), 0 0 0 4px var(--tsu-bg), 0 0 0 4.6px rgba(195, 154, 69, .6), 0 10px 24px rgba(0, 0, 0, .6) !important; }
+html body #app .captain-tile .captain-art { width: 100% !important; height: 150px !important; object-fit: cover !important; filter: sepia(.25) saturate(.75) contrast(1.12) brightness(.85) !important; border: 0 !important; border-radius: 0 !important; margin: 0 0 4px !important; }
+html body #app .captain-tile small { padding: 0 12px; font: 600 9px/1 var(--tsu-sans) !important; letter-spacing: 2px !important; color: var(--tsu-label) !important; }
+html body #app .captain-tile h3 { padding: 0 12px; margin: 0 !important; font: 400 19px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-ivory) !important; }
+html body #app .captain-tile p { display: none !important; }
+.tsu-cap-detail {
+  position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 20px; box-sizing: border-box;
+  background: var(--tsu-vel); color: var(--tsu-vink);
+  clip-path: polygon(0 6px, 9% 2px, 21% 6px, 34% 1px, 48% 5px, 61% 1px, 75% 6px, 88% 2px, 100% 5px, 100% 100%, 0 100%);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .6));
+}
+html body #app .tsu-cap-detail h2 { margin: 0 !important; font: 400 26px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-vink) !important; }
+html body #app .tsu-cap-detail p { margin: 0 !important; font: 15px/1.38 var(--tsu-body) !important; color: #2e2418 !important; }
+html body #app .tsu-cap-detail p.tsu-lore { font-style: italic !important; color: var(--tsu-vsub) !important; }
+.tsu-ab { font: 400 17px/1 var(--tsu-display); font-variant-caps: small-caps; letter-spacing: .4px; color: #5c1810; }
+.tsu-lbl { margin-top: 4px; font: 600 10px/1 var(--tsu-sans); letter-spacing: 2.6px; text-transform: uppercase; color: #6b5838; }
+.tsu-deck { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; font: 15px/1.3 var(--tsu-body); color: #2e2418; }
+.tsu-deck b { font-weight: 600; color: #6b5838; margin-right: 4px; }
+html body #app .tsu-cap-detail .actions { display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 12px !important; margin: 8px 0 0 !important; flex-wrap: wrap; }
+html body #app .tsu-cap-detail .actions button { color: #5c1810 !important; border-bottom-color: transparent !important; font-size: 17px !important; }
+html body #app .tsu-cap-detail .actions button.primary { order: 2; margin-left: auto; color: var(--tsu-vink) !important; font-size: 21px !important; gap: 12px !important; }
+html body #app .tsu-cap-detail .actions button.primary .tsu-seal { width: 46px; height: 46px; }
+
+/* ── road map and company ledger ───────────────────────────────────── */
+html body #app .campaign-map-heading h2 { font: 400 40px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-ivory) !important; text-shadow: 0 2px 8px #000 !important; letter-spacing: .4px !important; }
+html body #app .campaign-map-heading p { font: italic 15px/1.2 var(--tsu-body) !important; color: #c9bba0 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body #app .act-atmosphere { font: 600 10px/1 var(--tsu-sans) !important; letter-spacing: 2.6px !important; color: var(--tsu-label) !important; }
+html body #app .ts-contract-strip {
+  background: rgba(12, 11, 9, .82) !important; border: 1px solid #5b5346 !important; border-radius: 0 !important; box-shadow: inset 0 0 0 3px rgba(12, 11, 9, .9), inset 0 0 0 3.6px rgba(91, 83, 70, .6) !important;
+  font: italic 15px/1.3 var(--tsu-body) !important; color: #c9bba0 !important;
+}
+html body #app .ts-contract-strip b { font: 400 17px/1 var(--tsu-display); font-style: normal; font-variant-caps: small-caps; color: var(--tsu-ivory); }
+html body #app .ts-contract-strip button { font-size: 15px !important; padding: 6px 2px !important; }
+html body #app .campaign-node .campaign-marker {
+  width: 38px !important; height: 38px !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  background: var(--tsu-vel) !important; color: var(--tsu-vink) !important; border: 0 !important;
+  box-shadow: 0 0 0 1.5px var(--tsu-vink), 0 0 0 4px rgba(217, 203, 171, .22), 0 3px 6px rgba(0, 0, 0, .7) !important;
+  font: 400 17px/1 Georgia, serif !important; text-shadow: none !important;
+}
+html body #app .campaign-node .campaign-node-name {
+  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+  font: 400 13px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .3px !important; text-transform: none !important;
+  color: var(--tsu-ivory) !important; text-shadow: 0 1px 3px #000, 0 0 8px #000 !important;
+}
+html body #app .campaign-node .campaign-node-stage { display: none !important; }
+html body #app .campaign-node:disabled:not(.visited) { opacity: .78; }
+html body #app .campaign-node.available .campaign-marker { box-shadow: 0 0 0 1.5px var(--tsu-vink), 0 0 14px 5px rgba(232, 170, 80, .55), 0 3px 6px rgba(0, 0, 0, .7) !important; }
+html body #app .campaign-node.available:hover .campaign-marker, html body #app .campaign-node.available:focus-visible .campaign-marker { background: #efe2c3 !important; }
+html body #app .campaign-node.visited .campaign-marker { background: #8c7f68 !important; color: transparent !important; position: relative; }
+html body #app .campaign-node.visited .campaign-marker::after {
+  content: ""; position: absolute; inset: 11px;
+  background: linear-gradient(45deg, transparent 44%, var(--tsu-vink) 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, var(--tsu-vink) 44% 56%, transparent 56%);
+}
+html body #app .campaign-node.visited .campaign-node-name { color: #9f927a !important; }
+html body #app .campaign-node.boss-node .campaign-marker {
+  width: 50px !important; height: 50px !important; color: #f3dfc6 !important; font-size: 22px !important;
+  background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 68%, #3a0805) !important; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45% !important;
+}
+html body #app .campaign-sidebar {
+  background: var(--tsu-vel) !important; color: var(--tsu-vink) !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, .5) !important; padding: 24px 24px 20px !important;
+}
+html body #app .campaign-sidebar small { font: 600 10px/1 var(--tsu-sans) !important; letter-spacing: 2.6px !important; color: #6b5838 !important; }
+html body #app .campaign-sidebar h2 { font: 400 26px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-vink) !important; }
+html body #app .campaign-sidebar h3 { font: 400 20px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: #5c1810 !important; }
+html body #app .campaign-sidebar p, html body #app .campaign-sidebar .hint { font: 15px/1.4 var(--tsu-body) !important; color: #2e2418 !important; }
+html body #app .campaign-sidebar .hint, html body #app .campaign-sidebar .campaign-legend p { font-style: italic !important; color: var(--tsu-vsub) !important; }
+html body #app .campaign-sidebar .campaign-legend { background: none !important; border: 0 !important; padding: 0 !important; }
+html body #app .campaign-sidebar .campaign-legend strong { color: #5c1810 !important; }
+html body #app .campaign-sidebar .rule { background: rgba(60, 45, 25, .3) !important; height: 1px !important; border: 0 !important; }
+html body #app .campaign-sidebar button { color: #5c1810 !important; border-bottom-color: rgba(92, 24, 16, .35) !important; font-size: 17px !important; }
+
+/* ── spoils, merchant and other card screens ───────────────────────── */
+html body #app section.selection.tsu-spoils {
+  background: linear-gradient(180deg, rgba(12, 11, 9, .7), rgba(12, 11, 9, .82) 60%, rgba(12, 11, 9, .95)), url("../assets/d9cb21fcdd72.webp") center / cover no-repeat !important;
+  min-height: calc(100vh - 61px); box-sizing: border-box; max-width: none !important; width: 100% !important; margin: 0 !important; padding: 46px 24px 60px !important;
+}
+html body #app section.selection.tsu-spoils { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 14px !important; }
+html body #app section.selection.tsu-spoils > h1 { font-size: 46px !important; margin: 4px 0 0 !important; }
+html body #app section.selection.tsu-spoils .grid { display: flex !important; justify-content: center !important; gap: 40px !important; margin: 18px 0 8px !important; flex-wrap: wrap; }
+html body #app section.selection.tsu-spoils .grid > .unit-button { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; transition: transform .18s ease; }
+html body #app section.selection.tsu-spoils .grid > .unit-button:hover, html body #app section.selection.tsu-spoils .grid > .unit-button:focus-visible { transform: translateY(-14px); }
+html body #app section.selection.tsu-spoils .grid > .unit-button:hover .card, html body #app section.selection.tsu-spoils .grid > .unit-button:focus-visible .card {
+  box-shadow: 0 0 0 1px #000, 0 0 0 3px rgba(232, 190, 100, .55), 0 0 22px rgba(232, 190, 100, .35), 0 18px 30px rgba(0, 0, 0, .8) !important;
+}
+html body #app section.selection.tsu-spoils .grid .card { width: 200px !important; min-height: 310px !important; }
+html body #app section.selection.tsu-spoils .actions { justify-content: center !important; }
+html body #app .road-stop-merchant .selection .grid { gap: 26px 22px !important; }
+html body #app .road-stop-merchant .selection .grid > div { display: flex !important; flex-direction: column !important; align-items: center !important; gap: 8px !important; }
+
+/* ── profile: the mercenary's record ───────────────────────────────── */
+html body #app section.ts-profile {
+  background: radial-gradient(ellipse at 50% 0%, #1d1a15, var(--tsu-bg) 70%) !important; color: var(--tsu-parch) !important;
+  max-width: none !important; width: 100% !important; box-sizing: border-box; margin: 0 !important; padding: 40px max(24px, calc((100% - 1180px) / 2)) 60px !important;
+  border: 0 !important; box-shadow: none !important;
+}
+html body #app .ts-profile > .ts-profile-top { display: flex !important; align-items: flex-end !important; justify-content: space-between !important; gap: 20px; margin-bottom: 26px !important; }
+html body #app .ts-profile small { font: 600 10px/1 var(--tsu-sans) !important; letter-spacing: 2.6px !important; text-transform: uppercase !important; color: var(--tsu-label) !important; }
+html body #app .ts-profile h1 { margin: 8px 0 6px !important; font: 400 44px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .6px !important; color: var(--tsu-ivory) !important; text-shadow: 0 2px 8px #000; }
+html body #app .ts-profile .lead { margin: 0 !important; font: italic 17px/1.4 var(--tsu-body) !important; color: #c9bba0 !important; }
+html body #app .ts-profile > .ts-profile-top > button {
+  appearance: none; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 10px 0 !important; cursor: pointer;
+  font: 400 17px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .4px !important; color: var(--tsu-muted) !important; text-transform: none !important;
+}
+html body #app .ts-profile > .ts-profile-top > button:hover { color: var(--tsu-ivory) !important; }
+html body #app .ts-profile-stats {
+  display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0 !important; margin: 0 0 24px !important;
+  border-top: 1px solid var(--tsu-line); border-bottom: 1px solid var(--tsu-line);
+}
+html body #app .ts-profile-stat {
+  display: flex !important; flex-direction: column-reverse !important; align-items: center !important; gap: 8px !important; padding: 18px 10px !important;
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+}
+html body #app .ts-profile-stat + .ts-profile-stat { border-left: 1px solid var(--tsu-line) !important; }
+html body #app .ts-profile-stat strong { font: 400 42px/1 var(--tsu-display) !important; color: var(--tsu-ivory) !important; }
+html body #app .ts-profile-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+html body #app .ts-profile-panel {
+  position: relative; background: var(--tsu-vel) !important; color: var(--tsu-vink) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 26px 26px 20px !important; clip-path: polygon(0 6px, 9% 2px, 21% 6px, 34% 1px, 48% 5px, 61% 1px, 75% 6px, 88% 2px, 100% 5px, 100% 100%, 0 100%);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55));
+}
+html body #app .ts-profile-panel h2 { margin: 0 0 10px !important; font: 400 24px/1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-vink) !important; }
+html body #app .ts-profile-panel small { color: #6b5838 !important; }
+html body #app .ts-profile-panel .muted, html body #app .ts-profile-panel p { font: italic 15px/1.4 var(--tsu-body) !important; color: var(--tsu-vsub) !important; }
+html body #app .ts-profile-panel .ts-profile-top { display: flex !important; justify-content: space-between !important; align-items: baseline !important; margin: 0 0 12px !important; }
+html body #app .ts-profile-panel .ts-profile-top h2 { margin: 0 !important; }
+html body #app .ts-profile-bar-row { display: grid !important; grid-template-columns: 170px 1fr 34px !important; align-items: center !important; gap: 12px !important; padding: 6px 0 !important; border-bottom: 1px solid rgba(60, 45, 25, .18); }
+html body #app .ts-profile-bar-row > span { font: 400 16px/1.1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-vink) !important; }
+html body #app .ts-profile-bar-row > b { font: 400 17px/1 var(--tsu-display) !important; color: var(--tsu-vink) !important; text-align: right; }
+html body #app .ts-profile-bar { height: 6px !important; background: rgba(60, 45, 25, .18) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; overflow: hidden; }
+html body #app .ts-profile-bar > span { display: block; height: 100%; background: #5c1810 !important; border-radius: 0 !important; }
+html body #app .ts-profile-achievements { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 0 22px !important; }
+html body #app .ts-profile-achievement {
+  display: grid !important; grid-template-columns: 40px 1fr !important; align-items: start !important; gap: 12px !important; padding: 12px 0 !important;
+  background: none !important; border: 0 !important; border-top: 1px solid rgba(60, 45, 25, .2) !important; border-radius: 0 !important; box-shadow: none !important; opacity: 1 !important;
+}
+html body #app .ts-profile-achievement .symbol {
+  width: 36px !important; height: 36px !important; border-radius: 50% !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  background: none !important; border: 1.5px solid #3a2e20 !important; color: #3a2e20 !important; font: 16px/1 Georgia, serif !important; box-shadow: none !important;
+}
+html body #app .ts-profile-achievement:not(.locked) .symbol {
+  border: 0 !important; border-radius: 48% 52% 45% 55% / 55% 45% 55% 45% !important; color: #f3dfc6 !important;
+  background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 68%, #3a0805) !important; box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .22) !important;
+}
+html body #app .ts-profile-achievement b { display: block; font: 400 18px/1.1 var(--tsu-display) !important; font-variant-caps: small-caps !important; color: var(--tsu-vink) !important; }
+html body #app .ts-profile-achievement p { margin: 3px 0 4px !important; font: italic 14px/1.3 var(--tsu-body) !important; color: var(--tsu-vsub) !important; }
+html body #app .ts-profile-achievement small { font-size: 9px !important; }
+html body #app .ts-profile-achievement.locked b, html body #app .ts-profile-achievement.locked p { opacity: .62; }
+html body #app .ts-profile > p.muted { margin-top: 22px !important; font: italic 14px/1.4 var(--tsu-body) !important; color: #8c7f68 !important; max-width: 760px; }
+@media (max-width: 700px) {
+  html body #app section.ts-profile { padding: 24px 14px 60px !important; }
+  html body #app .ts-profile h1 { font-size: 32px !important; }
+  html body #app .ts-profile-stats { grid-template-columns: repeat(2, 1fr) !important; }
+  html body #app .ts-profile-stat:nth-child(3) { border-left: 0 !important; }
+  html body #app .ts-profile-stat strong { font-size: 32px !important; }
+  html body #app .ts-profile-grid { grid-template-columns: 1fr !important; }
+  html body #app .ts-profile-bar-row { grid-template-columns: 120px 1fr 28px !important; }
+  html body #app .ts-profile-achievements { grid-template-columns: 1fr !important; }
+}
+
+/* ── dialogs: deck, journal, codex, options, chronicles ────────────── */
+html body #modal .dialog {
+  background: #12100d !important; color: var(--tsu-parch) !important; border: 1px solid #5b5346 !important; border-radius: 0 !important;
+  box-shadow: inset 0 0 0 4px #12100d, inset 0 0 0 4.6px rgba(91, 83, 70, .6), 0 20px 60px rgba(0, 0, 0, .7) !important;
+}
+html body #modal .dialog > h2, html body #modal .dialog h2:first-of-type { font: 400 32px/1.05 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .5px !important; color: var(--tsu-ivory) !important; text-transform: none !important; }
+html body #modal .dialog > p, html body #modal .dialog .hint { font-family: var(--tsu-body) !important; }
+html body #modal .dialog button:not(.unit-button):not([data-inspect]):not(.card) {
+  font-family: var(--tsu-display) !important; font-variant-caps: small-caps; letter-spacing: .4px; text-transform: none !important;
+  background: transparent !important; border: 1px solid rgba(201, 180, 138, .35) !important; border-radius: 0 !important; color: var(--tsu-parch) !important; box-shadow: none !important;
+}
+html body #modal .dialog button:not(.unit-button):not([data-inspect]):not(.card):hover { border-color: var(--tsu-gold) !important; color: var(--tsu-ivory) !important; }
+html body #modal .dialog button.primary:not(.unit-button) { background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 80%) !important; border-color: #5c120c !important; color: #f3dfc6 !important; }
+
+/* ── phones and narrow windows ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  html body #app .captain-panel { grid-template-columns: 1fr; }
+  html body #app .selection .company-grid { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (max-width: 700px) {
+  html body > header {
+    display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "brand stats" "nav nav";
+    gap: 4px 10px !important; padding: 8px 12px 4px !important; min-height: 0 !important;
+  }
+  html body > header .brand { grid-area: brand; font-size: 16px !important; letter-spacing: 1px !important; }
+  html body > header #stats { grid-area: stats; gap: 0 !important; }
+  html body > header .tsu-who { display: none; }
+  html body > header .tsu-stats { gap: 12px; }
+  html body > header .tsu-stats::after { display: none; }
+  html body > header .tsu-stat { font-size: 15px; }
+  html body > header nav { grid-area: nav; gap: 18px !important; overflow-x: auto; scrollbar-width: none; }
+  html body > header nav button { padding: 8px 0 !important; font-size: 15px !important; flex: 0 0 auto; }
+  html body .intro.main-menu > article { padding: 40px 22px 90px !important; max-width: none !important; }
+  html body .intro.main-menu h1 { font-size: 58px !important; }
+  html body .intro.main-menu h1 span + span { font-size: 58px !important; letter-spacing: 5px !important; }
+  .tsu-item .tsu-nm { font-size: 22px; white-space: normal; }
+  .tsu-item.tsu-first .tsu-nm { font-size: 24px; }
+  html body #music-dock #music-now { display: none !important; }
+  html body #app .journey-stop > article { margin: 20px 12px 40px !important; width: auto !important; padding: 28px 20px 18px !important; }
+  html body #app .journey-stop > article > h1 { font-size: 30px !important; }
+  html body #app .journey-stop .actions > button.tsu-choice { grid-template-columns: 30px 1fr; padding: 12px !important; }
+  html body #app .journey-stop .actions > button.tsu-choice .tsu-tags { grid-column: 2; align-items: flex-start; text-align: left; flex-direction: row; flex-wrap: wrap; gap: 2px 12px; }
+  html body #app :is(.selection, .ts-contract-board) > h1 { font-size: 32px !important; }
+  html body #app section.selection.tsu-spoils > h1 { font-size: 34px !important; }
+  html body #app section.selection.tsu-spoils .grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; justify-items: center; }
+  html body #app section.selection.tsu-spoils .grid .card { width: 100% !important; max-width: 170px; min-height: 262px !important; }
+  html body #app .captain-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; }
+  html body #app .captain-tile .captain-art { height: 96px !important; }
+  html body #app .captain-tile h3 { font-size: 15px !important; padding: 0 6px; }
+  html body #app .captain-tile small { display: none !important; }
+  html body #app .ts-contract-offer { transform: none !important; }
+}
+/* ── end ts-ui-woodcut-v1 ── */
+

@@ -1,0 +1,630 @@
+/* Tales of Tsaragor — css/08-backgrounds-maps-encounters.css: Act backgrounds, card backs and piles, portrait framing, codex card frames, maps, encounter scenes, developer mode.
+   Part 8 of 15; the parts load in order (see index.html). Formerly lines 5763–6390 of css/styles.css. */
+/* ── ts-act-background-real-data-fix ── */
+body[data-act="0"] .battle.act-battle.ts-act-1 {
+  background-image: linear-gradient(90deg,rgba(8,11,10,.18),rgba(8,11,10,.05) 48%,rgba(8,11,10,.22)),linear-gradient(0deg,rgba(8,11,10,.36),transparent 40%,rgba(8,11,10,.13)),url("../assets/2ca0152a1a1d.webp");
+}
+body[data-act="1"] .battle.act-battle.ts-act-2 {
+  background-image: linear-gradient(90deg,rgba(8,11,10,.18),rgba(8,11,10,.05) 48%,rgba(8,11,10,.22)),linear-gradient(0deg,rgba(8,11,10,.36),transparent 40%,rgba(8,11,10,.13)),url("../assets/45f0967352b0.webp");
+}
+body[data-act="2"] .battle.act-battle.ts-act-3 {
+  background-image: linear-gradient(90deg,rgba(8,11,10,.18),rgba(8,11,10,.05) 48%,rgba(8,11,10,.22)),linear-gradient(0deg,rgba(8,11,10,.32),transparent 40%,rgba(8,11,10,.12)),url("../assets/a89c0c71a8d8.webp") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+.road.ts-act-2 {
+  background-image: linear-gradient(90deg,rgba(8,11,10,.42),rgba(8,11,10,.13) 50%,rgba(8,11,10,.40)),linear-gradient(0deg,rgba(8,11,10,.65),transparent 42%,rgba(8,11,10,.18)),url("../assets/45f0967352b0.webp") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+.road.ts-act-3 {
+  background-image: linear-gradient(90deg,rgba(8,11,10,.42),rgba(8,11,10,.13) 50%,rgba(8,11,10,.40)),linear-gradient(0deg,rgba(8,11,10,.65),transparent 42%,rgba(8,11,10,.18)),url("../assets/a89c0c71a8d8.webp") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+}
+
+/* ── ts-double-click-piles-style ── */
+.battle.act-battle .ts-attack-commander {
+  display: none !important;
+}
+.battle.act-battle .enemy-formation-label {
+  min-height: 18px !important;
+}
+.battle.act-battle .ts-pile-dock {
+  position: fixed;
+  bottom: 14px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: auto;
+}
+.battle.act-battle .ts-pile-dock.ts-discard {
+  left: 18px;
+}
+.battle.act-battle .ts-pile-dock.ts-draw {
+  right: 18px;
+}
+.battle.act-battle .ts-pile-dock button {
+  background: linear-gradient(145deg,#342e24,#171d17);
+  border: 1px solid #a28a5c;
+  border-radius: 5px;
+  color: #e9d7ac;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #000b;
+  font-size: 12px;
+}
+.battle.act-battle .ts-pile-dock button:hover {
+  border-color: #ebc47e;
+  filter: brightness(1.2);
+}
+.battle.act-battle .ts-pile-dock .ts-pile-symbol {
+  font-family: Georgia,serif;
+  color: #d4b57c;
+}
+.battle.act-battle .ts-pile-dock .ts-pile-count {
+  font-weight: 700;
+  color: #f6dfab;
+}
+.battle.act-battle .ts-pile-dock small {
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: #e0c99b;
+}
+.battle.act-battle .allied-formation .formation-slot.occupied>.unit-button {
+  cursor: pointer;
+}
+@media(max-width:950px) {
+  .battle.act-battle .ts-pile-dock {
+    position: relative;
+    bottom: auto;
+    left: auto !important;
+    right: auto !important;
+    display: inline-flex;
+    margin: 8px;
+  }
+}
+
+/* ── ts-safe-cardbacks-music-v10 ── */
+.battle.act-battle .ts-pile-dock button {
+  min-width: 92px;
+  min-height: 142px;
+  padding: 6px 5px;
+  gap: 3px;
+  justify-content: flex-start;
+}
+.battle.act-battle .ts-pile-dock .ts-pile-symbol {
+  display: block !important;
+  width: 76px !important;
+  height: 108px !important;
+  flex: none !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  border-radius: 5px;
+  border: 1px solid #aa905f;
+  background: #19120f url("../assets/964f2a0312db.webp") center / cover no-repeat;
+  box-shadow: inset 0 0 0 2px #17120d,0 2px 8px #0009;
+}
+.battle.act-battle .ts-pile-dock button small {
+  font-size: 11px;
+}
+@media(min-width:1100px) {
+  body.ts-battle-screen #music-dock {
+    position: fixed !important;
+    right: 153px !important;
+    left: auto !important;
+    bottom: auto !important;
+    inset: auto 153px auto auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    max-width: 205px !important;
+    padding: 2px 5px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+  body.ts-battle-screen #music-dock #music-now {
+    max-width: 95px !important;
+    font-size: 10px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body.ts-battle-screen #music-dock #music-toggle {
+    padding: 6px 8px !important;
+    white-space: nowrap;
+  }
+  body.ts-battle-screen .battle.act-battle>.battle-head {
+    position: relative !important;
+  }
+  body.ts-battle-screen .battle.act-battle>.battle-head>button[onclick="abandon()"] {
+    position: absolute !important;
+    right: 8px !important;
+    top: 3px !important;
+    z-index: 101 !important;
+  }
+}
+@media(min-width:1100px) {
+  body.ts-battle-screen #music-dock {
+    visibility: visible !important;
+    opacity: 1 !important;
+    top: 7px !important;
+    z-index: 105 !important;
+    pointer-events: auto !important;
+  }
+  body.ts-battle-screen #music-dock #music-toggle {
+    display: inline-block !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* ── ts-character-portrait-framing-v2 ── */
+.hv-entry .hv-portrait {
+  height: auto !important;
+  aspect-ratio: 4/3 !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-color: #151512 !important;
+  border: 1px solid #594536 !important;
+}
+.hv-entry {
+  overflow: hidden;
+}
+.card img {
+  object-fit: cover;
+  object-position: center 26%;
+}
+
+/* ── ts-unified-codex-card-frames-v1 ── */
+.codex-tabs~.grid {
+  align-items: stretch;
+}
+.codex-tabs~.grid>.card {
+  box-sizing: border-box !important;
+  width: 150px !important;
+  min-width: 150px !important;
+  max-width: 150px !important;
+  height: 254px !important;
+  min-height: 254px !important;
+  max-height: 254px !important;
+  flex: 0 0 150px !important;
+}
+.codex-tabs~.grid>.card h3 {
+  box-sizing: border-box;
+  min-height: 39px !important;
+  max-height: 39px !important;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.codex-tabs~.grid>.card img {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  height: 94px !important;
+  min-height: 94px !important;
+  max-height: 94px !important;
+  flex: 0 0 94px !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center 34% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.codex-tabs~.grid>.card .type {
+  flex-shrink: 0;
+}
+.codex-tabs~.grid>.card p {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+@media(max-width:550px) {
+  .codex-tabs~.grid>.card {
+    width: 140px !important;
+    min-width: 140px !important;
+    max-width: 140px !important;
+    flex-basis: 140px !important;
+  }
+}
+
+/* ── ts-crisp-map-and-readable-routes-v1 ── */
+.ts-campaign-map .campaign-parchment {
+  filter: none !important;
+}
+.ts-campaign-map.ts-act-2 .campaign-parchment,
+.ts-campaign-map.ts-act-3 .campaign-parchment {
+  filter: none !important;
+}
+.ts-campaign-map .campaign-terrain {
+  overflow: visible !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road-outline {
+  fill: none !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  filter: drop-shadow(0 1px 2px #000) !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road {
+  fill: none !important;
+  stroke: #e3c28b !important;
+  stroke-width: 4px !important;
+  stroke-dasharray: 9 7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  opacity: .95 !important;
+  vector-effect: non-scaling-stroke !important;
+  filter: none !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road.open {
+  filter: drop-shadow(0 0 4px #ffcf65) !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road.taken {
+  filter: drop-shadow(0 0 4px #f8ad39) !important;
+}
+.ts-campaign-map .campaign-node.available .campaign-marker {
+  box-shadow: 0 0 0 3px #17100b,0 0 0 5px #ffdb82,0 0 16px 5px #f6b647 !important;
+}
+.ts-campaign-map .campaign-node-name {
+  background: #221a12ed !important;
+  border: 1px solid #b99250 !important;
+  color: #fff0ca !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px #000 !important;
+}
+
+/* ── ts-landscape-route-clarity-v5 ── */
+.ts-campaign-map .campaign-parchment {
+  height: clamp(740px,105vh,1100px) !important;
+  min-height: 740px !important;
+  background-size: cover !important;
+  background-position: center center !important;
+}
+.ts-campaign-map .campaign-terrain {
+  background: transparent !important;
+  pointer-events: none !important;
+}
+.ts-campaign-map .campaign-node {
+  width: clamp(57px,5.4vw,76px) !important;
+  height: 53px !important;
+  transform: translate(-50%,-50%) !important;
+}
+.ts-campaign-map .campaign-node .campaign-marker {
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 16px !important;
+}
+.ts-campaign-map .campaign-node .campaign-node-name {
+  font-size: 9px !important;
+  line-height: 1.05 !important;
+  padding: 3px 5px !important;
+}
+.ts-campaign-map .campaign-node .campaign-node-stage {
+  display: none !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road-outline {
+  vector-effect: non-scaling-stroke !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road.future {
+  stroke-width: 2.8px !important;
+  stroke-dasharray: 7 7 !important;
+  vector-effect: non-scaling-stroke !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road.open {
+  stroke: #fff1b6 !important;
+  stroke-width: 4px !important;
+  stroke-dasharray: none !important;
+  opacity: 1 !important;
+  vector-effect: non-scaling-stroke !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road.taken {
+  stroke: #eaa548 !important;
+  stroke-width: 4px !important;
+  stroke-dasharray: none !important;
+  opacity: 1 !important;
+  vector-effect: non-scaling-stroke !important;
+}
+@media(max-width:900px) {
+  .ts-campaign-map .campaign-parchment {
+    height: 900px !important;
+    min-height: 900px !important;
+  }
+}
+
+/* ── ts-landscape-as-background-v2 ── */
+.road.ts-campaign-map {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: local !important;
+}
+.ts-campaign-map .campaign-parchment {
+  background-image: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  max-width: 1150px !important;
+  overflow: visible !important;
+}
+.ts-campaign-map .campaign-parchment:before {
+  background: transparent !important;
+}
+.ts-campaign-map .campaign-parchment:after {
+  box-shadow: none !important;
+}
+.ts-campaign-map .campaign-terrain {
+  z-index: 2 !important;
+}
+.ts-campaign-map .campaign-node {
+  z-index: 5 !important;
+}
+.ts-campaign-map .campaign-map-heading {
+  position: relative;
+  z-index: 6;
+}
+.ts-campaign-map .campaign-road-network .journey-road-outline {
+  stroke: #090c0b !important;
+  stroke-width: 8px !important;
+  opacity: .92 !important;
+}
+.ts-campaign-map .campaign-road-network .journey-road.future {
+  stroke: #dfd1ac !important;
+  opacity: .8 !important;
+}
+
+/* ── ts-portrait-act-backgrounds-v1 ── */
+.road.ts-campaign-map.ts-act-1 {
+  background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/2406e40da2a0.webp") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+.road.ts-campaign-map.ts-act-2 {
+  background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/1a7e804da608.webp") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+.road.ts-campaign-map.ts-act-3 {
+  background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/75eb0a304870.webp") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* ── ts-high-resolution-portrait-maps-v2 ── */
+.road.ts-campaign-map.ts-act-1,
+.road.ts-campaign-map.ts-act-2,
+.road.ts-campaign-map.ts-act-3 {
+  background-size: cover !important;
+  background-position: center center !important;
+  image-rendering: auto !important;
+  filter: none !important;
+}
+
+/* ── ts-illustrated-encounter-style ── */
+.journey-stop.ts-illustrated-encounter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.journey-stop.ts-illustrated-encounter .actions button {
+  background: rgba(34,28,24,.92);
+}
+
+/* ── ts-unique-encounter-art-v1 ── */
+.journey-stop.ts-illustrated-encounter article {
+  backdrop-filter: none;
+}
+
+/* ── ts-fullscreen-encounter-layout-v2 ── */
+.journey-stop.ts-illustrated-encounter {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: calc(100svh - 88px) !important;
+  padding: clamp(24px,4vw,64px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  background-color: #11130f !important;
+  background-image: linear-gradient(90deg,rgba(7,9,10,.97) 0%,rgba(7,9,10,.87) 31%,rgba(7,9,10,.32) 62%,rgba(7,9,10,.05) 100%),var(--ts-encounter-scene) !important;
+  background-size: 100% 100%,auto 100% !important;
+  background-position: center,right center !important;
+  background-repeat: no-repeat !important;
+}
+.journey-stop.ts-illustrated-encounter article {
+  box-sizing: border-box !important;
+  width: min(100%,650px) !important;
+  max-width: 650px !important;
+  padding: clamp(20px,2.7vw,40px) !important;
+  background: rgba(8,9,11,.88) !important;
+  border: 1px solid rgba(184,151,94,.48) !important;
+  box-shadow: 0 16px 50px rgba(0,0,0,.45) !important;
+}
+.journey-stop.ts-illustrated-encounter h1 {
+  font-size: clamp(30px,3.4vw,54px) !important;
+  line-height: 1.14 !important;
+}
+.journey-stop.ts-illustrated-encounter p {
+  font-size: clamp(14px,1.15vw,17px) !important;
+  line-height: 1.65 !important;
+}
+.journey-stop.ts-illustrated-encounter .actions {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+.journey-stop.ts-illustrated-encounter .actions button {
+  width: 100% !important;
+  text-align: left !important;
+  white-space: normal !important;
+  line-height: 1.45 !important;
+  padding: 12px 15px !important;
+}
+@media(max-width:700px) {
+  .journey-stop.ts-illustrated-encounter {
+    align-items: flex-end !important;
+    padding: 18px !important;
+    background-image: linear-gradient(0deg,rgba(7,9,10,.98),rgba(7,9,10,.6) 60%,rgba(7,9,10,.06)),var(--ts-encounter-scene) !important;
+    background-size: 100% 100%,auto 100% !important;
+  }
+  .journey-stop.ts-illustrated-encounter article {
+    padding: 20px !important;
+  }
+}
+
+/* ── ts-developer-mode-style-v1 ── */
+#ts-dev-toolbar {
+  position: fixed;
+  z-index: 99990;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  background: rgba(12,13,14,.96);
+  border: 1px solid #a68a53;
+  box-shadow: 0 5px 25px #000b;
+  color: #e8d3a4;
+  font: 12px Georgia,serif;
+  max-width: calc(100vw - 24px);
+}
+#ts-dev-toolbar button {
+  font: 12px Georgia,serif;
+  padding: 7px 10px;
+  min-width: 0;
+  background: #28231c;
+  border: 1px solid #7b6648;
+  color: #e6d5ba;
+  cursor: pointer;
+}
+#ts-dev-toolbar button:hover {
+  background: #53402b;
+}
+.ts-dev-hub {
+  max-width: 1250px;
+  margin: 65px auto 90px;
+  padding: 24px;
+  color: #e5d6bc;
+}
+.ts-dev-hub h1 {
+  font: normal clamp(36px,5vw,65px) Georgia,serif;
+  margin: 8px 0 14px;
+}
+.ts-dev-hub h2 {
+  font: normal 25px Georgia,serif;
+  color: #e6c891;
+  margin: 12px 0;
+}
+.ts-dev-hub p {
+  max-width: 850px;
+  line-height: 1.6;
+}
+.ts-dev-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 28px;
+}
+.ts-dev-panel {
+  padding: 22px;
+  background: #151412ed;
+  border: 1px solid #665239;
+}
+.ts-dev-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 13px 0 24px;
+}
+.ts-dev-hub button {
+  cursor: pointer;
+  background: #302820;
+  color: #e6d7c0;
+  border: 1px solid #79664d;
+  padding: 10px 14px;
+  font: 14px Georgia,serif;
+}
+.ts-dev-hub button:hover,
+.ts-dev-hub button.active {
+  border-color: #e3bc6d;
+  background: #5c4027;
+}
+.ts-dev-event-list {
+  display: grid;
+  gap: 9px;
+  max-height: 440px;
+  overflow-y: auto;
+}
+.ts-dev-event-list button {
+  text-align: left;
+}
+.ts-dev-event-list small {
+  display: block;
+  opacity: .75;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+.ts-dev-warning {
+  color: #cfb47c;
+  margin-top: 24px;
+}
+@media(max-width:760px) {
+  .ts-dev-grid {
+    grid-template-columns: 1fr;
+  }
+  .ts-dev-hub {
+    padding: 15px;
+    margin-top: 110px;
+  }
+  #ts-dev-toolbar {
+    left: 8px;
+    right: 8px;
+    top: 6px;
+  }
+}
+
+/* ── ts-encounter-crop-clarity-v2 ── */
+.journey-stop.ts-illustrated-encounter:not(.ts-named-portrait-scene) {
+  background-size: 100% 100%,auto min(82vh,756px) !important;
+  background-position: center,right center !important;
+  background-repeat: no-repeat !important;
+  background-color: #080a0a !important;
+}
+.journey-stop.ts-illustrated-encounter:not(.ts-named-portrait-scene)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,#080a0a 0%,rgba(8,10,10,.88) 22%,transparent 58%);
+}
+.journey-stop.ts-illustrated-encounter article {
+  position: relative;
+  z-index: 1;
+}
+@media(max-width:900px) {
+  .journey-stop.ts-illustrated-encounter:not(.ts-named-portrait-scene) {
+    background-size: 100% 100%,auto 65vh !important;
+  }
+}
+

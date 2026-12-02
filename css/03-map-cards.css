@@ -1,0 +1,528 @@
+/* Tales of Tsaragor — css/03-map-cards.css: The living and illustrated campaign map, routes, rewards, keyword insignia, compact card info.
+   Part 3 of 15; the parts load in order (see index.html). Formerly lines 2302–2827 of css/styles.css. */
+/* ── ts-uniform-inspection-art-v2 ── */
+#art-preview .card img {
+  object-fit: cover !important;
+  object-position: center 29% !important;
+  background: #11140f;
+}
+
+/* ── ts-living-campaign-map-v1 ── */
+.ts-campaign-layout {
+  grid-template-columns: minmax(0,1fr) 290px !important;
+  min-height: calc(100vh - 72px);
+  background: #161a16;
+}
+.ts-campaign-map {
+  padding: 18px clamp(16px,3vw,45px) 22px !important;
+  min-width: 0;
+}
+.campaign-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: #e9d7a9;
+  max-width: 1100px;
+  margin: auto;
+}
+.campaign-map-heading small {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #c4a76d;
+}
+.campaign-map-heading h2 {
+  margin: 4px 0 !important;
+  font-size: clamp(25px,3vw,42px);
+  text-shadow: 0 3px 8px #000;
+}
+.campaign-map-heading p {
+  margin: 0 0 8px;
+  color: #bdb6a1;
+  font: italic 14px Georgia;
+}
+.campaign-seal {
+  border: 2px solid #a17b4b;
+  box-shadow: 0 0 0 4px #29251c,inset 0 0 12px #000;
+  background: #392b22;
+  color: #d9ba79;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font: 32px Georgia;
+  flex-shrink: 0;
+}
+.campaign-seal small {
+  font: 7px Georgia;
+  letter-spacing: 1px;
+}
+.campaign-parchment {
+  position: relative;
+  isolation: isolate;
+  height: clamp(530px,68vh,790px);
+  max-width: 1100px;
+  margin: 12px auto 0;
+  overflow: hidden;
+  background: #9b956f;
+}
+.campaign-parchment:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.campaign-terrain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.campaign-road-network .journey-road {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.campaign-node {
+  position: absolute;
+  left: var(--nx);
+  top: var(--ny);
+  transform: translate(-50%,-50%);
+  width: clamp(74px,8.5vw,114px);
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #29261b !important;
+  cursor: pointer;
+  opacity: .8;
+  transition: transform .18s,filter .18s;
+}
+.campaign-node .campaign-marker {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font: 23px Georgia;
+}
+.campaign-node:disabled {
+  cursor: default;
+}
+.campaign-node.available {
+  opacity: 1;
+}
+.campaign-node.available:hover {
+  transform: translate(-50%,-50%) scale(1.16);
+  z-index: 6;
+}
+.campaign-node.visited .campaign-marker {
+  border-color: #c4b88c;
+}
+.campaign-node.boss-node .campaign-marker {
+  font-size: 30px;
+  border-radius: 8px;
+}
+.campaign-node.boss-node {
+  height: 86px;
+}
+.campaign-place {
+  position: absolute;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font: 30px Georgia;
+  color: #3e3120;
+  text-shadow: 0 1px 1px #e4d4b0;
+  pointer-events: none;
+}
+.campaign-place small {
+  font: 9px Georgia;
+  letter-spacing: 1px;
+}
+.camp-place {
+  left: 8%;
+  bottom: 3%;
+}
+.fortress-place {
+  right: 4%;
+  top: 2%;
+  font-size: 35px;
+}
+.fortress-place small {
+  max-width: 100px;
+  text-align: center;
+}
+.campaign-compass {
+  position: absolute;
+  font: 40px Georgia;
+  opacity: .7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.campaign-compass small {
+  font: 12px Georgia;
+}
+.campaign-map-footer {
+  max-width: 1100px;
+  margin: 12px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #d0bc90;
+  font: 12px Georgia;
+}
+.campaign-sidebar {
+  border-left: 2px solid #765b39;
+  background: linear-gradient(140deg,#292820,#141a17) !important;
+}
+.campaign-legend {
+  margin-top: 25px;
+  border-top: 1px solid #77603e;
+  padding-top: 12px;
+}
+.campaign-legend p {
+  font-size: 12px;
+  margin: 8px 0;
+}
+.campaign-legend strong {
+  color: #e8bf69;
+}
+@media(max-width:950px) {
+  .ts-campaign-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .campaign-parchment {
+    height: 620px;
+  }
+  .campaign-sidebar {
+    border-left: 0;
+    border-top: 2px solid #765b39;
+  }
+  .campaign-map-footer {
+    flex-wrap: wrap;
+  }
+}
+@media(max-width:520px) {
+  .ts-campaign-map {
+    padding: 14px 9px !important;
+  }
+  .campaign-parchment {
+    height: 530px;
+    border-width: 5px;
+  }
+  .campaign-node-stage {
+    font-size: 7px;
+  }
+  .campaign-seal {
+    display: none;
+  }
+  .campaign-map-footer {
+    font-size: 10px;
+  }
+}
+
+/* ── ts-reward-click-reliability ── */
+body .selection .grid>button.unit-button .card,
+body .selection .grid>button.unit-button .card * {
+  pointer-events: none !important;
+}
+body .selection .grid>button.unit-button:focus-visible {
+  outline: 3px solid #e5bb67;
+  outline-offset: 3px;
+}
+
+/* ── ts-illustrated-campaign-map-v2 ── */
+.ts-campaign-map {
+  background-color: #101610 !important;
+}
+.campaign-parchment {
+  background-image: linear-gradient(180deg,rgba(12,13,13,.13),rgba(12,13,13,.03) 38%,rgba(12,13,13,.18)),url("../assets/aaed7867165f.jpg") !important;
+  background-size: 100% 100%,cover !important;
+  background-position: center,center !important;
+  background-repeat: no-repeat !important;
+  border: 10px solid #38291c !important;
+  outline: 2px solid #a88751 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 16px 45px #000d,0 0 0 5px #17130f,inset 0 0 32px #080805 !important;
+  height: clamp(530px,69vh,790px) !important;
+}
+.campaign-parchment:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(90deg,#130e09a8 0%,transparent 13%,transparent 87%,#120d09a0 100%);
+}
+.campaign-parchment:after {
+  z-index: 6;
+}
+.campaign-terrain {
+  z-index: 2;
+  overflow: visible;
+}
+.campaign-road-network .journey-road.taken {
+  filter: drop-shadow(0 0 4px #ffb84d);
+}
+.campaign-node {
+  z-index: 4 !important;
+  width: clamp(75px,8vw,102px) !important;
+  gap: 3px !important;
+  text-shadow: 0 2px 3px #000 !important;
+}
+.campaign-node .campaign-marker {
+  border: 2px solid #d0a760 !important;
+  background: radial-gradient(circle at 38% 28%,#a7824c,#3d2b1b 75%) !important;
+  color: #f6e2ae !important;
+  box-shadow: 0 0 0 3px #23160ec9,0 5px 12px #000c,inset 0 1px 4px #f8ce7780 !important;
+}
+.campaign-node-name {
+  background: linear-gradient(100deg,#21160ce8,#4d3720eb,#21160ce8) !important;
+  border: 1px solid #b08a4f !important;
+  border-radius: 2px !important;
+  color: #f8e5b6 !important;
+  padding: 3px 7px !important;
+  font: bold 11px Georgia !important;
+  max-width: 108px;
+  white-space: normal !important;
+  line-height: 1.05;
+  text-align: center;
+  box-shadow: 0 3px 8px #000b;
+}
+.campaign-node-stage {
+  font: bold 9px Georgia !important;
+  letter-spacing: 1px !important;
+  color: #f4dba5 !important;
+  text-shadow: 0 1px 3px #000,0 0 4px #000 !important;
+}
+.campaign-node.available .campaign-marker {
+  background: radial-gradient(circle,#fff1bb,#b98436) !important;
+  color: #281606 !important;
+  border-color: #fff0b3 !important;
+  box-shadow: 0 0 0 3px #39230c,0 0 21px 8px #ffc65e !important;
+}
+.campaign-node.visited .campaign-marker {
+  background: #52604b !important;
+  color: #eee6ca !important;
+}
+.campaign-node:disabled {
+  opacity: .8 !important;
+  filter: none !important;
+}
+.campaign-node.available {
+  filter: drop-shadow(0 0 6px #ffc66c) !important;
+}
+.campaign-node.boss-node .campaign-marker {
+  width: 49px !important;
+  height: 49px !important;
+}
+.campaign-place {
+  display: none !important;
+}
+.campaign-compass {
+  right: 2% !important;
+  bottom: 3% !important;
+  color: #e0c58e !important;
+  text-shadow: 0 2px 5px #000 !important;
+}
+.ts-campaign-map.ts-act-2 .campaign-parchment {
+  filter: sepia(.12) saturate(.78) contrast(1.08);
+}
+.ts-campaign-map.ts-act-3 .campaign-parchment {
+  filter: saturate(.65) contrast(1.13) hue-rotate(-9deg);
+}
+@media(max-width:520px) {
+  .campaign-node-name {
+    font-size: 9px !important;
+    padding: 2px 3px !important;
+  }
+  .campaign-node {
+    width: 66px !important;
+  }
+}
+
+/* ── ts-three-act-strategic-routes-v3 ── */
+.ts-act-1 .campaign-parchment {
+  background-image: linear-gradient(180deg,rgba(12,13,13,.17),rgba(12,13,13,.05) 40%,rgba(12,13,13,.2)),url("../assets/756321adafb3.jpg") !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+}
+.ts-act-2 .campaign-parchment {
+  background-image: linear-gradient(180deg,rgba(12,13,13,.17),rgba(12,13,13,.05) 40%,rgba(12,13,13,.2)),url("../assets/4266906af1e0.jpg") !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+}
+.ts-act-3 .campaign-parchment {
+  background-image: linear-gradient(180deg,rgba(12,13,13,.17),rgba(12,13,13,.05) 40%,rgba(12,13,13,.2)),url("../assets/a2df19832f3d.jpg") !important;
+  background-size: 100% 100% !important;
+  background-position: center !important;
+}
+.campaign-parchment {
+  height: clamp(550px,70vh,800px) !important;
+}
+.campaign-node {
+  width: clamp(65px,7vw,94px) !important;
+  height: 62px !important;
+}
+.campaign-node .campaign-marker {
+  width: 35px !important;
+  height: 35px !important;
+  font-size: 19px !important;
+}
+.campaign-node .campaign-node-name {
+  font-size: 10px !important;
+  line-height: 1.05 !important;
+}
+.campaign-node .campaign-node-stage {
+  display: none !important;
+}
+.campaign-road-network .journey-road {
+  stroke: #130f0b !important;
+  stroke-width: 4.5px !important;
+  stroke-dasharray: 5 5 !important;
+  opacity: .82 !important;
+  paint-order: stroke;
+  filter: drop-shadow(0 1px 1px #e7c28b);
+}
+.campaign-road-network .journey-road.open {
+  stroke: #ffda83 !important;
+  stroke-width: 5px !important;
+  stroke-dasharray: none !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 4px #eeb75c);
+}
+.campaign-road-network .journey-road.taken {
+  stroke: #ffcc63 !important;
+  stroke-width: 5px !important;
+  stroke-dasharray: none !important;
+  opacity: 1 !important;
+}
+.campaign-parchment:after {
+  box-shadow: inset 0 0 50px #120e0c9c !important;
+}
+
+/* ── ts-reward-input-fix-v3 ── */
+body .selection .grid>button.unit-button {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 3 !important;
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+}
+body .selection .grid>button.unit-button>.card,
+body .selection .grid>button.unit-button>.card * {
+  pointer-events: none !important;
+}
+body .selection .trinket-grid>button.trinket-choice {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 3 !important;
+  cursor: pointer !important;
+}
+body .selection .trinket-grid>button.trinket-choice * {
+  pointer-events: none !important;
+}
+body .selection .hv-choices>button {
+  pointer-events: auto !important;
+  position: relative !important;
+  z-index: 3 !important;
+  cursor: pointer !important;
+}
+
+/* ── ts-engraved-keyword-insignia-v1 ── */
+.ts-keyword>span[aria-hidden="true"] {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  -webkit-mask-size: contain !important;
+  -webkit-mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+}
+.ts-keyword-guard>span[aria-hidden="true"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202%2020%205v6c0%205-3.3%208.6-8%2011-4.7-2.4-8-6-8-11V5z%22%2F%3E%3Cpath%20d%3D%22M12%205v13M7%2010h10%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202%2020%205v6c0%205-3.3%208.6-8%2011-4.7-2.4-8-6-8-11V5z%22%2F%3E%3Cpath%20d%3D%22M12%205v13M7%2010h10%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+}
+.ts-keyword-deploy>span[aria-hidden="true"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2019h18M6%2016l6-12%206%2012M8%2012h8M12%204v15%22%2F%3E%3Cpath%20d%3D%22m4%207%202-2m12%200%202%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2019h18M6%2016l6-12%206%2012M8%2012h8M12%204v15%22%2F%3E%3Cpath%20d%3D%22m4%207%202-2m12%200%202%202%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+}
+.ts-keyword-charge>span[aria-hidden="true"] {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019%2019%204M9%204h10v10M5%2011l-2%202m5%206-2%202%22%2F%3E%3Cpath%20d%3D%22m13%2015%204%204m-2-6%205%205%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2019%2019%204M9%204h10v10M5%2011l-2%202m5%206-2%202%22%2F%3E%3Cpath%20d%3D%22m13%2015%204%204m-2-6%205%205%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") !important;
+}
+
+/* ── ts-compact-card-info-v3 ── */
+.card .ts-card-info {
+  display: block;
+  flex: 0 0 auto;
+  min-height: 22px;
+  color: #33271c;
+}
+.card .ts-card-info .ts-keywords {
+  flex-wrap: wrap !important;
+  padding: 0 !important;
+  line-height: 1.1 !important;
+}
+.card .ts-card-info .ts-keyword {
+  display: inline-flex !important;
+  gap: 4px !important;
+  align-items: center !important;
+  color: #3b3027 !important;
+  font-family: Georgia,serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-variant: small-caps !important;
+  letter-spacing: .01em !important;
+  text-shadow: none !important;
+  line-height: 1.2 !important;
+}
+.card .ts-card-info .ts-keyword>span[aria-hidden="true"] {
+  width: 13px !important;
+  height: 13px !important;
+  padding: 2px !important;
+  box-shadow: none !important;
+  border: 1px solid #655747 !important;
+  background-color: #54483a !important;
+  -webkit-mask-size: 9px 9px !important;
+  mask-size: 9px 9px !important;
+  filter: none !important;
+}
+.card .ts-card-info .ts-keyword-charge>span[aria-hidden="true"] {
+  background-color: #854f3f !important;
+}
+.card .ts-card-info .ts-keyword-deploy>span[aria-hidden="true"] {
+  background-color: #765b32 !important;
+}
+.card .ts-card-info p {
+  font: 11px/1.3 Georgia,serif !important;
+  color: #32291e !important;
+  margin: 4px 0 0 !important;
+  overflow-wrap: break-word;
+}
+.card .ts-card-info:has(.ts-keyword-deploy) .ts-keywords {
+  margin-right: 4px !important;
+}
+.card .ts-card-info:has(.ts-keyword-deploy) p.ts-deploy-effect {
+  display: inline !important;
+  margin: 0 !important;
+  vertical-align: baseline !important;
+}
+.card .ts-card-info:has(.ts-keyword-deploy) .ts-keyword-deploy {
+  margin-right: 1px !important;
+}
+.card .ts-card-info:has(.ts-keyword-deploy) .ts-keyword-deploy::after {
+  content: ':' !important;
+}
+
+/* ── ts-veska-face-framing-fix ── */
+.card img.veska-face-framing {
+  object-fit: cover !important;
+  object-position: center 12% !important;
+}
+

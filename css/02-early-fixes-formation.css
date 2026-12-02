@@ -1,0 +1,505 @@
+/* Tales of Tsaragor — css/02-early-fixes-formation.css: Profile, war preparations, cost and keyword legibility, the Matriarch, the formation layout.
+   Part 2 of 15; the parts load in order (see index.html). Formerly lines 1799–2301 of css/styles.css. */
+/* ── ts-profile-style ── */
+.ts-profile {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 32px 26px 75px;
+}
+.ts-profile h1 {
+  font-size: 52px;
+  color: #e6c88f;
+}
+.ts-profile .lead {
+  color: #bfb4a2;
+}
+.ts-profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.ts-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.ts-profile-stat,
+.ts-profile-panel,
+.ts-profile-achievement {
+  background: #1b1c18;
+  border: 1px solid #62533b;
+  border-radius: 5px;
+  padding: 18px;
+}
+.ts-profile-stat small {
+  display: block;
+  color: #c5a46c;
+  letter-spacing: 1px;
+}
+.ts-profile-stat strong {
+  display: block;
+  font: 600 35px 'Cormorant Garamond',Georgia,serif;
+  color: #eee0c4;
+  margin-top: 7px;
+}
+.ts-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+.ts-profile-panel h2 {
+  font-size: 29px;
+  margin: 0 0 12px;
+}
+.ts-profile-bar-row {
+  display: grid;
+  grid-template-columns: 155px 1fr 42px;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+  font-size: 12px;
+}
+.ts-profile-bar {
+  height: 10px;
+  background: #35332c;
+  border: 1px solid #544938;
+}
+.ts-profile-bar>span {
+  display: block;
+  height: 100%;
+  background: #ae8c4c;
+}
+.ts-profile-achievements {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+}
+.ts-profile-achievement {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.ts-profile-achievement.locked {
+  opacity: .48;
+}
+.ts-profile-achievement .symbol {
+  font-size: 25px;
+  color: #e5c58b;
+}
+.ts-profile-achievement b {
+  font: 600 21px 'Cormorant Garamond',Georgia,serif;
+  color: #f0d8a7;
+}
+.ts-profile-achievement p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+.ts-profile-panel .muted {
+  color: #a69c8b;
+  font-size: 12px;
+}
+.ts-profile-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ts-profile-feature img {
+  width: 85px;
+  height: 70px;
+  object-fit: cover;
+  border: 1px solid #68573c;
+}
+.ts-profile-feature strong {
+  font: 600 23px 'Cormorant Garamond',Georgia,serif;
+  color: #ebd0a0;
+}
+@media(max-width:760px) {
+  .ts-profile-stats {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .ts-profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .ts-profile-achievements {
+    grid-template-columns: 1fr;
+  }
+  .ts-profile-bar-row {
+    grid-template-columns: 115px 1fr 35px;
+  }
+}
+
+/* ── ts-war-preparations-css ── */
+.battlebar .ts-war-prep {
+  background: #3b3021;
+  border: 1px solid #a8894d;
+  color: #f1dfb7;
+  font-size: 12px;
+  margin-right: 8px;
+  white-space: normal;
+}
+.battlebar .ts-war-prep:hover:not(:disabled) {
+  background: #57432a;
+}
+.battlebar .ts-war-prep:disabled {
+  opacity: .4;
+}
+
+/* ── ts-cost-and-keyword-legibility-fix ── */
+.card .cost {
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+.card img {
+  position: relative;
+}
+.card .ts-keyword-guard {
+  text-shadow: none !important;
+}
+.card .ts-keyword-deploy {
+  text-shadow: none !important;
+}
+.card .ts-keyword-deathrattle {
+  text-shadow: none !important;
+}
+.card .ts-keyword-charge {
+  text-shadow: none !important;
+}
+
+/* ── ts-cost-clearance-and-parchment-ink-final ── */
+.card {
+  position: relative !important;
+}
+.card .cost {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  width: 23px !important;
+  height: 23px !important;
+  line-height: 22px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 30 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+}
+.card h3 {
+  padding-left: 39px !important;
+  padding-right: 6px !important;
+  box-sizing: border-box !important;
+}
+.card img {
+  z-index: 0 !important;
+}
+.card .ts-card-info .ts-keyword-guard,
+.card .ts-keyword-guard {
+  background: #34556c !important;
+  color: #d6c6a5 !important;
+  border: 1px solid #648397 !important;
+  text-shadow: none !important;
+}
+.card .ts-card-info .ts-keyword-deploy,
+.card .ts-keyword-deploy {
+  background: #89631e !important;
+  color: #d6c6a5 !important;
+  border: 1px solid #b58d3b !important;
+  text-shadow: none !important;
+}
+.card .ts-card-info .ts-keyword-deathrattle,
+.card .ts-keyword-deathrattle {
+  background: #793732 !important;
+  color: #d6c6a5 !important;
+  border: 1px solid #aa615a !important;
+  text-shadow: none !important;
+}
+.card .ts-card-info .ts-keyword-charge,
+.card .ts-keyword-charge {
+  background: #735239 !important;
+  color: #d6c6a5 !important;
+  border: 1px solid #9d7650 !important;
+  text-shadow: none !important;
+}
+
+/* ── ts-matriarch-keyword-style ── */
+.ts-keyword-hunt {
+  background: #5a4138 !important;
+  color: #f1d9b3 !important;
+  border: 1px solid #b4865c !important;
+}
+.ts-keyword-devour {
+  background: #6a2930 !important;
+  color: #f9d6d6 !important;
+  border: 1px solid #bb5b66 !important;
+}
+.ts-manual-kw.hunt {
+  background: #6c4d35;
+}
+.ts-manual-kw.devour {
+  background: #772f3b;
+}
+.ts-manual-kw.vulnerable {
+  background: #923e48;
+}
+
+/* ── ts-matriarch-legendary-renderer-v3 ── */
+.card.legendary-card {
+  background: #eadbb7 !important;
+}
+.card.legendary-card .type {
+  font-weight: 700 !important;
+}
+.card.legendary-card .ts-card-info .ts-keywords {
+  flex-direction: column !important;
+}
+.card.legendary-card .ts-card-info .ts-keyword {
+  font-weight: 700 !important;
+}
+
+/* ── ts-formation-layout-consolidated ── */
+.battle .battle-field-label {
+  max-width: 920px;
+  margin: 9px auto 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px;
+  color: #cbb58d;
+  font-size: 10px;
+  letter-spacing: 1.6px;
+}
+.battle .battle-field-label strong {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #e9d4a7;
+}
+.battle .formation-board {
+  display: grid !important;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 8px;
+  justify-content: center;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 10px !important;
+  box-sizing: border-box;
+}
+.battle .formation-slot {
+  min-width: 0;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+}
+.battle .formation-slot.occupied .unit-button {
+  max-width: 100%;
+  padding: 0;
+}
+.battle .formation-slot.vacant {
+  border: 1px dashed rgba(198,167,114,.32);
+  border-radius: 7px;
+  background: rgba(11,14,12,.27);
+  justify-content: center;
+  color: rgba(209,180,132,.46);
+  gap: 7px;
+}
+.battle .formation-slot.vacant span {
+  font-size: 22px;
+}
+.battle .formation-slot.vacant small {
+  letter-spacing: 0;
+  font-size: 10px;
+}
+.battle .formation-slot .withdraw {
+  font-size: 10px;
+  padding: 4px 7px;
+  margin-top: 4px;
+}
+.battle .ritual-effect {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 9px;
+  padding: 8px 12px;
+  background: rgba(68,26,46,.85);
+  border: 1px solid #a25c79;
+  border-radius: 5px;
+  color: #f1cad9;
+}
+.battle .ritual-effect span {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.battle .ritual-effect strong {
+  font-size: 14px;
+}
+.battle .ritual-effect small {
+  color: #dcb5c5;
+  letter-spacing: 0;
+}
+@media(max-width:720px) {
+  .battle .formation-board {
+    gap: 3px;
+    padding: 5px !important;
+  }
+  .battle .formation-slot {
+    min-height: 135px;
+  }
+  .battle .formation-slot.vacant span {
+    font-size: 15px;
+  }
+  .battle .formation-slot .withdraw {
+    font-size: 8px;
+    padding: 3px;
+  }
+}
+@media (min-width:1100px) and (min-height:771px) {
+  .battle.act-battle {
+    grid-template-rows: auto 19px 211px 19px 211px auto auto auto !important;
+  }
+  .battle.act-battle>.formation-board {
+    grid-template-rows: 205px !important;
+    grid-auto-rows: 205px !important;
+    height: 211px !important;
+    min-height: 211px !important;
+    max-height: 211px !important;
+  }
+  .battle.act-battle>.formation-board>.formation-slot {
+    height: 205px !important;
+    min-height: 205px !important;
+    max-height: 205px !important;
+  }
+  .battle.act-battle .formation-slot .card img {
+    max-height: 91px !important;
+  }
+  .battle.act-battle .formation-slot .card p {
+    -webkit-line-clamp: 2 !important;
+  }
+}
+.battle.act-battle .formation-slot .card .card-lore,
+.battle.act-battle .formation-slot .card .flavour {
+  display: none !important;
+}
+.battle.act-battle .formation-slot .card h3 {
+  flex-shrink: 0 !important;
+}
+.battle.act-battle .formation-slot .card .power {
+  margin-top: auto !important;
+  flex-shrink: 0 !important;
+}
+@media(min-width:1100px) {
+  .battle.act-battle .hand .card img,
+  .battle.act-battle .formation-slot .card img {
+    display: block !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: center 43% !important;
+    background: #c6b596 !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .battle.act-battle .hand .card,
+  .battle.act-battle .formation-slot .card {
+    box-sizing: border-box !important;
+    min-width: 0 !important;
+  }
+  .battle.act-battle .hand .card h3,
+  .battle.act-battle .formation-slot .card h3 {
+    flex-shrink: 0 !important;
+  }
+  .battle.act-battle .hand .card .type,
+  .battle.act-battle .formation-slot .card .type {
+    flex-shrink: 0 !important;
+  }
+  .battle.act-battle .battlebar .player-vitals>.owned-relics {
+    position: static !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin: 10px 0 0 !important;
+    padding: 8px 0 0 !important;
+    border-top: 1px solid #8d795b70 !important;
+    max-width: 100% !important;
+    pointer-events: auto !important;
+    z-index: auto !important;
+  }
+  .battle.act-battle .battlebar .player-vitals>.owned-relics button {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .battle.act-battle .battle-actions {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+}
+@media(min-width:1100px) {
+  body.ts-battle-screen .battle.act-battle .allied-formation .formation-slot.occupied>.unit-button,
+  body.ts-battle-screen .battle.act-battle .allied-formation .formation-slot.occupied>.unit-button>.card {
+    height: calc(100% - 27px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+  body.ts-battle-screen .battle.act-battle .allied-formation .formation-slot .card img {
+    height: clamp(118px,15.5vh,154px) !important;
+    flex: 0 0 clamp(118px,15.5vh,154px) !important;
+    object-fit: cover !important;
+    object-position: center 45% !important;
+  }
+  body.ts-battle-screen .battle.act-battle .formation-slot .card p {
+    -webkit-line-clamp: 4 !important;
+    line-clamp: 4 !important;
+    max-height: 52px !important;
+  }
+  body.ts-battle-screen .battle.act-battle .enemy-formation-label .ts-attack-commander {
+    width: min(78%,620px) !important;
+    min-width: 290px !important;
+    min-height: 39px !important;
+    padding: 9px 18px !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.1px !important;
+    border: 2px solid #c99d63 !important;
+    background: linear-gradient(180deg,#7c3c2b,#48231c) !important;
+    color: #ffe1ab !important;
+    box-shadow: 0 3px 14px #0009 !important;
+    cursor: pointer !important;
+    transition: filter .12s,box-shadow .12s !important;
+  }
+  body.ts-battle-screen .battle.act-battle .enemy-formation-label .ts-attack-commander:hover,
+  body.ts-battle-screen .battle.act-battle .enemy-formation-label .ts-attack-commander:focus-visible {
+    filter: brightness(1.24) !important;
+    box-shadow: 0 0 0 2px #e6bb70,0 4px 18px #000b !important;
+  }
+  body.ts-battle-screen .battle.act-battle .enemy-formation-label:has(.ts-attack-commander) {
+    min-height: 43px !important;
+    overflow: visible !important;
+    position: relative !important;
+    z-index: 3 !important;
+  }
+  body.ts-battle-screen .battle.act-battle .enemy-formation-label .ts-attack-commander.ts-ready-to-attack {
+    box-shadow: 0 0 0 2px #e3ba73,0 0 23px #a85b31 !important;
+  }
+}
+@media(min-width:1100px) and (max-height:790px) {
+  body.ts-battle-screen .battle.act-battle {
+    grid-template-rows: var(--ts-battle-grid-rows) !important;
+  }
+  body.ts-battle-screen .battle.act-battle .allied-formation .formation-slot .card img {
+    height: clamp(96px,14vh,128px) !important;
+    flex-basis: clamp(96px,14vh,128px) !important;
+  }
+}
+

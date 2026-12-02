@@ -1,0 +1,322 @@
+/* Tales of Tsaragor — css/06-road-stops-legacy-layout.css: Road-stop scenes, the preserved legacy layout, Heroes & Villains.
+   Part 6 of 15; the parts load in order (see index.html). Formerly lines 4444–4763 of css/styles.css. */
+/* ── road-stop-scenes ── */
+.road-stop-inn.act-1 {
+  --road-stop-art: url("../assets/d9cb21fcdd72.webp");
+}
+.road-stop-inn.act-2 {
+  --road-stop-art: url("../assets/e5af1ad1b9c1.webp");
+}
+.road-stop-inn.act-3 {
+  --road-stop-art: url("../assets/7b69e715e10e.webp");
+}
+.road-stop-merchant.act-1 {
+  --road-stop-art: url("../assets/de2f506c3995.webp");
+}
+.road-stop-merchant.act-2 {
+  --road-stop-art: url("../assets/d21684a474e4.webp");
+}
+.road-stop-merchant.act-3 {
+  --road-stop-art: url("../assets/e56f961fa1e2.webp");
+}
+.road-stop-scene {
+  background-color: #0c100e;
+  background-image: linear-gradient(0deg, #0c100e, transparent 40%),
+  linear-gradient(90deg, #0c100ef2, #0c100e80 48%, #0c100e0d 85%),
+  var(--road-stop-art);
+  background-position: top right;
+  background-repeat: no-repeat;
+  background-size: 100% 56.3vw, 100% 56.3vw, 100% auto;
+  min-height: calc(100svh - 88px);
+}
+.road-stop-inn article {
+  width: min(100%, 610px);
+  padding: clamp(18px, 3vw, 42px);
+  background: #0c100edb;
+  border: 1px solid #b095645e;
+}
+.road-stop-merchant .selection {
+  margin-left: 0;
+  width: min(100%, 1030px);
+}
+.road-stop-merchant .selection>.grid,
+.road-stop-merchant .selection>.trinket-grid {
+  padding: 16px;
+  background: #0c100ebd;
+  border: 1px solid #b0956445;
+}
+@media (max-width: 700px) {
+  .road-stop-scene {
+    padding-top: min(42vw, 245px);
+    background-image: linear-gradient(0deg, #0c100e, transparent),
+   linear-gradient(90deg, #0c100e80, transparent), var(--road-stop-art);
+  }
+  .road-stop-merchant .selection {
+    padding-top: 16px;
+  }
+}
+
+/* ── core ── */
+.battle.ts-act-1 .board,
+.battle.ts-act-2 .board,
+.battle.ts-act-3 .board {
+  backdrop-filter: none;
+}
+
+/* ── ts-legacy-layout-preserved-order ── */
+.battle.ts-act-1,
+.battle.ts-act-2,
+.battle.ts-act-3 {
+  background-attachment: scroll,scroll,fixed !important;
+  background-size: 100% 100%,100% 100%,cover !important;
+  background-position: center center,center center,center center !important;
+  background-repeat: no-repeat !important;
+}
+html {
+  scrollbar-gutter: stable;
+}
+.battle .formation-board {
+  align-items: stretch !important;
+  align-content: start !important;
+}
+.battle .formation-slot.occupied .unit-button {
+  width: 100%;
+  min-height: 0;
+  flex: 0 0 auto;
+  justify-content: center;
+}
+.battle .formation-slot.occupied .card {
+  max-width: 100%;
+}
+.battle .formation-slot .withdraw {
+  flex-shrink: 0;
+}
+.battle .battlebar {
+  position: relative;
+  z-index: 2;
+  clear: both;
+  min-width: 0;
+}
+.battle .hand {
+  position: relative;
+  z-index: 1;
+  clear: both;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 12px 22px;
+  margin: 12px auto 0;
+  overflow: visible;
+}
+.battle .hand>.hand-card {
+  box-sizing: border-box;
+  flex: 0 0 130px;
+  width: 130px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.battle .hand>.hand-card>.unit-button {
+  width: 100%;
+  height: 230px;
+  min-height: 230px;
+  max-height: 230px;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.battle .hand>.hand-card>.unit-button>.card {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 230px !important;
+  min-height: 230px !important;
+  max-height: 230px !important;
+  overflow: hidden;
+  transform: none;
+}
+.battle .hand>.hand-card .cycle {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 33px;
+  margin-top: 0;
+}
+.battle .hand>.hand-card>.unit-button:hover>.card {
+  transform: none !important;
+}
+@media(max-width:720px) {
+  .battle .hand {
+    gap: 8px;
+    padding: 12px 6px 18px;
+  }
+  .battle .hand>.hand-card {
+    flex-basis: 118px;
+    width: 118px;
+  }
+  .battle .hand>.hand-card>.unit-button,
+  .battle .hand>.hand-card>.unit-button>.card {
+    height: 218px !important;
+    min-height: 218px !important;
+    max-height: 218px !important;
+  }
+}
+.battle.act-battle.ts-act-1,
+.battle.act-battle.ts-act-2,
+.battle.act-battle.ts-act-3 {
+  background-attachment: scroll,scroll,scroll !important;
+  background-size: 100% 100%,100% 100%,100% auto !important;
+  background-position: center top,center top,center top !important;
+  background-repeat: no-repeat !important;
+  background-color: #171813;
+  min-height: calc(100vh - 88px);
+}
+.battle .formation-board {
+  grid-template-rows: 270px !important;
+  grid-auto-rows: 270px !important;
+  height: 290px !important;
+  min-height: 290px !important;
+  max-height: 290px !important;
+  overflow: visible !important;
+}
+.battle .formation-board>.formation-slot {
+  box-sizing: border-box;
+  height: 270px !important;
+  min-height: 270px !important;
+  max-height: 270px !important;
+  min-width: 0;
+  overflow: visible;
+}
+.battle .formation-slot.occupied>.unit-button {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 232px !important;
+  min-height: 232px !important;
+  max-height: 232px !important;
+  flex: 0 0 232px !important;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+}
+.battle .formation-slot.occupied>.unit-button>.card {
+  display: flex;
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 232px !important;
+  min-height: 232px !important;
+  max-height: 232px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  transform: none !important;
+}
+.battle .formation-slot.occupied>.unit-button>.card:hover {
+  transform: none !important;
+}
+.battle .formation-slot.occupied>.withdraw {
+  position: static;
+  display: block;
+  flex: 0 0 25px;
+  box-sizing: border-box;
+  height: 25px;
+  max-height: 25px;
+  margin: 5px auto 0 !important;
+  z-index: 1;
+}
+.battle .formation-slot .card .flavour,
+.battle .formation-slot .card .card-lore {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+@media(max-width:720px) {
+  .battle .formation-board {
+    grid-template-rows: 242px !important;
+    grid-auto-rows: 242px !important;
+    height: 260px !important;
+    min-height: 260px !important;
+    max-height: 260px !important;
+  }
+  .battle .formation-board>.formation-slot {
+    height: 242px !important;
+    min-height: 242px !important;
+    max-height: 242px !important;
+  }
+  .battle .formation-slot.occupied>.unit-button {
+    height: 208px !important;
+    min-height: 208px !important;
+    max-height: 208px !important;
+    flex-basis: 208px !important;
+  }
+  .battle .formation-slot.occupied>.unit-button>.card {
+    height: 208px !important;
+    min-height: 208px !important;
+    max-height: 208px !important;
+  }
+  .battle .formation-slot.occupied>.withdraw {
+    height: 24px;
+    max-height: 24px;
+    flex-basis: 24px;
+  }
+}
+.card .card-lore,
+.battle .formation-slot .card .card-lore {
+  display: none !important;
+}
+#art-preview .card .card-lore {
+  display: block !important;
+}
+
+/* ── ts-heroes-villains-styles ── */
+.hv-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.hv-entry {
+  padding: 16px;
+  border: 1px solid #665343;
+  background: linear-gradient(145deg,#211c1b,#100f10);
+  border-radius: 5px;
+}
+.hv-entry h3 {
+  margin: 5px 0 8px;
+  color: #e7c8a2;
+}
+.hv-entry small {
+  letter-spacing: 1.3px;
+  color: #b89c78;
+}
+.hv-entry p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.hv-entry .hv-portrait {
+  margin: -4px -4px 12px;
+}
+.hv-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin: 22px auto;
+}
+.hv-choices button {
+  max-width: 330px;
+  min-width: 230px;
+  text-align: left;
+  padding: 15px;
+}
+.hv-choices small {
+  display: block;
+  opacity: .7;
+  margin-top: 8px;
+}
+
