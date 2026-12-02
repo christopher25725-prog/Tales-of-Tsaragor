@@ -13,7 +13,9 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 | `js/game.js` | The whole game. It starts with the **core game** section (data, state, screens, battle engine), followed by feature sections in load order. |
 | `assets/` | Card art, portraits, backgrounds and music. Files are named by a short content id. |
 
-Many feature sections extend core functions by wrapping them (`const old = F; F = function () { … old() … }`). For any given function, the last section that wraps it runs first. The project notes ("Tales of Tsaragor — code map") list every remaining wrapper chain.
+**Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are the last section of `js/game.js`. Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
+
+Many older feature sections extend core functions by wrapping them (`const old = F; F = function () { … old() … }`). For any given function, the last section that wraps it runs first. The project notes ("Tales of Tsaragor — code map") list every remaining wrapper chain.
 
 Saves, the player profile and options live in the browser's local storage (`tsaragor-run-v2`, `tsaragor-record-v2`, `tsaragor-options-v1`, `tsaragor_player_profile_v1`). They belong to the address the game is played from.
 

@@ -3,7 +3,7 @@
   "private": true,
   "description": "Tales of Tsaragor card game. The game itself needs no build; these scripts are for testing.",
   "scripts": {
-    "test": "node --check js/data.js && node --check js/game.js && node tools/smoke.js",
+    "test": "node --check js/data.js && node --check js/events.js && node --check js/game.js && node tools/smoke.js",
     "test:runs": "node tools/runbot.js",
     "test:all": "npm test && GUIDED=1 node tools/runbot.js"
   },
