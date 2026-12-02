@@ -242,12 +242,16 @@ body.ts-battle-screen { overflow: hidden; }
   z-index: 30;
 }
 #app section.battle.tsx > .hand > .hand-card .card { box-shadow: 0 12px 26px rgba(0, 0, 0, .6) !important; }
+/* Cycle sits just below its card (in the hand's bottom padding), big enough to hit, and is always
+   faintly visible: hovering a card lifts it, and the button rides along with the card */
 #app section.battle.tsx > .hand > .hand-card > .cycle {
-  position: absolute !important; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 2; margin: 0 !important;
-  opacity: 0; transition: opacity .15s;
+  position: absolute !important; left: 50%; bottom: -30px; transform: translateX(-50%); z-index: 2; margin: 0 !important;
+  min-height: 28px !important; height: auto !important; padding: 4px 14px !important; font-size: 13px !important; line-height: 1.2 !important; white-space: nowrap;
+  opacity: .55; transition: opacity .15s;
 }
 #app section.battle.tsx > .hand > .hand-card:hover > .cycle,
-#app section.battle.tsx > .hand > .hand-card:focus-within > .cycle { opacity: 1; }
+#app section.battle.tsx > .hand > .hand-card:focus-within > .cycle,
+#app section.battle.tsx > .hand > .hand-card > .cycle:hover { opacity: 1; }
 /* card size and text: every card shows all its rules */
 #app section.battle.tsx > .hand > .hand-card { width: 136px !important; flex: 0 0 136px !important; zoom: var(--tsx-hand-zoom, 1); }
 #app section.battle.tsx > .hand .card { width: 136px !important; height: 214px !important; }
@@ -388,7 +392,7 @@ body.ts-battle-screen { overflow: hidden; }
   }
   #app section.battle.tsx > .hand > .hand-card { transform: none !important; margin: 0 4px !important;  scroll-snap-align: start; }
   #app section.battle.tsx > .hand > .hand-card:hover, #app section.battle.tsx > .hand > .hand-card:focus-within { transform: translateY(-6px) !important; }
-  #app section.battle.tsx > .hand > .hand-card > .cycle { opacity: 1; }
+  #app section.battle.tsx > .hand > .hand-card > .cycle { opacity: 1; bottom: 6px; } /* the phone hand scrolls: keep it on the card */
   #app section.battle.tsx .ts-cap-panel { justify-self: stretch; }
   #app section.battle.tsx .battle-actions > button[onclick^="showTrinkets"] { grid-area: piles !important;   }
   #app section.battle.tsx > .ts-pile-rail { position: static !important; grid-area: piles !important;   }

@@ -197,10 +197,11 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk i, html :is(#app, body) .car
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk i { color: #2a2118; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-hp i { color: #7a1a10; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-sep { display: none; }
-/* tactics have no stats: no stat strip (it showed as an empty box), and no faction mark (it sat in that strip) */
-html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-tactic > .power { display: none !important; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-tactic > .tsf-sigil { display: none !important; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-tactic > .ts-card-info { margin-bottom: 8px !important; padding-bottom: 6px !important; }
+/* tactics have no stats: the strip stays as the empty foot of the parchment */
+html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size: 0 !important; min-height: 16px; }
+/* in battle the strip is pinned to the card foot (04: bottom 2px) inside a 30px reserve, so a short tactic's
+   panel stopped 5px above it and the art showed through as a seam: paint the panel 6px further down */
+.battle .card.tsf.tsf-tactic > .ts-card-info { padding-bottom: calc(var(--tsf-pb, 4px) + 6px) !important; margin-bottom: -6px !important; }
 /* faction mark inked in the middle of the foot */
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .tsf-sigil {
   position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%);
