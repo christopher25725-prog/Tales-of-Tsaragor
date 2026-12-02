@@ -21302,3 +21302,125 @@ newTurn = function () {
   Object.assign(PORTRAIT_ART, ART);
 })();
 /* ── end ts-trinket-art-v2 ── */
+
+/* ── ts-drag-attack: drag from a ready unit to an enemy to attack ── */
+(function () {
+  let d = null, eatClick = false;
+  const NS = "http://www.w3.org/2000/svg";
+  const targetAt = (x, y) => {
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (el.closest(".hand, #modal, .allied-formation")) return null;
+      const t = el.closest("[onclick]");
+      if (t && /^enemyTarget\(/.test(t.getAttribute("onclick"))) return t;
+    }
+    return null;
+  };
+  function arrow() {
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "tsr-attack-arrow");
+    svg.innerHTML = '<defs><marker id="tsr-arrowhead" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e7c873"/></marker></defs><line marker-end="url(#tsr-arrowhead)"/>';
+    (document.getElementById("app") || document.body).appendChild(svg);
+    return svg;
+  }
+  function start() {
+    const u = B.allies[d.i];
+    if (!u || !u.ready || targeting || tsDeployChoice != null) {
+      if (u && !u.ready && !targeting) toast("This unit can attack next turn.");
+      d = null;
+      return false;
+    }
+    d.on = true;
+    attack = d.i;
+    renderBattle();
+    d.svg = arrow();
+    document.body.classList.add("tsr-drag-active");
+    if (typeof hideArtPreview === "function") hideArtPreview();
+    return true;
+  }
+  function move(x, y) {
+    const l = d.svg.querySelector("line");
+    l.setAttribute("x1", d.ox);
+    l.setAttribute("y1", d.oy);
+    l.setAttribute("x2", x);
+    l.setAttribute("y2", y);
+    const t = targetAt(x, y);
+    if (t !== d.hover) {
+      d.hover?.classList.remove("tsr-drop-hover");
+      t?.classList.add("tsr-drop-hover");
+      d.hover = t;
+    }
+    d.svg.classList.toggle("on-target", !!t);
+  }
+  function finish(x, y, cancelled) {
+    const s = d;
+    d = null;
+    s.svg?.remove();
+    s.hover?.classList.remove("tsr-drop-hover");
+    document.body.classList.remove("tsr-drag-active");
+    if (!B) return;
+    const t = cancelled ? null : targetAt(x, y);
+    if (t && attack === s.i) return t.click();
+    if (attack === s.i) {
+      attack = null;
+      renderBattle();
+    }
+  }
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (e.button !== 0 || !B || B.tsKeepMode || d) return;
+      const btn = e.target.closest?.('#app .allied-formation [onclick^="allyTarget("]');
+      if (!btn || e.target.closest(".withdraw")) return;
+      const i = +/allyTarget\((\d+)\)/.exec(btn.getAttribute("onclick"))[1];
+      if (!B.allies[i]) return;
+      const r = btn.getBoundingClientRect();
+      d = { i, x: e.clientX, y: e.clientY, ox: r.left + r.width / 2, oy: r.top + r.height / 2, on: false, pid: e.pointerId };
+    },
+    true,
+  );
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      if (!d || e.pointerId !== d.pid) return;
+      if (!d.on) {
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 12) return;
+        if (!start()) return;
+      }
+      e.preventDefault();
+      move(e.clientX, e.clientY);
+    },
+    { capture: true, passive: false },
+  );
+  document.addEventListener(
+    "pointerup",
+    (e) => {
+      if (!d || e.pointerId !== d.pid) return;
+      if (!d.on) return void (d = null);
+      finish(e.clientX, e.clientY, false);
+      eatClick = true;
+      setTimeout(() => (eatClick = false), 0);
+    },
+    true,
+  );
+  document.addEventListener(
+    "pointercancel",
+    (e) => {
+      if (d && e.pointerId === d.pid) d.on ? finish(0, 0, true) : (d = null);
+    },
+    true,
+  );
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!eatClick) return;
+      eatClick = false;
+      e.stopPropagation();
+      e.preventDefault();
+    },
+    true,
+  );
+  document.addEventListener("dragstart", (e) => {
+    if (e.target.closest?.("#app .allied-formation")) e.preventDefault();
+  });
+})();
+/* ── end ts-drag-attack ── */

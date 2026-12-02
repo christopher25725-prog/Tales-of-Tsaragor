@@ -9776,3 +9776,11 @@ body.tsr-drag-active, body.tsr-drag-active * { cursor: grabbing !important; }
 html body #app .tsr-drop-hover { outline: 3px solid #e7c873 !important; outline-offset: 2px; box-shadow: 0 0 22px rgba(231,200,115,.55) !important; }
 body.tsr-drop-free .tsr-drag-ghost { box-shadow: 0 0 0 3px #e7c873, 0 18px 40px rgba(0,0,0,.6) !important; }
 /* ── end ts-drag-play ── */
+
+/* ── ts-drag-attack ── */
+html body #app .allied-formation .unit-button { touch-action: none; }
+.tsr-attack-arrow { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9999; pointer-events: none; overflow: visible; }
+.tsr-attack-arrow line { stroke: #e7c873; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 11; filter: drop-shadow(0 0 4px rgba(0,0,0,.8)); }
+.tsr-attack-arrow.on-target line { stroke: #ff7a5c; stroke-dasharray: none; }
+.tsr-attack-arrow.on-target path { fill: #ff7a5c; }
+/* ── end ts-drag-attack ── */
