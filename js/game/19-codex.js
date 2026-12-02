@@ -147,11 +147,7 @@
   const MON_ACT = Object.fromEntries(Object.entries(TS_DATA.monsters).map(([k, m]) => [k, m.acts]));
   const MON_QUOTE = Object.fromEntries(Object.entries(TS_DATA.monsters).map(([k, m]) => [k, [m.poster, m.quote]]));
   const UNITS = TS_DATA.acts.map((a) => a.units);
-  function bosses() {
-    const all = {};
-    for (const d of [...(window.tsBossActOneDefinitions || []), ...Object.values(window.tsBossDefinitionsV2 || {})]) all[d.id] = { ...(all[d.id] || {}), ...d };
-    return all;
-  }
+  const bosses = () => TS_BOSSES.all();
   function unitTile(id) {
     const c = C[id]; if (!c) return "";
     const tags = [c.guard && "Guard", c.charge && "Charge", ...["Deploy", "Deathrattle", "Formation", "Ritual"].filter((w) => new RegExp("\\b" + w + "\\s*:", "i").test(c.text || ""))].filter(Boolean);

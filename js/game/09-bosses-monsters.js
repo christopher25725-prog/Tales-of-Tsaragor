@@ -1227,3 +1227,30 @@
   window.endTurn = endTurn = wrapped;
 })();
 /* ── end ts-hunt-fx ── */
+
+/* ── TS_BOSSES: the one place to look up a boss ──
+   The boss battles are defined in two modules: the Act I rework (tsBossActOneDefinitions,
+   which every later boss is also pushed into) and bosses v2 (tsBossDefinitionsV2: the
+   Castellan's v2 rules and the Act II–III bosses). Everything outside those two modules
+   reads bosses through this registry instead of merging them itself.
+   The core's original BOSSES list (The Toll Captain…) is never used for a boss fight:
+   every boss node gets its encounter from these definitions first. */
+window.TS_BOSSES = (function () {
+  function all() {
+    const by = {};
+    for (const d of window.tsBossActOneDefinitions || []) by[d.id] = { ...d, act: d.act || 1 };
+    for (const [id, d] of Object.entries(window.tsBossDefinitionsV2 || {})) by[id] = { ...(by[id] || {}), ...d };
+    return by;
+  }
+  const list = () => Object.values(all()).sort((a, b) => a.act - b.act);
+  return {
+    all,
+    list,
+    ids: () => list().map((d) => d.id),
+    get: (id) => all()[id] || null,
+    name: (id) => all()[id]?.name || "",
+    // bosses of an act; act is 0-based like R.act
+    forAct: (act) => list().filter((d) => d.act === act + 1),
+    pick: (act) => { const pool = list().filter((d) => d.act === act + 1); return pool.length ? pool[Math.floor(Math.random() * pool.length)].id : null; },
+  };
+})();

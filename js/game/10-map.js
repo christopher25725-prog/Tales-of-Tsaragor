@@ -196,10 +196,7 @@
   const traitGold = (n) => (n?.type === "battle" ? { hunting: 12, toll: 10 }[n.trait] || 0 : 0);
   const isV2 = () => !!R?.route?.flat().some((n) => n.road);
   const nodeById = (id) => R?.route?.flat().find((n) => n.id === id);
-  function bossName(id) {
-    const d = (window.tsBossDefinitionsV2 || {})[id] || (window.tsBossActOneDefinitions || []).find((x) => x.id === id);
-    return d ? d.name : "";
-  }
+  const bossName = (id) => TS_BOSSES.name(id);
   function stakes(n) {
     if (n && n.type === "boss") return n.tsBossId ? bossName(n.tsBossId) + " waits" : "";
     if (n && n.monster && !n.done) return "Hunt: " + (window.tsMonsters?.[n.monster]?.name || "a monster");

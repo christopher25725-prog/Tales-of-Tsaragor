@@ -140,8 +140,7 @@
           hurt(6);
           R.route.flat().forEach((n) => (n.fog = false));
           const boss = R.route[R.route.length - 1]?.[0];
-          const pool = R.act === 0 ? (window.tsBossActOneDefinitions || []).filter((d) => !d.act || d.act === 1) : Object.values(window.tsBossDefinitionsV2 || {}).filter((d) => d.act === R.act + 1);
-          if (boss && !boss.tsBossId && pool.length) boss.tsBossId = pool[Math.floor(Math.random() * pool.length)].id;
+          if (boss && !boss.tsBossId) boss.tsBossId = TS_BOSSES.pick(R.act);
           done("He talks while you bind the wound: every road ahead, and who waits at the end of them. The fog lifts from your map. (−6 health)");
         },
         rob() { R.gold += 35; R.tsNextAmbush = true; done("You take the satchel and ride. Someone will want it back. (+35 gold)"); },

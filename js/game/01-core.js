@@ -1718,6 +1718,8 @@ const ELITES = [
     kind: "procession",
   },
 ];
+// The original three bosses. Not used for boss fights any more (see TS_BOSSES in
+// 09-bosses-monsters.js); still read by a few legacy lists such as the encounter-kind lookup.
 const BOSSES = [
   {
     name: "The Toll Captain",

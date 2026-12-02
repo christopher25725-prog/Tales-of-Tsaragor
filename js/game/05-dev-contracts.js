@@ -848,11 +848,7 @@
     if (list.includes("informant")) {
       rows.flat().forEach((n) => (n.fog = false));
       const boss = rows[rows.length - 1]?.[0];
-      const pool =
-        R.act === 0
-          ? (window.tsBossActOneDefinitions || []).filter((d) => !d.act || d.act === 1)
-          : Object.values(window.tsBossDefinitionsV2 || {}).filter((d) => d.act === R.act + 1);
-      if (boss && pool.length && !boss.tsBossId) boss.tsBossId = pool[Math.floor(Math.random() * pool.length)].id;
+      if (boss && !boss.tsBossId) boss.tsBossId = TS_BOSSES.pick(R.act);
     }
     R.journal.push("Your patrons' help shapes the road: " + list.map((k) => ({ safehouse: "Safe Houses", informant: "an informant's report", cache: "supply caches" })[k]).join(", ") + ".");
     save();

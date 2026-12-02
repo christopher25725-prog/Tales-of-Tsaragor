@@ -1336,9 +1336,7 @@
     return rows[rows.length - 1]?.[0];
   }
   function bossPool(act) {
-    return act === 0
-      ? (window.tsBossActOneDefinitions || []).filter((d) => !d.act || d.act === 1)
-      : Object.values(window.tsBossDefinitionsV2 || {}).filter((d) => d.act === act + 1);
+    return TS_BOSSES.forAct(act);
   }
   function placeStop(kind, b, extra = {}) {
     const rows = R.route || [];

@@ -24,13 +24,16 @@
   window.tsRecords = () => S;
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const capName = (co, cap) => CO[co]?.caps?.[cap]?.[0] || "A captain";
-  const BOSSES = {
-    castellan: "The Castellan", matriarch: "The Black-Maw Matriarch", abbess: "The Ashen Abbess",
-    collector: "The Collector", marshal: "The Ash Marshal", pitchmaster: "The Pitchmaster",
-    saint: "The Saint Beneath the Bells", warden: "The Reliquary Warden", abbot: "The Ashen Abbot",
+  // achievement titles per boss; names come from the boss registry
+  const BOSS_TITLES = {
+    castellan: "Gatebreaker", matriarch: "The Maw Silenced", abbess: "Ash Settles", collector: "Debts Cleared", marshal: "The Standard Broken",
+    pitchmaster: "Pitch Extinguished", saint: "The Bells Fall Silent", warden: "Relics Shattered", abbot: "The Vow Broken",
   };
-  const bossName = (id) => window.tsBossDefinitionsV2?.[id]?.name || (window.tsBossActOneDefinitions || []).find((d) => d.id === id)?.name || BOSSES[id] || id;
-  const MONSTERS = { wyrm: "The Bog Wyrm", hound: "The Gallows Hound", golem: "The Ash Golem", belleater: "The Bell-Eater" };
+  const BOSSES = Object.fromEntries(TS_BOSSES.ids().map((id) => [id, TS_BOSSES.name(id)]));
+  const bossName = (id) => TS_BOSSES.name(id) || id;
+  // the four hunt monsters of the "Monster Hunter" achievements (Skrall is a story hunt, not one of them)
+  const MONSTERS = Object.fromEntries(["wyrm", "hound", "golem", "belleater"].map((id) => [id, window.tsMonsters?.[id]?.name || id]));
+  const monsterName = (id) => window.tsMonsters?.[id]?.name || MONSTERS[id] || id;
   const count = (o) => Object.keys(o || {}).length;
   const sum = (o) => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
 
@@ -59,12 +62,11 @@
     ["hand", "Battle", "Overflowing Hand", "Hold seven cards at once.", (s) => s.fullHand > 0, "✋"],
     ["cards100", "Battle", "A Hand Well Played", "Play 100 cards.", (s, o) => (o.cardsPlayed || 0) >= 100, "✧", (s, o) => [o.cardsPlayed || 0, 100]],
     ["cards1000", "Battle", "Master Tactician", "Play 1000 cards.", (s, o) => (o.cardsPlayed || 0) >= 1000, "✥", (s, o) => [o.cardsPlayed || 0, 1000]],
-    ...Object.entries(BOSSES).map(([id, nm], i) => [
-      "boss_" + id, "Bosses",
-      ["Gatebreaker", "The Maw Silenced", "Ash Settles", "Debts Cleared", "The Standard Broken", "Pitch Extinguished", "The Bells Fall Silent", "Relics Shattered", "The Vow Broken"][i],
+    ...Object.keys(BOSSES).map((id) => [
+      "boss_" + id, "Bosses", BOSS_TITLES[id] || bossName(id),
       "Defeat " + bossName(id) + ".", (s) => (s.bosses[id] || 0) > 0, "♜",
     ]),
-    ["allbosses", "Bosses", "Kingslayer", "Defeat all nine bosses.", (s) => Object.keys(BOSSES).every((id) => s.bosses[id]), "♚", (s) => [Object.keys(BOSSES).filter((id) => s.bosses[id]).length, 9]],
+    ["allbosses", "Bosses", "Kingslayer", "Defeat all " + Object.keys(BOSSES).length + " bosses.", (s) => Object.keys(BOSSES).every((id) => s.bosses[id]), "♚", (s) => [Object.keys(BOSSES).filter((id) => s.bosses[id]).length, Object.keys(BOSSES).length]],
     ["trophy", "Bosses", "Trophy Hunter", "Claim a boss trophy.", (s) => s.trophies > 0, "⚜"],
     ["recruit1", "Elites", "Hired Blade", "Recruit an elite.", (s) => count(s.elites.recruit) >= 1, "✠"],
     ["recruit10", "Elites", "A Company of Legends", "Recruit 10 different elites.", (s) => count(s.elites.recruit) >= 10, "✠", (s) => [count(s.elites.recruit), 10]],
@@ -301,7 +303,7 @@
     if (r.win) return r.ending === "expose" ? "Completed the contract and exposed the evidence." : r.ending === "sell" ? "Completed the contract and sold their silence." : "Completed the contract.";
     if (!w) return "Fell in Act " + r.act + ".";
     if (w.abandoned) return "Abandoned the contract in Act " + w.act + ".";
-    const what = w.boss ? "the act boss, " + bossName(w.boss) : w.monster ? "the monster hunt, " + (MONSTERS[w.monster] || w.enemy) : w.type === "elite" ? "an elite fight against " + w.enemy : w.enemy;
+    const what = w.boss ? "the act boss, " + bossName(w.boss) : w.monster ? "the monster hunt, " + (window.tsMonsters?.[w.monster] ? monsterName(w.monster) : w.enemy) : w.type === "elite" ? "an elite fight against " + w.enemy : w.enemy;
     return `Fell to ${esc(what)} on turn ${w.turn} · Act ${w.act}, stop ${w.stop}.`;
   }
   history = function () {
@@ -319,7 +321,7 @@
           ? `<details${i === 0 ? " open" : ""}><summary>The company's last muster · ${rec.deck.length} cards</summary><div class="tsr-deck">${deckList(rec.deck)}</div>${
               rec.trinkets.length ? `<h4>Trinkets</h4><p class="tsr-trinkets">${rec.trinkets.filter((id) => T[id]).map((id) => esc(T[id].name)).join(" · ")}</p>` : ""
             }${rec.upgrades.length ? `<h4>Elite upgrades</h4><p>${rec.upgrades.map((id) => esc(C[id]?.name || id)).join(" · ")}</p>` : ""}${fateLine ? `<h4>Elites met</h4><p>${fateLine}</p>` : ""}${
-              rec.bosses.length || rec.monsters.length ? `<h4>Defeated</h4><p>${[...rec.bosses.map(bossName), ...rec.monsters.map((m) => MONSTERS[m] || m)].map(esc).join(" · ")}</p>` : ""
+              rec.bosses.length || rec.monsters.length ? `<h4>Defeated</h4><p>${[...rec.bosses.map(bossName), ...rec.monsters.map(monsterName)].map(esc).join(" · ")}</p>` : ""
             }</details>`
           : `<p class="muted">Recorded before detailed chronicles were kept.</p>`;
         return `<article class="tsr-chron ${r.win ? "win" : "loss"}"><header>${CO[r.company] && window.tsCompanyHeraldry?.[r.company] ? `<img class="tsr-herald" src="${window.tsCompanyHeraldry[r.company]}" alt="">` : ""}<div><small>${r.win ? "VICTORY" : "DEFEAT"} · ACT ${r.act} · ${date(r.date)}</small><h3>${esc(cap)} <span>· ${esc(CO[r.company]?.name || "")}</span></h3><p class="tsr-where">${whereText(r)}</p></div></header><div class="tsr-stats"><span><b>${r.wins}</b> battles won</span>${rec ? `<span><b>${rec.goldEarned}</b> gold earned</span><span><b>${rec.played}</b> cards played</span><span><b>${rec.trinkets.length}</b> trinkets</span><span><b>${rec.hp}/${rec.max}</b> health at the end</span>${rec.minutes ? `<span><b>${rec.minutes}</b> min</span>` : ""}` : ""}</div>${details}</article>`;
