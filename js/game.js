@@ -36,22 +36,16 @@ const $ = (s) => document.querySelector(s),
   RUN_KEY = "tsaragor-run-v2",
   META_KEY = "tsaragor-record-v2",
   OPT_KEY = "tsaragor-options-v1";
+// Saves go through TS_STORE (js/storage.js); these keep the old key-based calls working.
+const storeName = (k) => TS_STORE.names().find((n) => TS_STORE.key(n) === k);
 function read(k, f) {
-  try {
-    return JSON.parse(localStorage.getItem(k)) || f;
-  } catch (e) {
-    return f;
-  }
+  const n = storeName(k);
+  return (n && TS_STORE.get(n)) || f;
 }
 function persist(k, v) {
-  try {
-    localStorage.setItem(k, JSON.stringify(v));
-    return true;
-  } catch (e) {
-    toast("Browser storage is unavailable. Keep this page open to retain progress.");
-    return false;
-  }
+  return TS_STORE.set(storeName(k), v);
 }
+TS_STORE.onError = () => toast("Browser storage is unavailable. Keep this page open to retain progress.");
 let R = read(RUN_KEY, null),
   M = read(META_KEY, { unlocks: [1, 1, 1, 1], seen: [], history: [] }),
   O = read(OPT_KEY, { sound: false, motion: false, largeText: false }),
@@ -4739,7 +4733,6 @@ function tsRewardClick(event, kind, id) {
 /* Persistent player statistics; entirely separate from run saves and Codex discoveries. */
 (function () {
   "use strict";
-  const KEY = "tsaragor_player_profile_v1";
   const empty = () => ({
     runs: 0,
     completed: 0,
@@ -4752,18 +4745,11 @@ function tsRewardClick(event, kind, id) {
     firstRunAt: 0,
   });
   function load() {
-    try {
-      const x = JSON.parse(localStorage.getItem(KEY) || "null");
-      return x && typeof x === "object" ? Object.assign(empty(), x) : empty();
-    } catch (e) {
-      return empty();
-    }
+    return Object.assign(empty(), TS_STORE.get("profile"));
   }
   let stats = load();
   function store() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(stats));
-    } catch (e) {}
+    TS_STORE.set("profile", stats);
   }
   function testing() {
     return (
@@ -20782,32 +20768,15 @@ newTurn = function () {
    record on its Chronicles entry (M.history[i].rec). */
 (function () {
   "use strict";
-  const KEY = "tsaragor_records_v2";
   const testing = () => !window.__recordsForce && (document.body.classList.contains("ts-dev-active") || !!window.tsDevActive || !!window.tsDeveloperMode);
   const blank = () => ({
     battles: 0, battlesLost: 0, bosses: {}, monsters: {}, elites: { recruit: {}, spare: {}, kill: {} }, upgrades: {}, gold: 0,
     contracts: 0, pages: 0, captains: {}, killers: {}, bestAct: 0, flawless: 0, fastest: 0, endings: {}, ach: {}, trophies: 0,
     maxGold: 0, maxTrinkets: 0, fullFormation: 0, fullHand: 0, lastBreath: 0, cardsAtWin: [],
   });
-  let S = (() => {
-    try {
-      return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "null") || {});
-    } catch (e) {
-      return blank();
-    }
-  })();
-  const store = () => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(S));
-    } catch (e) {}
-  };
-  const oldStats = () => {
-    try {
-      return JSON.parse(localStorage.getItem("tsaragor_player_profile_v1") || "{}") || {};
-    } catch (e) {
-      return {};
-    }
-  };
+  let S = Object.assign(blank(), TS_STORE.get("records"));
+  const store = () => TS_STORE.set("records", S);
+  const oldStats = () => TS_STORE.get("profile");
   window.tsRecords = () => S;
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const capName = (co, cap) => CO[co]?.caps?.[cap]?.[0] || "A captain";
@@ -21984,10 +21953,17 @@ newTurn = function () {
    chapters unlock from lifetime records and are revealed in short scenes
    the first time you walk in after unlocking them. */
 (function () {
-  const KEY = "tsaragor_story_v1";
-  const load = () => { try { return Object.assign({ seen: {}, visits: 0, talked: {} }, JSON.parse(localStorage.getItem(KEY) || "null") || {}); } catch (e) { return { seen: {}, visits: 0, talked: {} }; } };
+  const load = () => TS_STORE.get("story");
   let ST = load();
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  // ST is the Boar's working copy. Saving merges only the Boar's own fields (seen, visits,
+  // talked) into the current save, so progress written meanwhile by the elite stories,
+  // chapters or flags is never overwritten.
+  const store = () =>
+    TS_STORE.update("story", (s) => {
+      s.seen = Object.assign(s.seen || {}, ST.seen);
+      s.visits = Math.max(s.visits || 0, ST.visits || 0);
+      for (const [k, n] of Object.entries(ST.talked || {})) s.talked[k] = Math.max(s.talked[k] || 0, n);
+    });
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
 
@@ -22272,9 +22248,8 @@ newTurn = function () {
    company reaches each milestone; Stravos runs the merchant's stall; the
    captains carry their names. */
 (function () {
-  const KEY = "tsaragor_story_v1";
-  const load = () => { try { return Object.assign({ seen: {}, found: {} }, JSON.parse(localStorage.getItem(KEY) || "null") || {}); } catch (e) { return { seen: {}, found: {} }; } };
-  const mark = (k) => { const s = load(); s.found = s.found || {}; s.found[k] = true; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  const load = () => TS_STORE.get("story");
+  const mark = (k) => TS_STORE.update("story", (s) => { s.found[k] = true; });
   const found = (k) => !!(load().found || {})[k];
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -22460,9 +22435,8 @@ newTurn = function () {
   SPK.brakkus = { name: "Brakkus", mark: "ᛉ", tone: "#2a2f3a" };
   SPK.skrall = { name: "Skrall the Ravager", mark: "⚔", tone: "#4a2a1a" };
   SPK.narrator = SPK.narrator || { name: "The Keeper", mark: "⚱", tone: "#6b4a2a" };
-  const KEY = "tsaragor_story_v1";
-  const story = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } };
-  const storySet = (k, v) => { const s = story(); s.found = s.found || {}; s.found[k] = v; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  const story = () => TS_STORE.get("story");
+  const storySet = (k, v) => TS_STORE.update("story", (s) => { s.found[k] = v; });
   const live = (arr) => (arr || []).filter((u) => u.hp > 0);
 
   /* ══ Brakkus, the Rune-Axe ══ */
@@ -22728,7 +22702,7 @@ newTurn = function () {
     setTimeout(() => {
       const iron = corr() >= 3;
       if ((R?.deck || []).some((id) => baseCardId(id) === "ts_brakkus")) {
-        try { const t = story(); t.brakkusHelion = true; localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {}
+        TS_STORE.update("story", (s) => { s.brakkusHelion = true; });
         say([["brakkus", "Helion. Do you remember the waterboy? You taught me to swim."]]);
       }
       say(iron
@@ -22838,9 +22812,9 @@ newTurn = function () {
    in a battle, remarks on bosses, reactions to choices and fallen friends,
    and inn small talk. */
 (function () {
-  const KEY = "tsaragor_story_v1";
-  const ld = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } };
-  const sv = (s) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  // read-modify-write within one call, so a fresh get() then set() is safe here
+  const ld = () => TS_STORE.get("story");
+  const sv = (s) => TS_STORE.set("story", s);
   const STORY = (window.TS_ELITE_STORY = window.TS_ELITE_STORY || {});
   const LINKS = (window.TS_ELITE_LINKS = window.TS_ELITE_LINKS || []);
   const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
@@ -23490,8 +23464,8 @@ newTurn = function () {
 (function () {
   const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const rec = () => { try { return window.tsRecords ? window.tsRecords() : {}; } catch (e) { return {}; } };
-  const story = () => { try { return JSON.parse(localStorage.getItem("tsaragor_story_v1") || "{}"); } catch (e) { return {}; } };
-  const flag = (k) => { try { const t = story(); t[k] = true; localStorage.setItem("tsaragor_story_v1", JSON.stringify(t)); } catch (e) {} };
+  const story = () => TS_STORE.get("story");
+  const flag = (k) => TS_STORE.update("story", (s) => { s[k] = true; });
   const hist = () => (Array.isArray(M?.history) ? M.history : []);
   const chapter = () => { try { return window.tsStoryChapter ? window.tsStoryChapter() : 1; } catch (e) { return 1; } };
   const sum = (o) => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);

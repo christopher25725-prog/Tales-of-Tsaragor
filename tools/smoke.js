@@ -36,7 +36,43 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
   });
   data.forEach((m) => check(false, 'data: ' + m));
 
-  // 2. Screens open without errors
+  // 2. Saves: no feature overwrites another's progress; damaged saves and old versions are handled
+  const saves = await page.evaluate(async () => {
+    const out = [], w = (ms) => new Promise((r) => setTimeout(r, ms));
+    const backup = TS_STORE.exportAll();
+    try {
+      // the Horned Boar must not wipe an elite scene seen during the same visit
+      localStorage.setItem('tsaragor_story_v1', JSON.stringify({ seen: { prologue: true }, found: {}, el: { garran: { runs: 1, seen: [] } } }));
+      tsBoar(); await w(1500);
+      for (let i = 0; i < 15 && document.querySelector('.tsb-talk'); i++) { document.querySelector('.tsb-talk').click(); await w(30); }
+      tsBoarTalk('reiner'); await w(30); while (document.querySelector('.tsb-talk')) { tsBoarSkip(); await w(10); }
+      const seen = TS_STORE.get('story').el?.garran?.seen || [];
+      if (!seen.includes(1)) out.push('Boar visit overwrote elite story progress');
+      // an old unversioned story save is upgraded with every part present
+      localStorage.setItem('tsaragor_story_v1', JSON.stringify({ seen: { prologue: true } }));
+      const up = TS_STORE.get('story');
+      if (up._v !== 2 || !up.el || !up.links || !up.found || !up.talked) out.push('story save not upgraded to v2');
+      // a damaged save is kept aside and the game carries on
+      localStorage.setItem('tsaragor_story_v1', '{broken');
+      const fresh = TS_STORE.get('story');
+      if (!fresh || fresh._v !== 2) out.push('damaged save not replaced by a fresh one');
+      if (localStorage.getItem('tsaragor_story_v1.damaged') !== '{broken') out.push('damaged save not kept aside');
+      localStorage.removeItem('tsaragor_story_v1.damaged');
+      // backup round trip
+      TS_STORE.set('story', { _v: 2, seen: { x: true }, visits: 3, talked: {}, found: {}, el: {}, links: {} });
+      const b = TS_STORE.exportAll();
+      TS_STORE.set('story', null);
+      TS_STORE.importAll(b);
+      if (TS_STORE.get('story').visits !== 3) out.push('backup did not restore');
+    } finally {
+      for (const n of TS_STORE.names()) TS_STORE.set(n, null);
+      TS_STORE.importAll(backup);
+    }
+    return out;
+  });
+  saves.forEach((m) => check(false, 'saves: ' + m));
+
+  // 3. Screens open without errors
   const screens = await page.evaluate(async () => {
     const out = [], wait = (ms) => new Promise((r) => setTimeout(r, ms));
     for (const t of ['cards', 'companies', 'heroes', 'trinkets', 'enemies']) {

@@ -17,7 +17,7 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 
 Many older feature sections extend core functions by wrapping them (`const old = F; F = function () { … old() … }`). For any given function, the last section that wraps it runs first. The project notes ("Tales of Tsaragor — code map") list every remaining wrapper chain.
 
-Saves, the player profile and options live in the browser's local storage (`tsaragor-run-v2`, `tsaragor-record-v2`, `tsaragor-options-v1`, `tsaragor_player_profile_v1`). They belong to the address the game is played from.
+**Saves.** Everything the game keeps in the browser goes through `TS_STORE` (`js/storage.js`): the run, the record of past runs, options, the player profile, the Chronicles/achievements and the story save. Use `TS_STORE.update(name, fn)` for partial changes, so features never overwrite each other's progress. Stores carry a version (`_v`) with migrations, a damaged save is kept aside as `<key>.damaged` and the store starts fresh, and `TS_STORE.exportAll()` / `importAll()` make a full backup. Saves belong to the address the game is played from.
 
 ## Testing
 
