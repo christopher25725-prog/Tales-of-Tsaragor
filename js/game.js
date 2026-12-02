@@ -21274,3 +21274,31 @@ newTurn = function () {
   };
 })();
 /* ── end ts-drag-play ── */
+
+/* ── ts-trinket-art-v2: the trinkets' own pictures (replace the borrowed ones) ── */
+(function () {
+  if (typeof PORTRAIT_ART === "undefined") return;
+  const ART = {
+    t_sereth_censer: "assets/003f8ef10d9e.webp",
+    t_tr_bribe: "assets/4a7b7fd432e9.webp",
+    t_tr_chest: "assets/328183b86f7d.webp",
+    t_tr_collector: "assets/d5a2e5ce6f96.webp",
+    t_tr_crown: "assets/1bd614380b67.webp",
+    t_tr_flask: "assets/f9cb51233042.webp",
+    t_tr_kettle: "assets/a806d4abc9ce.webp",
+    t_tr_ledger: "assets/301864bb65d9.webp",
+    t_tr_lens: "assets/33da8338f445.webp",
+    t_tr_marshal: "assets/492c77f3704d.webp",
+    t_tr_maw: "assets/5e525728ef42.webp",
+    t_tr_pack: "assets/382c028c24ec.webp",
+    t_tr_rotgut: "assets/8a8ecfb442b6.webp",
+    t_tr_sack: "assets/bdafc73fdc41.webp",
+    t_tr_veil: "assets/9a0c66fb47eb.webp",
+    t_tr_warhorn: "assets/7267a4c59ec2.webp",
+    t_tr_whiteflag: "assets/485b396b33f3.webp",
+    t_ts_missing_pages: "assets/22492936e8de.webp",
+    t_veska_bell: "assets/9c024dc64df1.webp"
+  };
+  Object.assign(PORTRAIT_ART, ART);
+})();
+/* ── end ts-trinket-art-v2 ── */
