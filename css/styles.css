@@ -9677,3 +9677,8 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-wither, .ts-manual-kw.ts-kw-wi
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-vulnerable, .ts-manual-kw.ts-kw-vulnerable { background: #8a1f1f !important; }
 .ts-manual-kw { color: #f1e4c8 !important; background: #6b1a12; padding: 2px 8px 3px !important; border-radius: 2px; font-variant-caps: small-caps; border: 0 !important; }
 /* ── end ts-keyword-seals ── */
+
+/* ── ts-trinkets-v2: source tag on trinket cards ── */
+.tsr-tr-tag { display: inline-block; margin-top: 6px; padding: 2px 7px; background: #1d1710; color: #e8d6b2; font: 600 10px/1.2 "TS Crimson", Georgia, serif; letter-spacing: .12em; text-transform: uppercase; }
+.tsr-shop-only .tsr-tr-tag { background: #80601f; }
+/* ── end ts-trinkets-v2 ── */
