@@ -9859,3 +9859,15 @@ html body #app .tsb-boar .tsb-head p { color: #d9ccb1 !important; }
 html body #app .tsn-stravos { font-style: italic; font-size: 18px; color: #e8dcc0; margin-top: -4px; }
 html body #app .captain-tile .tsn-name { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 15px; color: #c9a86a; letter-spacing: .02em; margin-top: 4px; }
 /* ── end ts-story-road ── */
+
+/* ── ts-draghul-helion ── */
+#modal .tsd-pact { display: flex; gap: 18px; align-items: flex-start; }
+#modal .tsd-pact .tsb-face { width: 76px; height: 76px; flex-basis: 76px; font-size: 38px; }
+#modal .tsd-pact small { color: #a3311f; letter-spacing: .16em; }
+#modal .tsd-choices { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+#modal .tsd-choices button { text-align: left; }
+#modal .tsd-choices button i { display: block; font-size: 13px; opacity: .75; font-style: normal; }
+#modal .tsd-choices .tsd-refuse { opacity: .85; }
+#stats .tsd-corr { color: #d8563f; font-weight: 600; }
+html body #app .journey-stop .tsd-helion { border-color: #8a6a1e !important; }
+/* ── end ts-draghul-helion ── */

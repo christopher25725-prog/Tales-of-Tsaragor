@@ -22550,3 +22550,333 @@ newTurn = function () {
   };
 })();
 /* ── end ts-story-road ── */
+
+/* ── ts-draghul-helion: the exiled god of iron, the Golden Captain, Skrall
+   and Brakkus (story v1, part 3) ──
+   Draghul offers pacts at the lowest moments of a battle; every pact adds
+   Corruption. Helion waits at the finale with a fourth ending, Helion's
+   Bargain. On the Act I road a rune-armed stranger, Brakkus, hunts Skrall
+   the Ravager; Brakkus is an elite any company can recruit, with three
+   upgrades: Skrall's Pupil (spare Skrall), the Waterboy Avenged (kill him)
+   and Draghul's Own (take a pact while he marches with you). */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
+  SPK.draghul = { name: "A voice in the iron", mark: "✠", tone: "#5c1414" };
+  SPK.helion = { name: "Helion, the Golden Captain", mark: "☀", tone: "#8a6a1e" };
+  SPK.brakkus = { name: "Brakkus", mark: "ᛉ", tone: "#2a2f3a" };
+  SPK.skrall = { name: "Skrall the Ravager", mark: "⚔", tone: "#4a2a1a" };
+  SPK.narrator = SPK.narrator || { name: "The Keeper", mark: "⚱", tone: "#6b4a2a" };
+  const KEY = "tsaragor_story_v1";
+  const story = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } };
+  const storySet = (k, v) => { const s = story(); s.found = s.found || {}; s.found[k] = v; try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  const live = (arr) => (arr || []).filter((u) => u.hp > 0);
+
+  /* ══ Brakkus, the Rune-Axe ══ */
+  const ART_BRAKKUS = CARD_ART.veteran || CARD_ART.ts_cap_18 || CARD_ART.guard;
+  troop("ts_brakkus", "Brakkus, the Rune-Axe", 3, 4, 6, "soldier", "veteran", {
+    rarity: "legendary", hunt: true, eventOnly: true, tsElite: true,
+    text: "Hunt. Whenever an enemy unit dies, he gains +1 Attack this battle (up to +3).",
+  });
+  CARD_ART.ts_brakkus = ART_BRAKKUS;
+  CARD_LORE.ts_brakkus = "Once the waterboy of Helion's company. Now Draghul's runes bleed into a black axe on his right arm, and he is hunting the people who were his family.";
+  cardUpgradePaths.ts_brakkus = {
+    pupil: { name: "Brakkus, Skrall's Pupil", cost: 3, atk: 5, hp: 7, entry: "ready", hunt: true, text: "Hunt. Charge. Whenever an enemy unit dies, he gains +1 Attack this battle, with no limit.", art: ART_BRAKKUS, lore: "\"Not ready yet,\" the old man said. He is now." },
+    avenged: { name: "Brakkus, the Waterboy Avenged", cost: 3, atk: 5, hp: 8, guard: true, hunt: true, text: "Hunt. Guard. Whenever an enemy unit dies, heal your captain for 2.", art: ART_BRAKKUS, lore: "One name crossed off. Three to go." },
+    draghul: { name: "Brakkus, Draghul's Own", cost: 2, atk: 7, hp: 5, entry: "ready", hunt: true, text: "Hunt. Charge. At the start of your turn he loses 1 Health (not below 1) and gains +1 Attack.", art: ART_BRAKKUS, lore: "The runes reached his shoulder in the night. He has stopped scratching at them." },
+  };
+  for (const p of Object.keys(cardUpgradePaths.ts_brakkus)) registerTrainedCard("ts_brakkus", p);
+  const priorCanTrain = canTrainCard;
+  window.canTrainCard = canTrainCard = (id) => (baseCardId(id) === "ts_brakkus" || id === "ts_draghul_iron" ? false : priorCanTrain(id));
+  const brakkusPath = (u) => (u?.cardId || "").split(":")[2] || "base";
+  const isBrakkus = (u) => u && (u.id === "ts_brakkus" || baseCardId(u.cardId || u.id) === "ts_brakkus");
+  function upgradeBrakkus(path, why) {
+    const i = R?.deck?.indexOf("ts_brakkus");
+    if (i == null || i < 0) return false;
+    const k = registerTrainedCard("ts_brakkus", path);
+    if (!k) return false;
+    R.deck[i] = k;
+    R.journal.push("Brakkus became " + C[k].name + ".");
+    save();
+    say([["narrator", why], ["narrator", "Brakkus becomes " + C[k].name + "."]]);
+    return true;
+  }
+  // his runes feed on deaths
+  const priorCleanup = cleanup;
+  window.cleanup = cleanup = function () {
+    const foesBefore = B ? live(B.foes).length : 0;
+    const r = priorCleanup.apply(this, arguments);
+    if (!B) return r;
+    const deaths = Math.max(0, foesBefore - live(B.foes).length);
+    if (deaths) for (const u of live(B.allies)) {
+      if (!isBrakkus(u)) continue;
+      const p = brakkusPath(u);
+      if (p === "base") { const g = Math.min(deaths, 3 - (u.tsRune || 0)); if (g > 0) { u.atk += g; u.tsRune = (u.tsRune || 0) + g; } }
+      if (p === "pupil") u.atk += deaths;
+      if (p === "avenged") B.hp = Math.min(R.max, B.hp + 2 * deaths);
+    }
+    return r;
+  };
+  const priorNewTurn = newTurn;
+  window.newTurn = newTurn = function () {
+    const r = priorNewTurn.apply(this, arguments);
+    if (B) for (const u of live(B.allies)) if (isBrakkus(u) && brakkusPath(u) === "draghul") { u.hp = Math.max(1, u.hp - 1); u.atk++; }
+    return r;
+  };
+
+  /* ══ Skrall the Ravager, a hunt on the Act I road ══ */
+  enemy("ts_skrall", "Skrall the Ravager", 4, 30, "soldier", { text: "His axes strike twice each enemy turn. Every third enemy turn he ravages: 2 damage to all your units." });
+  CARD_ART.ts_skrall = CARD_ART.cutthroat_captain || CARD_ART.marauder || CARD_ART.cutpurse;
+  CARD_LORE.ts_skrall = "An old man with a ponytail, a grin too wide for his face, and two war-axes where his hands should be.";
+  if (window.tsMonsters) window.tsMonsters.skrall = {
+    name: "Skrall the Ravager", unit: "ts_skrall", lair: "The Riverside Woods",
+    rule: "Slay Skrall to win. His axes strike twice each turn, and every third turn he ravages all your units for 2.",
+    waves: [["cutpurse"], [], ["knife_runner"]],
+    pre(m) {
+      const t = typeof window.tsEnemyCombatTargetFor === "function" ? window.tsEnemyCombatTargetFor(m) : null;
+      if (t) { const back = effectiveAttack(t); hitAllyFromEnemy(m, t, enemyAttack(m)); hitEnemyWithDevour(t, m, back); addLog("Skrall's second axe finds " + C[t.id].name + "."); }
+      else B.hp -= enemyAttack(m);
+      if (B.turn % 3 === 0) { live(B.allies).forEach((u) => tsDamageUnit(u, 2)); addLog("RAVAGE: Skrall's axes sing. 2 damage to all your units."); }
+    },
+    danger: () => (B.turn % 3 === 0 ? "Ravage this enemy turn (2 to all) · strikes twice" : "Strikes twice · Ravage every third turn"),
+  };
+  // the stranger waits on a wild road in Act I
+  const priorRoute = makeRoute;
+  window.makeRoute = makeRoute = function (act) {
+    const rows = priorRoute.apply(this, arguments);
+    if (act === 0 && !(R?.deck || []).some((id) => baseCardId(id) === "ts_brakkus")) {
+      const plain = rows.slice(2, 8).flat().filter((n) => n.type === "event" && !n.dstop && !n.mercenary);
+      const pref = plain.filter((n) => n.road === "wild");
+      const n = rnd(pref.length ? pref : plain);
+      if (n) n.tsBrakkus = true;
+    }
+    return rows;
+  };
+  const priorMap = window.map;
+  window.map = map = function () {
+    const r = priorMap.apply(this, arguments);
+    for (const n of (R?.route || []).flat()) {
+      if (!n.tsBrakkus || n.done || n.fog) continue;
+      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
+      if (!btn) continue;
+      const m = btn.querySelector(".campaign-marker"), nm = btn.querySelector(".campaign-node-name");
+      if (m) m.textContent = "ᛉ";
+      if (nm) nm.textContent = "Rune-Armed Stranger";
+      btn.title = "A rune-armed stranger hunts Skrall the Ravager";
+    }
+    return r;
+  };
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a && a.tsBrakkus && a.type === "event" && !a.tsRite) return stranger();
+    return priorShow.apply(this, arguments);
+  };
+  function stranger() {
+    const a = R.active;
+    screen = "stop";
+    header();
+    if (a.tsBrakkusDone) {
+      $("#app").innerHTML = stopHTML("ROADSIDE ENCOUNTER", "A rune-armed stranger", esc(a.tsBrakkusDone), `<button class="primary" onclick="completeStop()">Continue →</button>`, "road-stop-scene");
+      return;
+    }
+    $("#app").innerHTML = stopHTML(
+      "ROADSIDE ENCOUNTER", "A rune-armed stranger",
+      "A big, bearded man sits by the road with his right arm wrapped in rags. Black runes crawl beneath them, and the rags are wet. \"Skrall the Ravager hunts these woods,\" he says. \"I knew him before he became what he is. I'm going after him. Come with me, and we'll see which of us the road keeps.\"",
+      `<button onclick="tsBrakkus('hunt')">Hunt Skrall with him · a hard fight, and Brakkus joins if you win</button>` +
+        `<button onclick="tsBrakkus('hire')" ${R.gold < 60 ? "disabled" : ""}>Hire him for 60 gold · Skrall can wait</button>` +
+        `<button onclick="tsBrakkus('leave')">Send him on alone</button>`,
+      "road-stop-scene",
+    );
+  }
+  window.tsBrakkus = function (opt) {
+    const a = R?.active;
+    if (!a?.tsBrakkus || a.tsBrakkusDone) return;
+    if (opt === "hunt") {
+      say([["brakkus", "He'll feel us coming. He always does. Stay behind me until the axes wake."]], () => {
+        Object.assign(a, { type: "battle", monster: "skrall", encounter: null, mod: null, tsSkrallHunt: true });
+        save();
+        beginBattle();
+      });
+      return;
+    }
+    if (opt === "hire") {
+      R.gold -= 60;
+      R.deck.push("ts_brakkus");
+      if (typeof discover === "function") discover("ts_brakkus");
+      a.tsBrakkusDone = "Brakkus counts the coins twice and pockets them. \"Skrall can wait. He's waited four years.\"";
+    }
+    if (opt === "leave") a.tsBrakkusDone = "Brakkus nods and walks into the fog alone. Somewhere in the woods, something starts to sing.";
+    save();
+    stranger();
+  };
+  const priorVictory = window.victory;
+  window.victory = victory = function () {
+    const hunt = R?.active?.tsSkrallHunt;
+    const r = priorVictory.apply(this, arguments);
+    if (hunt && R) {
+      R.tsSkrallFate = "pending";
+      save();
+      setTimeout(skrallFate, 500);
+    }
+    return r;
+  };
+  function skrallFate() {
+    if (R?.tsSkrallFate !== "pending") return;
+    modal(
+      `<small>THE RIVERSIDE WOODS</small><h2>Skrall kneels in the mud.</h2>` +
+        `<p>The axes melt back into hands, fingers curling out of the iron. "Not the waterboy from back then," the old man rasps through bloodied teeth. Brakkus raises the black axe.</p>` +
+        `<div class="actions"><button onclick="tsSkrallFate('spare')">Stay Brakkus's hand. Let the old man go.</button><button onclick="tsSkrallFate('kill')">Let Brakkus finish it.</button></div>`,
+    );
+  }
+  window.tsSkrallFate = function (f) {
+    if (R?.tsSkrallFate !== "pending") return;
+    R.tsSkrallFate = f;
+    closeModal();
+    R.deck.push("ts_brakkus");
+    if (typeof discover === "function") discover("ts_brakkus");
+    storySet("skrall", f === "spare" ? "spared" : "killed");
+    if (f === "spare") {
+      R.journal.push("Spared Skrall the Ravager. Brakkus joined the company.");
+      say([["skrall", "Helion made the choice and I followed. I regret nothing."], ["skrall", "But I won't kill a pup that still has fire in him. You'll find the others. They won't be as kind."]], () => upgradeBrakkus("pupil", "Brakkus watches the old man vanish into the fog, and lowers his axe."));
+    } else {
+      R.journal.push("Skrall the Ravager is dead. Brakkus joined the company.");
+      say([["brakkus", "That's for the camp. For all of them."], ["narrator", "The axes stop singing. For a moment, the woods are almost quiet."]], () => upgradeBrakkus("avenged", "One name crossed off. Three to go."));
+    }
+    save();
+  };
+  const priorRewards = rewards;
+  window.rewards = rewards = function () {
+    const r = priorRewards.apply(this, arguments);
+    if (R?.tsSkrallFate === "pending" && document.getElementById("modal")?.classList.contains("hidden")) setTimeout(skrallFate, 300);
+    return r;
+  };
+
+  /* ══ Draghul's pacts and Corruption ══ */
+  spell("ts_draghul_iron", "Draghul's Iron", 0, "Give an ally +4 Attack this turn and ready it. Lose 2 health.", "rwSpell", "rites", {
+    target: "ally", rarity: "rare", eventOnly: true, rw: { ops: [["tempTarget", 4], ["readyTarget"], ["loseHp", 2]] },
+  });
+  CARD_ART.ts_draghul_iron = CARD_ART.blight || CARD_ART.offering || CARD_ART.strike;
+  CARD_LORE.ts_draghul_iron = "It doesn't hurt when the iron goes in. It hurts when you try to take it out.";
+  const corr = () => R?.tsCorruption || 0;
+  window.tsCorruption = corr;
+  function corrupt(n) {
+    R.tsCorruption = corr() + n;
+    R.tsPacts = (R.tsPacts || 0) + 1;
+    if (corr() >= 3 && !R.tsIronBlooded) {
+      R.tsIronBlooded = true;
+      R.max = Math.max(10, R.max - 5);
+      R.hp = Math.min(R.hp, R.max);
+      if (B) B.hp = Math.min(B.hp, R.max);
+      R.journal.push("Iron-blooded: Corruption 3. Your units hit harder; your captain's maximum health falls by 5.");
+      setTimeout(() => window.tsNarrate && window.tsNarrate("Iron in the blood now. Your soldiers hit harder. Your captain sleeps worse."), 1200);
+    }
+    if (corr() >= 5 && !R.tsDraghulOwn) {
+      R.tsDraghulOwn = true;
+      R.journal.push("Draghul's own: Corruption 5.");
+      setTimeout(() => window.tsNarrate && window.tsNarrate("Draghul's own. Whatever walks back into my inn, it won't be the company that left it."), 5600);
+    }
+    if (R.deck.includes("ts_brakkus")) setTimeout(() => upgradeBrakkus("draghul", "The iron in your company calls to the iron in Brakkus. The runes climb to his shoulder."), 700);
+    save();
+    try { header(); } catch (e) {}
+  }
+  const priorEff = effectiveAttack;
+  window.effectiveAttack = effectiveAttack = function (u) {
+    const a = priorEff.apply(this, arguments);
+    return B && corr() >= 3 && B.allies.includes(u) && a > 0 ? a + 1 : a;
+  };
+  function voice() {
+    if (B?.tsLostName) return B.tsLostName;
+    const h = (M.history || []).find((x) => x && typeof x.company === "number" && !x.win);
+    if (h && window.tsCaptainName) return window.tsCaptainName(h.company, h.captain);
+    return "your mother";
+  }
+  const priorCleanup2 = cleanup;
+  window.cleanup = cleanup = function () {
+    const before = B ? live(B.allies).map((u) => u) : [];
+    const r = priorCleanup2.apply(this, arguments);
+    if (B) { const gone = before.find((u) => u.hp <= 0 && !u.tsSacrificed); if (gone) B.tsLostName = C[gone.id]?.name?.split(",")[0]; }
+    return r;
+  };
+  function offerPact() {
+    if (!B || B.hp <= 0 || !document.getElementById("modal")?.classList.contains("hidden")) return;
+    const who = voice();
+    const iron = corr() >= 3;
+    modal(
+      `<div class="tsd-pact"><span class="tsb-face tsb-mono" style="--tone:#5c1414">✠</span><div><small>A VOICE IN THE IRON · CORRUPTION ${corr()}</small>` +
+        `<h2>${iron ? "\"Back again, captain.\"" : "\"You're bleeding, captain.\""}</h2>` +
+        `<p>It speaks in ${esc(who)}'s voice, close enough to touch. ${iron ? "\"You know my terms. You've read them in your own skin.\"" : "\"I can fix that. Faraday pays you in coin and sells you when you're spent. I pay in iron, and I always pay.\""}</p></div></div>` +
+        `<div class="actions tsd-choices">` +
+        `<button onclick="tsPact('mend')">Mend me. <i>Heal your captain to full · Corruption +1</i></button>` +
+        `<button onclick="tsPact('weapons')">Make them weapons. <i>Every ally gains +3 Attack this battle · Corruption +1</i></button>` +
+        `<button onclick="tsPact('iron')">Give me iron. <i>Add Draghul's Iron to your deck · Corruption +2</i></button>` +
+        `<button class="tsd-refuse" onclick="tsPact('refuse')">Refuse him.</button></div>`,
+    );
+  }
+  window.tsPact = function (k) {
+    if (!B || !R) return closeModal();
+    closeModal();
+    if (k === "refuse") {
+      R.journal.push("Refused Draghul's pact.");
+      window.tsNarrate && window.tsNarrate(rnd(["Good. He'll ask again. He always asks again.", "Refused. The iron goes quiet. Sulking, I'd say."]));
+      return;
+    }
+    if (k === "mend") { B.hp = R.max; R.journal.push("Took Draghul's pact: mended."); corrupt(1); }
+    if (k === "weapons") { live(B.allies).forEach((u) => (u.atk += 3)); R.journal.push("Took Draghul's pact: their arms became weapons."); corrupt(1); }
+    if (k === "iron") { R.deck.push("ts_draghul_iron"); B.hand.push("ts_draghul_iron"); R.journal.push("Took Draghul's pact: iron."); corrupt(2); }
+    renderBattle();
+  };
+  const priorRender = window.renderBattle;
+  window.renderBattle = renderBattle = function () {
+    const r = priorRender.apply(this, arguments);
+    if (B && R && !B.tsPactOffered && B.turn >= 2 && B.hp > 0 && B.hp <= R.max * 0.3 && (R.tsPacts || 0) < 4 && !window.__autoKeep) {
+      B.tsPactOffered = true;
+      setTimeout(offerPact, 700);
+    }
+    return r;
+  };
+  window.tsOfferPact = offerPact;
+  const priorHeader = header;
+  window.header = header = function () {
+    const r = priorHeader.apply(this, arguments);
+    const st = document.getElementById("stats");
+    if (st && R && corr() > 0 && !st.querySelector(".tsd-corr")) st.insertAdjacentHTML("beforeend", ` · <span class="tsd-corr" title="Corruption: Draghul's pacts">✠ ${corr()}</span>`);
+    return r;
+  };
+
+  /* ══ Helion at the finale ══ */
+  const priorFinal = finalChoice;
+  window.finalChoice = finalChoice = function () {
+    const r = priorFinal.apply(this, arguments);
+    const box = document.querySelector("#app .journey-stop .actions");
+    if (box && !box.querySelector(".tsd-helion")) box.insertAdjacentHTML("beforeend", `<button class="tsd-helion" onclick="finishRun(true,'helion')">Take Helion's bargain. Kill the Saint with him, and serve Draghul.</button>`);
+    let tries = 0;
+    const t = setInterval(() => {
+      if (++tries > 200) return clearInterval(t);
+      if (document.querySelector(".tsb-talk")) return;
+      clearInterval(t);
+      const iron = corr() >= 3;
+      say(iron
+        ? [["helion", "There you are. I can smell the iron on you, captain."], ["helion", "You said yes to him a long time ago. You just haven't said it to me yet."], ["narrator", "Helion. The Golden Captain. He doesn't ask. He holds out his hand as if you've already shaken it."]]
+        : [["helion", "Captain. You've read the pages. So did I, once, at these same gates."], ["helion", "Faraday sold my company the way it sold yours. I found a better buyer."], ["helion", "Help me kill the thing under the bells, and your company walks out free and strong. Draghul pays. He always pays."], ["narrator", "Helion. The Golden Captain. He still keeps a lock of hair in his glove, and he can't remember whose it is."]]);
+    }, 400);
+    return r;
+  };
+  const priorFinish = finishRun;
+  window.finishRun = finishRun = function (win, ending) {
+    const r = priorFinish.apply(this, arguments);
+    if (win && ending === "helion") {
+      const p = document.querySelector("#app .journey-stop article > p");
+      if (p) p.textContent = "You stand beside Helion when the Saint falls. The silence breaks, and something else fills it: a song of iron. Your company walks out of the abbey stronger than any company in Tsáragor, and their weapons have started to grow into their hands. Faraday's next caravans meet a new kind of toll on the road. Draghul pays. He always pays.";
+      const h = document.querySelector("#app .journey-stop h1");
+      if (h) h.textContent = "Helion's Bargain.";
+      const ep = document.querySelector("#app .tsb-epitaph");
+      if (ep) ep.textContent = "\"They came back. I wish they hadn't.\" — the keeper";
+      storySet("helion", true);
+    }
+    return r;
+  };
+})();
+/* ── end ts-draghul-helion ── */
