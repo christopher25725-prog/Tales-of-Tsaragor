@@ -197,7 +197,10 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk i, html :is(#app, body) .car
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk i { color: #2a2118; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-hp i { color: #7a1a10; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-sep { display: none; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size: 0 !important; min-height: 16px; }
+/* tactics have no stats: no stat strip (it showed as an empty box), and no faction mark (it sat in that strip) */
+html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-tactic > .power { display: none !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-tactic > .tsf-sigil { display: none !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-tactic > .ts-card-info { margin-bottom: 8px !important; padding-bottom: 6px !important; }
 /* faction mark inked in the middle of the foot */
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .tsf-sigil {
   position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%);

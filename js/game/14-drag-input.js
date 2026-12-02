@@ -35,7 +35,8 @@
     const src = d.el.querySelector(".card") || d.el;
     const r = src.getBoundingClientRect();
     const g = src.cloneNode(true);
-    d.mode = c.type === "unit" ? "unit" : isAllyEffect(c) || isEnemyEffect(c) ? "target" : "free";
+    // armor tactics (Hold Fast, Broken Shield Drill) pick an ally through their own play handler (03)
+    d.mode = c.type === "unit" ? "unit" : isAllyEffect(c) || isEnemyEffect(c) || c.effect === "armor" ? "target" : "free";
     if (d.mode === "unit" && tsDeployChoice !== d.i) play(d.i);
     if (d.mode === "target" && targeting?.i !== d.i) play(d.i);
     if ((d.mode === "unit" && tsDeployChoice !== d.i) || (d.mode === "target" && targeting?.i !== d.i)) {
