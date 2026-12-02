@@ -1,9 +1,9 @@
 // Tales of Tsaragor service worker: makes the game installable, works offline, updates itself.
 // The game code is fetched fresh when online (network first); art and music are kept the first
 // time they are shown (cache first), so the 70 MB of assets are never downloaded all at once.
-const SHELL = 'tsaragor-shell-v5';
+const SHELL = 'tsaragor-shell-v6';
 const ASSETS = 'tsaragor-assets-v1';
-const CORE = ['./', './index.html', './css/styles.css', './js/data.js', './js/events.js', './js/game.js', './manifest.webmanifest',
+const CORE = ['./', './index.html', './css/styles.css', './js/data.js', './js/events.js', './js/storage.js', './js/game.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
   './fonts/Cardo-Regular.woff', './fonts/CrimsonText-Italic.woff', './fonts/CrimsonText-SemiBold.woff', './fonts/CrimsonText-Regular.woff'];
 
