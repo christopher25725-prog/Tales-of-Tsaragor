@@ -787,6 +787,7 @@
     if (!u || foe || !B || !B.allies.includes(u)) return a;
     a += fxOf(u).atk?.(u) || 0;
     for (const s of alive()) a += fxOf(s).aura?.(s, u) || 0;
+    a += window.tsBondAtk?.(u) || 0; // bonds and rivalries between elites (18-elite-stories.js)
     if (unitHunts(u) && keyAlive("nara_fen", "hunt")) a *= 2;
     return a;
   };

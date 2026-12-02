@@ -206,6 +206,54 @@
     say([open(is), ["elite:" + a, talkOf(a)], ["elite:" + b, talkOf(b)], ["narrator", rnd(CLOSE)]].map(([w, t]) => [speaker(w, w.slice(6)), t]));
   };
 
+  /* ── bonds: how an arc ended changes the fight ──
+     Bound pairs: +1 Attack each while both are on the field. Rivals: −1 Attack each.
+     At peace: nothing. At most ±2 for one elite, however many bonds they have. */
+  const BOND = { bond: 1, rival: -1 };
+  function bondsOf(eid) {
+    const s = ld();
+    return ARCS.filter((A) => A.a === eid || A.b === eid)
+      .map((A) => ({ A, other: A.a === eid ? A.b : A.a, is: arcState(A, s).is }))
+      .filter((x) => BOND[x.is]);
+  }
+  const onField = (eid) => (B?.allies || []).some((u) => u.hp > 0 && eidOf(u.cardId || u.id) === eid);
+  window.tsBondAtk = (u) => {
+    if (!B || !u) return 0;
+    const eid = eidOf(u.cardId || u.id);
+    if (!eid) return 0;
+    const sum = bondsOf(eid).filter((x) => onField(x.other)).reduce((n, x) => n + BOND[x.is], 0);
+    return Math.max(-2, Math.min(2, sum));
+  };
+  // the second of a pair arriving says so, once per pair per battle
+  TS_EVENTS.on("unit:deployed", ({ unit }) => {
+    const eid = unit && eidOf(unit.cardId || unit.id);
+    if (!eid || !B) return;
+    for (const x of bondsOf(eid)) {
+      const k = arcKey(x.A);
+      if (!onField(x.other) || (B.tsBondTold ||= {})[k]) continue;
+      B.tsBondTold[k] = true;
+      const a = nm(eid), b = nm(x.other);
+      const text = x.is === "bond" ? `Bound: ${a} and ${b} fight side by side. +1 Attack each while both stand.` : `Rivals: ${a} and ${b} won't cover each other. −1 Attack each while both stand.`;
+      try { addLog(text.toUpperCase()); } catch (e) {}
+      setTimeout(() => window.tsNarrate?.(x.is === "bond" ? `${a} and ${b}, side by side. They've earned it.` : `${a} and ${b} on the same field. Neither will cover the other.`), 900);
+    }
+  });
+  // the map sidebar lists the bonds and rivalries in your deck
+  TS_EVENTS.on("map:shown", () => {
+    const side = document.querySelector(".campaign-sidebar");
+    if (!side || side.querySelector(".tse-bonds")) return;
+    const ids = deckElites(), seen = new Set(), rows = [];
+    for (const id of ids) for (const x of bondsOf(id)) {
+      const k = arcKey(x.A);
+      if (seen.has(k) || !ids.includes(x.other)) continue;
+      seen.add(k);
+      rows.push(`<p class="tse-${x.is}"><span>${esc(nm(x.A.a))} &amp; ${esc(nm(x.A.b))}</span><em>${x.is === "bond" ? "Bound · +1 Attack each together" : "Rivals · −1 Attack each together"}</em></p>`);
+    }
+    if (!rows.length) return;
+    const after = side.querySelector(".tsr-panel") || side.querySelector("button") || side.lastElementChild;
+    after?.insertAdjacentHTML("afterend", `<div class="rule"></div><div class="tsr-panel tse-bonds"><small>BONDS</small>${rows.join("")}</div>`);
+  });
+
   /* ── the next elite beat at the Horned Boar ── */
   function nextBeat() {
     const ids = Object.keys(STORY).filter((id) => !killed(id) || STORY[id].afterDeath);

@@ -79,7 +79,8 @@
         // three-part arcs: a dot per part heard, and how it ended
         const st = window.tsEliteArc?.(L.a, L.b) || { n: 0 };
         const dots = [1, 2, 3].map((i) => (i <= st.n ? "●" : "○")).join("");
-        const tip = st.n ? `${L.arc.title}: ${st.n} of 3 heard${st.is ? ", " + IS[st.is] : ""}` : "Not yet heard";
+        const FX = { bond: " (+1 Attack each while both are on the field)", rival: " (−1 Attack each while both are on the field)", peace: "" };
+        const tip = st.n ? `${L.arc.title}: ${st.n} of 3 heard${st.is ? ", " + IS[st.is] + FX[st.is] : ""}` : "Not yet heard";
         return `<span class="${st.n ? "cx-heard" : ""} ${st.is ? "cx-" + st.is : ""}" title="${esc(tip)}">${esc(partnerName(L, id))} <i class="cx-arc">${dots}</i>${st.is ? ` <em>${IS[st.is]}</em>` : ""}</span>`;
       }
       return `<span class="${heard[k] ? "cx-heard" : ""}" title="${heard[k] ? "Heard at the Horned Boar" : "Not yet heard"}">${esc(partnerName(L, id))}${heard[k] ? " ✓" : ""}</span>`;
