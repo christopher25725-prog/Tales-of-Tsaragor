@@ -9751,7 +9751,7 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
   for (const id of Object.keys(META)) if (META[id][0] === "ally" && BYID[id]) BYID[id][6] = "ally";
   const kindOf = (c) => (META[c[0]] || ["coin"])[0];
   // the legendary payoff of the whole-road contract
-  T.ts_missing_pages = { name: "The Missing Pages", rare: true, text: "At the start of each battle: draw 1 card and gain 1 energy." };
+  T.ts_missing_pages = { name: "The Missing Pages", rare: true, text: "Gain 1 extra energy on your first turn of each battle, and draw 2 extra cards at the start of your second turn." };
   if (typeof PORTRAIT_ART !== "undefined") PORTRAIT_ART.t_ts_missing_pages = PORTRAIT_ART.t_paybook || PORTRAIT_ART.t_heirloom;
   // allies: your company's named mercenary first, then elite commanders not yet in your deck
   function pickAlly(taken) {
@@ -10321,8 +10321,11 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     const r = oldNewTurn.apply(this, arguments);
     if (B && B.turn === 1 && hasT("ts_missing_pages")) {
       B.energy++;
-      draw(1);
-      addLog("The Missing Pages: +1 energy and a card.");
+      addLog("The Missing Pages: +1 energy.");
+    }
+    if (B && B.turn === 2 && hasT("ts_missing_pages")) {
+      draw(2);
+      addLog("The Missing Pages: draw 2.");
     }
     return r;
   };
@@ -19782,7 +19785,7 @@ newTurn = function () {
     // road · common
     ["paybook", "Quartermaster’s Paybook", "Every victory pays 8 extra gold.", "common"],
     ["bedroll", "Dry Bedroll", "Resting at an Inn heals 8 more health.", "common"],
-    ["signet", "Traveller’s Signet", "Draw 2 extra cards on the first turn of each battle.", "common"],
+    ["signet", "Traveller’s Signet", "Draw 2 extra cards at the start of your second turn in each battle.", "common"],
     ["boots", "Boots of the Vanguard", "The first unit you deploy each battle has Charge.", "common"],
     ["emberlantern", "Lantern of Borrowed Embers", "The first enemy unit you defeat each turn draws you a card.", "common"],
     ["purse", "Merchant’s Scale", "Merchants charge 15% less.", "common"],
@@ -19842,7 +19845,7 @@ newTurn = function () {
     maela: ["ts_token_maela", "Snare Kit", "At the start of each battle, Snare the strongest enemy unit."],
     orric: ["ts_token_orric", "Gatekeeper’s Iron Seal", "The first unit you deploy each battle gains Guard and 4 Armor."],
     rusk: ["ts_token_rusk", "Rusk’s Unpaid Ledger", "Recruits you deploy gain +1/+1. Each time a Recruit dies, lose 1 gold."],
-    hessa: ["ts_token_hessa", "Scout’s Compass", "Fog never hides your road. Draw 1 extra card on the first turn of each battle."],
+    hessa: ["ts_token_hessa", "Scout’s Compass", "Fog never hides your road. Enemy units in the first wave of each battle have −1 Attack."],
     bram: ["ts_token_bram", "The Red Knife", "Last Stand: your only unit attacks twice each turn."],
     ysolda: ["ts_token_ysolda", "Supply Satchel", "Each battle, shuffle a Ration into your draw pile. Resting at an Inn heals 5 more."],
     corven: ["ts_token_corven", "Marshal’s Baton", "Rally: a unit you deploy next to another ally gains +1 Attack."],
@@ -19997,8 +20000,10 @@ newTurn = function () {
     B.tsTrInit = true;
     const s = S();
     try {
-      if (own("signet")) draw(2);
-      if (own("ts_token_hessa")) draw(1);
+      if (own("ts_token_hessa")) {
+        foesA().forEach((f) => (f.atk = Math.max(0, f.atk - 1)));
+        s.compass = foesA().map((f) => f.uid);
+      }
       if (own("mapseal")) B.energy++;
       if (own("tr_rotgut")) {
         B.energy++;
@@ -20286,6 +20291,11 @@ newTurn = function () {
         if (B.turn > 1 && B.hand.length > handBefore) B.pile.unshift(B.hand.pop());
       }
       if (own("tr_rotgut") && B.turn === 2) B.energy++;
+      if (own("signet") && B.turn === 2) draw(2);
+      if (own("ts_token_hessa") && B.turn === 2 && s.compass) {
+        foesA().filter((f) => !s.compass.includes(f.uid)).forEach((f) => (f.atk = Math.max(0, f.atk - 1)));
+        s.compass = null;
+      }
       if (own("tr_warhorn") && B.turn === 3) {
         al.forEach((u) => temp(u, 2));
         log("Cracked War Horn: all allies +2 Attack this turn.");
