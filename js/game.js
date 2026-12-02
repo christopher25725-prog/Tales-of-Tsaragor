@@ -22112,7 +22112,7 @@ newTurn = function () {
   };
   const EXTRA = (window.tsStorySpeakers = window.tsStorySpeakers || {});
   function portrait(who) {
-    if (EXTRA[who]) return EXTRA[who].img ? `<img class="tsb-face" src="${EXTRA[who].img}" alt="">` : `<span class="tsb-face tsb-mono" style="--tone:${EXTRA[who].tone || "#3a2a2a"}">${EXTRA[who].mark || "✦"}</span>`;
+    if (EXTRA[who]) return EXTRA[who].img ? (EXTRA[who].zoom ? `<span class="tsb-face tsb-zoom" style="background-image:url('${EXTRA[who].img}')"></span>` : `<img class="tsb-face" src="${EXTRA[who].img}" alt="">`) : `<span class="tsb-face tsb-mono" style="--tone:${EXTRA[who].tone || "#3a2a2a"}">${EXTRA[who].mark || "✦"}</span>`;
     if (who && who.startsWith("elite:")) {
       const e = (window.tsEliteRoster || []).find((x) => x.id === who.slice(6));
       const src = e && (CARD_ART[e.card] || PORTRAIT_ART?.[e.portrait]);
@@ -22880,3 +22880,13 @@ newTurn = function () {
   };
 })();
 /* ── end ts-draghul-helion ── */
+
+/* ── ts-horned-boar-art: portraits for the inn's people and the interior ── */
+(function () {
+  const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
+  const ART = { keeper: "assets/80cab172c184.webp", reiner: "assets/2ae7f71706d5.webp", stravos: "assets/66fe0a36b1f7.webp", wren: "assets/d45d58e63ab3.webp" };
+  const NAMES = { keeper: "The Keeper", reiner: "Reiner", stravos: "Stravos of Riverside", wren: "Factor Silas Wren" };
+  for (const k of Object.keys(ART)) SPK[k] = Object.assign({}, SPK[k] || {}, { name: NAMES[k], img: ART[k], zoom: true });
+  SPK.narrator = Object.assign({}, SPK.narrator || {}, { name: "The Keeper", img: ART.keeper, zoom: true });
+})();
+/* ── end ts-horned-boar-art ── */

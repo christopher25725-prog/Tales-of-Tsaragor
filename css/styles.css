@@ -9871,3 +9871,9 @@ html body #app .captain-tile .tsn-name { display: block; font-family: "TS Cardo"
 #stats .tsd-corr { color: #d8563f; font-weight: 600; }
 html body #app .journey-stop .tsd-helion { border-color: #8a6a1e !important; }
 /* ── end ts-draghul-helion ── */
+
+/* ── ts-horned-boar-art ── */
+html body #app .tsb-boar.road-stop-scene { --road-stop-art: url("../assets/9ca6556be592.webp"); }
+html .tsb-face { object-position: 50% 18%; }
+/* ── end ts-horned-boar-art ── */
+html .tsb-face.tsb-zoom { display: inline-block; background-size: 175%; background-position: 50% 14%; background-repeat: no-repeat; background-color: #1a120c; }
