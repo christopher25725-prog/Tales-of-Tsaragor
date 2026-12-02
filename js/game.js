@@ -16003,6 +16003,12 @@ newTurn = function () {
     document.querySelectorAll("#app section.selection").forEach((sec) => {
       if (sec.dataset.tsu) return;
       const skip = [...sec.querySelectorAll(".actions button")].find((b) => /chooseReward\(null\)/.test(b.getAttribute("onclick") || ""));
+      const bossClaim = /BOSS DEFEATED/i.test(sec.querySelector(":scope > small")?.textContent || "") && sec.querySelector('[onclick*="tsClaimBossCard"]');
+      if (bossClaim) {
+        sec.dataset.tsu = "1";
+        sec.classList.add("tsu-spoils");
+        return;
+      }
       if (!skip) return;
       sec.dataset.tsu = "1";
       sec.classList.add("tsu-spoils");
@@ -16683,6 +16689,48 @@ newTurn = function () {
   window.tsBossDefinitionsV2 = ALL;
 })();
 /* ── end ts-bosses-v2 ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-boss-art-v2 — art for the Act II and III bosses and their cards
+   ════════════════════════════════════════════════════════════════════ */
+(function () {
+  const CARDS = {
+      "ts_abt_brother": "assets/1e3d9de73fe0.webp",
+      "ts_abt_herald": "assets/3aa078ee4167.webp",
+      "ts_abt_vow": "assets/119848800d91.webp",
+      "ts_abt_vowkeeper": "assets/9b483796c937.webp",
+      "ts_col_call": "assets/abcd88359098.webp",
+      "ts_col_enforcer": "assets/ea9ac8a17c02.webp",
+      "ts_col_hound": "assets/0e0fcc469e9a.webp",
+      "ts_col_scribe": "assets/b22a976e3708.webp",
+      "ts_mar_bearer": "assets/d36377d0c038.webp",
+      "ts_mar_lancer": "assets/fca22ed40854.webp",
+      "ts_mar_marksman": "assets/0317fa335d8d.webp",
+      "ts_mar_raise": "assets/d5db0e286acb.webp",
+      "ts_pit_arbalist": "assets/a5f3f561e89a.webp",
+      "ts_pit_barrage": "assets/40de434258cd.webp",
+      "ts_pit_mantlet": "assets/b6bb1c9b620b.webp",
+      "ts_pit_sapper": "assets/b81f116732fc.webp",
+      "ts_rel_acolyte": "assets/355e48030472.webp",
+      "ts_rel_claim": "assets/9ca4ccb3ad23.webp",
+      "ts_rel_guard": "assets/c6f15e44dc07.webp",
+      "ts_rel_knight": "assets/230cda8dcb58.webp",
+      "ts_sai_choir": "assets/49b954b69d5a.webp",
+      "ts_sai_penitent": "assets/8eac4168744c.webp",
+      "ts_sai_ringer": "assets/ea962bdfdf80.webp",
+      "ts_sai_toll": "assets/de1c0fe84a6c.webp"
+  };
+  const PORTRAITS = {"abbot": "assets/9ac2c1926a5d.webp", "marshal": "assets/2020f0f9dac0.webp", "pitchmaster": "assets/5656289907f0.webp", "warden": "assets/cc2c844b36fc.webp"};
+  const UNITS = {"abbot": "ts_abbot_unit", "marshal": "ts_marshal_unit", "pitchmaster": "ts_pitch_unit", "warden": "ts_warden_unit"};
+  for (const [id, src] of Object.entries(CARDS)) if (C[id]) CARD_ART[id] = src;
+  for (const [boss, src] of Object.entries(PORTRAITS)) {
+    if (window.tsActOneBossArt) window.tsActOneBossArt[boss] = src;
+    const d = window.tsBossDefinitionsV2?.[boss];
+    if (d) d.portrait = src;
+    if (UNITS[boss] && C[UNITS[boss]]) CARD_ART[UNITS[boss]] = src;
+  }
+})();
+/* ── end ts-boss-art-v2 ── */
 
 /* ════════════════════════════════════════════════════════════════════
    ts-hunt-fx — your Hunt units strike one by one at the end of your turn
