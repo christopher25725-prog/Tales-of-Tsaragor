@@ -58,6 +58,50 @@
   const NAMED = Object.entries(TS_DATA.elites).filter(([, e]) => e.named).map(([id, e]) => [id, e.card, e.title]);
   const SPK = () => window.tsStorySpeakers || {};
   const prog = (id) => { try { return window.tsEliteProgress ? window.tsEliteProgress(id) : { met: 0 }; } catch (e) { return { met: 0 }; } };
+
+  /* ── what you have seen: the codex only shows what you've met on the road ──
+     An elite or named mercenary: recruited, spared or killed (or met at the Boar).
+     A boss: fought (won or lost). A monster: its lair found. A rank-and-file enemy: it
+     took the field in one of your battles. Kept in story.codex = { foes, bosses, monsters }.
+     Saves from before this was tracked count the bosses beaten or lost to, the monsters
+     slain and the rank and file of every act reached. The developer library shows all. */
+  const ELITE_OF_CARD = Object.fromEntries(Object.entries(TS_DATA.elites).map(([id, e]) => [e.card, id]));
+  const all = () => window.tsDevFullLibrary === true;
+  function seenElite(id) {
+    if (all() || prog(id).met >= 1) return true;
+    const E = rec().elites || {};
+    return !!(E.recruit?.[id] || E.spare?.[id] || E.kill?.[id]);
+  }
+  window.tsCodexSeenCard = (id) => all() || (M.seen || []).includes(id) || (ELITE_OF_CARD[id] ? seenElite(ELITE_OF_CARD[id]) : false);
+  function seenFoes() {
+    const c = story().codex || {}, S = rec(), h = hist();
+    const bosses = { ...(S.bosses || {}), ...(c.bosses || {}) };
+    for (const x of h) { const b = x?.rec?.where?.boss; if (b) bosses[b] = 1; }
+    const reached = Math.max(S.bestAct || 0, ...h.map((x) => x?.act || 0));
+    const foes = { ...(c.foes || {}) };
+    if (!c.tracked) for (let a = 0; a < reached; a++) for (const u of TS_DATA.acts[a]?.units || []) foes[u] = 1; // only before the load-time backfill
+    return { bosses, monsters: { ...(S.monsters || {}), ...(c.monsters || {}) }, foes };
+  }
+  // record what takes the field, and write it down when a battle starts, is won or the run ends
+  const pending = { foes: new Set(), bosses: new Set(), monsters: new Set() };
+  const flush = () => {
+    if (document.body.classList.contains("ts-dev-active") || !(pending.foes.size + pending.bosses.size + pending.monsters.size)) return;
+    TS_STORE.update("story", (st) => {
+      const c = (st.codex ||= { foes: {}, bosses: {}, monsters: {} });
+      for (const k of ["foes", "bosses", "monsters"]) { c[k] ||= {}; for (const id of pending[k]) c[k][id] = 1; pending[k].clear(); }
+    });
+  };
+  // once per profile, on load: a profile with runs from before tracking keeps what it had seen
+  // (the rank and file of every act reached); a new profile starts with nothing
+  if (!(story().codex || {}).tracked) {
+    const back = hist().length ? seenFoes().foes : {};
+    TS_STORE.update("story", (st) => { st.codex = { foes: back, bosses: {}, monsters: {}, ...(st.codex || {}), tracked: true }; });
+  }
+  TS_EVENTS.on("battle:start", ({ bossId, monster }) => { if (bossId) pending.bosses.add(bossId); if (monster) pending.monsters.add(monster); flush(); });
+  TS_EVENTS.on("battle:rendered", () => { for (const f of B?.foes || []) if (f && (f.cardId || f.id)) pending.foes.add(baseCardId(f.cardId || f.id)); });
+  TS_EVENTS.on("battle:ending", flush);
+  TS_EVENTS.on("run:ending", flush);
+  const unknown = (label, hint, cls = "cx-elite") => `<article class="${cls} cx-unmet cx-unknown"><span class="cx-face cx-blank cx-port"><b>?</b></span><div class="cx-body"><small>${esc(label)}</small><h4>???</h4><p class="cx-locked">${esc(hint)}</p></div></article>`;
   function partnerName(L, id) {
     const other = L.a === id ? L.b : L.a;
     if (other) return (window.TS_ELITE_STORY?.[other]?.short) || other;
@@ -98,6 +142,7 @@
     return bits.length ? `<p class="cx-rec">${bits.join(" · ")}</p>` : "";
   }
   function eliteCard(e) {
+    if (!seenElite(e.id)) return unknown(`Act ${ROMAN[e.act]} elite · not yet met`, "Meet them on the road to learn more.");
     const p = prog(e.id), met = p.met >= 1, bio = BIO[e.id] || [e.lore, ""];
     const art = CARD_ART[e.card] || PORTRAIT_ART?.[e.portrait] || "";
     const ability = String(e.effect || e.ability || "").replace(/^[^:]+:\s*/, "");
@@ -117,6 +162,7 @@
       </div></article>`;
   }
   function namedCard([id, card, title]) {
+    if (!seenElite(id)) return unknown("Named mercenary · not yet met", id === "brakkus" ? "A stranger on the Act I road is looking for someone." : "Hire them to learn more.");
     const p = prog(id), met = p.met >= 1;
     const lore = BIO[id][0];
     return `<article class="cx-elite ${met ? "" : "cx-unmet"}">
@@ -166,24 +212,28 @@
   const MON_QUOTE = Object.fromEntries(Object.entries(TS_DATA.monsters).map(([k, m]) => [k, [m.poster, m.quote]]));
   const UNITS = TS_DATA.acts.map((a) => a.units);
   const bosses = () => TS_BOSSES.all();
-  function unitTile(id) {
+  function unitTile(id, seen) {
     const c = C[id]; if (!c) return "";
+    if (!seen) return `<article class="cx-unit cx-unmet cx-unknown"><span class="cx-face cx-blank cx-uart"><b>?</b></span><div><h5>???</h5><p class="cx-locked">Not yet seen on the road.</p></div></article>`;
     const tags = [c.guard && "Guard", c.charge && "Charge", ...["Deploy", "Deathrattle", "Formation", "Ritual"].filter((w) => new RegExp("\\b" + w + "\\s*:", "i").test(c.text || ""))].filter(Boolean);
     return `<article class="cx-unit">${img(CARD_ART[id], "cx-uart")}<div><h5>${esc(c.name)}</h5><span class="cx-stat">⚔ ${c.atk} · ♥ ${c.hp}</span>${tags.map((t) => `<span class="cx-tag">${t}</span>`).join("")}<p>${esc(c.text || "No special ability.")}</p></div></article>`;
   }
   function enemies() {
     const S = rec(), B2 = bosses(), acts = [["castellan", "matriarch", "abbess"], ["collector", "marshal", "pitchmaster"], ["warden", "abbot", "saint"]];
+    const seen = seenFoes();
     const actNames = TS_DATA.acts.map((x) => [x.name, x.tagline]);
     return `<p class="cx-intro">Everything the road sends against you: the rank and file of each act, the monsters in their lairs, and the bosses who wait at the end of each act. Defeat a boss to read what you find afterwards.</p>` +
       [0, 1, 2].map((a) => {
         const bossHtml = acts[a].map((id) => {
           const d = B2[id]; if (!d) return "";
+          if (!all() && !seen.bosses[id]) return unknown(`Act ${ROMAN[a]} boss · not yet faced`, "Waits at the end of the act. Reach it to learn more.", "cx-boss");
           const beaten = (S.bosses || {})[id] || 0;
           const art = d.unitId && CARD_ART[d.unitId] || d.portrait || ACT1_ART[id] || "";
           const q = BOSS[id] || ["", ""];
           return `<article class="cx-boss">${img(art, "cx-bart")}<div class="cx-body"><small>Act ${ROMAN[a]} boss${d.hp ? " · " + d.hp + " health" : ""}</small><h4>${esc(d.name)}</h4>${d.subtitle ? `<em>${esc(d.subtitle)}</em>` : ""}<blockquote>“${esc(q[0])}”</blockquote><p>${esc(d.rule || "")}</p>${beaten ? (q[1] ? `<p class="cx-after">${esc(q[1])}</p>` : "") + `<p class="cx-rec">Defeated ${beaten}×</p>` : `<p class="cx-locked">Not yet defeated.</p>`}</div></article>`;
         }).join("");
         const mons = Object.entries(window.tsMonsters || {}).filter(([k]) => (MON_ACT[k] || []).includes(a)).map(([k, m]) => {
+          if (!all() && !seen.monsters[k]) return unknown("Monster lair · not yet found", "Somewhere off the road. Follow the rumours to its lair.", "cx-boss cx-mon");
           const slain = (S.monsters || {})[k] || 0, q = MON_QUOTE[k];
           return `<article class="cx-boss cx-mon">${img(CARD_ART[m.unit], "cx-bart")}<div class="cx-body"><small>Monster lair · ${esc(m.lair)}</small><h4>${esc(m.name)}</h4>${q ? `<blockquote>“${esc(q[1])}”<cite>${esc(q[0])}</cite></blockquote>` : ""}<p>${esc(m.rule)}</p><p class="cx-rec">${slain ? `Slain ${slain}×` : "Not yet slain"}</p></div></article>`;
         }).join("");
@@ -191,7 +241,7 @@
         return `<section class="cx-act"><h3 class="cx-h">Act ${ROMAN[a]} · ${esc(actNames[a][0])}</h3><p class="cx-sub">${esc(actNames[a][1])}</p>
           <h4 class="cx-h4">Bosses</h4><div class="cx-bosses">${bossHtml}</div>
           ${mons ? `<h4 class="cx-h4">Monsters</h4><div class="cx-bosses">${mons}</div>` : ""}
-          <h4 class="cx-h4">Rank and file</h4><div class="cx-units">${UNITS[a].map(unitTile).join("")}</div>
+          <h4 class="cx-h4">Rank and file</h4><div class="cx-units">${UNITS[a].map((id) => unitTile(id, all() || seen.foes[id])).join("")}</div>
           ${enc.length ? `<p class="cx-enc"><b>Road encounters:</b> ${enc.map(esc).join(" · ")}</p>` : ""}</section>`;
       }).join("");
   }

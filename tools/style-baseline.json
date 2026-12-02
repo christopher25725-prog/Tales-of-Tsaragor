@@ -181,7 +181,7 @@
  },
  "reward@desktop": {
   "styles": "1ed41a7b6450dc02",
-  "png": "78da8d6c44a9150b",
+  "png": "218b7f7916011ac0",
   "elements": 128
  },
  "reward@phone": {
@@ -210,14 +210,14 @@
   "elements": 146
  },
  "codex-cards@desktop": {
-  "styles": "76bb70a750a6657b",
-  "png": "9f4025a1469094a7",
-  "elements": 2411
+  "styles": "ba021d1d10d6cf0f",
+  "png": "e89a5c70cd4259c0",
+  "elements": 1312
  },
  "codex-cards@phone": {
-  "styles": "dc7def79212f026e",
-  "png": "ba2e6c9f0062d1d3",
-  "elements": 2411
+  "styles": "e17f99a15285c9ea",
+  "png": "3cc1aadab5e5a896",
+  "elements": 1312
  },
  "codex-companies@desktop": {
   "styles": "de224cf95482b2a3",
@@ -230,14 +230,14 @@
   "elements": 392
  },
  "codex-heroes@desktop": {
-  "styles": "c66d90a0ed96acdc",
+  "styles": "c3ed03035e32801b",
   "png": "d56dd365b015c687",
-  "elements": 652
+  "elements": 388
  },
  "codex-heroes@phone": {
-  "styles": "411766552413be2c",
+  "styles": "6477a87a26e585c2",
   "png": "b97f1fa48142ca13",
-  "elements": 652
+  "elements": 388
  },
  "codex-trinkets@desktop": {
   "styles": "f67f07983e94473e",
@@ -250,14 +250,14 @@
   "elements": 364
  },
  "codex-enemies@desktop": {
-  "styles": "49ffb318fe79f327",
-  "png": "96d1486edb60083a",
-  "elements": 458
+  "styles": "a1280453ba6d8a6d",
+  "png": "899e6a4ccb389fd9",
+  "elements": 416
  },
  "codex-enemies@phone": {
-  "styles": "e9246a55d2ee1e82",
-  "png": "d66da65dfb596706",
-  "elements": 458
+  "styles": "69eef3325c590c13",
+  "png": "7797d71852805fd3",
+  "elements": 416
  },
  "profile@desktop": {
   "styles": "878b174b195f9b15",

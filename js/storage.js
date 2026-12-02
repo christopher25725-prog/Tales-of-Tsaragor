@@ -29,6 +29,7 @@
      TS_STORE.createProfile(name)        → the new id
      TS_STORE.renameProfile(id, name)
      TS_STORE.useProfile(id)             make it active (then reload)
+     TS_STORE.resetProfile(id)           empty any profile, the active one too (then reload)
      TS_STORE.deleteProfile(id)          not the active one, nor "default"; removes all its saves
 
    Versions: object stores carry "_v". When a store's shape changes, raise its version
@@ -172,6 +173,12 @@ window.TS_STORE = (function () {
     p.active = id;
     return saveProfiles(p);
   }
+  // empty a profile (any one, the active and default ones included); the caller reloads if it was active
+  function resetProfile(id) {
+    if (!profiles().list.some((e) => e.id === id)) return false;
+    for (const d of Object.values(STORES)) if (!d.shared) try { localStorage.removeItem(keyFor(d, id)); localStorage.removeItem(keyFor(d, id) + ".damaged"); } catch (e) {}
+    return true;
+  }
   function deleteProfile(id) {
     const p = profiles();
     if (id === p.active || id === "default" || !p.list.some((e) => e.id === id)) return false; // the default profile stays
@@ -181,6 +188,6 @@ window.TS_STORE = (function () {
   }
   return Object.assign(api, {
     get, set, update, exportAll, importAll, names: () => Object.keys(STORES), key: (n) => def(n).key,
-    profiles, peek, createProfile, renameProfile, useProfile, deleteProfile,
+    profiles, peek, createProfile, renameProfile, useProfile, resetProfile, deleteProfile,
   });
 })();

@@ -186,4 +186,8 @@ html body #modal .tsp-new { display: flex; gap: 8px; flex-wrap: wrap; }
 html body #modal .tsp-input { flex: 1; min-width: 180px; padding: 8px 10px; background: rgba(10, 8, 6, .8); border: 1px solid rgba(201, 168, 106, .5); color: #efe2c8; font: inherit; }
 /* the true ending and Helion's Bargain: their painting behind the page (20-ring-the-bells.js) */
 html body #app .journey-stop.tse-ending-art { background: linear-gradient(90deg, rgba(10, 9, 7, .92) 0, rgba(10, 9, 7, .6) 36%, rgba(10, 9, 7, .05) 62%), var(--tse-art) center / cover no-repeat !important; }
+/* the bells: start the painting beside the page, so the ringers show (the bells on the far right are cropped) */
+@media (min-width: 761px) { html body #app .journey-stop.tse-ending-art.tse-ending-bells { background: linear-gradient(90deg, #0a0907 0, #0a0907 47vw, rgba(10, 9, 7, .15) 56vw, rgba(10, 9, 7, 0) 72%), var(--tse-art) 45vw center / auto 100% no-repeat, #0a0907 !important; } }
 @media (max-width: 760px) { html body #app .journey-stop.tse-ending-art { background: linear-gradient(0deg, rgba(10, 9, 7, .9), rgba(10, 9, 7, .55)), var(--tse-art) center / cover no-repeat !important; } }
+/* codex: not yet seen (21-codex.js) */
+.cx-unknown .cx-blank{display:grid;place-items:center}.cx-unknown .cx-blank b{font-family:"TS Cardo",Georgia,serif;font-size:34px;color:rgba(231,200,115,.45)}.cx-unit.cx-unknown .cx-blank b{font-size:22px}

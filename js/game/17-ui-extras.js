@@ -77,7 +77,7 @@
 (function () {
   const S = TS_STORE;
   const esc = (v) => String(v ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  let editing = null, confirming = null;
+  let editing = null, confirming = null, resetting = null;
   function summary(id) {
     const m = S.peek(id, "meta"), st = S.peek(id, "story"), run = S.peek(id, "run");
     const hist = (m.history || []).filter((h) => h && typeof h.company === "number");
@@ -99,10 +99,13 @@
       const name = editing === p.id
         ? `<input class="tsp-input" id="tsp-rename" maxlength="40" value="${esc(p.name)}" onkeydown="if(event.key==='Enter')tsProfileRename('${p.id}',true)"><button onclick="tsProfileRename('${p.id}',true)">Save</button>`
         : `<b>${esc(p.name)}</b>${on ? `<em>playing now</em>` : ""}`;
+      const reset = resetting === p.id
+        ? `<button class="tsp-danger" onclick="tsProfileReset('${p.id}',true)">Really start over? Everything in it is lost</button>`
+        : `<button onclick="tsProfileReset('${p.id}')">Start over</button>`;
       const del = p.id === "default" || on ? "" : confirming === p.id
         ? `<button class="tsp-danger" onclick="tsProfileDelete('${p.id}',true)">Really delete? Everything in it is lost</button>`
         : `<button onclick="tsProfileDelete('${p.id}')">Delete</button>`;
-      return `<div class="tsp-row ${on ? "tsp-on" : ""}"><div class="tsp-name">${name}</div><p>${esc(summary(p.id))}</p><div class="tsp-btns">${on ? "" : `<button class="primary" onclick="tsProfileUse('${p.id}')">Play this profile</button>`}${editing === p.id ? "" : `<button onclick="tsProfileRename('${p.id}')">Rename</button>`}${del}</div></div>`;
+      return `<div class="tsp-row ${on ? "tsp-on" : ""}"><div class="tsp-name">${name}</div><p>${esc(summary(p.id))}</p><div class="tsp-btns">${on ? "" : `<button class="primary" onclick="tsProfileUse('${p.id}')">Play this profile</button>`}${editing === p.id ? "" : `<button onclick="tsProfileRename('${p.id}')">Rename</button>`}${reset}${del}</div></div>`;
     };
     modal(
       `<small>PROFILES</small><h2>Who's playing?</h2><p>Each profile keeps its own runs, unlocks, story and records, so a new profile starts the game from the very beginning. Sound and display options are shared.</p>` +
@@ -111,7 +114,14 @@
       true,
     );
   }
-  window.tsProfiles = () => { editing = confirming = null; draw(); };
+  window.tsProfiles = () => { editing = confirming = resetting = null; draw(); };
+  window.tsProfileReset = (id, sure) => {
+    if (!sure) { resetting = id; editing = confirming = null; return draw(); }
+    S.resetProfile(id);
+    resetting = null;
+    if (id === S.profiles().active) return location.reload();
+    draw();
+  };
   window.tsProfileUse = (id) => { if (S.useProfile(id)) location.reload(); };
   window.tsProfileCreate = () => {
     const name = document.getElementById("tsp-new-name")?.value || "";
@@ -129,7 +139,7 @@
   window.tsProfileDelete = (id, sure) => {
     if (sure) { S.deleteProfile(id); confirming = null; }
     else confirming = id;
-    editing = null;
+    editing = resetting = null;
     draw();
   };
   // "Playing as …" on the main menu

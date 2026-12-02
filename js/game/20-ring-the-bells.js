@@ -156,7 +156,7 @@
     const art = win && (ending === "bells" ? ART.bells : ending === "helion" ? ART.helion : null);
     const sec = document.querySelector("#app .journey-stop");
     // an absolute url: a relative one inside a CSS variable would resolve against the stylesheet's folder
-    if (art && sec) { sec.classList.add("tse-ending-art"); sec.style.setProperty("--tse-art", `url("${new URL(art, location.href).href}")`); }
+    if (art && sec) { sec.classList.add("tse-ending-art", "tse-ending-" + ending); sec.style.setProperty("--tse-art", `url("${new URL(art, location.href).href}")`); }
   });
   TS_EVENTS.on("run:end", ({ win, ending }) => {
     if (!R?.tsBells) return;
