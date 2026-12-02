@@ -86,6 +86,55 @@
   TS_EVENTS.on("run:ending", ({ dev }) => { if (!dev) scanDeck(); });
   window.tsEliteProgress = (eid) => ({ met: met(eid), stage: stage(eid), pending: pending(eid), ...el(eid) });
 
+  /* ── connection arcs: meet → rift → end (text: TS_DATA.eliteArcs) ──
+     Part 1 once both are met. Part 2 after another finished run with either of them in
+     the deck. Part 3 after one more, or straight away once a path, a reckoning or a death
+     has settled it. A killed elite skips the rift if the arc has an ending for that.
+     Saved as story.links["a+b"] = { n, at, is, end }; `true` is an old save that heard part 1. */
+  const ARCS = TS_DATA.eliteArcs || [];
+  const arcKey = (A) => A.a + "+" + A.b;
+  for (const A of ARCS) LINKS.push({ key: arcKey(A), a: A.a, b: A.b, arc: A, lines: A.meet }); // the codex lists them
+  const together = (A) => (el(A.a).runs || 0) + (el(A.b).runs || 0);
+  function arcState(A, s = ld()) {
+    const v = (s.links || {})[arcKey(A)];
+    if (!v) return { n: 0 };
+    if (v === true) return { n: 1, at: -1 };
+    return v;
+  }
+  function holds(c) {
+    const [kind, x, y] = c.split(":");
+    if (kind === "path") return window.tsElitePathEver(x, y);
+    if (kind === "killed") return killed(x);
+    if (kind === "spared") return !!(rec().elites?.spare || {})[x];
+    if (kind === "found") { const [k, v] = x.split("="); return String((ld().found || {})[k]) === v; }
+    return false;
+  }
+  const arcEnd = (A) => A.ends.find((e) => !e.if || e.if.every(holds));
+  function arcNext(A, s) {
+    const st = arcState(A, s);
+    if (st.n >= 3) return 0;
+    const dead = killed(A.a) || killed(A.b);
+    const end = arcEnd(A);
+    if (dead) return st.n >= 1 && end?.if?.some((c) => c.startsWith("killed:")) ? 3 : 0;
+    if (st.n === 0) return met(A.a) >= 1 && met(A.b) >= 1 ? 1 : 0;
+    const moved = together(A) > (st.at ?? -1);
+    if (st.n === 1) return moved ? 2 : 0;
+    return moved || end?.if ? 3 : 0;
+  }
+  function arcBeat(A, n) {
+    const end = n === 3 ? arcEnd(A) : null;
+    const q = n === 1 ? A.meet : n === 2 ? A.rift : end.lines;
+    return {
+      q: lines(q, A.a), arc: A, n,
+      done: () => { const t = ld(); (t.links ||= {})[arcKey(A)] = { n, at: together(A), ...(end ? { is: end.is, end: A.ends.indexOf(end) } : {}) }; sv(t); },
+    };
+  }
+  // where every arc stands: { key, a, b, title, n (parts heard), is (once ended), next (part due, or 0) }
+  window.tsEliteArcs = () => { const s = ld(); return ARCS.map((A) => ({ key: arcKey(A), a: A.a, b: A.b, title: A.title, ...arcState(A, s), next: arcNext(A, s) })); };
+  window.tsEliteArc = (a, b) => window.tsEliteArcs().find((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a)) || null;
+  // the next part of one arc as a scene, for other places that tell them (around the fire)
+  window.tsEliteArcBeat = (key) => { const A = ARCS.find((x) => arcKey(x) === key); const n = A && arcNext(A); return n ? arcBeat(A, n) : null; };
+
   /* ── the next elite beat at the Horned Boar ── */
   function nextBeat() {
     const ids = Object.keys(STORY).filter((id) => !killed(id) || STORY[id].afterDeath);
@@ -99,7 +148,10 @@
       return { q: lines(q, id), done: () => markSeen(id, n), who: id };
     }
     const s = ld();
+    // arcs: endings first (they've waited longest), then rifts, then new meetings
+    for (const want of [3, 2, 1]) for (const A of ARCS) if (arcNext(A, s) === want) return arcBeat(A, want);
     for (const L of LINKS) {
+      if (L.arc) continue;
       const k = L.key || L.a + "+" + L.b;
       if ((s.links || {})[k] || !(met(L.a) >= 1 && (!L.b || met(L.b) >= 1))) continue;
       if (L.when && !L.when(s)) continue;
@@ -598,29 +650,7 @@
     react: { pact: "Don't. I know what he charges.", fall: { mara: "She'd have hated this. Dying in iron's shadow." } },
   };
 
-  const L = (window.TS_ELITE_LINKS = window.TS_ELITE_LINKS || []);
-  L.push(
-    { a: "garran", b: "mara", lines: [["keeper", "Garran Vale and Mara Vesk, at the Boar's longest table. Nobody else sits there tonight."], ["elite:garran", "I brought money. Everything I took at the toll that year."], ["elite:mara", "I don't want your money. I want their names. All eleven."], ["elite:garran", "I didn't take names. I took heads. That's the whole of it."], ["keeper", "Neither of them can give the other what they want. They sit there until closing anyway."]] },
-    { a: "garran", b: "orric", lines: [["elite:orric", "Your toll was worse than my gate."], ["elite:garran", "Your gate killed a company."], ["elite:orric", "Your toll sold one."], ["keeper", "I'll settle it. Both. Both were worse. Drink."]] },
-    { a: "orric", b: "torren", lines: [["elite:orric", "Torren. I kept the gate shut. I heard you outside. I heard all of it."], ["elite:torren", "I know. I saw the order."], ["elite:orric", "I'm sorry isn't—"], ["elite:torren", "No. It isn't. Sit down anyway, Orric."]] },
-    { a: "maela", b: "motherwax", lines: [["elite:maela", "Mother. You keep candles for the taken. A boy, called Tobin. Crooked tooth."], ["elite:motherwax", "Yes, dear. I know that candle. It's a small one."], ["narrator", "Mother Wax gives Maela a short, warm stub of candle. Maela holds it in both hands all night."]] },
-    { a: "rusk", b: "tamsin", lines: [["elite:rusk", "These are my papers. The ones I signed. Read them to me."], ["elite:tamsin", "…All of them?"], ["elite:rusk", "Every name."], ["narrator", "She reads forty names aloud. Then she opens her purse."], ["elite:tamsin", "I owe you, sergeant. I'll pay. All of it."]] },
-    { a: "bram", b: "corven", lines: [["keeper", "The hangman and the deserter. I've taken Corven's rope and Bram's knife. They can have them back when they've talked."], ["elite:corven", "I'd have hanged you, Redknife. Without blinking."], ["elite:bram", "I know. I ran from men like you. Turns out you were sold too."], ["elite:corven", "…Turns out."]] },
-    { a: "hessa", b: "nara", lines: [["narrator", "Hessa and Nara draw the collectors' trails on the Boar's table in spilled ale. Crows on one side, wolves on the other."], ["elite:nara", "Here, and here. They bring them up the stream so the dogs lose the scent."], ["elite:hessa", "My crows can see the stream. Your wolves can close it."], ["keeper", "Wipe my table when you're done planning your war."]] },
-    { a: "ysolda", b: "maela", lines: [["elite:ysolda", "I packed wax for Wren's escorts. You smuggled people out of them."], ["elite:maela", "Then we've met before, in a manner of speaking. Your wax, my wire."], ["elite:ysolda", "I'd like to pay for some of your runs. Quietly."]] },
-    { a: "sereth", b: "isel", lines: [["elite:isel", "You kept a hymn sheet. From my chapel."], ["elite:sereth", "I don't know why. I burned everything else."], ["elite:isel", "You know why. Sing it with me. Just the first verse."], ["keeper", "Whether it ends in a song or a fire is up to the reckoning. Tonight, it's a song."]] },
-    { a: "mirelle", b: "mara", lines: [["elite:mirelle", "Two women who threw their colours in the mud."], ["elite:mara", "I threw mine. You had yours taken."], ["elite:mirelle", "Then let's pick up whichever is nearest. Like the old days."], ["elite:mara", "The old days were worse."]] },
-    { a: "kestrel", b: "dorran", lines: [["elite:kestrel", "Ashen Pike Square. Ninth night. That was my mine under your east wall."], ["elite:dorran", "It didn't go off."], ["elite:kestrel", "I didn't check the fuse. First and last time I was glad of that."]] },
-    { a: "tamsin", b: "ysolda", lines: [["elite:ysolda", "Your daughter's debt. I've seen the bond. It wasn't the Collector who bought it."], ["elite:tamsin", "Who?"], ["elite:ysolda", "Wren. Before I quartermastered for him, I kept his papers."], ["narrator", "Ysolda slides a folded paper across the table: a copy of the bond, with a factor's seal in the corner. Tamsin says nothing for a long time."], ["elite:tamsin", "Keep your voice down. He drinks here."]] },
-    { a: "veska", b: "nara", lines: [["elite:veska", "Six winters, Nara."], ["elite:nara", "And then the abbey's offer."], ["elite:veska", "I didn't take it."], ["elite:nara", "Not yet. Hold that thought until the inn decides."]] },
-    { a: "veska", b: "penitent", lines: [["elite:veska", "You were there. When the bells came down. Where are they?"], ["elite:penitent", "One of me knows. The knight buried them. The monk rang them. The third… doesn't care."], ["elite:veska", "Then find the knight in you, quickly."]] },
-    { a: "motherwax", b: "alwen", lines: [["narrator", "Mother Wax lights the reliquary for Alwen, candle by candle. It never goes dark now."], ["elite:alwen", "This was my mother's. The ring."], ["elite:motherwax", "And this is her candle, dear. Put them together. They'll keep each other warm."]] },
-    { a: "sistervale", b: "penitent", lines: [["narrator", "Sister Vale writes on her slate: THE PROCESSION WALKS AGAIN."], ["elite:penitent", "I'll walk at the back. I don't know where the front is yet."], ["narrator", "She writes: I'LL LEAD THE HYMN. YOU'LL KNOW THE WAY WHEN YOU HEAR IT."]] },
-    { a: "pale", b: "isel", lines: [["elite:pale", "I'm recording your heresy, Isel. For the abbey."], ["elite:isel", "Read it back to me."], ["elite:pale", "'Names are holy. Silencing them is the only sin.' …I find I agree with it."]] },
-    { a: "othren", b: "brakkus", lines: [["elite:othren", "May I see your arm? The runes. Such clean work."], ["elite:brakkus", "Touch it and lose a hand."], ["elite:othren", "I know how to cut iron out of flesh. Without killing the man. Skrall's axes. If you ever want him back as he was."], ["elite:brakkus", "…I'll think about it."]] },
-    { a: "othren", b: "halvek", lines: [["narrator", "Grond lifts his head from the hearth and looks at Othren for a long time."], ["keeper", "I've moved the table. And the chairs. And Reiner."], ["elite:othren", "I'm sorry, old bear. I was always sorry."], ["narrator", "Grond lowers his head again. Not forgiveness. Not yet a fight."]] },
-    { a: "rhett", b: "torren", lines: [["elite:rhett", "Sold on the abbey road, were they? Your lot? Mine too."], ["elite:torren", "Three miles past my bridge."], ["elite:rhett", "Twenty-two of us. I came back because I sang badly. Want to hear?"], ["elite:torren", "…Go on."]] },
-  );
+  // The pair connections are now three-part arcs: TS_DATA.eliteArcs (js/data.js), told by the engine above.
 })();
 /* ── end named mercenary stories and connections ── */
 

@@ -124,6 +124,7 @@ html body #app .battle-actions button[onclick^="tsCancelDeployment"], html body 
 .cx-unmet .cx-port{filter:grayscale(1) brightness(.45)}
 .cx-unmet h4{color:#b9aa8c}
 .cx-links span{white-space:nowrap}.cx-heard{color:#d8c08a}
+.cx-links .cx-arc{font-style:normal;letter-spacing:1px;font-size:.8em;opacity:.8}.cx-links em{font-style:italic;font-size:.85em;opacity:.85}.cx-links .cx-bond em{color:#9fc08a}.cx-links .cx-rival em{color:#d98a7a}
 .cx-prog{display:flex;align-items:center;gap:10px;margin-top:6px}
 .cx-dots{display:inline-flex;gap:4px}.cx-dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--cx-gold)}.cx-dots i.on{background:var(--cx-gold)}
 .cx-path{font-size:12px;color:#f0d9a6;border:1px solid var(--cx-line);border-radius:10px;padding:1px 8px}

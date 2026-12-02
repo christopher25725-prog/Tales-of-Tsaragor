@@ -72,7 +72,18 @@
     const heard = story().links || {};
     const list = (window.TS_ELITE_LINKS || []).filter((L) => L.a === id || L.b === id);
     if (!list.length) return "";
-    return `<p class="cx-links"><b>Connections:</b> ${list.map((L) => { const k = L.key || L.a + "+" + L.b; return `<span class="${heard[k] ? "cx-heard" : ""}" title="${heard[k] ? "Heard at the Horned Boar" : "Not yet heard"}">${esc(partnerName(L, id))}${heard[k] ? " ✓" : ""}</span>`; }).join(" · ")}</p>`;
+    const IS = { bond: "bound", rival: "rivals", peace: "at peace" };
+    return `<p class="cx-links"><b>Connections:</b> ${list.map((L) => {
+      const k = L.key || L.a + "+" + L.b;
+      if (L.arc) {
+        // three-part arcs: a dot per part heard, and how it ended
+        const st = window.tsEliteArc?.(L.a, L.b) || { n: 0 };
+        const dots = [1, 2, 3].map((i) => (i <= st.n ? "●" : "○")).join("");
+        const tip = st.n ? `${L.arc.title}: ${st.n} of 3 heard${st.is ? ", " + IS[st.is] : ""}` : "Not yet heard";
+        return `<span class="${st.n ? "cx-heard" : ""} ${st.is ? "cx-" + st.is : ""}" title="${esc(tip)}">${esc(partnerName(L, id))} <i class="cx-arc">${dots}</i>${st.is ? ` <em>${IS[st.is]}</em>` : ""}</span>`;
+      }
+      return `<span class="${heard[k] ? "cx-heard" : ""}" title="${heard[k] ? "Heard at the Horned Boar" : "Not yet heard"}">${esc(partnerName(L, id))}${heard[k] ? " ✓" : ""}</span>`;
+    }).join(" · ")}</p>`;
   }
   function progress(id, card) {
     const p = prog(id), seen = p.seen || [];

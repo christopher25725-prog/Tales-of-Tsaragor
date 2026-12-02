@@ -39,6 +39,26 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
       if (!(at === 'act3' || (at.startsWith('boss:') && TS_BOSSES.get(at.slice(5))))) out.push('captain thread has a bad trigger: ' + who + ' ' + at);
     }));
     if (D.captainThreads.flat().length !== 12) out.push('expected 12 captain threads');
+    // elite arcs: known elites, real paths, known speakers, a default ending last
+    const SPEAK = new Set(['keeper', 'narrator', 'reiner', 'wren', 'stravos', 'brakkus']);
+    const cardOfE = (eid) => D.elites[eid]?.card;
+    for (const A of D.eliteArcs || []) {
+      const tag = A.a + '+' + A.b;
+      for (const e of [A.a, A.b]) if (!D.elites[e] || !window.TS_ELITE_STORY?.[e]) out.push('arc with unknown elite: ' + tag);
+      if (!A.title || !A.meet?.length || !A.rift?.length || !A.ends?.length) out.push('arc incomplete: ' + tag);
+      if (A.ends.at(-1)?.if) out.push('arc has no default ending: ' + tag);
+      for (const e of A.ends) {
+        if (!['bond', 'rival', 'peace'].includes(e.is)) out.push('arc ending without a bond/rival/peace: ' + tag);
+        for (const c of e.if || []) {
+          const [k, x, y] = c.split(':');
+          if (k === 'path' && !C['trained:' + cardOfE(x) + ':' + y]) out.push('arc condition names no real path: ' + tag + ' ' + c);
+          if ((k === 'killed' || k === 'spared') && !D.elites[x]) out.push('arc condition names no elite: ' + tag + ' ' + c);
+          if (!['path', 'killed', 'spared', 'found'].includes(k)) out.push('arc condition unknown: ' + tag + ' ' + c);
+        }
+      }
+      for (const [who] of [...A.meet, ...A.rift, ...A.ends.flatMap((e) => e.lines)])
+        if (!(SPEAK.has(who) || (who.startsWith('elite:') && D.elites[who.slice(6)]))) out.push('arc speaker unknown: ' + tag + ' ' + who);
+    }
     // the true ending: chapter 8, a ghost card for every captain, and what it needs
     if (window.tsStoryChapter === undefined || typeof window.tsBells !== 'function' || typeof window.tsRingTheBells !== 'function') out.push('Ring the Bells is not wired');
     CO.forEach((c, i) => c.caps.forEach((_, k) => { if (!C['ts_ghost_' + i + '_' + k]?.tsGhost || !CARD_ART['ts_ghost_' + i + '_' + k]) out.push('no ghost card for captain ' + i + ':' + k); }));
