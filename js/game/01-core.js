@@ -3515,6 +3515,31 @@ const MUSIC_TRACKS = {
   boss0: { title: "The Toll of Iron", src: "assets/cc37332e7f1f.mp3" },
   boss1: { title: "Oaths Written in Ash", src: "assets/2cc67d4336d0.mp3" },
   boss2: { title: "The Saint Beneath the Bells", src: "assets/7214963386a2.mp3" },
+  // The full soundtrack (see the music brief): each slot plays its own track once it has
+  // a src, and falls back along musicChain() until then, so nothing ever goes silent.
+  boar: { title: "The Horned Boar", src: null },
+  inn: { title: "A Roof for the Night", src: null },
+  merchant: { title: "Stravos Sets Out His Wares", src: null },
+  encounter: { title: "Something on the Road", src: null },
+  combat0: { title: "Blood on the Riverside Road", src: null },
+  combat1: { title: "The Ashen March", src: null },
+  combat2: { title: "Under the Bellless Abbey", src: null },
+  elite: { title: "A Name Worth Fearing", src: null },
+  lair: { title: "The Lair", src: null },
+  boss_castellan: { title: "The Iron Castellan", src: null },
+  boss_matriarch: { title: "The Black-Maw Matriarch", src: null },
+  boss_abbess: { title: "The Ashen Abbess", src: null },
+  boss_collector: { title: "The Oath Collector", src: null },
+  boss_marshal: { title: "The Ash Marshal", src: null },
+  boss_pitchmaster: { title: "The Pitchmaster", src: null },
+  boss_warden: { title: "The Reliquary Warden", src: null },
+  boss_abbot: { title: "The Silent Abbot", src: null },
+  boss_saint: { title: "The Saint Beneath the Bells", src: null },
+  saint_woken: { title: "Ring the Bells", src: null },
+  victory: { title: "The Company Returns", src: null },
+  defeat: { title: "Write It in the Book", src: null },
+  ending_bells: { title: "A Bell That Never Stops", src: null },
+  ending_helion: { title: "The Song of Iron", src: null },
 };
 // Original, locally rendered score; every track is embedded in this HTML.
 if (typeof O.music !== "boolean") O.music = true;
@@ -3529,11 +3554,39 @@ const musicPlayer = {
   ended: false,
   failed: false,
 };
+// What should be playing, most specific first; wantedMusic() plays the first that has a track.
+function musicChain() {
+  const act = Math.max(0, Math.min(2, R?.act || 0));
+  const fight = ["combat" + act, "combat"];
+  if (B && screen === "battle") {
+    const a = R?.active || {};
+    if (a.type === "boss") {
+      const id = B.tsBoss?.id || a.tsBossId;
+      return [...new Set([...(R?.tsBells ? ["saint_woken", "boss_saint"] : []), ...(id ? ["boss_" + id] : []), "boss" + act, ...fight])];
+    }
+    if (a.monster || B.tsMonster) return ["lair", "elite", ...fight];
+    if (a.type === "elite") return ["elite", ...fight];
+    return fight;
+  }
+  if (screen === "boar") return ["boar", "menu"];
+  if (screen === "result" && R?.over) {
+    if (R.won && R.ending === "bells") return ["ending_bells", "victory", "menu"];
+    if (R.won && R.ending === "helion") return ["ending_helion", "victory", "menu"];
+    return [R.won ? "victory" : "defeat", "menu"];
+  }
+  if (["menu", "selection", "result"].includes(screen) || !R || R.over) return ["menu"];
+  const road = "road" + act;
+  if (screen === "stop") {
+    const t = R.active?.type;
+    if (t === "camp") return ["inn", road];
+    if (t === "shop") return ["merchant", road];
+    if (t === "event") return ["encounter", road];
+  }
+  return [road];
+}
 function wantedMusic() {
   if (musicPlayer.ended || document.hidden) return null;
-  if (B && screen === "battle") return R?.active?.type === "boss" ? "boss" + R.act : "combat";
-  if (["menu", "selection", "result"].includes(screen) || !R || R.over) return "menu";
-  return "road" + Math.max(0, Math.min(2, R.act || 0));
+  return musicChain().find((k) => MUSIC_TRACKS[k]?.src) || "menu";
 }
 function ensureMusicDock() {
   let dock = document.getElementById("music-dock");
@@ -3666,7 +3719,7 @@ function options() {
     .querySelector(".dialog")
     ?.insertAdjacentHTML(
       "beforeend",
-      `<div class="rule"></div><h3>Music</h3><div class="option-row"><b>Original soundtrack</b><button id="music-options-toggle" onclick="toggleMusic()">${O.music ? "On" : "Off"}</button></div><label class="music-volume">Music volume <input type="range" min="0" max="100" value="${Math.round(O.musicVolume * 100)}" oninput="setMusicVolume(this.value)" aria-label="Music volume"><span id="music-volume-label">${Math.round(O.musicVolume * 100)}%</span></label><p class="hint">Now playing: <span id="music-current-track">${MUSIC_TRACKS[wantedMusic() || "menu"].title}</span></p><p class="hint">Eight original instrumental loops: the menu, three road themes, combat, and a separate piece for each act boss. Music and sound effects have independent controls. Music pauses when this tab is hidden.</p>`,
+      `<div class="rule"></div><h3>Music</h3><div class="option-row"><b>Original soundtrack</b><button id="music-options-toggle" onclick="toggleMusic()">${O.music ? "On" : "Off"}</button></div><label class="music-volume">Music volume <input type="range" min="0" max="100" value="${Math.round(O.musicVolume * 100)}" oninput="setMusicVolume(this.value)" aria-label="Music volume"><span id="music-volume-label">${Math.round(O.musicVolume * 100)}%</span></label><p class="hint">Now playing: <span id="music-current-track">${MUSIC_TRACKS[wantedMusic() || "menu"].title}</span></p><p class="hint">${Object.values(MUSIC_TRACKS).filter((t) => t.src).length} instrumental loops, chosen by where you are: the menu, the roads, battles and bosses. Music and sound effects have independent controls. Music pauses when this tab is hidden.</p>`,
     );
 }
 
@@ -3685,6 +3738,10 @@ document.addEventListener("pointerdown", unlockMusic, { passive: true });
 document.addEventListener("keydown", (e) => {
   if (!e.repeat) unlockMusic();
 });
+// The scene can change without a click (a battle lost on the enemy turn, a boss rising):
+// follow those changes too.
+for (const ev of ["battle:start", "battle:won", "run:end", "stop:shown", "boar:open", "map:shown", "menu:shown"])
+  TS_EVENTS.on(ev, () => { if (musicPlayer.unlocked) setTimeout(syncMusic, 0); });
 document.addEventListener("click", () => {
   if (musicPlayer.unlocked) syncMusic();
 });
