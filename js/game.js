@@ -845,7 +845,7 @@ function hitEnemyWithDevour(attacker, enemy, amount) {
     const before = B.hp;
     B.hp = Math.min(R.max, B.hp + devour);
     addLog(
-      C[attacker.id].name + " devours " + C[enemy.id].name + "; your captain heals " + (B.hp - before) + ".",
+      C[attacker.cardId || attacker.id].name + " devours " + C[enemy.id].name + "; your captain heals " + (B.hp - before) + ".",
     );
   }
 }
@@ -1980,7 +1980,7 @@ function withdraw(i) {
   if (B.allies[i].rallyLastStand) return toast("This unit is committed to its Last Stand.");
   const u = B.allies.splice(i, 1)[0];
   if (u.id !== "free_recruit") B.discard.push(u.cardId || u.id);
-  addLog(C[u.id].name + " withdraws. Buffs are lost; this is not a death or sacrifice.");
+  addLog(C[u.cardId || u.id].name + " withdraws. Buffs are lost; this is not a death or sacrifice.");
   attack = null;
   targeting = null;
   cleanup();
@@ -2540,8 +2540,8 @@ function formationSlots(units, allied) {
     if (!u)
       return `<div class="formation-slot vacant ${move || (allied && tsDeployChoice !== null) ? "ts-deploy-open" : ""}" ${move ? `role="button" tabindex="0" onclick="commanderRedeployTo(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();commanderRedeployTo(${i})}"` : allied && tsDeployChoice !== null ? `role="button" tabindex="0" onclick="tsSelectDeployment(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();tsSelectDeployment(${i})}"` : ""} aria-label="Empty ${allied ? "friendly" : "enemy"} deployment slot ${i + 1}"><span>✣</span><small>${i + 1}</small>${charge ? '<span class="wing-field-effect">Charge on entry</span>' : ""}${vulnerableField ? '<span class="wing-field-effect neutral-exposed-field">Vulnerable ×2</span>' : ""}${volleyButton}${relief ? `<button class="wing-field-target" onclick="relocateForRelief(${i})">Move here</button>` : ""}</div>`;
     return allied
-      ? `<div class="battle-unit formation-slot occupied"><button class="unit-button" aria-label="Select ${C[u.id].name}" onclick="allyTarget(${unitIndex})">${card(u.cardId || u.id, (u.ready ? "playable" : "exhausted") + (attack === unitIndex || pairSelected ? " chosen" : ""), u)}</button>${unitSneaks(u) ? '<span class="wing-field-effect ts-keyword-sneak" title="Ignores Guard this turn">Sneak</span>' : ""}${u.hunt ? '<span class="wing-field-effect neutral-hunt" title="Attacks automatically when you end your turn: lowest-Health enemy unit, or the enemy captain if none remain">Hunt' + (u.devour ? " · Devour (" + u.devour + ")" : "") + "</span>" : ""}${canOrderHeartMove(u) ? '<div class="heart-unit-actions">' : ""}<button class="withdraw" onclick="withdraw(${unitIndex})" title="Return this unit to the discard pile. Buffs are lost. Does not trigger death effects.">Withdraw</button>${canOrderHeartMove(u) ? `<button class="withdraw" onclick="orderHeartMove(${unitIndex})">Move allies</button></div>` : ""}</div>`
-      : `<div class="formation-slot occupied${u.striderVulnerable || u.maraVulnerable || vulnerableField ? " wing-vulnerable" : ""}"><button class="unit-button" aria-label="Target ${C[u.id].name}" onclick="enemyTarget(${unitIndex})">${card(u.id, "enemy-card" + (pairSelected ? " chosen" : ""), u)}</button>${u.striderVulnerable || u.maraVulnerable || vulnerableField ? '<span class="wing-field-effect" title="' + (u.striderVulnerable ? "Takes double damage for the battle" : "Takes double damage until the end of your turn") + '">Vulnerable ×2</span>' : ""}${volleyButton}</div>`;
+      ? `<div class="battle-unit formation-slot occupied"><button class="unit-button" aria-label="Select ${C[u.cardId || u.id].name}" onclick="allyTarget(${unitIndex})">${card(u.cardId || u.id, (u.ready ? "playable" : "exhausted") + (attack === unitIndex || pairSelected ? " chosen" : ""), u)}</button>${unitSneaks(u) ? '<span class="wing-field-effect ts-keyword-sneak" title="Ignores Guard this turn">Sneak</span>' : ""}${u.hunt ? '<span class="wing-field-effect neutral-hunt" title="Attacks automatically when you end your turn: lowest-Health enemy unit, or the enemy captain if none remain">Hunt' + (u.devour ? " · Devour (" + u.devour + ")" : "") + "</span>" : ""}${canOrderHeartMove(u) ? '<div class="heart-unit-actions">' : ""}<button class="withdraw" onclick="withdraw(${unitIndex})" title="Return this unit to the discard pile. Buffs are lost. Does not trigger death effects.">Withdraw</button>${canOrderHeartMove(u) ? `<button class="withdraw" onclick="orderHeartMove(${unitIndex})">Move allies</button></div>` : ""}</div>`
+      : `<div class="formation-slot occupied${u.striderVulnerable || u.maraVulnerable || vulnerableField ? " wing-vulnerable" : ""}"><button class="unit-button" aria-label="Target ${C[u.cardId || u.id].name}" onclick="enemyTarget(${unitIndex})">${card(u.id, "enemy-card" + (pairSelected ? " chosen" : ""), u)}</button>${u.striderVulnerable || u.maraVulnerable || vulnerableField ? '<span class="wing-field-effect" title="' + (u.striderVulnerable ? "Takes double damage for the battle" : "Takes double damage until the end of your turn") + '">Vulnerable ×2</span>' : ""}${volleyButton}</div>`;
   }).join("");
 }
 function relicRender() {
@@ -3060,7 +3060,7 @@ function newTurn() {
     const u = beasts[0];
     u.hp = Math.min(u.max, u.hp + 3);
     u.guard = true;
-    addLog("Heartwood shelters " + C[u.id].name + ".");
+    addLog("Heartwood shelters " + C[u.cardId || u.id].name + ".");
   }
   renderBattle();
 }
@@ -3121,7 +3121,7 @@ function cleanup() {
     if (u) {
       u.hp = 1;
       B.gravebellUsed = true;
-      addLog("The Bell That Waits preserves " + C[u.id].name + ".");
+      addLog("The Bell That Waits preserves " + C[u.cardId || u.id].name + ".");
     }
   }
   const soldierFell = B.allies.some((u) => u.hp <= 0 && soldier(C[u.id])),
@@ -5740,7 +5740,7 @@ function tsRewardClick(event, kind, id) {
       const u = bySlot(drillSlot);
       if (u) {
         boost(u, 1);
-        addLog("Drillmaster trains " + C[u.id].name + " in position " + (drillSlot + 1) + " (+1 attack).");
+        addLog("Drillmaster trains " + C[u.cardId || u.id].name + " in position " + (drillSlot + 1) + " (+1 attack).");
       }
       B.tsDrillSlot = drillSlot;
     }
@@ -6413,7 +6413,7 @@ function tsRewardClick(event, kind, id) {
       !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     if (!enabled) return resolveAttack.apply(this, arguments);
     const attackIndex = attack,
-      attackerName = C[attacker.id]?.name || attacker.id,
+      attackerName = C[attacker.cardId || attacker.id]?.name || attacker.id,
       targetName = defender ? C[defender.id]?.name || defender.id : "enemy commander";
     const from = center(slotEl("ally", Number.isInteger(attacker.slot) ? attacker.slot : attackIndex), {
       x: innerWidth * 0.42,
@@ -6429,7 +6429,7 @@ function tsRewardClick(event, kind, id) {
           { x: innerWidth * 0.88, y: innerHeight * 0.2 },
         );
     const damage = typeof effectiveAttack === "function" ? effectiveAttack(attacker) : attacker.atk;
-    const art = typeof CARD_ART !== "undefined" ? CARD_ART[attacker.id] : null;
+    const art = typeof CARD_ART !== "undefined" ? CARD_ART[attacker.cardId] || CARD_ART[attacker.id] : null;
     active = true;
     (async () => {
       let stage;
@@ -6625,7 +6625,7 @@ function tsRewardClick(event, kind, id) {
       tsGrantArmor(amount, u);
       if (c.giveGuard) u.guard = true;
       addLog(
-        "Granted " + amount + " Armor" + (c.giveGuard ? " and Guard" : "") + " to " + C[u.id].name + ".",
+        "Granted " + amount + " Armor" + (c.giveGuard ? " and Guard" : "") + " to " + C[u.cardId || u.id].name + ".",
       );
       if (typeof afterRitual === "function") afterRitual();
       cleanup();
@@ -6866,7 +6866,7 @@ function tsRewardClick(event, kind, id) {
     }
     u.ready = false;
     attack = null;
-    addLog(C[u.id].name + " uses Breakthrough: ignores Guard" + (foe ? " and takes double damage." : "."));
+    addLog(C[u.cardId || u.id].name + " uses Breakthrough: ignores Guard" + (foe ? " and takes double damage." : "."));
     cleanup();
     if (typeof tone === "function") tone();
     if (!checkEnd()) renderBattle();
@@ -6970,7 +6970,7 @@ function tsRewardClick(event, kind, id) {
         card.className = "ts-bt-card";
         card.style.left = from.x + "px";
         card.style.top = from.y + "px";
-        const art = typeof CARD_ART !== "undefined" ? CARD_ART[unit.id] : null;
+        const art = typeof CARD_ART !== "undefined" ? CARD_ART[unit.cardId] || CARD_ART[unit.id] : null;
         if (art) {
           const img = document.createElement("img");
           img.src = art;
@@ -12353,10 +12353,10 @@ function archerDeployPrompt() {
         if (foe) {
           hitAllyFromEnemy(foe, u, enemyAttack(foe));
           hitEnemyWithDevour(u, foe, amount);
-          addLog(C[u.id].name + " hunts " + C[foe.id].name + ".");
+          addLog(C[u.cardId || u.id].name + " hunts " + C[foe.id].name + ".");
         } else {
           B.enemy -= amount;
-          addLog(C[u.id].name + " hunts the enemy captain for " + amount + " damage.");
+          addLog(C[u.cardId || u.id].name + " hunts the enemy captain for " + amount + " damage.");
         }
         cleanup();
         if (checkEnd()) return;
@@ -12416,7 +12416,7 @@ function commanderRedeployTo(slot) {
     redeployingUnit = null;
   }
   onAllyMoved(u);
-  addLog("Redeploy: " + C[u.id].name + " enters field " + (slot + 1) + ".");
+  addLog("Redeploy: " + C[u.cardId || u.id].name + " enters field " + (slot + 1) + ".");
   cleanup();
   if (!checkEnd()) renderBattle();
 }
@@ -14512,7 +14512,7 @@ newTurn = function () {
       B.rwWildTurn = B.turn;
       u.ready = true;
       tempAtk(u, 1);
-      addLog("Call of the Wild: " + C[u.id].name + " charges in.");
+      addLog("Call of the Wild: " + C[u.cardId || u.id].name + " charges in.");
     }
     return ok;
   };
@@ -14554,7 +14554,7 @@ newTurn = function () {
       if (u) {
         B.rwUndyingTurn = B.turn;
         u.hp = 1;
-        addLog("Refuse to Die: " + C[u.id].name + " stays standing.");
+        addLog("Refuse to Die: " + C[u.cardId || u.id].name + " stays standing.");
       }
     }
     const dying = B.allies.filter((x) => x.hp <= 0 && !x.rwDeathDone);
@@ -17292,10 +17292,10 @@ newTurn = function () {
     if (foe) {
       hitAllyFromEnemy(foe, u, enemyAttack(foe));
       hitEnemyWithDevour(u, foe, amount);
-      addLog(C[u.id].name + " hunts " + C[foe.id].name + ".");
+      addLog(C[u.cardId || u.id].name + " hunts " + C[foe.id].name + ".");
     } else {
       B.enemy -= amount;
-      addLog(C[u.id].name + " hunts the enemy captain for " + amount + " damage.");
+      addLog(C[u.cardId || u.id].name + " hunts the enemy captain for " + amount + " damage.");
     }
     if (show) {
       const slash = el("tsh-slash", box(b));
@@ -20450,7 +20450,7 @@ newTurn = function () {
       if (s.knife !== B.turn) {
         s.knife = B.turn;
         a.ready = true;
-        log("The Red Knife: " + (C[a.id]?.name || "your unit") + " attacks again.");
+        log("The Red Knife: " + (C[a.cardId || a.id]?.name || "your unit") + " attacks again.");
         renderBattle();
       }
     }
@@ -22869,7 +22869,10 @@ newTurn = function () {
       const iron = corr() >= 3;
       const withBrakkus = (R?.deck || []).some((id) => baseCardId(id) === "ts_brakkus");
       const pre = withBrakkus ? [["brakkus", "Helion. Do you remember the waterboy? You taught me to swim."]] : [];
-      if (pre.length) say(pre, () => helionSpeak(iron));
+      if (pre.length) {
+        try { const t = JSON.parse(localStorage.getItem("tsaragor_story_v1") || "{}"); t.brakkusHelion = true; localStorage.setItem("tsaragor_story_v1", JSON.stringify(t)); } catch (e) {}
+        say(pre, () => helionSpeak(iron));
+      }
       else helionSpeak(iron);
     }, 400);
     function helionSpeak(iron) {
@@ -23074,8 +23077,9 @@ newTurn = function () {
     }
     const s = ld();
     for (const L of LINKS) {
-      const k = L.a + "+" + L.b;
-      if ((s.links || {})[k] || !(met(L.a) >= 1 && met(L.b) >= 1)) continue;
+      const k = L.key || L.a + "+" + L.b;
+      if ((s.links || {})[k] || !(met(L.a) >= 1 && (!L.b || met(L.b) >= 1))) continue;
+      if (L.when && !L.when(s)) continue;
       return { q: lines(L.lines, L.a), done: () => { const t = ld(); (t.links ||= {})[k] = true; sv(t); } };
     }
     return null;
@@ -23625,3 +23629,45 @@ newTurn = function () {
   );
 })();
 /* ── end named mercenary stories and connections ── */
+
+/* ── ts-elite-stories: connections with Wren, captains and Helion ── */
+(function () {
+  const L = (window.TS_ELITE_LINKS = window.TS_ELITE_LINKS || []);
+  const hist = () => (typeof M !== "undefined" && Array.isArray(M.history) ? M.history : []);
+  const wrenHere = () => { const h = hist()[0]; return !(h?.win && h.ending === "expose"); };
+  const ledCaptain = (co, k) => hist().some((h) => h && h.company === co && h.captain === k);
+  L.push(
+    { key: "ysolda+wren", a: "ysolda", when: wrenHere, lines: [
+      ["narrator", "Ysolda crosses to the corner table and sets a ledger in front of Factor Wren. His own supply ledger. Chains, wax, rope, by the crate."],
+      ["elite:ysolda", "Every crate I packed for your escort. Signed in your hand, counted in mine."],
+      ["wren", "Thank you, Ysolda. You were always accurate. It's why I hired you."],
+      ["wren", "I'll keep this copy, if you don't mind. Mine has a few errors."],
+      ["keeper", "He thanked her. That's the worst thing I've heard said at that table, and I've heard plenty."]] },
+    { key: "tamsin+wren", a: "tamsin", when: wrenHere, lines: [
+      ["elite:tamsin", "Factor. My daughter's debt. The bond was sold on twice before the Collector bought it. The first buyer's mark is yours."],
+      ["wren", "Is it? I buy a great many debts, Tamsin. Somebody has to keep them honest."],
+      ["elite:tamsin", "You bought a nine-year-old girl."],
+      ["wren", "I bought paper. What the Collector did with it is between him and the abbey."],
+      ["narrator", "Tamsin takes out her red ink and writes Wren's name in her own ledger, on the page where she keeps the debts she means to collect."]] },
+    { key: "sistervale+ilse", a: "sistervale", when: () => ledCaptain(1, 2), lines: [
+      ["narrator", "Sister Vale and Ilse Varro share a bench by the hearth: the Silent Abbot's daughter-in-faith, and his real one."],
+      ["cap:1:2", "He never once spoke my name. Twenty years. He took a vow of silence the week I was born, did you know that?"],
+      ["narrator", "Sister Vale writes on her slate: HE SPOKE IT TO ME. EVERY NIGHT. AT VESPERS. HE PRAYED FOR YOU."],
+      ["cap:1:2", "…He never told me."],
+      ["narrator", "She writes: HE WAS SILENT. THAT WAS THE POINT. AND THE CRUELTY."],
+      ["keeper", "Loud daughter, quiet daughter. Same father, same grave to visit. They go together, in the spring."]] },
+    { key: "rhett+mercy", a: "rhett", when: () => ledCaptain(2, 2), lines: [
+      ["elite:rhett", "They say the Saint wouldn't take you either, Old Mercy."],
+      ["cap:2:2", "Three times I walked into her plague pits. Three times I walked out. Didn't even get a cough."],
+      ["elite:rhett", "She let me sing to the dead for a year, then sent me home. Said my voice was too ugly for heaven."],
+      ["cap:2:2", "Rejected by a goddess. There's a club for that, you know. It meets here, it seems."],
+      ["keeper", "Two men the abbey didn't want. I'll take them. The Boar isn't picky."]] },
+    { key: "brakkus+helion", a: "brakkus", when: (s) => !!s.brakkusHelion, lines: [
+      ["brakkus", "He remembered me, keeper. At the gates. Helion. I told him who I was, and he smiled."],
+      ["brakkus", "He said: 'You learned to swim, then.' Like we were back at the river and nothing had happened in between."],
+      ["keeper", "And?"],
+      ["brakkus", "And I didn't cross his name off. Not yet. I'm afraid that when I do, I'll miss him."],
+      ["keeper", "Then you're still the waterboy, a little. Good. Somebody in this story ought to be."]] },
+  );
+})();
+/* ── end extra connections ── */
