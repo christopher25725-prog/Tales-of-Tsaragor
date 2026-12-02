@@ -9540,3 +9540,44 @@ body.tsh-busy section.battle { pointer-events: none; }
   text-shadow: 0 2px 0 #5c120c, 0 0 10px #000; animation: tsh-num 1.6s ease-out both;
 }
 /* ── end ts-bosses-v2 ── */
+
+/* ── ts-map-v2: road names, stakes, crossroads, the roads ahead ── */
+html body #app .campaign-node .tsm-stake {
+  display: block; margin-top: 2px; white-space: nowrap; pointer-events: none;
+  font: italic 12px/1.1 "TS Crimson", Georgia, serif; color: #e8dcc2; text-shadow: 0 1px 2px #000, 0 0 6px #000;
+}
+html body #app .campaign-node .tsm-stake.tsm-bounty { color: #f0cf7a; }
+html body #app .campaign-node .tsm-stake.tsm-ambush, html body #app .campaign-node .tsm-stake.tsm-elite { color: #f2a08f; }
+html body #app .campaign-node .tsm-stake.tsm-mend { color: #b9dcae; }
+html body #app .campaign-node.tsm-fog .campaign-marker { background: #a99d86 !important; color: #2e2418 !important; box-shadow: 0 0 0 1.5px #1d1710, 0 0 0 5px rgba(200, 200, 200, .18), 0 0 18px 6px rgba(220, 220, 220, .22) !important; }
+html body #app .campaign-node.tsm-fog.available .campaign-marker { box-shadow: 0 0 0 1.5px #1d1710, 0 0 14px 5px rgba(232, 170, 80, .55), 0 0 22px 8px rgba(220, 220, 220, .25) !important; }
+.tsm-road-label {
+  position: absolute; left: var(--nx); top: var(--ny); transform: translate(-50%, calc(-100% - 44px)); z-index: 3; pointer-events: none; white-space: nowrap;
+  padding: 3px 10px 2px; font: 400 13px/1.2 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; letter-spacing: .8px; color: #1d1710;
+  background: #d9cbab; box-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+}
+.tsm-road-label.tsm-road-safe { background: #cdd6c0; }
+.tsm-road-label.tsm-road-wild { background: #d6cdb3; }
+.tsm-road-label.tsm-road-hard { background: #e0b9a8; }
+.tsm-cross {
+  position: absolute; left: 50%; top: var(--ny); transform: translate(-50%, 0); z-index: 2; pointer-events: none;
+  font: 600 9px/1 Inter, Arial, sans-serif; letter-spacing: 3px; text-transform: uppercase; color: #e8dcc2; opacity: .8;
+  text-shadow: 0 1px 3px #000; padding: 3px 10px; border-top: 1px solid rgba(232, 220, 194, .45); border-bottom: 1px solid rgba(232, 220, 194, .45);
+}
+html body #app .campaign-sidebar .tsm-ahead { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 12px; }
+.tsm-roadcard { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px 9px 12px; background: rgba(255, 250, 235, .35); box-shadow: inset 3px 0 0 #6b5838; }
+.tsm-roadcard.tsm-road-safe { box-shadow: inset 3px 0 0 #4f6b45; }
+.tsm-roadcard.tsm-road-wild { box-shadow: inset 3px 0 0 #8a7448; }
+.tsm-roadcard.tsm-road-hard { box-shadow: inset 3px 0 0 #8a2116; }
+.tsm-roadcard b { font: 400 18px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #1d1710; }
+.tsm-roadcard i { font: italic 14px/1.3 "TS Crimson", Georgia, serif; color: #4e3f2a; }
+.tsm-roadcard span { font: 14px/1.35 "TS Crimson", Georgia, serif; color: #2e2418; }
+html body #app .campaign-sidebar .tsm-note, html body #app .campaign-sidebar .tsm-final { font: italic 14px/1.35 "TS Crimson", Georgia, serif !important; color: #4e3f2a !important; margin: 0 !important; }
+html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1320px !important; min-height: 1320px !important; }
+@media (max-width: 700px) {
+  html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1180px !important; min-height: 1180px !important; }
+  .tsm-road-label { font-size: 10px; letter-spacing: .2px; padding: 2px 7px 1px; max-width: 29vw; overflow: hidden; text-overflow: ellipsis; }
+  html body #app .campaign-node .tsm-stake { font-size: 10px; }
+}
+/* ── end ts-map-v2 ── */

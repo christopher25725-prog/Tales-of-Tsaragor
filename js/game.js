@@ -16647,3 +16647,230 @@ newTurn = function () {
   window.endTurn = endTurn = wrapped;
 })();
 /* ── end ts-hunt-fx ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-map-v2 — roads worth choosing
+   ════════════════════════════════════════════════════════════════════
+   Each act is split into three stretches. In every stretch the three lanes
+   are three named roads with their own character:
+     safe — patrolled battles that heal you afterwards, inns and merchants
+     wild — encounters and the mercenary, some stops hidden in fog
+     hard — ambushes (tougher, but a rare card), bounties (+20 gold), elites
+   You may change lanes only at the crossroads between stretches, so each
+   choice commits you for a few stops. Stops show what they offer on the map
+   and the ledger lists the roads ahead. Runs already in progress keep their
+   old map; a new map is drawn at the start of each act. */
+(function () {
+  const ROADS = [
+    { safe: "The Caravan Road", wild: "The Pinewood Trails", hard: "Outlaw Country" },
+    { safe: "The Pilgrim Way", wild: "The Ash Marsh", hard: "The Deserters' March" },
+    { safe: "The Cloister Walk", wild: "The Catacombs", hard: "The Burning Nave" },
+  ];
+  const BLURB = {
+    safe: "Patrolled fights that heal you, inns and merchants.",
+    wild: "Encounters and strangers. Some stops lie in fog.",
+    hard: "Ambushes, bounties and elites. Rich, and dangerous.",
+  };
+  // stops per stretch: [type, modifier]
+  const RECIPES = {
+    safe: [
+      [["battle", "mend"], ["shop"], ["battle", "mend"]],
+      [["battle", "mend"], ["camp"], ["battle"], ["shop"]],
+      [["battle", "mend"], ["camp"]],
+    ],
+    wild: [
+      [["event"], ["battle", "fog"], ["event"]],
+      [["event", "fog"], ["battle"], ["event"], ["battle", "fog"]],
+      [["event"], ["camp"]],
+    ],
+    hard: [
+      [["battle", "ambush"], ["elite"], ["battle", "bounty"]],
+      [["battle", "bounty"], ["elite"], ["battle", "ambush"], ["battle", "bounty"]],
+      [["battle", "ambush"], ["camp"]],
+    ],
+  };
+  const STRETCH_START = [1, 4, 8]; // rows you enter from a crossroads
+  const BOSS_ROW = 10;
+  const stretchOf = (row) => (row >= 8 ? 2 : row >= 4 ? 1 : row >= 1 ? 0 : -1);
+
+  makeRoute = function (act) {
+    const rows = [];
+    rows.push([0, 1, 2].map((lane) => ({ id: act + "-0-" + lane, row: 0, lane, type: "battle", done: false, from: [], randomizedRoute: true })));
+    const roadsByStretch = [0, 1, 2].map(() => shuffle(["safe", "wild", "hard"]));
+    for (let s = 0; s < 3; s++) {
+      const start = STRETCH_START[s];
+      const len = RECIPES.safe[s].length;
+      for (let k = 0; k < len; k++) {
+        const row = start + k;
+        rows.push(
+          [0, 1, 2].map((lane) => {
+            const road = roadsByStretch[s][lane];
+            const [type, mod] = RECIPES[road][s][k];
+            return {
+              id: act + "-" + row + "-" + lane, row, lane, type, done: false,
+              from: k === 0 ? [0, 1, 2] : [lane],
+              road, stretch: s, mod: mod === "fog" ? null : mod || null, fog: mod === "fog",
+            };
+          }),
+        );
+      }
+    }
+    rows.push([{ id: act + "-" + BOSS_ROW + "-0", row: BOSS_ROW, lane: 0, type: "boss", done: false, from: [0, 1, 2] }]);
+    // the named mercenary waits on a wild road
+    const wild = rows.slice(2, 8).flat().filter((n) => n.type === "event" && n.road === "wild");
+    const pickFrom = wild.length ? wild : rows.slice(3, 8).flat().filter((n) => n.type === "event");
+    if (pickFrom.length) shuffle(pickFrom)[0].mercenary = true;
+    return rows;
+  };
+
+  const roadName = (n) => (n?.road ? ROADS[R.act]?.[n.road] || n.road : "");
+  const isV2 = () => !!R?.route?.flat().some((n) => n.road);
+  const nodeById = (id) => R?.route?.flat().find((n) => n.id === id);
+  function stakes(n) {
+    if (!n || n.type === "boss") return "";
+    if (n.fog && !n.done) return "Hidden in fog";
+    if (n.type === "elite") return "Rare card · trinket";
+    if (n.mod === "bounty") return "+20 gold";
+    if (n.mod === "ambush") return "Ambush · rare card";
+    if (n.mod === "mend") return "Heals 6 after";
+    if (n.mercenary && canMeetMercenary()) return "A stranger waits";
+    return "";
+  }
+
+  /* ── modifiers in battle and after it ─────────────────────────────── */
+  const priorBegin = window.beginBattle;
+  window.beginBattle = beginBattle = function () {
+    const r = priorBegin.apply(this, arguments);
+    const mod = R?.active?.mod;
+    if (B && mod === "ambush" && !B.tsAmbush && R.active.type === "battle") {
+      B.tsAmbush = true;
+      B.enemyMax = Math.round(B.enemyMax * 1.35);
+      B.enemy = B.enemyMax;
+      addLog("AMBUSH: the enemy is stronger than it looked. Win for a rare card.");
+      renderBattle();
+    }
+    return r;
+  };
+  const priorVictory = window.victory;
+  window.victory = victory = function () {
+    const mod = R?.active?.mod;
+    const result = priorVictory.apply(this, arguments);
+    if (!R || !mod) return result;
+    if (mod === "bounty") {
+      R.gold += 20;
+      if (R.reward) R.reward.gold = (R.reward.gold || 0) + 20;
+      R.journal.push("Collected a 20 gold bounty.");
+    }
+    if (mod === "mend") {
+      R.hp = Math.min(R.max, R.hp + 6);
+      R.journal.push("The patrol's surgeon patched the company up (+6 health).");
+    }
+    if (mod === "ambush" && R.reward && !R.reward.tsBoss && R.reward.stage === "card") {
+      const rare = cardChoices(true);
+      if (rare.length) R.reward.ids = rare;
+    }
+    save();
+    if (R.reward && (mod === "ambush" || mod === "bounty")) rewards();
+    return result;
+  };
+
+  /* ── map: fog, stakes, road names, the roads ahead ────────────────── */
+  const priorMap = window.map;
+  window.map = map = function () {
+    const r = priorMap.apply(this, arguments);
+    try { decorate(); } catch (e) { console.warn("ts-map-v2", e); }
+    return r;
+  };
+  function decorate() {
+    if (!isV2() || screen !== "map") return;
+    const parch = document.querySelector(".campaign-parchment");
+    if (!parch) return;
+    parch.closest(".ts-campaign-map")?.classList.add("tsm-v2");
+    parch.querySelectorAll(".campaign-node").forEach((btn) => {
+      const id = (btn.getAttribute("onclick") || "").match(/travel\('([^']+)'\)/)?.[1];
+      const n = nodeById(id);
+      if (!n) return;
+      if (n.fog && !n.done) {
+        const m = btn.querySelector(".campaign-marker");
+        const nm = btn.querySelector(".campaign-node-name");
+        if (m) m.textContent = "?";
+        if (nm) nm.textContent = "Fog";
+        btn.title = "Hidden in fog — " + roadName(n);
+        btn.classList.add("tsm-fog");
+      }
+      const st = stakes(n);
+      if (st && !btn.querySelector(".tsm-stake")) {
+        const s = document.createElement("span");
+        s.className = "tsm-stake tsm-" + (n.mod || n.type);
+        s.textContent = st;
+        btn.appendChild(s);
+      }
+      if (n.road) btn.classList.add("tsm-road-" + n.road);
+      if (STRETCH_START.includes(n.row) && !parch.querySelector('[data-tsm-road="' + n.id + '"]')) {
+        const lab = document.createElement("div");
+        lab.className = "tsm-road-label tsm-road-" + n.road;
+        lab.dataset.tsmRoad = n.id;
+        lab.style.setProperty("--nx", btn.style.getPropertyValue("--nx"));
+        lab.style.setProperty("--ny", btn.style.getPropertyValue("--ny"));
+        lab.textContent = roadName(n);
+        parch.appendChild(lab);
+      }
+    });
+    // crossroads markers
+    STRETCH_START.forEach((row) => {
+      const sample = R.route[row]?.[1];
+      const btn = sample && parch.querySelector(`.campaign-node[onclick*="'${sample.id}'"]`);
+      if (!btn || parch.querySelector('[data-tsm-cross="' + row + '"]')) return;
+      const c = document.createElement("div");
+      c.className = "tsm-cross";
+      c.dataset.tsmCross = row;
+      const ny = parseFloat(btn.style.getPropertyValue("--ny")) || 50;
+      c.style.setProperty("--ny", ny + 4 + "%");
+      c.textContent = "Crossroads";
+      parch.appendChild(c);
+    });
+    // the roads ahead, in the ledger
+    const side = document.querySelector(".campaign-sidebar");
+    if (side && !side.querySelector(".tsm-ahead")) {
+      const box = document.createElement("div");
+      box.className = "tsm-ahead";
+      box.innerHTML = aheadHTML();
+      const firstRule = side.querySelector(".rule");
+      side.insertBefore(box, firstRule || side.firstChild);
+    }
+  }
+  function stopLabel(n) {
+    if (n.fog && !n.done) return "Fog";
+    const base = n.type === "event" ? (n.mercenary && canMeetMercenary() ? "Mercenary" : "Encounter") : TYPES[n.type][1];
+    const st = n.mod === "bounty" ? " (+20 gold)" : n.mod === "ambush" ? " (ambush)" : n.mod === "mend" ? " (heals)" : "";
+    return base + st;
+  }
+  function aheadHTML() {
+    const next = R.row + 1;
+    if (next >= BOSS_ROW) return "<small>THE ROAD AHEAD</small><p class=\"tsm-final\">Only the finale remains: " + esc(ACTS[R.act].name) + "’s last stand.</p>";
+    const s = stretchOf(next);
+    if (s < 0) return "<small>THE ROAD AHEAD</small><p>Choose your first battle. The crossroads beyond it opens three roads.</p>";
+    const start = STRETCH_START[s];
+    const len = (STRETCH_START[s + 1] || BOSS_ROW) - start;
+    const atCross = next === start;
+    const lanes = atCross ? [0, 1, 2] : [R.lane];
+    const rows = (lane) => Array.from({ length: len }, (_, k) => R.route[start + k][lane]).filter((n) => n.row >= next);
+    return (
+      "<small>" + (atCross ? "CROSSROADS · CHOOSE A ROAD" : "YOUR ROAD") + "</small>" +
+      lanes
+        .map((lane) => {
+          const first = R.route[start][lane];
+          return (
+            '<div class="tsm-roadcard tsm-road-' + first.road + '"><b>' + esc(roadName(first)) + "</b><i>" + BLURB[first.road] + "</i><span>" +
+            rows(lane).map(stopLabel).map(esc).join(" · ") + "</span></div>"
+          );
+        })
+        .join("") +
+      (atCross ? "" : '<p class="tsm-note">The next crossroads lets you change roads.</p>')
+    );
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  }
+})();
+/* ── end ts-map-v2 ── */
