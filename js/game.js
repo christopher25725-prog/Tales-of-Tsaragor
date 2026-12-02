@@ -63,7 +63,7 @@ let R = read(RUN_KEY, null),
   audio = null;
 const CO = [
   {
-    name: "Murrows Wings",
+    name: "Murrow's Wings",
     icon: "⚑",
     color: "#c6aa72",
     pitch: "Raise the standard. Fill the ranks.",
@@ -84,7 +84,7 @@ const CO = [
     ],
   },
   {
-    name: "The Scarelet Plague",
+    name: "The Scarlet Plague",
     icon: "✣",
     color: "#c77e79",
     pitch: "Every life is an offering.",
@@ -4669,7 +4669,7 @@ function tsRewardClick(event, kind, id) {
     ["trinkets", "Trinkets"],
     ["enemies", "Enemies"],
   ];
-  const factionLabels = ["Murrows Wings", "The Scarelet Plague", "The Forsaken", "Beastmasters"];
+  const factionLabels = ["Murrow's Wings", "The Scarlet Plague", "The Forsaken", "Beastmasters"];
   let currentFaction = "all";
   function nav(tab) {
     return `<div class="ts-codex-main"><div class="codex-tabs">${tabs.map(([id, label]) => `<button class="${tab === id ? "active" : ""}" onclick="codex('${id}')">${label}</button>`).join("")}</div></div>`;
@@ -23672,3 +23672,260 @@ newTurn = function () {
   );
 })();
 /* ── end extra connections ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-codex-v2 — Companies & Captains, Heroes & Villains, Enemies
+   ════════════════════════════════════════════════════════════════════
+   Rebuilt after the story update. Captains carry their names and threads,
+   the cast follows the story bible, and what you haven't met yet stays
+   hidden. Enemies adds bosses, monster lairs and Skrall. */
+(function () {
+  const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const rec = () => { try { return window.tsRecords ? window.tsRecords() : {}; } catch (e) { return {}; } };
+  const story = () => { try { return JSON.parse(localStorage.getItem("tsaragor_story_v1") || "{}"); } catch (e) { return {}; } };
+  const flag = (k) => { try { const t = story(); t[k] = true; localStorage.setItem("tsaragor_story_v1", JSON.stringify(t)); } catch (e) {} };
+  const hist = () => (Array.isArray(M?.history) ? M.history : []);
+  const chapter = () => { try { return window.tsStoryChapter ? window.tsStoryChapter() : 1; } catch (e) { return 1; } };
+  const sum = (o) => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
+  const img = (src, cls = "") => (src ? `<span class="cx-face ${cls}" style="background-image:url('${esc(src)}')"></span>` : `<span class="cx-face cx-blank ${cls}"></span>`);
+  const ROMAN = ["I", "II", "III"];
+
+  // remember the first time Draghul makes an offer
+  const priorPact = window.tsPact;
+  if (priorPact) window.tsPact = function () { flag("metDraghul"); return priorPact.apply(this, arguments); };
+
+  /* ── captains ── */
+  const CAPTAINS = [
+    [["Last of the Murrow family. He runs the Wings like a household.", "To keep the company, and the name, alive.", "His “dead” brother is in the Oath Collector's ledger: sold, not killed."],
+     ["A grinning, gap-toothed press-ganger, paid by the head.", "Wren pays her a bonus for every recruit delivered to the road.", "Her quotas fed the abbey. Every Recruit she ever signed was a sold person."],
+     ["He drilled the army that lost the war.", "One command that doesn't end in a rout.", "The Ash Marshal was his best student."]],
+    [["A plague-priestess. Blood is prayer, and the plague is a song.", "To prove the Crimson One is stronger than the silence.", "The Ashen Abbess, her teacher, served both gods. The Crimson One wants the abbey, not the people in it."],
+     ["He wants a death that means something.", "He thinks the road is a good place to die.", "His name has been in the book since he was a child. His parents sold him, and the goddess is still owed."],
+     ["A masked street preacher of rot and endings.", "She wants to preach at the abbey that silences everyone.", "The Silent Abbot was her father. His vow is why she never stops talking."]],
+    [["Grey and armoured. She keeps the paybook of her dead regiment.", "She owes the dead their wages.", "The Field of Unburied Names is her regiment, and its paymaster sold them."],
+     ["A young swordsman exiled from Basharra, who fights alone.", "He fled Ca'lestra's silencers at home, and found them here.", "They are the same cult Khaled hunts. His old captain sold their company to it."],
+     ["Will not die. Doesn't know why.", "Looking for the thing that keeps refusing him.", "Forty years ago Helion offered him Draghul's deal and he refused. Ca'lestra wouldn't take him either."]],
+    [["A red-haired handler who raised the Black-Maw Matriarch from a cub.", "To bring her wolf home, or put her down.", "The pack was fed on abbey corpses on purpose. The collectors breed them."],
+     ["An old healer of beasts, and of Grond.", "The collectors took his apprentices.", "He finds them in the abbey kennels, half-stitched by Othren."],
+     ["Antlered, half-feral, hearing voices in running water.", "The black water called the Wildcaller by name.", "The voices are the silenced, singing, and they want the bells rung."]],
+  ];
+  function companies() {
+    const S = rec(), caps = S.captains || {};
+    return `<p class="cx-intro">Four companies sign on at the Horned Boar. Each is led by one of three captains, and every captain has a reason to be on Wren's road. Lead a captain into Act II to learn what is waiting for them there.</p>` +
+      CO.map((co, i) => `<section class="cx-company">
+        <div class="cx-co-head">${img(window.tsCompanyHeraldry?.[i], "cx-crest")}<div><small>Mercenary company</small><h3>${esc(co.name)}</h3><em>${esc(co.pitch || "")}</em><p>${esc(co.desc || "")}</p></div></div>
+        <div class="cx-caps">${co.caps.map((cap, k) => {
+          const r = caps[i + ":" + k] || { runs: 0, wins: 0, bestAct: 0 };
+          const bio = CAPTAINS[i]?.[k] || [];
+          const active = String(cap[1]).match(/(Active: .*|Redeploy: .*)$/)?.[0] || "";
+          const passive = active ? String(cap[1]).slice(0, String(cap[1]).indexOf(active)).trim() : String(cap[1]);
+          return `<article class="cx-cap">
+            <div class="cx-cap-art">${captainPortrait(i, k, "")}</div>
+            <div class="cx-cap-body">
+              <small>${esc(cap[0])}</small><h4>${esc(window.tsCaptainName(i, k))}</h4>
+              <p class="cx-who">${esc(bio[0] || "")}</p>
+              <p><b>On the road:</b> ${esc(bio[1] || "")}</p>
+              ${r.bestAct >= 2 ? `<p class="cx-reck"><b>The reckoning:</b> ${esc(bio[2] || "")}</p>` : `<p class="cx-locked">Reach Act II with this captain to learn more.</p>`}
+              <div class="cx-rules"><p><b>Passive</b> ${esc(passive)}</p>${active ? `<p><b>${esc(active.split(":")[0])}</b> ${esc(active.split(":").slice(1).join(":").trim())}</p>` : ""}</div>
+              <p class="cx-rec">${r.runs ? `Led ${r.runs} time${r.runs > 1 ? "s" : ""} · best: Act ${ROMAN[Math.max(0, (r.bestAct || 1) - 1)] || r.bestAct}${r.wins ? ` · ${r.wins} victor${r.wins > 1 ? "ies" : "y"}` : ""}` : "Not yet led"}</p>
+            </div></article>`;
+        }).join("")}</div></section>`).join("");
+  }
+
+  /* ── heroes & villains ── */
+  const BIO = {
+    garran: ["A heavy, patient man who has held the Blackroad toll for twenty years, and is missing an ear.", "His toll was one of Wren's counting posts, and he knew what the marks meant."],
+    maela: ["Smuggler queen of the Black Road: wire, snares, and a laugh you hear before you see her.", "Her smugglers run people out of Wren's ledger, for a price."],
+    orric: ["A giant with one iron hand, a devotee of Braz, the Keeper of Gates.", "He was the Castellan's second at the Riverside fort, and opened its gate for every caravan of the paid."],
+    rusk: ["A levy sergeant with a ledger he can't read and a knife he can.", "Tamsin Bloodledger paid his band's wages to the Oath Collector, and his men were sold as debtors."],
+    hessa: ["A quiet scout who talks to her crows more than to people.", "She scouted routes for Wren's caravans, and saw where the escort really went."],
+    bram: ["A charming deserter who always sits nearest the door.", "He ran the night his regiment was marched to the Collector."],
+    ysolda: ["Brisk, practical, always counting.", "She quartermastered Wren's escort, and she packed the chains and the wax."],
+    corven: ["A hard, upright officer who hangs deserters and sleeps well.", "Wren paid him per neck, and the Castellan was his old commander."],
+    sereth: ["A Scarlet Plague confessor who smells of smoke and speaks softly.", "His confessors burn villages that sell to the abbey before the silence can take them. “A burned man can't be silenced.”"],
+    dorran: ["A scarred shield-bearer who doesn't sit down in taverns.", "Ashen Pike Square, where his unit held for nine days, was sold to the enemy on the tenth. The Reliquary Warden keeps his men's bones on a shelf."],
+    kestrel: ["A soot-faced sapper with burnt fingertips and a nervous laugh.", "The Pitchmaster taught her, and together they burned the villages that wouldn't sell."],
+    mirelle: ["A tall, proud standard-bearer with an empty pole.", "She carried the Ash Marshal's banner on the night he marched his own army into the Collector's camp."],
+    varric: ["An ash-grey wolf with a split muzzle and a mane of old scars, leader of the Red-Maw pack. He cannot speak; Nara, Tova Halden and the keeper tell his story.", "The collectors breed Black-Maw wolves on abbey corpses, and Rimefang's pack is what they hunt to stock their kennels."],
+    tamsin: ["Sharp-tongued and precise, with ink on her fingers and blood on her ledger.", "She pays the Oath Collector, routing soldiers' wages into debts he can buy."],
+    halvek: ["A gigantic brown bear marked by old spearheads, healed by Beastmasters after a siege. He cannot speak; Abram Odell and the keeper tell his story.", "Othren once tried to stitch him into something for the abbey's kennels."],
+    edris: ["A lean, stubborn warden of the mountain pass, who argues doctrine with anyone.", "For years he raised his pikes and let the collectors' caravans through, because the papers were in order."],
+    veska: ["A bounty hunter with a bell on her belt that never rings.", "She hunts runaways and beasts for the abbey's bounty, and she knows something about the bells nobody else does."],
+    motherwax: ["An old woman who never stops lighting candles, and never seems to speak above a whisper.", "She keeps a candle for every voice Ca'lestra has taken."],
+    othren: ["The abbey's surgeon: gentle hands, terrible work.", "He stitches the paid into “processions” for the abbey, and he envies Draghul's iron-in-flesh work. He has studied Skrall from afar for years."],
+    sistervale: ["A cantor who sings without sound. Her lips move, and the enemy goes still.", "She gave her voice to Ca'lestra so the abbey would release her sisters. It didn't."],
+    pale: ["The abbey's inquisitor, bloodless and courteous.", "He takes confessions before the silencing, so the abbey knows what each voice is worth."],
+    rhett: ["A cheerful dead man.", "He was one of the paid, and he walked back out of his grave because the Saint found his voice “too coarse”."],
+    alwen: ["A relic dealer with clever hands and a saint's smile.", "She sells the bones of the silenced to Faraday's council as holy charms against the plague."],
+    penitent: ["A hooded penitent who doesn't know his own name. The account book has three for him.", "He was there the night the bells came down."],
+    mara: ["A hard-eyed former standard-bearer who will follow any captain who keeps faith with the wounded.", "She threw down her colours rather than serve a company that sold its wounded to the Collector."],
+    isel: ["The last voice of the Ash Choir. She sings the names of the dead every night, all of them.", "She knows the abbey's old hymns, the ones that name the dead instead of hiding them."],
+    torren: ["A grey, quiet shieldman who always sits with his back to the wall.", "He held a ruined bridge alone so his company could flee. They were sold three miles on, and Orric kept the gate shut behind them."],
+    nara: ["A Beastmaster wolf-sister who shares her meat with whatever beast is nearest.", "She believes beasts are worth more than coin, which makes her the only person on the road who can't be bought. That makes her dangerous to Wren."],
+    brakkus: ["A young man with iron runes on his arm, who knew Skrall before Skrall became what he is.", "The waterboy of Helion's company, hunting the people who were his family. Draghul's runes are on his arm too."],
+  };
+  const NAMED = [["mara", "mara_vesk", "Mara Vesk, the Standardless"], ["isel", "isel_ash", "Isel of the Ash Choir"], ["torren", "torren_grey", "Torren Grey, the Last Shield"], ["nara", "nara_fen", "Nara Fen, Wolf-Sister"], ["brakkus", "ts_brakkus", "Brakkus, the Waterboy"]];
+  const SPK = () => window.tsStorySpeakers || {};
+  const prog = (id) => { try { return window.tsEliteProgress ? window.tsEliteProgress(id) : { met: 0 }; } catch (e) { return { met: 0 }; } };
+  function partnerName(L, id) {
+    const other = L.a === id ? L.b : L.a;
+    if (other) return (window.TS_ELITE_STORY?.[other]?.short) || other;
+    const k = L.key || "";
+    if (/wren/.test(k)) return "Factor Wren";
+    if (/ilse/.test(k)) return window.tsCaptainName(1, 2);
+    if (/mercy/.test(k)) return window.tsCaptainName(2, 2);
+    if (/helion/.test(k)) return "Helion";
+    return "someone";
+  }
+  function connections(id) {
+    const heard = story().links || {};
+    const list = (window.TS_ELITE_LINKS || []).filter((L) => L.a === id || L.b === id);
+    if (!list.length) return "";
+    return `<p class="cx-links"><b>Connections:</b> ${list.map((L) => { const k = L.key || L.a + "+" + L.b; return `<span class="${heard[k] ? "cx-heard" : ""}" title="${heard[k] ? "Heard at the Horned Boar" : "Not yet heard"}">${esc(partnerName(L, id))}${heard[k] ? " ✓" : ""}</span>`; }).join(" · ")}</p>`;
+  }
+  function progress(id, card) {
+    const p = prog(id), seen = p.seen || [];
+    const dots = [1, 2, 3].map((n) => `<i class="${seen.includes(n) ? "on" : ""}"></i>`).join("");
+    const path = p.path && C["trained:" + card + ":" + p.path] ? `<span class="cx-path">${esc(C["trained:" + card + ":" + p.path].name)}</span>` : "";
+    return `<div class="cx-prog"><span class="cx-dots" title="Stories heard at the Horned Boar">${dots}</span>${path}</div>`;
+  }
+  function fate(id) {
+    const E = rec().elites || {}, r = E.recruit?.[id] || 0, sp = E.spare?.[id] || 0, k = E.kill?.[id] || 0;
+    const bits = [r && `recruited ${r}×`, sp && `spared ${sp}×`, k && `killed ${k}×`].filter(Boolean);
+    return bits.length ? `<p class="cx-rec">${bits.join(" · ")}</p>` : "";
+  }
+  function eliteCard(e) {
+    const p = prog(e.id), met = p.met >= 1, bio = BIO[e.id] || [e.lore, ""];
+    const art = CARD_ART[e.card] || PORTRAIT_ART?.[e.portrait] || "";
+    const ability = String(e.effect || e.ability || "").replace(/^[^:]+:\s*/, "");
+    return `<article class="cx-elite ${met ? "" : "cx-unmet"}">
+      ${img(art, "cx-port")}
+      <div class="cx-body">
+        <small>${esc(e.faction || "")} · Act ${ROMAN[e.act]}</small><h4>${esc(e.name)}</h4>
+        <p class="cx-who">${esc(bio[0])}</p>
+        ${met ? `<p>${esc(bio[1])}</p>${connections(e.id)}${progress(e.id, e.card)}` : `<p class="cx-locked">Meet them on the road to learn more.</p>`}
+        <details><summary>Card, heirloom and encounter</summary>
+          <p><b>As an ally:</b> ${esc(ability)}</p>
+          <p><b>Heirloom · ${esc(e.heirloom || e.trinket || "")}:</b> ${esc(e.heirloomEffect || "")}</p>
+          ${e.rule ? `<p><b>As an enemy:</b> ${esc(e.rule)}</p>` : ""}
+          ${(e.deck || []).map((w, i) => `<p class="cx-wave">Wave ${i + 1}: ${w.map((id) => esc(C[id]?.name || id)).join(" · ")}</p>`).join("")}
+        </details>
+        ${fate(e.id)}
+      </div></article>`;
+  }
+  function namedCard([id, card, title]) {
+    const p = prog(id), met = p.met >= 1;
+    const lore = BIO[id][0];
+    return `<article class="cx-elite ${met ? "" : "cx-unmet"}">
+      ${img(CARD_ART[card], "cx-port")}
+      <div class="cx-body"><small>Named mercenary</small><h4>${esc(title)}</h4>
+        <p class="cx-who">${esc(lore)}</p>
+        ${met ? `<p>${esc(BIO[id][1])}</p>${connections(id)}${progress(id, card)}` : `<p class="cx-locked">${id === "brakkus" ? "A stranger on the Act I road is looking for someone." : "Hire them to learn more."}</p>`}
+      </div></article>`;
+  }
+  function person(name, sub, src, text, locked) {
+    return `<article class="cx-person ${locked ? "cx-unmet" : ""}">${img(locked ? "" : src, "cx-port")}<div class="cx-body"><small>${esc(locked ? "Not yet met" : sub)}</small><h4>${esc(locked ? "???" : name)}</h4><p>${locked ? `<span class="cx-locked">${esc(locked)}</span>` : esc(text)}</p></div></article>`;
+  }
+  function heroes() {
+    const S = rec(), st = story(), sp = SPK(), h = hist();
+    const exposed = h.some((x) => x?.win && x.ending === "expose");
+    const metDraghul = !!st.metDraghul || h.some((x) => x?.ending === "helion");
+    const metHelion = !!st.brakkusHelion || Object.keys(S.endings || {}).length > 0 || ["saint", "warden", "abbot"].some((b) => (S.bosses || {})[b]);
+    const silence = chapter() >= 3;
+    const roster = window.tsEliteRoster || [];
+    return `<p class="cx-intro">The people of the Riverside road: the ones who drink at the Horned Boar, the ones who sell you, the ones who fight beside you, and the things waiting under the abbey. Entries fill in as you meet them.</p>
+      <h3 class="cx-h">The Horned Boar</h3><div class="cx-people">
+        ${person("The Keeper", "Of the Horned Boar · narrator", sp.keeper?.img, "Shaven head, sharp eyes. He sells stories at five silver a tale and never refunds. He has watched every company leave through his door, and he knows more about the abbey trade than a tavern keeper should.")}
+        ${person("Reiner", "At the bar, as always", sp.reiner?.img, "The fat regular who laughs at everyone who takes the contract. “You wanna get killed, boy? Just jump down the next well.” He is the only one who mourns every company, in his own way.")}
+        ${person("Stravos of Riverside", "Carpet and tapestry merchant", sp.stravos?.img, "“The most well-regarded tapestry and carpet seller in Tsáragor”, by his own account. Vain, frightened and never without wine. Skrall killed his guards and took his goods, and he follows the companies down the road hoping to get them back. He keeps being right about the danger.", h.length ? "" : "Finish a run to meet him.")}
+        ${person("Factor Silas Wren", exposed ? "Your employer · exposed" : "Your employer", sp.wren?.img, "A soft-spoken caravan factor in good gloves, who signs every contract and every bill of sale. He believes he is the reasonable one, and he never lies. He only leaves things out." + (exposed ? " His chair at the corner table is empty now." : ""))}
+      </div>
+      <h3 class="cx-h">Powers on the road</h3><div class="cx-people">
+        ${person("Ca'lestra", "The exiled goddess of silence", "", "She takes ears, voices and names. Her servants never speak names aloud, the abbey took its bells down for her, and the dead she takes make no sound at all.", silence ? "" : "Follow the escort's trail to learn what the abbey serves.")}
+        ${person("Draghul, the Paymaster Below", "The exiled god of iron", sp.draghul?.img, "A demon who tempts by paying better than anyone else. Faraday pays mercenaries in coin and sells them when they're used up. Draghul pays in power, and takes his price a piece at a time.", metDraghul ? "" : "He makes his offers when things are darkest.")}
+        ${person("Helion, the Golden Captain", "Draghul's champion", sp.helion?.img, "Once the most admired mercenary in Tsáragor: handsome, honest, the captain who always brought his people home. That is exactly why Draghul wanted him. He waits at the abbey gates.", metHelion ? "" : "Reach the end of the road.")}
+        ${person("Skrall the Ravager", "Of Helion's company", sp.skrall?.img || CARD_ART.ts_skrall, "An old man with a ponytail and a grin too wide for his face, whose hands become war-axes when Draghul sings to him. He doesn't kill those who don't fight.", (S.monsters || {}).skrall || prog("brakkus").met || st.el?.brakkus ? "" : "Stravos has a story about a man with axes for hands.")}
+      </div>
+      <h3 class="cx-h">Named mercenaries</h3><p class="cx-sub">Each company's reward pool holds one of them, and their stories change with the paths you train them into.</p>
+      <div class="cx-elites">${NAMED.map(namedCard).join("")}</div>
+      ${[0, 1, 2].map((a) => `<h3 class="cx-h">Elites of Act ${ROMAN[a]} · ${esc(["The Riverside Road", "The Warlands", "The Bellless Abbey"][a])}</h3><div class="cx-elites">${roster.filter((e) => e.act === a).map(eliteCard).join("")}</div>`).join("")}
+      <h3 class="cx-h">From the short stories</h3><p class="cx-sub">Lore only. Their stories are told elsewhere.</p><div class="cx-people">
+        ${person("Khaled al-Kazim", "Guardsman of Basharra", "", "A guardsman investigating earless victims, and the cult of Ca'lestra behind them.")}
+        ${person("Samir", "Guardsman of Basharra", "", "Khaled's wary fellow guardsman, who fears what confronting Ca'lestra's followers will cost.")}
+      </div>`;
+  }
+
+  /* ── enemies ── */
+  const BOSS = {
+    castellan: ["Cargo, cargo, cargo. And you. What are you carrying, captain?", "His tollbook falls open at your company's name. Already written."],
+    matriarch: ["She was somebody's once. So were the bones in her den.", "There's an old handler's collar around her neck. Somebody raised her. Somebody sold her pups."],
+    abbess: ["I offered the hunger my own flock. It wanted better meat.", "She tried to serve two gods. Neither of them came for her at the end."],
+    collector: ["Every fallen soldier is a promise. I am here to collect.", "His ledger is heavier than his purse. Read it."],
+    marshal: ["The banner still stands. The men under it are paid for.", "The banner's yours if you want it. It's seen enough owners."],
+    pitchmaster: ["Every fire has a buyer.", "Chalk marks all over the hill. One for every field he burned, and somebody paid for each."],
+    warden: ["Everything here has a place. Yours is ready.", "His shelves go on further than the light does. Some of the relics have labels you recognise."],
+    abbot: ["He hasn't spoken in thirty years. He won't start for you.", "He says one word as he falls. A woman's name. Then nothing at all."],
+    saint: ["Hush. Hush now. I know your name, captain. I know all of them.", ""],
+  };
+  const ACT1_ART = { castellan: "assets/3d21a1c87f71.jpg", matriarch: "assets/5f1ee1444fd7.jpg", abbess: "assets/d685b5ecc91f.jpg" };
+  const MON_ACT = { skrall: [0], wyrm: [0], hound: [1], golem: [1, 2], belleater: [2] };
+  const MON_QUOTE = { wyrm: ["The Reedfolk of Hollowmere", "It took the children's ferry and the ferryman. Bring us its scales."], hound: ["The Hangman of Greyford", "My dog got loose. It has not stopped hanging people since."], golem: ["Brother Fennick, the alchemist", "I built it to carry ash. Please. Make it stop carrying things."], belleater: ["The Last Bell-Ringer", "It ate the bells. Then the ringers. I am the last. Kill it."], skrall: ["Stravos of Riverside", "Axes for hands, I tell you! Axes! And he laughed!"] };
+  const UNITS = [
+    ["cutpurse", "slinger", "tollguard", "marauder", "knife_runner", "poacher", "road_trapper", "surgeon", "cutthroat_captain"],
+    ["ashpike", "asharcher", "warhound", "bannerman", "shieldwall", "war_drummer", "arbalest", "field_medic", "ashen_sergeant", "sapper"],
+    ["choir", "penitent", "abomination", "shade", "wax_martyr", "confessor", "flesh_stitcher", "reliquary_keeper", "hollow_novice", "silent_executioner"],
+  ];
+  function bosses() {
+    const all = {};
+    for (const d of [...(window.tsBossActOneDefinitions || []), ...Object.values(window.tsBossDefinitionsV2 || {})]) all[d.id] = { ...(all[d.id] || {}), ...d };
+    return all;
+  }
+  function unitTile(id) {
+    const c = C[id]; if (!c) return "";
+    const tags = [c.guard && "Guard", c.charge && "Charge", ...["Deploy", "Deathrattle", "Formation", "Ritual"].filter((w) => new RegExp("\\b" + w + "\\s*:", "i").test(c.text || ""))].filter(Boolean);
+    return `<article class="cx-unit">${img(CARD_ART[id], "cx-uart")}<div><h5>${esc(c.name)}</h5><span class="cx-stat">⚔ ${c.atk} · ♥ ${c.hp}</span>${tags.map((t) => `<span class="cx-tag">${t}</span>`).join("")}<p>${esc(c.text || "No special ability.")}</p></div></article>`;
+  }
+  function enemies() {
+    const S = rec(), B2 = bosses(), acts = [["castellan", "matriarch", "abbess"], ["collector", "marshal", "pitchmaster"], ["warden", "abbot", "saint"]];
+    const actNames = [["The Riverside Road", "Ambushes, traps and opportunistic raiders"], ["The Warlands", "Disciplined formations and coordinated support"], ["The Bellless Abbey", "Sacrifice, healing and unnatural rites"]];
+    return `<p class="cx-intro">Everything the road sends against you: the rank and file of each act, the monsters in their lairs, and the bosses who wait at the end of each act. Defeat a boss to read what you find afterwards.</p>` +
+      [0, 1, 2].map((a) => {
+        const bossHtml = acts[a].map((id) => {
+          const d = B2[id]; if (!d) return "";
+          const beaten = (S.bosses || {})[id] || 0;
+          const art = d.unitId && CARD_ART[d.unitId] || d.portrait || ACT1_ART[id] || "";
+          const q = BOSS[id] || ["", ""];
+          return `<article class="cx-boss">${img(art, "cx-bart")}<div class="cx-body"><small>Act ${ROMAN[a]} boss${d.hp ? " · " + d.hp + " health" : ""}</small><h4>${esc(d.name)}</h4>${d.subtitle ? `<em>${esc(d.subtitle)}</em>` : ""}<blockquote>“${esc(q[0])}”</blockquote><p>${esc(d.rule || "")}</p>${beaten ? (q[1] ? `<p class="cx-after">${esc(q[1])}</p>` : "") + `<p class="cx-rec">Defeated ${beaten}×</p>` : `<p class="cx-locked">Not yet defeated.</p>`}</div></article>`;
+        }).join("");
+        const mons = Object.entries(window.tsMonsters || {}).filter(([k]) => (MON_ACT[k] || []).includes(a)).map(([k, m]) => {
+          const slain = (S.monsters || {})[k] || 0, q = MON_QUOTE[k];
+          return `<article class="cx-boss cx-mon">${img(CARD_ART[m.unit], "cx-bart")}<div class="cx-body"><small>Monster lair · ${esc(m.lair)}</small><h4>${esc(m.name)}</h4>${q ? `<blockquote>“${esc(q[1])}”<cite>${esc(q[0])}</cite></blockquote>` : ""}<p>${esc(m.rule)}</p><p class="cx-rec">${slain ? `Slain ${slain}×` : "Not yet slain"}</p></div></article>`;
+        }).join("");
+        const enc = (typeof ENCOUNTERS !== "undefined" && Array.isArray(ENCOUNTERS[a]) ? ENCOUNTERS[a] : []).map((e) => e.name).filter(Boolean);
+        return `<section class="cx-act"><h3 class="cx-h">Act ${ROMAN[a]} · ${esc(actNames[a][0])}</h3><p class="cx-sub">${esc(actNames[a][1])}</p>
+          <h4 class="cx-h4">Bosses</h4><div class="cx-bosses">${bossHtml}</div>
+          ${mons ? `<h4 class="cx-h4">Monsters</h4><div class="cx-bosses">${mons}</div>` : ""}
+          <h4 class="cx-h4">Rank and file</h4><div class="cx-units">${UNITS[a].map(unitTile).join("")}</div>
+          ${enc.length ? `<p class="cx-enc"><b>Road encounters:</b> ${enc.map(esc).join(" · ")}</p>` : ""}</section>`;
+      }).join("");
+  }
+
+  const VIEWS = { companies, heroes, enemies };
+  const priorCodex = window.codex;
+  window.codex = codex = function (tab) {
+    const r = priorCodex.apply(this, arguments);
+    const view = VIEWS[tab];
+    if (!view) return r;
+    try {
+      const main = document.querySelector("#modal .ts-codex-dialog .ts-codex-main");
+      if (!main) return r;
+      while (main.nextSibling) main.nextSibling.remove();
+      main.querySelectorAll(":scope > :not(.codex-tabs)").forEach((n) => n.remove());
+      main.insertAdjacentHTML("afterend", `<div class="cx cx-${tab}">${view()}</div>`);
+      const h2 = main.parentElement.querySelector(":scope > h2");
+      if (h2) h2.textContent = "Codex · " + { companies: "Companies & Captains", heroes: "Heroes & Villains", enemies: "Enemies" }[tab];
+    } catch (e) { console.error("Codex:", e); }
+    return r;
+  };
+})();
+/* ── end ts-codex-v2 ── */
