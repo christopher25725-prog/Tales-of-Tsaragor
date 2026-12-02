@@ -9684,9 +9684,10 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-vulnerable, .ts-manual-kw.ts-k
 /* ── end ts-trinkets-v2 ── */
 
 /* ── ts-hand-v2: keep cards at end of turn ── */
-html body #app .tsr-keep-bar { position: fixed; left: 50%; bottom: 300px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(94vw, 820px); padding: 12px 18px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
+html body #app .tsr-keep-bar { position: fixed; left: 50%; bottom: 300px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(94vw, 720px); padding: 8px 16px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
 html body #app .tsr-keep-bar b { font-family: "TS Cardo", Georgia, serif; font-size: 17px; font-variant: small-caps; }
 html body #app .tsr-keep-bar span { font-size: 15px; }
+html body #app .tsr-keep-bar i { font-size: 13px; opacity: .7; }
 html body #app .tsr-keep-bar button { background: transparent !important; color: #1d1710 !important; border: 1px solid #1d1710 !important; padding: 7px 14px !important; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; cursor: pointer; }
 html body #app .tsr-keep-bar button.primary { background: #1d1710 !important; color: #efe2c8 !important; }
 html body #app .hand .hand-card.tsr-letgo { opacity: .45; filter: grayscale(.6); transition: opacity .15s; }

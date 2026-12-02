@@ -20590,6 +20590,15 @@ newTurn = function () {
     B.tsKeepSel = [];
     renderBattle();
   };
+  // clicking anywhere but the hand or the End Turn button (or pressing Escape) leaves keep mode
+  document.addEventListener("click", (e) => {
+    if (!B?.tsKeepMode) return;
+    if (e.target.closest?.(".hand-card, .battle-actions .primary, .tsr-keep-bar, #modal")) return;
+    window.tsKeepCancel();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && B?.tsKeepMode) window.tsKeepCancel();
+  });
   const priorPlay = play;
   play = function (i) {
     if (B?.tsKeepMode) {
@@ -20605,7 +20614,7 @@ newTurn = function () {
   };
   const priorCycle = cycleCard;
   cycleCard = function () {
-    if (B?.tsKeepMode) return toast("Choose the cards to keep first, or go back.");
+    if (B?.tsKeepMode) return;
     return priorCycle.apply(this, arguments);
   };
   const priorRender = window.renderBattle;
@@ -20622,7 +20631,7 @@ newTurn = function () {
     });
     const bar = document.createElement("div");
     bar.className = "tsr-keep-bar";
-    bar.innerHTML = `<b>End of turn · keep up to ${lim} card${lim === 1 ? "" : "s"}</b><span>${lim >= 99 ? "The Hoarder's Sack keeps every card." : "Tap cards to keep them. The rest go to your discard pile. Kept: " + sel.length + "/" + lim + "."}${B.hand.some(retained) ? " Retain cards stay on their own." : ""}</span><button class="primary" onclick="endTurn()">Keep ${sel.length} and end turn →</button><button onclick="tsKeepCancel()">Back</button>`;
+    bar.innerHTML = `<b>End of turn · keep up to ${lim} card${lim === 1 ? "" : "s"}</b><span>${lim >= 99 ? "The Hoarder's Sack keeps every card." : "Tap cards to keep them. The rest go to your discard pile. Kept: " + sel.length + "/" + lim + "."}${B.hand.some(retained) ? " Retain cards stay on their own." : ""}</span><i>Click anywhere else to go back.</i>`;
     (document.querySelector(".battle") || document.querySelector("#app")).appendChild(bar);
     const endBtn = document.querySelector(".battle-actions .primary");
     if (endBtn) endBtn.textContent = "Keep " + sel.length + " · End Turn →";
