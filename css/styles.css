@@ -9807,3 +9807,46 @@ html body #app .tss-curios .trinket-card { padding: 14px !important; }
 html body #app .tss-curios .trinket-card .trinket-art { max-height: 150px; object-fit: contain; }
 html body #app .tss-curios .trinket-card h3 { font-size: 19px !important; }
 html body #app .tss-curios .relic-flavour { display: none; }
+
+/* ── ts-horned-boar ── */
+html body #app .tsb-boar { min-height: calc(100vh - 60px); padding: 48px 56px 140px; }
+html body #app .tsb-wrap { max-width: 1240px; }
+html body #app .tsb-head small { letter-spacing: .2em; color: #c9a86a; font-size: 12px; }
+html body #app .tsb-head h1 { margin: 6px 0 4px; font-size: 52px; }
+html body #app .tsb-head p { font-style: italic; opacity: .85; max-width: 640px; }
+html body #app .tsb-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; margin-top: 26px; }
+html body #app .tsb-col { display: flex; flex-direction: column; gap: 18px; }
+html body #app .tsb-col h2 { margin: 0; font-variant: small-caps; }
+html body #app .tsb-card { background: rgba(239, 226, 200, .95); color: #1d1710; padding: 18px 22px; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px rgba(239,226,200,.92), 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.5); }
+html body #app .tsb-card small { letter-spacing: .16em; font-size: 11px; color: #7a2a1c; }
+html body #app .tsb-card h3 { margin: 6px 0; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; font-size: 24px; }
+html body #app .tsb-card p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
+html body #app .tsb-story p { font-style: italic; font-size: 18px; }
+html body #app .tsb-card button { margin-top: 12px; }
+html body #app .tsb-seats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+html body #app .tsb-seat { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 12px !important; background: rgba(20, 16, 12, .78) !important; border: 1px solid rgba(201, 168, 106, .5) !important; color: #efe2c8 !important; cursor: pointer; }
+html body #app .tsb-seat:hover { border-color: #e7c873 !important; background: rgba(40, 30, 20, .9) !important; }
+html body #app .tsb-seat b { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 17px; }
+html body #app .tsb-seat i { display: block; font-size: 13px; opacity: .75; }
+html .tsb-face { width: 58px; height: 58px; flex: 0 0 58px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid #c9a86a; box-shadow: 0 2px 8px rgba(0,0,0,.6); overflow: hidden; }
+html .tsb-face img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+html .tsb-mono { display: inline-flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tone) 70%, #fff 10%), var(--tone) 55%, #120d09); color: #f1e4c8; font-size: 28px; }
+html body #app .tsb-wrenrow { display: flex; gap: 14px; align-items: center; }
+html body #app .tsb-wren .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+html .tsb-talk { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 70; width: min(860px, 94vw); display: flex; gap: 18px; align-items: flex-start; padding: 18px 22px; background: rgba(14, 11, 8, .96); color: #efe2c8; border: 1.5px solid #c9a86a; box-shadow: 0 18px 50px rgba(0,0,0,.7); cursor: pointer; animation: tsbIn .25s ease-out; }
+html .tsb-talk .tsb-face { width: 84px; height: 84px; flex-basis: 84px; }
+html .tsb-talk .tsb-mono { font-size: 40px; }
+html .tsb-say { flex: 1; }
+html .tsb-say b { font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; font-size: 20px; color: #e7c873; }
+html .tsb-say p { margin: 6px 0 8px; font-family: "TS Crimson", Georgia, serif; font-size: 19px; line-height: 1.45; }
+html .tsb-say small { opacity: .55; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+html .tsb-skip { align-self: flex-start; background: transparent !important; border: 1px solid rgba(239,226,200,.35) !important; color: #efe2c8 !important; font-size: 12px; padding: 4px 10px !important; }
+html body #app .tsb-epitaph { font-style: italic; opacity: .85; margin-top: 10px; }
+@keyframes tsbIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (max-width: 900px) { html body #app .tsb-grid { grid-template-columns: 1fr; } html body #app .tsb-boar { padding: 28px 18px 160px; } html body #app .tsb-seats { grid-template-columns: 1fr; } }
+/* ── end ts-horned-boar ── */
+html body #app .tsb-boar .tsb-card p, html body #app .tsb-boar .tsb-card h3 { color: #2b241b !important; opacity: 1 !important; }
+html body #app .tsb-boar .tsb-story p { color: #3a2c1e !important; }
+html body #app .tsb-boar .tsb-head { background: none !important; border: 0 !important; padding: 0 !important; display: block !important; }
+html body #app .tsb-boar .tsb-head h1 { color: #efe2c8 !important; line-height: 1.05; }
+html body #app .tsb-boar .tsb-head p { color: #d9ccb1 !important; }

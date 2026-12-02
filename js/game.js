@@ -22056,3 +22056,275 @@ newTurn = function () {
   };
 })();
 /* ── end ts-shop-v2 ── */
+
+/* ── ts-horned-boar: the hub between runs (story v1) ──
+   Every new contract starts at the Horned Boar in Faraday and every run
+   ends there. The keeper (the narrator) sells you the story of your last
+   company; Reiner laughs; Stravos complains; Factor Wren offers the
+   contract; elites you have recruited before drink at the tables. Story
+   chapters unlock from lifetime records and are revealed in short scenes
+   the first time you walk in after unlocking them. */
+(function () {
+  const KEY = "tsaragor_story_v1";
+  const load = () => { try { return Object.assign({ seen: {}, visits: 0, talked: {} }, JSON.parse(localStorage.getItem(KEY) || "null") || {}); } catch (e) { return { seen: {}, visits: 0, talked: {} }; } };
+  let ST = load();
+  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+
+  /* ── captain names (story bible) ── */
+  const CAPTAIN_NAMES = [
+    ["Edric Murrow", "Mother Hettie Pratt", "Sergeant Ober Kael"],
+    ["Vessa Morn", "Brother Holloway", "Ilse Varro"],
+    ["Greta Marl", "Tariq al-Sahir", "Old Mercy"],
+    ["Tova Halden", "Abram Odell", "Sef"],
+  ];
+  window.tsCaptainName = (co, cap) => CAPTAIN_NAMES[co]?.[cap] || CO[co]?.caps?.[cap]?.[0] || "a captain";
+
+  /* ── what the company knows: chapters from lifetime records ── */
+  const rec = () => (window.tsRecords ? window.tsRecords() : {});
+  const hist = () => (M.history || []).filter((h) => h && typeof h.company === "number");
+  const winsCount = () => hist().filter((h) => h.win).length;
+  const beat = (ids) => ids.some((id) => (rec().bosses || {})[id]);
+  const CHAPTERS = [
+    { n: 1, title: "The Road", test: () => true,
+      text: "A caravan factor named Silas Wren pays well for a company to reopen the road to Riverside. Nobody else will take it: Stravos of Riverside has told every tavern in Faraday about a man with axes for hands." },
+    { n: 2, title: "The Count", test: () => beat(["castellan", "matriarch", "abbess"]) || (rec().bestAct || 0) >= 2,
+      text: "The toll fort's books don't count coin. They count people: so many from this caravan, so many from that, each with a small mark beside the name. An ear. Every page carries Wren's seal." },
+    { n: 3, title: "The Escort", test: () => (rec().bestAct || 0) >= 2 || hist().some((h) => h.act >= 2),
+      text: "Wren's missing escort carried people, not goods: debtors, orphans, deserters, their ears stopped with wax. The sealed account book went with them, beyond the trade road, towards an abbey nobody remembers." },
+    { n: 4, title: "Paid to Enter", test: () => beat(["collector", "marshal", "pitchmaster"]) || (rec().bestAct || 0) >= 3,
+      text: "The Oath Collector buys the debts of deserters and sells the debtors on. His ledger matches the account book: names, prices, and one destination. The Abbey." },
+    { n: 5, title: "The Bells Came Down", test: () => (rec().bestAct || 0) >= 3 || hist().some((h) => h.act >= 3),
+      text: "The abbey has no bells and its monks have no tongues. The prayer cut into its walls is not to any saint. It is to Ca'lestra, the exiled goddess of silence. Mother Wax keeps a candle for every voice she has taken." },
+    { n: 6, title: "The Missing Pages", test: () => winsCount() >= 1,
+      text: "The missing pages name Faraday's council as the sellers. Faraday stays clean of the plague because it pays the goddess in other people. Every company that walks out of the Horned Boar is part of the price." },
+  ];
+  const unlocked = () => CHAPTERS.filter((c) => c.test());
+  window.tsStoryChapter = () => unlocked().length;
+
+  /* ── people ── */
+  const PEOPLE = {
+    keeper: { name: "The Keeper", sub: "of the Horned Boar", mark: "⚱", tone: "#6b4a2a" },
+    reiner: { name: "Reiner", sub: "at the bar, as always", mark: "⛁", tone: "#5a3d36" },
+    stravos: { name: "Stravos of Riverside", sub: "carpet and tapestry merchant", mark: "❦", tone: "#4c3a5e" },
+    wren: { name: "Factor Silas Wren", sub: "your employer", mark: "✒", tone: "#2f4a44" },
+  };
+  function portrait(who) {
+    if (who && who.startsWith("elite:")) {
+      const e = (window.tsEliteRoster || []).find((x) => x.id === who.slice(6));
+      const src = e && (CARD_ART[e.card] || PORTRAIT_ART?.[e.portrait]);
+      if (src) return `<img class="tsb-face" src="${src}" alt="">`;
+    }
+    if (who === "captain" && R) return `<span class="tsb-face tsb-capface">${captainPortrait(R.company, R.captain)}</span>`;
+    const p = PEOPLE[who] || { mark: "?", tone: "#333" };
+    return `<span class="tsb-face tsb-mono" style="--tone:${p.tone}">${p.mark}</span>`;
+  }
+  const nameOf = (who) => {
+    if (who.startsWith("elite:")) return (window.tsEliteRoster || []).find((x) => x.id === who.slice(6))?.name?.split(",")[0] || "An old hand";
+    return PEOPLE[who]?.name || who;
+  };
+
+  /* ── the keeper's story of your last company ── */
+  function lastStory() {
+    const h = hist()[0];
+    if (!h) return null;
+    const name = window.tsCaptainName(h.company, h.captain);
+    const comp = CO[h.company]?.name || "a company";
+    const r = h.rec || {};
+    const deck = r.deck?.length ? r.deck.length + " cards" : "too few cards";
+    if (h.win && h.ending === "sell")
+      return `${name} brought ${comp} home richer. They drank here for a week and never once said what was in those pages. Wren paid for every round.`;
+    if (h.win)
+      return `${name} carried the pages into the council hall with ${comp} at their back. The council thanked them warmly, and hired the next company the same afternoon.`;
+    const w = r.where;
+    const foe = w?.enemy || (h.act === 1 ? "the Riverside road" : h.act === 2 ? "the Ashen March" : "the abbey");
+    const when = w?.turn ? ` on the ${w.turn}${["th", "st", "nd", "rd"][w.turn % 10 > 3 || [11, 12, 13].includes(w.turn % 100) ? 0 : w.turn % 10]} turn` : "";
+    return rnd([
+      `${name} took ${comp} up the road with ${deck} and a good deal of hope. ${foe} ended it${when}, in Act ${h.act}. I wrote the name in my book. Somebody else wrote it in theirs.`,
+      `${comp}, under ${name}. Act ${h.act}, against ${foe}${when}. They fought well, which is what everyone says, and nobody can check.`,
+      `${name}. ${comp}. Act ${h.act}. ${foe}. That's the whole story, and it cost them more than five silver.`,
+    ]);
+  }
+
+  /* ── what each person says, by how far the story has come ── */
+  function lines(who) {
+    const ch = unlocked().length, runs = hist().length, h = hist()[0];
+    const L = {
+      keeper: [
+        ...(runs === 0 ? [["keeper", "What can I do for you, weary traveller? Can't say I've seen you in my establishment before."], ["keeper", "A room, an ale, or some talk. Talk is five silver. Everything else is cheaper."]] : []),
+        ...(runs > 0 && lastStory() ? [["keeper", lastStory()], ["keeper", rnd(["That's five silver. I'll put it on your tab. Everyone's on a tab here.", "I tell it better when I'm paid. Most of it's even true.", "Sit. Drink. The road will still be there tomorrow, and so will Wren."])]] : []),
+        ...(ch >= 2 ? [["keeper", rnd(["Tollbooks that count heads. I've heard worse stories. Not many.", "You've seen the marks in those books. Small ones, like a coin bitten in half. Or an ear."])]] : []),
+        ...(ch >= 5 ? [["keeper", "Say her name quietly in here. Ca'lestra. Some of my regulars don't come back after they hear it said aloud."]] : []),
+        ...(ch >= 6 ? [["keeper", "You read the pages, then. Now you know why the Boar has so many empty chairs. And why I'm the one who fills them."]] : []),
+      ],
+      reiner: [
+        ["reiner", rnd(runs === 0
+          ? ["You wanna get killed, boy? Just jump down the next well you find. No need to travel that far.", "Another one for the Riverside road! Somebody start a collection for the widows."]
+          : [`That's ${runs} compan${runs === 1 ? "y" : "ies"} I've watched walk out that door. ${runs === 1 ? "It" : "Not one of them"} came back the same.`, "Back again? The well's still there, you know. Cheaper and quicker.", "I'd buy you a drink, but I've learned not to get attached."])],
+        ...(ch >= 3 ? [["reiner", "Wax in their ears, they say. Like cattle that mustn't hear the slaughter."]] : []),
+        ...(runs >= 5 ? [["reiner", "I keep a list, you know. Of the companies. Somebody ought to remember them for free."]] : []),
+      ],
+      stravos: [
+        ["stravos", rnd(["You! Did you find my goods? A carpet, Thorian silk, worth more than everything you own. If you find it, it is mine.", "I go out with every company now. Someone has to sell you bandages at a fair price.", "Do not look at me like that. I am a merchant, not a coward. The two are often confused."])],
+        ...(ch >= 1 ? [["stravos", "He walked towards us down the road, an old fool, I thought. Then his hands were axes. I still see Adam's face. He wanted to be a merchant like me."]] : []),
+        ...(ch >= 4 ? [["stravos", "The Collector buys people. People! There is no dignity in it. No craftsmanship."]] : []),
+        ...(ch >= 6 ? [["stravos", "I found my carpet, you know. In the abbey. Someone had wrapped a body in it. I could not even bring myself to sell it."]] : []),
+      ],
+      wren: [
+        ["wren", rnd(runs === 0
+          ? ["You'll be the new company. Silas Wren. I need the road to Riverside open and an escort's account book recovered. The pay is good, and paid on time."]
+          : ["Back at my table. Good. The road still needs opening, and I still pay on time.", "Another contract, captain. Same road, same terms. My terms don't change; only my companies do."])],
+        ...(ch >= 2 ? [["wren", "You've seen the tollbooks. Faraday is a careful town, captain. Careful towns keep counts."]] : []),
+        ...(ch >= 4 ? [["wren", "Debts are owed. Somebody collects them. You'd rather it was me than him, I promise you."]] : []),
+        ...(ch >= 6 ? [["wren", "The plague takes someone, captain. Better strangers than Faraday's children. You'd make the same choice. You've made worse ones on my road."]] : []),
+      ],
+    };
+    if (who.startsWith("elite:")) {
+      const id = who.slice(6);
+      const SAY = {
+        garran: ["Mara's still out there with my ear. I'd like it back. Attached or not."],
+        maela: ["I sell to whoever pays. Today that's you. Tomorrow, who knows."],
+        rusk: ["Still waiting on my wages, captain. I'm a patient man. My knife isn't."],
+        hessa: ["My crows saw the abbey road last night. Quiet up there. Too quiet for birds."],
+        bram: ["Deserter's an ugly word. I prefer 'early leaver'."],
+        ysolda: ["Rations, rope and receipts. Keep all three and you'll outlive most heroes."],
+        corven: ["A road is only as safe as the last man hanged on it."],
+        orric: ["I held a gate once while men died outside it. I check every gate twice now."],
+        sereth: ["Fire cleans. Ask Isel; she has opinions."],
+        mirelle: ["The Marshal still carries my banner. I'll have it back."],
+        veska: ["Bells, captain. Somebody buried bells near that abbey. I'm going to find out who, and why."],
+        alwen: ["Every relic was somebody's bone once. I keep that in mind when I sell them."],
+      };
+      return [[who, rnd(SAY[id] || ["Back at the Boar. Better than the alternative.", "Buy me a drink and I'll tell you how I nearly died. Twice.", "The road remembers you, captain. So do I."])]];
+    }
+    return L[who] || [];
+  }
+
+  /* ── chapter reveal scenes (first visit after unlocking) ── */
+  const REVEAL = {
+    2: [["keeper", "Your company brought back something heavier than coin. A tollbook from the Riverside fort."], ["stravos", "I read it! I can read, you know. It does not count money. It counts heads. Mine would have been worth, what, four silver?"], ["keeper", "And every page with the factor's seal at the bottom. Drink up. Wren will be in soon, and he'll smile at you."]],
+    3: [["reiner", "Heard your lot got past the river. Further than most."], ["keeper", "They found the escort's tracks. Chains in the wagon beds. Wax in the dead men's ears."], ["wren", "A tragedy. Bandits, I expect. The account book is what matters, captain. Bring it back and we'll say no more about it."]],
+    4: [["keeper", "The Oath Collector kept a ledger. Your company brought me a page of it."], ["keeper", "Debts bought, debtors sold, and one place at the bottom of every line: the Abbey."], ["stravos", "There is no dignity in it! A man should be robbed for his carpets, not for himself."]],
+    5: [["keeper", "So you've seen the abbey. No bells. No tongues. No names spoken."], ["keeper", "There's a name on those walls, though. I'll say it once, quietly. Ca'lestra."], ["reiner", "…don't."], ["keeper", "The goddess of silence. Thrown out of heaven for wanting the world quiet. Somebody up there let her back in."]],
+    6: [["keeper", "You've read the missing pages. Faraday's council, all of them, signing for heads like they're buying grain."], ["keeper", "The plague never comes here. You know why now. Every company that leaves my inn is part of the payment. So was yours."], ["wren", "Sit down, captain. You know what this town is. The question is what you'll do about it, and how much you'll want paying."]],
+  };
+
+  /* ── dialogue overlay ── */
+  let Q = [], after = null;
+  function say(queue, then) {
+    Q = queue.slice();
+    after = then || null;
+    next();
+  }
+  function next() {
+    let box = document.querySelector(".tsb-talk");
+    if (!Q.length) {
+      box?.remove();
+      const f = after;
+      after = null;
+      if (f) f();
+      return;
+    }
+    const [who, text] = Q.shift();
+    if (!box) {
+      box = document.createElement("div");
+      box.className = "tsb-talk";
+      box.onclick = (e) => { if (!e.target.closest(".tsb-skip")) next(); };
+      (document.getElementById("app") || document.body).appendChild(box);
+    }
+    box.innerHTML = `${portrait(who)}<div class="tsb-say"><b>${esc(nameOf(who))}</b><p>${esc(text)}</p><small>${Q.length ? "Click to continue" : "Click to close"}</small></div><button class="tsb-skip" onclick="tsBoarSkip()">Skip</button>`;
+  }
+  window.tsBoarSkip = () => { Q = []; next(); };
+  window.tsBoarTalk = (who) => {
+    ST.talked[who] = (ST.talked[who] || 0) + 1;
+    store();
+    const l = lines(who);
+    say(l.length ? l : [[who, "…"]]);
+  };
+
+  /* ── the hub screen ── */
+  window.tsBoar = function () {
+    ST = load();
+    screen = "boar";
+    B = null;
+    try { header(); } catch (e) {}
+    const ch = unlocked();
+    const runs = hist().length;
+    const people = ["keeper", "reiner", ...(runs >= 1 ? ["stravos"] : [])];
+    const lastWren = hist()[0];
+    const wrenGone = lastWren?.win && lastWren.ending === "expose";
+    const regulars = Object.keys(rec().elites?.recruit || {}).slice(-4).map((id) => "elite:" + id);
+    const seat = (who, doing) => `<button class="tsb-seat" onclick="tsBoarTalk('${who}')">${portrait(who)}<span><b>${esc(nameOf(who))}</b><i>${esc(doing)}</i></span></button>`;
+    const DOING = { keeper: "polishing a glass that won't get clean", reiner: "laughing at the newcomers", stravos: "guarding a wine bottle with his life", wren: "waiting at the corner table" };
+    const story = lastStory();
+    const last = ch[ch.length - 1];
+    $("#app").innerHTML =
+      `<section class="tsb-boar road-stop-scene road-stop-inn act-1"><div class="tsb-wrap">` +
+      `<div class="tsb-head"><small>FARADAY · AT THE HEAD OF THE TRADE ROAD</small><h1>The Horned Boar</h1><p>Rundown enough that nobody asks questions; not so rundown that somebody shanks you for your face.</p></div>` +
+      `<div class="tsb-grid"><div class="tsb-col">` +
+      `<article class="tsb-card tsb-story"><small>${story ? "THE KEEPER'S STORY · FIVE SILVER" : "THE KEEPER"}</small><p>${esc(story || "\"What can I do for you, weary traveller? A room, an ale, or some talk.\"")}</p></article>` +
+      `<article class="tsb-card tsb-chapter"><small>WHAT THE COMPANY KNOWS · CHAPTER ${last.n} OF 8</small><h3>${esc(last.title)}</h3><p>${esc(last.text)}</p><button onclick="tsBoarKnows()">Everything so far →</button></article>` +
+      `</div><div class="tsb-col"><h2>At the tables</h2><div class="tsb-seats">${people.map((p) => seat(p, DOING[p])).join("")}${regulars.map((p) => seat(p, "an old hand from your companies")).join("")}</div>` +
+      `<article class="tsb-card tsb-wren"><div class="tsb-wrenrow">${portrait(wrenGone ? "keeper" : "wren")}<div><small>${wrenGone ? "THE CORNER TABLE · EMPTY" : "THE CORNER TABLE"}</small><p>${wrenGone ? "Wren's chair is empty since you exposed the council. Somebody else has left a contract on the table, in the same handwriting." : "Factor Silas Wren is waiting, with a contract and a pen."}</p></div></div>` +
+      `<div class="actions"><button class="primary" onclick="tsBoarContract()">Take the contract →</button>${wrenGone ? "" : `<button onclick="tsBoarTalk('wren')">Talk to Wren</button>`}<button onclick="menu()">Leave</button></div></article>` +
+      `</div></div></div></section>`;
+    // first visit ever: the prologue; later visits: reveal any chapter not yet told
+    ST.visits++;
+    const todo = ch.map((c) => c.n).filter((n) => REVEAL[n] && !ST.seen[n]);
+    if (!ST.seen.prologue) {
+      ST.seen.prologue = true;
+      store();
+      return say([
+        ["keeper", "What can I do for you, weary traveller? Can't say I've seen you in my establishment before."],
+        ["reiner", "Another one for the Riverside road! You wanna get killed? Just jump down the next well. Cheaper."],
+        ["keeper", "Ignore him. You'll be the company Wren sent for. There's a man in the woods towards Riverside with axes where his hands should be. Stravos of Riverside saw him."],
+        ["keeper", "Nobody else would take Wren's contract after that story. So he's paying double. He's in the corner, when you're ready."],
+      ]);
+    }
+    if (todo.length) {
+      const n = todo[0];
+      ST.seen[n] = true;
+      store();
+      return say([["keeper", `Chapter ${n}: ${CHAPTERS[n - 1].title}.`], ...REVEAL[n]]);
+    }
+    store();
+  };
+  window.tsBoarKnows = function () {
+    modal(
+      '<small>WHAT THE COMPANY KNOWS</small><h2>The story so far</h2>' +
+        unlocked().map((c) => `<h3>${c.n}. ${esc(c.title)}</h3><p>${esc(c.text)}</p>`).join("") +
+        `<p class="muted">${8 - unlocked().length} chapters remain. Some of them only open after more than one company has paid for them.</p>`,
+    );
+  };
+  window.tsBoarContract = function () {
+    const go = () => { window.__tsBoarPass = true; newGame(); };
+    const h = hist()[0];
+    if (h?.win && h.ending === "expose") return go();
+    say([["wren", hist().length ? "Same road, same terms. Choose your company, captain." : "Reopen the road to Riverside. Recover my escort's account book. Choose your company, captain."]], go);
+  };
+
+  // New contract from the menu goes through the inn
+  const priorNew = newGame;
+  window.newGame = newGame = function () {
+    if (window.__tsBoarPass || !document.getElementById("app")) {
+      window.__tsBoarPass = false;
+      return priorNew.apply(this, arguments);
+    }
+    return window.tsBoar();
+  };
+  // a finished run returns to the inn
+  const priorFinish = finishRun;
+  window.finishRun = finishRun = function () {
+    const r = priorFinish.apply(this, arguments);
+    const box = document.querySelector("#app .journey-stop .actions");
+    if (box) {
+      const name = R ? window.tsCaptainName(R.company, R.captain) : "";
+      box.innerHTML = `<button class="primary" onclick="tsBoar()">Return to the Horned Boar →</button><button onclick="menu()">Main menu</button>`;
+      const p = document.querySelector("#app .journey-stop article > p");
+      if (p && name) p.insertAdjacentHTML("afterend", `<p class="tsb-epitaph">${esc(arguments[0] ? `"${name} came back. Most don't. I'll tell it for half price." — the keeper` : `"Write it in the book. ${name}. Someone will be paid for this." — the keeper`)}</p>`);
+    }
+    return r;
+  };
+})();
+/* ── end ts-horned-boar ── */
