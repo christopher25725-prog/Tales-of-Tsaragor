@@ -9891,3 +9891,6 @@ html body #app .tsr-stranger { --road-stop-art: url("../assets/360eec71e559.webp
 /* ── end ts-missing-art-v1 ── */
 /* ── ts-click-away-cancel ── */
 html body #app .battle-actions button[onclick^="tsCancelDeployment"], html body #app .battle-actions button[onclick^="cancelTarget"] { display: none !important; }
+/* ── ts-elite-stories ── */
+.tsn-caption.tsn-elite { display: flex; gap: 12px; align-items: center; text-align: left; }
+.tsn-caption.tsn-elite img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 1.5px solid #c9a86a; flex: 0 0 46px; }
