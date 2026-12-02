@@ -19707,6 +19707,93 @@ newTurn = function () {
 })();
 /* ── end ts-elites-v2 ── */
 
+/* ── ts-elite-upgrade-art: images for the elite upgrade paths ── */
+(function () {
+  const ART = {
+    "garran_vale:living": "assets/5916cf523168.webp",
+    "garran_vale:oath": "assets/10f616f626e1.webp",
+    "garran_vale:paid": "assets/20bc163be737.webp",
+    "ts_elite_maela:queen": "assets/24f7e9fb1cef.webp",
+    "ts_elite_maela:snare": "assets/f47cd2e0170c.webp",
+    "ts_elite_maela:turncoat": "assets/3b0265bf2e58.webp",
+    "ts_elite_orric:gate": "assets/915b88c6f1fd.webp",
+    "ts_elite_orric:keeper": "assets/73f9ef2c1b44.webp",
+    "ts_elite_orric:revenant": "assets/2780e71ba9c6.webp",
+    "ts_elite_bram:bitter": "assets/65721485bfd9.webp",
+    "ts_elite_bram:lone": "assets/fdd5c526d5b6.webp",
+    "ts_elite_bram:sworn": "assets/8dc31b978b24.webp",
+    "ts_elite_hessa:crows": "assets/6a137da752a2.webp",
+    "ts_elite_hessa:fog": "assets/97d0df269ce1.webp",
+    "ts_elite_hessa:trail": "assets/eb7d237615c0.webp",
+    "ts_elite_rusk:last": "assets/91fac4ae3c2d.webp",
+    "ts_elite_rusk:paid": "assets/90c07e43333c.webp",
+    "ts_elite_rusk:sergeant": "assets/fa4b7d268d3a.webp",
+    "sereth_cinder:pyre": "assets/bea2d26d7db2.webp",
+    "sereth_cinder:reconciled": "assets/cf499c5695e2.webp",
+    "sereth_cinder:sole": "assets/d1ce12d6ce78.webp",
+    "ts_elite_corven:breaker": "assets/8f86c457511a.webp",
+    "ts_elite_corven:iron": "assets/c1a687cd7b53.webp",
+    "ts_elite_corven:lord": "assets/0a720571b294.webp",
+    "ts_elite_ysolda:factor": "assets/1eca589c079d.webp",
+    "ts_elite_ysolda:hoard": "assets/288cb92d1346.webp",
+    "ts_elite_ysolda:kitchen": "assets/33b16fc1db7e.webp",
+    "ts_elite_dorran:bastion": "assets/98ffc0f63d56.webp",
+    "ts_elite_dorran:unmoving": "assets/13432c85f967.webp",
+    "ts_elite_dorran:wall": "assets/97d4e10d466d.webp",
+    "ts_elite_kestrel:fuse": "assets/c2efb0b52759.webp",
+    "ts_elite_kestrel:powder": "assets/7e85f2b220cf.webp",
+    "ts_elite_kestrel:tunnel": "assets/34619b255e02.webp",
+    "ts_elite_mirelle:black": "assets/72af1d65f8aa.webp",
+    "ts_elite_mirelle:standard": "assets/faaf28b7ddf1.webp",
+    "ts_elite_mirelle:twin": "assets/c8d0005a8cf0.webp",
+    "ts_elite_halvek:awake": "assets/d57f2b68fa46.webp",
+    "ts_elite_halvek:berserk": "assets/154d8f2ad769.webp",
+    "ts_elite_halvek:den": "assets/982118a838ce.webp",
+    "ts_elite_tamsin:general": "assets/3c412cbc6878.webp",
+    "ts_elite_tamsin:ledger": "assets/a5198e800881.webp",
+    "ts_elite_tamsin:levy": "assets/083f89771e01.webp",
+    "ts_elite_varric:alpha": "assets/6e20bde8f51e.webp",
+    "ts_elite_varric:father": "assets/a0594af7d304.webp",
+    "ts_elite_varric:maw": "assets/782768afac04.webp",
+    "ts_elite_edris:doctrine": "assets/57f469543eef.webp",
+    "ts_elite_edris:line": "assets/2805032e86c6.webp",
+    "ts_elite_edris:pass": "assets/8ec03cc2b5bb.webp",
+    "ts_elite_motherwax:choir": "assets/2acc7e455bb5.webp",
+    "ts_elite_motherwax:effigy": "assets/3653d274d1cf.webp",
+    "ts_elite_motherwax:wick": "assets/e6dd75e3823c.webp",
+    "veska_thorn:bell": "assets/3d98a570e8bf.webp",
+    "veska_thorn:coin": "assets/e966c051bffc.webp",
+    "veska_thorn:hunt": "assets/bc32e945289b.webp",
+    "ts_elite_othren:colossus": "assets/7ab43f3e11c2.webp",
+    "ts_elite_othren:procession": "assets/ebe84cdb55f7.webp",
+    "ts_elite_othren:surgeon": "assets/35f5873a0b70.webp",
+    "ts_elite_pale:absolver": "assets/52deb208e484.webp",
+    "ts_elite_pale:due": "assets/2ea9cd01a746.webp",
+    "ts_elite_pale:inquisitor": "assets/62c77e8998df.webp",
+    "ts_elite_sistervale:cantor": "assets/b4ec88a3391b.webp",
+    "ts_elite_sistervale:hymn": "assets/ee9f4f646cd8.webp",
+    "ts_elite_sistervale:unsung": "assets/3aae775017df.webp",
+    "ts_elite_alwen:keeper": "assets/ce7d2d2c5d7f.webp",
+    "ts_elite_alwen:saint": "assets/fe750ae9fded.webp",
+    "ts_elite_alwen:thief": "assets/bb2ed1afe84b.webp",
+    "ts_elite_penitent:aldric": "assets/e00f684a5ccd.webp",
+    "ts_elite_penitent:hask": "assets/4f27bb577c32.webp",
+    "ts_elite_penitent:nameless": "assets/05ec7ef75a39.webp",
+    "ts_elite_rhett:lord": "assets/abc244f0d02b.webp",
+    "ts_elite_rhett:peace": "assets/af86dabc6b10.webp",
+    "ts_elite_rhett:risen": "assets/b48865b760ee.webp"
+  };
+  for (const [k, src] of Object.entries(ART)) {
+    const [base, key] = k.split(":");
+    const p = cardUpgradePaths[base]?.[key];
+    if (!p) continue;
+    p.art = src;
+    CARD_ART["trained:" + base + ":" + key] = src;
+  }
+})();
+/* ── end ts-elite-upgrade-art ── */
+
+
 /* ════════════════════════════════════════════════════════════════════
    ts-keyword-seals — every keyword is a coloured wax seal of its own colour
    ════════════════════════════════════════════════════════════════════ */
