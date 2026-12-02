@@ -19782,6 +19782,16 @@ newTurn = function () {
     "ts_elite_rhett:lord": "assets/abc244f0d02b.webp",
     "ts_elite_rhett:peace": "assets/af86dabc6b10.webp",
     "ts_elite_rhett:risen": "assets/b48865b760ee.webp"
+,
+    "isel_ash:heretic": "assets/35f9573284d1.webp",
+    "isel_ash:reconciled": "assets/b847798a7504.webp",
+    "isel_ash:voice": "assets/150f49b345ec.webp",
+    "nara_fen:hunt": "assets/3fa260099542.webp",
+    "nara_fen:mother": "assets/03fd88109951.webp",
+    "nara_fen:pack": "assets/185bdac0a3a4.webp",
+    "torren_grey:last": "assets/280227be13af.webp",
+    "torren_grey:shield": "assets/d3db932a97ac.webp",
+    "torren_grey:sold": "assets/1a9600c975f4.webp"
   };
   for (const [k, src] of Object.entries(ART)) {
     const [base, key] = k.split(":");
