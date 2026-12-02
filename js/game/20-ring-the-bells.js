@@ -16,6 +16,8 @@
   const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
   const capArt = (co, k) => PORTRAIT_ART["cap_" + CAPTAIN_KEYS[co][k]];
   const SAINT_HP = 72;
+  const ART = { woken: "assets/f7edf7fd04f3.webp", bells: "assets/6f6d363b2602.webp", helion: "assets/ae674cbc57ab.webp" };
+  const SAINT_CARD = CARD_ART.ts_saint_unit;
 
   // Sef speaks in the scenes even when she isn't leading the run.
   SPK.sef = { name: "Sef", img: capArt(3, 2) };
@@ -120,6 +122,17 @@
     renderBattle();
   });
 
+  // The woken Saint has her own portrait: on the commander, on her unit card, in her lines.
+  TS_RENDER.battle.step("bells-saint-woken", {
+    around(next) {
+      CARD_ART.ts_saint_unit = B && R?.tsBells ? ART.woken : SAINT_CARD; // her unit card, drawn below
+      const r = next();
+      const img = B && R?.tsBells && document.querySelector("#app .enemy-leader-portrait img");
+      if (img && !img.src.endsWith(ART.woken)) { img.src = ART.woken; img.alt = "The Saint, Woken"; }
+      return r;
+    },
+  });
+
   // Winning ends the run with the true ending instead of the usual final choice.
   TS_EVENTS.on("battle:ending", ({ kind }) => {
     if (kind === "boss" && R?.tsBells) R.tsBellsWon = true;
@@ -137,6 +150,14 @@
   };
 
   /* ── how it ends ── */
+  // the two dark-fantasy endings get their own painting behind the page
+  TS_EVENTS.on("run:end", ({ win, ending }) => {
+    CARD_ART.ts_saint_unit = SAINT_CARD;
+    const art = win && (ending === "bells" ? ART.bells : ending === "helion" ? ART.helion : null);
+    const sec = document.querySelector("#app .journey-stop");
+    // an absolute url: a relative one inside a CSS variable would resolve against the stylesheet's folder
+    if (art && sec) { sec.classList.add("tse-ending-art"); sec.style.setProperty("--tse-art", `url("${new URL(art, location.href).href}")`); }
+  });
   TS_EVENTS.on("run:end", ({ win, ending }) => {
     if (!R?.tsBells) return;
     const h = document.querySelector("#app .journey-stop h1");

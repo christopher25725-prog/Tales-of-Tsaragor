@@ -20,6 +20,8 @@ window.TS_PIPELINE = function (pipelineName, core) {
     const kind = def.around ? "around" : def.before ? "before" : "after";
     const fn = def.around || def.before || def.after;
     if (typeof fn !== "function") throw new Error("TS_PIPELINE " + pipelineName + ": step " + name + " needs before, after or around");
+    // one kind per step: a second one would be silently ignored (use around for both)
+    if (["around", "before", "after"].filter((k) => def[k]).length > 1) throw new Error("TS_PIPELINE " + pipelineName + ": step " + name + " has more than one of before, after, around; use around for code on both sides");
     steps.push({ name, kind, fn, off: false });
     composed = null;
   }

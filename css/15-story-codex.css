@@ -184,3 +184,6 @@ html body #modal .tsp-btns button, html body #modal .tsp-name button { min-heigh
 html body #modal .tsp-danger { border-color: #b0453a !important; color: #f0b0a6 !important; }
 html body #modal .tsp-new { display: flex; gap: 8px; flex-wrap: wrap; }
 html body #modal .tsp-input { flex: 1; min-width: 180px; padding: 8px 10px; background: rgba(10, 8, 6, .8); border: 1px solid rgba(201, 168, 106, .5); color: #efe2c8; font: inherit; }
+/* the true ending and Helion's Bargain: their painting behind the page (20-ring-the-bells.js) */
+html body #app .journey-stop.tse-ending-art { background: linear-gradient(90deg, rgba(10, 9, 7, .92) 0, rgba(10, 9, 7, .6) 36%, rgba(10, 9, 7, .05) 62%), var(--tse-art) center / cover no-repeat !important; }
+@media (max-width: 760px) { html body #app .journey-stop.tse-ending-art { background: linear-gradient(0deg, rgba(10, 9, 7, .9), rgba(10, 9, 7, .55)), var(--tse-art) center / cover no-repeat !important; } }
