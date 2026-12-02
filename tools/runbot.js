@@ -1,0 +1,188 @@
+// Full-run bot: plays whole runs (all acts) with a heuristic battle bot and simple road policy.
+// usage: JOBS='[[co,cap,seed],...]' node runbot.js page.html out.json
+const { chromium, launchOpts } = require('./pw.js');
+const fs = require('fs');
+const [file = require('path').join(__dirname, '..', 'index.html'), out] = process.argv.slice(2);
+const jobs = JSON.parse(process.env.JOBS || '[[0,0,1],[1,0,2],[2,0,3],[3,0,4]]');
+const BOT = require('./_botcore.js');
+
+const NAV = () => {
+  const vis = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const btns = (root) => [...(root || document).querySelectorAll('button,[onclick]')].filter((el) => vis(el) && !el.disabled && !el.closest('header, .ts-dev-toolbar, #ts-dev-toolbar'));
+  const oc = (el) => el.getAttribute('onclick') || '';
+  const txt = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const NAVJUNK = /requestMenu|menu\(\)|toggleMusic|toggleSound|showDeck|journal|help|codex|options|history|tsProfile|showTrinkets|abandon|tsShowBattlePile|inspect|Elite Rites|tsDev/i;
+  window.__nav = {
+    log: [],
+    note(s) { this.log.push(s); },
+    deckWorst() {
+      // index of the weakest card: cheapest basic, never a named/elite card
+      let best = -1, bs = 1e9;
+      R.deck.forEach((id, i) => { const c = C[id]; if (!c) return; const s = (c.rare ? 50 : c.uncommon ? 20 : 0) + (id.startsWith('trained:') ? 40 : 0) + (c.cost || 0) * 3 + (/elite|vale|vesk|thorn|cinder|isel|torren|nara/.test(id) ? 100 : 0); if (s < bs) { bs = s; best = i; } });
+      return best;
+    },
+    modal() {
+      const m = document.getElementById('modal');
+      if (!m || m.classList.contains('hidden')) return null;
+      const bs = btns(m).filter((b) => !b.classList.contains('close'));
+      const pick = (re) => bs.filter((b) => re.test(oc(b)));
+      let t;
+      if ((t = pick(/^trainInnCard\(\d+\)/)).length) { rnd(t).click(); return 'm:train'; }
+      if ((t = pick(/trainInnCard\(\d+,|resolve\w*Upgrade|choose\w*Path/)).length) { rnd(t).click(); return 'm:path'; }
+      if ((t = pick(/tsRoadPick/)).length) { rnd(t).click(); return 'm:pick'; }
+      if ((t = pick(/tsRoadRemove|trimCard|tsShopRemove/)).length) { const w = this.deckWorst(); const b = t.find((b) => new RegExp('\\(' + w + '\\)').test(oc(b))) || t[0]; b.click(); return 'm:remove'; }
+      const good = bs.filter((b) => !NAVJUNK.test(oc(b)));
+      if (good.length) { rnd(good).click(); return 'm:' + txt(good[0]).slice(0, 20); }
+      closeModal(); return 'm:close';
+    },
+    map() {
+      const acc = btns(document.getElementById('app')).filter((b) => /Accept commission/i.test(txt(b)));
+      if (acc.length) { const b = rnd(acc); this.note('contract:' + txt(b.closest('article,div') || b).slice(0, 40)); b.click(); return 'contract'; }
+      const nodes = R.route.flat().filter((n) => reachable(n));
+      if (!nodes.length) {
+        const any = btns(document.getElementById('app')).filter((b) => !NAVJUNK.test(oc(b)) && !/travel\(/.test(oc(b)));
+        if (any.length) { rnd(any).click(); return 'map-btn'; }
+        return 'stuck-map';
+      }
+      const r = R.hp / R.max;
+      const sc = (n) => {
+        let s = Math.random() * 1.5;
+        if (n.type === 'camp') s += r < 0.55 ? 4 : 0.5;
+        if (n.type === 'shop') s += R.gold >= 60 ? 2 : 0;
+        if (n.type === 'elite') s += r > 0.7 ? 2.5 : -2;
+        if (n.type === 'battle') s += 1 + (n.mod === 'ambush' ? (r > 0.7 ? 0.5 : -1.5) : 0) + (n.mod === 'mend' ? 0.8 : 0);
+        if (n.type === 'event') s += n.dstop ? 1.6 : 1.4;
+        if (n.monster) s += r > 0.75 ? 1 : -3;
+        return s;
+      };
+      const n = nodes.sort((a, b) => sc(b) - sc(a))[0];
+      this.note('A' + (R.act + 1) + 'r' + n.row + ':' + (n.monster ? 'lair' : n.dstop || n.type) + (n.trait ? '/' + n.trait : '') + ' hp' + R.hp + ' g' + R.gold);
+      travel(n.id); return 'travel';
+    },
+    reward() {
+      const app = document.getElementById('app');
+      const cards = btns(app).filter((b) => /chooseReward\('/.test(oc(b)) || /tsRewardClick/.test(oc(b)));
+      const tr = btns(app).filter((b) => /chooseTrinket\('/.test(oc(b)));
+      if (tr.length) { const b = rnd(tr); this.note('trinket:' + oc(b).match(/'([^']+)'/)?.[1]); b.click(); return 'trinket'; }
+      if (cards.length) {
+        if (R.deck.length > 22 && Math.random() < 0.5 || Math.random() < 0.12) { const skip = btns(app).find((b) => /chooseReward\(\)|chooseReward\(null\)|skip|march on/i.test(oc(b) + txt(b))); if (skip) { skip.click(); return 'skip'; } }
+        const b = rnd(cards); b.click(); return 'card';
+      }
+      const any = btns(app).filter((b) => !NAVJUNK.test(oc(b)));
+      if (any.length) { rnd(any).click(); return 'reward-btn'; }
+      return 'stuck-reward';
+    },
+    stop() {
+      const a = R.active, app = document.getElementById('app');
+      const all = btns(app).filter((b) => !NAVJUNK.test(oc(b)));
+      const by = (re) => all.filter((b) => re.test(oc(b) + ' ' + txt(b)));
+      let t;
+      if ((t = by(/tsRoadDone/)).length) { t[0].click(); return 'dstop-done'; }
+      if (a && a.dstop && (t = by(/tsRoad\(/)).length) {
+        const b = rnd(t); this.note('  ' + a.dstop + '>' + oc(b).match(/,'(\w+)'/)?.[1] + ' hp' + R.hp + ' g' + R.gold); b.click(); return 'dstop';
+      }
+      if (a && a.type === 'camp' && (t = by(/camp\('/)).length) {
+        const want = R.hp / R.max < 0.65 ? 'rest' : R.deck.some(canTrainCard) && Math.random() < 0.7 ? 'train' : R.deck.length > 16 && Math.random() < 0.4 ? 'trim' : 'rest';
+        const b = t.find((b) => oc(b).includes("'" + want + "'")) || t.find((b) => oc(b).includes("'rest'")) || t[0];
+        b.click(); return 'camp:' + want;
+      }
+      if (a && a.type === 'shop') {
+        const sv = (k) => all.find((b) => oc(b).includes("tsShopService('" + k + "')"));
+        let b2;
+        if (R.hp / R.max < 0.6 && (b2 = sv('tonic'))) { b2.click(); this.note('  svc tonic'); return 'svc'; }
+        if (R.deck.length > 15 && R.gold > 90 && (b2 = sv('remove'))) { b2.click(); this.note('  svc remove'); return 'svc'; }
+        if (R.gold > 140 && (b2 = sv('train'))) { b2.click(); this.note('  svc train'); return 'svc'; }
+        const buy = by(/^buy\('|^buyTrinket\('/).filter((b) => !b.disabled);
+        if (buy.length && !a.__bought && Math.random() < 0.85) { a.__bought = true; const b = rnd(buy); this.note('  buy ' + oc(b).match(/'([^']+)'/)?.[1]); b.click(); return 'buy'; }
+        const leave = all.find((b) => /completeStop|leave|march|depart|continue|road/i.test(oc(b) + txt(b)) && !/^buy/.test(oc(b)));
+        if (leave) { leave.click(); return 'leave-shop'; }
+      }
+      if (all.length) { const b = rnd(all); b.click(); return 'stop:' + txt(b).slice(0, 24); }
+      return 'stuck-stop';
+    },
+    other() {
+      const all = btns(document.getElementById('app')).filter((b) => !NAVJUNK.test(oc(b)));
+      const pref = all.filter((b) => /continue|march|begin|onward|next|accept|recruit|spare|claim|take|enter|road|→/i.test(txt(b)));
+      const pool = pref.length ? pref : all;
+      if (pool.length) { const b = rnd(pool); b.click(); return 'other:' + txt(b).slice(0, 24); }
+      return 'stuck-other';
+    },
+  };
+};
+
+(async () => {
+  const b = await chromium.launch(launchOpts());
+  const results = [];
+  for (const [co, cap, seed] of jobs) {
+    const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    const errs = [];
+    p.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
+    p.on('dialog', (d) => d.accept());
+    await p.addInitScript(`(()=>{let a=${seed};Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};HTMLMediaElement.prototype.play=function(){return Promise.resolve()}})()`);
+    await p.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
+    await p.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
+    await p.goto('file://' + require('path').resolve(file));
+    await p.clock.runFor(1500);
+    await p.evaluate(BOT); await p.evaluate(NAV);
+    await p.evaluate(([co, cap, guided]) => {
+      window.__guided = !!guided; O.turnAnimations = false; O.motion = true; window.__autoKeep = true;
+      M.unlocks = [3, 3, 3, 3];
+      window.__end = null;
+      const pf = finishRun; window.finishRun = finishRun = function () { window.__end = window.__end || { act: R.act, row: R.active?.row, at: R.active ? (R.active.monster ? 'lair' : R.active.dstop || R.active.type) + (R.active.encounter?.name ? ' ' + R.active.encounter.name : '') : '', hp: R.hp, won: !!arguments[0], args: [...arguments].map(String).slice(0, 2) }; return pf.apply(this, arguments); };
+      window.__battles = []; window.__rescue = 0;
+      const pv = victory; window.victory = victory = function () {
+        try { window.__battles.push({ act: R.act + 1, row: R.active?.row, type: R.active?.monster ? 'lair' : R.active?.type, mod: R.active?.mod || '', trait: R.active?.trait || '', name: B?.name, turns: B?.turn, hpLoss: (__bot.__hp0 || 0) - B.hp, hpEnd: B.hp, rescues: B.__rescues || 0 }); } catch (e) {}
+        return pv.apply(this, arguments);
+      };
+      const pce = checkEnd; window.checkEnd = checkEnd = function () {
+        if (window.__guided && B && B.hp <= 0) { B.hp = Math.round(R.max * 0.6); B.__rescues = (B.__rescues || 0) + 1; window.__rescue++; __nav.note('  RESCUE in ' + B.name + ' (A' + (R.act + 1) + ' t' + B.turn + ')'); }
+        return pce.apply(this, arguments);
+      };
+      window.__tsBoarPass = true; newGame(); pickCompany(co); pickCaptain(cap); beginRun();
+    }, [co, cap, !!process.env.GUIDED]);
+    await p.clock.runFor(2000);
+    let steps = 0, battleStarted = false, battles = [], cur = null, last = '', same = 0;
+    const t0 = Date.now();
+    while (steps++ < 6000) {
+      let r;
+      try {
+        r = await p.evaluate(() => {
+          if (window.__end || R?.over) return 'END';
+          const m = __nav.modal(); if (m) return m;
+          if (typeof screen !== 'undefined' && screen === 'battle' && B && document.querySelector('section.battle')) {
+            if (!__bot.stats || __bot.__bid !== B.name + R.active?.id) { __bot.reset(); __bot.__bid = B.name + R.active?.id; __bot.__hp0 = B.hp; }
+            if (B.orricDeployQueue?.length) { const o = B.orricDeployQueue[0]; const i = B.allies.findIndex((u) => u.hp > 0 && u !== o && u.uid !== o?.uid && u.uid !== o); if (i >= 0) allyTarget(i); if (B?.orricDeployQueue?.length) B.orricDeployQueue.shift(); return 'B:orric'; }
+            if (B.tsPicks?.length) {
+              const opt = [...document.querySelectorAll('[onclick^="tsRitePick("]')].filter((b) => !/skip/.test(b.getAttribute('onclick')));
+              const p = B.tsPicks[0];
+              if (p.kind === 'fuse') enemyTarget(__bot.pickFoe(4));
+              else if (p.kind === 'relic' && opt.length) opt[0].click();
+              else tsRitePick('skip');
+              if (B?.tsPicks?.[0] === p) B.tsPicks.shift();
+              return 'B:pick';
+            }
+            if (B.turn > 40) { __nav.note('STALL ' + B.name + ' t' + B.turn + ' cmd' + B.enemy); (window.__stalls ||= []).push({ name: B.name, act: R.act + 1, trace: (__bot.stats.trace || []).slice(-4) }); if (window.__guided) { B.enemy = 0; B.foes.forEach((f) => (f.hp = 0)); } else B.hp = 0; checkEnd(); return 'B:stall'; }
+            return 'B:' + __bot.step();
+          }
+          if (screen === 'map') return __nav.map();
+          if (screen === 'reward') return __nav.reward();
+          if (screen === 'stop') return __nav.stop();
+          return __nav.other();
+        });
+      } catch (e) { errs.push('step ' + e.message.slice(0, 150)); r = 'err'; }
+      if (r === 'END') break;
+      if (r === last && /stuck|other|m:close/.test(r)) { if (++same > 30) { errs.push('stuck at ' + r); break; } } else same = 0;
+      last = r; (global.__recent ||= []).push(r); if (global.__recent.length > 25) global.__recent.shift();
+      await p.clock.runFor(r === 'B:end' ? 9000 : r.startsWith('B:') ? 700 : 1200);
+      if (Date.now() - t0 > 14 * 60 * 1000) { errs.push('wallclock'); break; }
+    }
+    const fin = await p.evaluate(() => ({ stalls: window.__stalls || [], battles: window.__battles, rescues: window.__rescue, end: window.__end, R: R && { act: R.act, hp: R.hp, max: R.max, gold: R.gold, deck: R.deck.length, wins: R.wins, trinkets: (R.trinkets || []).length, over: R.over }, log: __nav.log, dbg: { screen: typeof screen !== 'undefined' ? screen : null, B: B && { turn: B.turn, hp: B.hp, enemy: B.enemy, foes: B.foes.map((f) => f.id + ':' + f.hp), allies: B.allies.map((u) => u.id + ':' + u.hp + (u.ready ? 'R' : '')), hand: B.hand, energy: B.energy, name: B.name, keep: B.tsKeepMode }, modal: !document.getElementById('modal').classList.contains('hidden') && document.getElementById('modal').innerText.slice(0, 200), app: document.getElementById('app').innerText.slice(0, 300) }, hist: M.history?.[0] && { result: M.history[0].result, act: M.history[0].act, rec: M.history[0].rec && { where: M.history[0].rec.where, deck: M.history[0].rec.deck?.length, bosses: M.history[0].rec.bosses, minutes: M.history[0].rec.minutes } } }));
+    results.push({ co, cap, seed, steps, fin, errs, recent: global.__recent }); global.__recent = [];
+    process.stdout.write(`${co}/${cap} s${seed}: ${JSON.stringify(fin.end)} wins ${fin.R?.wins} deck ${fin.R?.deck} steps ${steps} errs ${errs.length}\n`);
+    await p.close();
+  }
+  if (out) fs.writeFileSync(out, JSON.stringify(results, null, 1));
+  process.exitCode = results.some((r) => r.errs && r.errs.length) ? 1 : 0;
+  await b.close();
+})();

@@ -304,21 +304,21 @@ const REWARDS = [
 ];
 const ACTS = [
   {
-    name: "The Riverside Road",
+    name: TS_DATA.acts[0].name,
     sub: "ACT I · A CONTRACT FROM FARADAY",
     boss: "The Toll Captain",
     story:
       "At the Horned Boar in Faraday, a caravan factor offers you a contract: reopen the road towards Riverside. Stravos’s account of a man with axes for hands has made hiring guards difficult.",
   },
   {
-    name: "The Broken Standard",
+    name: TS_DATA.acts[1].name,
     sub: "ACT II · BEYOND THE TRADE ROAD",
     boss: "The Oath Collector",
     story:
       "Your employer’s missing escort carried a sealed account book. Its last route leads beyond the trade road, towards an abandoned abbey. Your company agrees to recover it for a second payment.",
   },
   {
-    name: "The Bellless Abbey",
+    name: TS_DATA.acts[2].name,
     sub: "ACT III · THE LAST CONTRACT",
     boss: "The Saint Beneath the Bells",
     story:
@@ -4318,7 +4318,7 @@ function tsRewardClick(event, kind, id) {
     "Nara Fen — Wolf-Sister": "assets/5d8c1d31a6cf.jpg",
   };
   window.TS_ENCOUNTER_SCENES = TS_ENCOUNTER_SCENES;
-  const actNames = ["Riverside Road", "Warlands", "Bellless Abbey"];
+  const actNames = TS_DATA.acts.map((a) => a.short);
   const encounterBook = [
     [
       [
@@ -7146,7 +7146,7 @@ function tsRewardClick(event, kind, id) {
       kind: "enforcers",
       hp: 28,
       link: "Mara Vesk · old oath",
-      lore: "Garran Vale, the Tollbreaker commands a fractured band in the Blackroad. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.garran.bio,
       quest: "Win two more battles with Garran Vale in your company.",
       trinket: "Garran Vale’s War Token",
     },
@@ -7165,7 +7165,7 @@ function tsRewardClick(event, kind, id) {
       kind: "enforcers",
       hp: 30,
       link: "Blackroad smugglers · stolen provisions",
-      lore: "Maela Blackroad, the Snare Queen commands a fractured band in the Blackroad. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.maela.bio,
       quest: "Win two more battles with Maela Blackroad in your company.",
       trinket: "Maela Blackroad’s War Token",
     },
@@ -7184,7 +7184,7 @@ function tsRewardClick(event, kind, id) {
       kind: "enforcers",
       hp: 32,
       link: "Garran Vale · disputed tolls",
-      lore: "Orric Ironhand, the Gatekeeper commands a fractured band in the Blackroad. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.orric.bio,
       quest: "Win two more battles with Orric Ironhand in your company.",
       trinket: "Orric Ironhand’s War Token",
     },
@@ -7203,7 +7203,7 @@ function tsRewardClick(event, kind, id) {
       kind: "enforcers",
       hp: 34,
       link: "The Recruiter · former levy",
-      lore: "Rusk the Unpaid commands a fractured band in the Blackroad. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.rusk.bio,
       quest: "Win two more battles with Rusk the Unpaid in your company.",
       trinket: "Rusk the Unpaid’s War Token",
     },
@@ -7222,7 +7222,7 @@ function tsRewardClick(event, kind, id) {
       kind: "enforcers",
       hp: 36,
       link: "Nara Fen · hunting trails",
-      lore: "Hessa Crowmark, the Scout commands a fractured band in the Blackroad. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.hessa.bio,
       quest: "Win two more battles with Hessa Crowmark in your company.",
       trinket: "Hessa Crowmark’s War Token",
     },
@@ -7241,7 +7241,7 @@ function tsRewardClick(event, kind, id) {
       kind: "enforcers",
       hp: 38,
       link: "Blackroad Ambushers · rival",
-      lore: "Bram Redknife, the Deserter commands a fractured band in the Blackroad. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.bram.bio,
       quest: "Win two more battles with Bram Redknife in your company.",
       trinket: "Bram Redknife’s War Token",
     },
@@ -7260,7 +7260,7 @@ function tsRewardClick(event, kind, id) {
       kind: "enforcers",
       hp: 40,
       link: "Faraday · unpaid debts",
-      lore: "Ysolda the Quartermaster commands a fractured band in the Blackroad. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.ysolda.bio,
       quest: "Win two more battles with Ysolda the Quartermaster in your company.",
       trinket: "Ysolda the Quartermaster’s War Token",
     },
@@ -7279,7 +7279,7 @@ function tsRewardClick(event, kind, id) {
       kind: "enforcers",
       hp: 42,
       link: "Toll Captain · former officer",
-      lore: "Corven Pike, the Road Marshal commands a fractured band in the Blackroad. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.corven.bio,
       quest: "Win two more battles with Corven Pike in your company.",
       trinket: "Corven Pike’s War Token",
     },
@@ -7294,7 +7294,7 @@ function tsRewardClick(event, kind, id) {
       kind: "warcry",
       hp: 36,
       link: "Isel of the Ash Choir · contested rites",
-      lore: "Sereth, the Cinder Confessor commands a fractured band in the Ashen March. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.sereth.bio,
       quest: "Win two more battles with Sereth in your company.",
       trinket: "Sereth’s War Token",
     },
@@ -7313,7 +7313,7 @@ function tsRewardClick(event, kind, id) {
       kind: "warcry",
       hp: 38,
       link: "Ashen Pike Square · defensive line",
-      lore: "Dorran Ashshield, the Bulwark commands a fractured band in the Ashen March. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.dorran.bio,
       quest: "Win two more battles with Dorran Ashshield in your company.",
       trinket: "Dorran Ashshield’s War Token",
     },
@@ -7332,7 +7332,7 @@ function tsRewardClick(event, kind, id) {
       kind: "warcry",
       hp: 40,
       link: "Greyfield sappers · lost workshop",
-      lore: "Kestrel Greyfield, the Sapper commands a fractured band in the Ashen March. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.kestrel.bio,
       quest: "Win two more battles with Kestrel Greyfield in your company.",
       trinket: "Kestrel Greyfield’s War Token",
     },
@@ -7351,7 +7351,7 @@ function tsRewardClick(event, kind, id) {
       kind: "warcry",
       hp: 42,
       link: "Unpaid Company · broken standard",
-      lore: "Mirelle of the Last Banner commands a fractured band in the Ashen March. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.mirelle.bio,
       quest: "Win two more battles with Mirelle of the Last Banner in your company.",
       trinket: "Mirelle of the Last Banner’s War Token",
     },
@@ -7389,7 +7389,7 @@ function tsRewardClick(event, kind, id) {
       kind: "warcry",
       hp: 46,
       link: "The Recruiter · unpaid levies",
-      lore: "Tamsin Bloodledger, the Paymaster commands a fractured band in the Ashen March. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.tamsin.bio,
       quest: "Win two more battles with Tamsin Bloodledger in your company.",
       trinket: "Tamsin Bloodledger’s War Token",
     },
@@ -7427,7 +7427,7 @@ function tsRewardClick(event, kind, id) {
       kind: "warcry",
       hp: 50,
       link: "Drillmaster · disputed doctrine",
-      lore: "Edris Flint, the Pikewarden commands a fractured band in the Ashen March. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.edris.bio,
       quest: "Win two more battles with Edris Flint in your company.",
       trinket: "Edris Flint’s War Token",
     },
@@ -7442,7 +7442,7 @@ function tsRewardClick(event, kind, id) {
       kind: "procession",
       hp: 44,
       link: "Nara Fen · former hunting companion",
-      lore: "Veska Thorn, the Bell-Hunter commands a fractured band in the Bellbound Abbey. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.veska.bio,
       quest: "Win two more battles with Veska Thorn in your company.",
       trinket: "Veska Thorn’s War Token",
     },
@@ -7461,7 +7461,7 @@ function tsRewardClick(event, kind, id) {
       kind: "procession",
       hp: 46,
       link: "Waxen Choir · forbidden rites",
-      lore: "Mother Wax, the Candlekeeper commands a fractured band in the Bellbound Abbey. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.motherwax.bio,
       quest: "Win two more battles with Mother Wax in your company.",
       trinket: "Mother Wax’s War Token",
     },
@@ -7480,7 +7480,7 @@ function tsRewardClick(event, kind, id) {
       kind: "procession",
       hp: 48,
       link: "Procession of Stitched Flesh · victims",
-      lore: "Othren the Flesh-Stitcher commands a fractured band in the Bellbound Abbey. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.othren.bio,
       quest: "Win two more battles with Othren the Flesh-Stitcher in your company.",
       trinket: "Othren the Flesh-Stitcher’s War Token",
     },
@@ -7499,7 +7499,7 @@ function tsRewardClick(event, kind, id) {
       kind: "procession",
       hp: 50,
       link: "Bellbound Procession · choir",
-      lore: "Sister Vale, the Hollow Cantor commands a fractured band in the Bellbound Abbey. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.sistervale.bio,
       quest: "Win two more battles with Sister Vale in your company.",
       trinket: "Sister Vale’s War Token",
     },
@@ -7518,7 +7518,7 @@ function tsRewardClick(event, kind, id) {
       kind: "procession",
       hp: 52,
       link: "Isel of the Ash Choir · heresy",
-      lore: "The Pale Confessor commands a fractured band in the Bellbound Abbey. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.pale.bio,
       quest: "Win two more battles with The Pale Confessor in your company.",
       trinket: "The Pale Confessor’s War Token",
     },
@@ -7537,7 +7537,7 @@ function tsRewardClick(event, kind, id) {
       kind: "procession",
       hp: 54,
       link: "Abbey Watchers · fallen comrades",
-      lore: "Rhett the Gravebound commands a fractured band in the Bellbound Abbey. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.rhett.bio,
       quest: "Win two more battles with Rhett the Gravebound in your company.",
       trinket: "Rhett the Gravebound’s War Token",
     },
@@ -7556,7 +7556,7 @@ function tsRewardClick(event, kind, id) {
       kind: "procession",
       hp: 56,
       link: "Waxen Choir · relics",
-      lore: "Alwen of the Reliquary commands a fractured band in the Bellbound Abbey. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.alwen.bio,
       quest: "Win two more battles with Alwen of the Reliquary in your company.",
       trinket: "Alwen of the Reliquary’s War Token",
     },
@@ -7575,7 +7575,7 @@ function tsRewardClick(event, kind, id) {
       kind: "procession",
       hp: 58,
       link: "The Bellbound Procession · lost name",
-      lore: "The Last Penitent commands a fractured band in the Bellbound Abbey. Their followers have sworn to settle an old debt before yielding the road.",
+      lore: TS_DATA.elites.penitent.bio,
       quest: "Win two more battles with The Last Penitent in your company.",
       trinket: "The Last Penitent’s War Token",
     },
@@ -9729,10 +9729,10 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     red: ["coin", "The Red Standard", "“Kill a champion and keep your coin. The Standard pays the bold.”"],
     blood: ["coin", "The Price of Blood", "“Two champions. Then we talk payment.”"],
     flawless: ["coin", "", ""],
-    hunt_wyrm: ["hunt", "The Reedfolk of Hollowmere", "“It took the children's ferry and the ferryman. Bring us its scales.”"],
-    hunt_hound: ["hunt", "The Hangman of Greyford", "“My dog got loose. It has not stopped hanging people since.”"],
-    hunt_golem: ["hunt", "Brother Fennick, the alchemist", "“I built it to carry ash. Please. Make it stop carrying things.”"],
-    hunt_belleater: ["hunt", "The Last Bell-Ringer", "“It ate the bells. Then the ringers. I am the last. Kill it.”"],
+    hunt_wyrm: ["hunt", TS_DATA.monsters.wyrm.poster, "“" + TS_DATA.monsters.wyrm.quote + "”"],
+    hunt_hound: ["hunt", TS_DATA.monsters.hound.poster, "“" + TS_DATA.monsters.hound.quote + "”"],
+    hunt_golem: ["hunt", TS_DATA.monsters.golem.poster, "“" + TS_DATA.monsters.golem.quote + "”"],
+    hunt_belleater: ["hunt", TS_DATA.monsters.belleater.poster, "“" + TS_DATA.monsters.belleater.quote + "”"],
     lean: ["challenge", "The Quartermaster of Faraday", "“Travel light. I'll give you a satchel worth the weight.”"],
     swift: ["challenge", "Captain Orsa of the Swift Blades", "“Win fast or don't bother winning. Prove it, and wear our signet.”"],
     fogwalk: ["challenge", "The Mapmakers' Guild", "“Walk where our maps go blank. Bring back what you saw.”"],
@@ -10952,55 +10952,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
    ════════════════════════════════════════════════════════════════════ */
 (function () {
   const previousCodex = codex;
-  const rosters = [
-    [
-      "The Riverside Road",
-      "Ambushes, traps, and opportunistic raiders",
-      [
-        "cutpurse",
-        "slinger",
-        "tollguard",
-        "marauder",
-        "knife_runner",
-        "poacher",
-        "road_trapper",
-        "surgeon",
-        "cutthroat_captain",
-      ],
-    ],
-    [
-      "The Warlands",
-      "Disciplined formations and coordinated battlefield support",
-      [
-        "ashpike",
-        "asharcher",
-        "warhound",
-        "bannerman",
-        "shieldwall",
-        "war_drummer",
-        "arbalest",
-        "field_medic",
-        "ashen_sergeant",
-        "sapper",
-      ],
-    ],
-    [
-      "The Bellless Abbey",
-      "Sacrifice, healing, and unnatural rites",
-      [
-        "choir",
-        "penitent",
-        "abomination",
-        "shade",
-        "wax_martyr",
-        "confessor",
-        "flesh_stitcher",
-        "reliquary_keeper",
-        "hollow_novice",
-        "silent_executioner",
-      ],
-    ],
-  ];
+  const rosters = TS_DATA.acts.map((a) => [a.name, a.tagline, a.units]);
   const esc = (x) =>
     String(x ?? "").replace(
       /[&<>"']/g,
@@ -22073,12 +22025,7 @@ newTurn = function () {
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
 
   /* ── captain names (story bible) ── */
-  const CAPTAIN_NAMES = [
-    ["Edric Murrow", "Mother Hettie Pratt", "Sergeant Ober Kael"],
-    ["Vessa Morn", "Brother Holloway", "Ilse Varro"],
-    ["Greta Marl", "Tariq al-Sahir", "Old Mercy"],
-    ["Tova Halden", "Abram Odell", "Sef"],
-  ];
+  const CAPTAIN_NAMES = TS_DATA.captains.map((co) => co.map((c) => c.name));
   window.tsCaptainName = (co, cap) => CAPTAIN_NAMES[co]?.[cap] || CO[co]?.caps?.[cap]?.[0] || "a captain";
 
   /* ── what the company knows: chapters from lifetime records ── */
@@ -22386,17 +22333,7 @@ newTurn = function () {
   };
 
   /* ── bosses speak ── */
-  const BOSS = {
-    castellan: { before: [["boss", "Cargo, cargo, cargo. And you. What are you carrying, captain?"]], after: [["narrator", "His tollbook falls open at your company's name. Already written."]] },
-    matriarch: { before: [["narrator", "She was somebody's once. So were the bones in her den."]], after: [["narrator", "There's an old handler's collar around her neck. Somebody raised her. Somebody sold her pups."]] },
-    abbess: { before: [["boss", "I offered the hunger my own flock. It wanted better meat."]], after: [["narrator", "She tried to serve two gods. Neither of them came for her at the end."]] },
-    collector: { before: [["boss", "Every fallen soldier is a promise. I am here to collect."]], after: [["narrator", "His ledger is heavier than his purse. Read it."]] },
-    marshal: { before: [["boss", "The banner still stands. The men under it are paid for."]], after: [["narrator", "The banner's yours if you want it. It's seen enough owners."]] },
-    pitchmaster: { before: [["boss", "Every fire has a buyer."]], after: [["narrator", "Chalk marks all over the hill. One for every field he burned, and somebody paid for each."]] },
-    abbot: { before: [["narrator", "He hasn't spoken in thirty years. He won't start for you."]], after: [["narrator", "He says one word as he falls. A woman's name. Then nothing at all."]] },
-    warden: { before: [["boss", "Everything here has a place. Yours is ready."]], after: [["narrator", "His shelves go on further than the light does. Some of the relics have labels you recognise."]] },
-    saint: { before: [["narrator", "Listen. No. That's the point. Listen."], ["boss", "Hush. Hush now. I know your name, captain. I know all of them."]], after: [] },
-  };
+  const BOSS = TS_DATA.bosses;
   function bossSpeaker() {
     const id = B?.tsBoss?.id;
     const img = document.querySelector(".enemy-leader-portrait img")?.getAttribute("src");
@@ -22999,7 +22936,7 @@ newTurn = function () {
   const rnd = (a) => a[Math.floor(Math.random() * a.length)];
   const roster = () => window.tsEliteRoster || [];
   const NAMED = { mara_vesk: "mara", isel_ash: "isel", torren_grey: "torren", nara_fen: "nara", ts_brakkus: "brakkus" };
-  const CARD_OF = { mara: "mara_vesk", isel: "isel_ash", torren: "torren_grey", nara: "nara_fen", brakkus: "ts_brakkus" };
+  const CARD_OF = Object.fromEntries(Object.entries(TS_DATA.elites).map(([id, e]) => [id, e.card]));
   const cardOf = (eid) => CARD_OF[eid] || roster().find((e) => e.id === eid)?.card;
   function eidOf(card) {
     const b = baseCardId(String(card));
@@ -23695,20 +23632,7 @@ newTurn = function () {
   if (priorPact) window.tsPact = function () { flag("metDraghul"); return priorPact.apply(this, arguments); };
 
   /* ── captains ── */
-  const CAPTAINS = [
-    [["Last of the Murrow family. He runs the Wings like a household.", "To keep the company, and the name, alive.", "His “dead” brother is in the Oath Collector's ledger: sold, not killed."],
-     ["A grinning, gap-toothed press-ganger, paid by the head.", "Wren pays her a bonus for every recruit delivered to the road.", "Her quotas fed the abbey. Every Recruit she ever signed was a sold person."],
-     ["He drilled the army that lost the war.", "One command that doesn't end in a rout.", "The Ash Marshal was his best student."]],
-    [["A plague-priestess. Blood is prayer, and the plague is a song.", "To prove the Crimson One is stronger than the silence.", "The Ashen Abbess, her teacher, served both gods. The Crimson One wants the abbey, not the people in it."],
-     ["He wants a death that means something.", "He thinks the road is a good place to die.", "His name has been in the book since he was a child. His parents sold him, and the goddess is still owed."],
-     ["A masked street preacher of rot and endings.", "She wants to preach at the abbey that silences everyone.", "The Silent Abbot was her father. His vow is why she never stops talking."]],
-    [["Grey and armoured. She keeps the paybook of her dead regiment.", "She owes the dead their wages.", "The Field of Unburied Names is her regiment, and its paymaster sold them."],
-     ["A young swordsman exiled from Basharra, who fights alone.", "He fled Ca'lestra's silencers at home, and found them here.", "They are the same cult Khaled hunts. His old captain sold their company to it."],
-     ["Will not die. Doesn't know why.", "Looking for the thing that keeps refusing him.", "Forty years ago Helion offered him Draghul's deal and he refused. Ca'lestra wouldn't take him either."]],
-    [["A red-haired handler who raised the Black-Maw Matriarch from a cub.", "To bring her wolf home, or put her down.", "The pack was fed on abbey corpses on purpose. The collectors breed them."],
-     ["An old healer of beasts, and of Grond.", "The collectors took his apprentices.", "He finds them in the abbey kennels, half-stitched by Othren."],
-     ["Antlered, half-feral, hearing voices in running water.", "The black water called her by name.", "The voices are the silenced, singing, and they want her to ring the bells."]],
-  ];
+  const CAPTAINS = TS_DATA.captains.map((co) => co.map((c) => [c.who, c.why, c.reckoning]));
   function companies() {
     const S = rec(), caps = S.captains || {};
     return `<p class="cx-intro">Four companies sign on at the Horned Boar. Each is led by one of three captains, and every captain has a reason to be on Wren's road. Lead a captain into Act II to learn what is waiting for them there.</p>` +
@@ -23733,38 +23657,8 @@ newTurn = function () {
   }
 
   /* ── heroes & villains ── */
-  const BIO = {
-    garran: ["A heavy, patient man who has held the Blackroad toll for twenty years, and is missing an ear.", "His toll was one of Wren's counting posts, and he knew what the marks meant."],
-    maela: ["Smuggler queen of the Black Road: wire, snares, and a laugh you hear before you see her.", "Her smugglers run people out of Wren's ledger, for a price."],
-    orric: ["A giant with one iron hand, a devotee of Braz, the Keeper of Gates.", "He was the Castellan's second at the Riverside fort, and opened its gate for every caravan of the paid."],
-    rusk: ["A levy sergeant with a ledger he can't read and a knife he can.", "Tamsin Bloodledger paid his band's wages to the Oath Collector, and his men were sold as debtors."],
-    hessa: ["A quiet scout who talks to her crows more than to people.", "She scouted routes for Wren's caravans, and saw where the escort really went."],
-    bram: ["A charming deserter who always sits nearest the door.", "He ran the night his regiment was marched to the Collector."],
-    ysolda: ["Brisk, practical, always counting.", "She quartermastered Wren's escort, and she packed the chains and the wax."],
-    corven: ["A hard, upright officer who hangs deserters and sleeps well.", "Wren paid him per neck, and the Castellan was his old commander."],
-    sereth: ["A Scarlet Plague confessor who smells of smoke and speaks softly.", "His confessors burn villages that sell to the abbey before the silence can take them. “A burned man can't be silenced.”"],
-    dorran: ["A scarred shield-bearer who doesn't sit down in taverns.", "Ashen Pike Square, where his unit held for nine days, was sold to the enemy on the tenth. The Reliquary Warden keeps his men's bones on a shelf."],
-    kestrel: ["A soot-faced sapper with burnt fingertips and a nervous laugh.", "The Pitchmaster taught her, and together they burned the villages that wouldn't sell."],
-    mirelle: ["A tall, proud standard-bearer with an empty pole.", "She carried the Ash Marshal's banner on the night he marched his own army into the Collector's camp."],
-    varric: ["An ash-grey wolf with a split muzzle and a mane of old scars, leader of the Red-Maw pack. He cannot speak; Nara, Tova Halden and the keeper tell his story.", "The collectors breed Black-Maw wolves on abbey corpses, and Rimefang's pack is what they hunt to stock their kennels."],
-    tamsin: ["Sharp-tongued and precise, with ink on her fingers and blood on her ledger.", "She pays the Oath Collector, routing soldiers' wages into debts he can buy."],
-    halvek: ["A gigantic brown bear marked by old spearheads, healed by Beastmasters after a siege. He cannot speak; Abram Odell and the keeper tell his story.", "Othren once tried to stitch him into something for the abbey's kennels."],
-    edris: ["A lean, stubborn warden of the mountain pass, who argues doctrine with anyone.", "For years he raised his pikes and let the collectors' caravans through, because the papers were in order."],
-    veska: ["A bounty hunter with a bell on her belt that never rings.", "She hunts runaways and beasts for the abbey's bounty, and she knows something about the bells nobody else does."],
-    motherwax: ["An old woman who never stops lighting candles, and never seems to speak above a whisper.", "She keeps a candle for every voice Ca'lestra has taken."],
-    othren: ["The abbey's surgeon: gentle hands, terrible work.", "He stitches the paid into “processions” for the abbey, and he envies Draghul's iron-in-flesh work. He has studied Skrall from afar for years."],
-    sistervale: ["A cantor who sings without sound. Her lips move, and the enemy goes still.", "She gave her voice to Ca'lestra so the abbey would release her sisters. It didn't."],
-    pale: ["The abbey's inquisitor, bloodless and courteous.", "He takes confessions before the silencing, so the abbey knows what each voice is worth."],
-    rhett: ["A cheerful dead man.", "He was one of the paid, and he walked back out of his grave because the Saint found his voice “too coarse”."],
-    alwen: ["A relic dealer with clever hands and a saint's smile.", "She sells the bones of the silenced to Faraday's council as holy charms against the plague."],
-    penitent: ["A hooded penitent who doesn't know his own name. The account book has three for him.", "He was there the night the bells came down."],
-    mara: ["A hard-eyed former standard-bearer who will follow any captain who keeps faith with the wounded.", "She threw down her colours rather than serve a company that sold its wounded to the Collector."],
-    isel: ["The last voice of the Ash Choir. She sings the names of the dead every night, all of them.", "She knows the abbey's old hymns, the ones that name the dead instead of hiding them."],
-    torren: ["A grey, quiet shieldman who always sits with his back to the wall.", "He held a ruined bridge alone so his company could flee. They were sold three miles on, and Orric kept the gate shut behind them."],
-    nara: ["A Beastmaster wolf-sister who shares her meat with whatever beast is nearest.", "She believes beasts are worth more than coin, which makes her the only person on the road who can't be bought. That makes her dangerous to Wren."],
-    brakkus: ["A young man with iron runes on his arm, who knew Skrall before Skrall became what he is.", "The waterboy of Helion's company, hunting the people who were his family. Draghul's runes are on his arm too."],
-  };
-  const NAMED = [["mara", "mara_vesk", "Mara Vesk, the Standardless"], ["isel", "isel_ash", "Isel of the Ash Choir"], ["torren", "torren_grey", "Torren Grey, the Last Shield"], ["nara", "nara_fen", "Nara Fen, Wolf-Sister"], ["brakkus", "ts_brakkus", "Brakkus, the Waterboy"]];
+  const BIO = Object.fromEntries(Object.entries(TS_DATA.elites).map(([id, e]) => [id, [e.bio, e.tie]]));
+  const NAMED = Object.entries(TS_DATA.elites).filter(([, e]) => e.named).map(([id, e]) => [id, e.card, e.title]);
   const SPK = () => window.tsStorySpeakers || {};
   const prog = (id) => { try { return window.tsEliteProgress ? window.tsEliteProgress(id) : { met: 0 }; } catch (e) { return { met: 0 }; } };
   function partnerName(L, id) {
@@ -23848,7 +23742,7 @@ newTurn = function () {
       </div>
       <h3 class="cx-h">Named mercenaries</h3><p class="cx-sub">Each company's reward pool holds one of them, and their stories change with the paths you train them into.</p>
       <div class="cx-elites">${NAMED.map(namedCard).join("")}</div>
-      ${[0, 1, 2].map((a) => `<h3 class="cx-h">Elites of Act ${ROMAN[a]} · ${esc(["The Riverside Road", "The Warlands", "The Bellless Abbey"][a])}</h3><div class="cx-elites">${roster.filter((e) => e.act === a).map(eliteCard).join("")}</div>`).join("")}
+      ${[0, 1, 2].map((a) => `<h3 class="cx-h">Elites of Act ${ROMAN[a]} · ${esc(TS_DATA.acts[a].name)}</h3><div class="cx-elites">${roster.filter((e) => e.act === a).map(eliteCard).join("")}</div>`).join("")}
       <h3 class="cx-h">From the short stories</h3><p class="cx-sub">Lore only. Their stories are told elsewhere.</p><div class="cx-people">
         ${person("Khaled al-Kazim", "Guardsman of Basharra", "", "A guardsman investigating earless victims, and the cult of Ca'lestra behind them.")}
         ${person("Samir", "Guardsman of Basharra", "", "Khaled's wary fellow guardsman, who fears what confronting Ca'lestra's followers will cost.")}
@@ -23856,25 +23750,12 @@ newTurn = function () {
   }
 
   /* ── enemies ── */
-  const BOSS = {
-    castellan: ["Cargo, cargo, cargo. And you. What are you carrying, captain?", "His tollbook falls open at your company's name. Already written."],
-    matriarch: ["She was somebody's once. So were the bones in her den.", "There's an old handler's collar around her neck. Somebody raised her. Somebody sold her pups."],
-    abbess: ["I offered the hunger my own flock. It wanted better meat.", "She tried to serve two gods. Neither of them came for her at the end."],
-    collector: ["Every fallen soldier is a promise. I am here to collect.", "His ledger is heavier than his purse. Read it."],
-    marshal: ["The banner still stands. The men under it are paid for.", "The banner's yours if you want it. It's seen enough owners."],
-    pitchmaster: ["Every fire has a buyer.", "Chalk marks all over the hill. One for every field he burned, and somebody paid for each."],
-    warden: ["Everything here has a place. Yours is ready.", "His shelves go on further than the light does. Some of the relics have labels you recognise."],
-    abbot: ["He hasn't spoken in thirty years. He won't start for you.", "He says one word as he falls. A woman's name. Then nothing at all."],
-    saint: ["Hush. Hush now. I know your name, captain. I know all of them.", ""],
-  };
-  const ACT1_ART = { castellan: "assets/3d21a1c87f71.jpg", matriarch: "assets/5f1ee1444fd7.jpg", abbess: "assets/d685b5ecc91f.jpg" };
-  const MON_ACT = { skrall: [0], wyrm: [0], hound: [1], golem: [1, 2], belleater: [2] };
-  const MON_QUOTE = { wyrm: ["The Reedfolk of Hollowmere", "It took the children's ferry and the ferryman. Bring us its scales."], hound: ["The Hangman of Greyford", "My dog got loose. It has not stopped hanging people since."], golem: ["Brother Fennick, the alchemist", "I built it to carry ash. Please. Make it stop carrying things."], belleater: ["The Last Bell-Ringer", "It ate the bells. Then the ringers. I am the last. Kill it."], skrall: ["Stravos of Riverside", "Axes for hands, I tell you! Axes! And he laughed!"] };
-  const UNITS = [
-    ["cutpurse", "slinger", "tollguard", "marauder", "knife_runner", "poacher", "road_trapper", "surgeon", "cutthroat_captain"],
-    ["ashpike", "asharcher", "warhound", "bannerman", "shieldwall", "war_drummer", "arbalest", "field_medic", "ashen_sergeant", "sapper"],
-    ["choir", "penitent", "abomination", "shade", "wax_martyr", "confessor", "flesh_stitcher", "reliquary_keeper", "hollow_novice", "silent_executioner"],
-  ];
+  const line = (q) => (q || []).map(([, t]) => t).join(" ");
+  const BOSS = Object.fromEntries(Object.entries(TS_DATA.bosses).map(([id, b]) => [id, [line(b.before.filter(([w]) => w === "boss").length ? b.before.filter(([w]) => w === "boss") : b.before), line(b.after)]]));
+  const ACT1_ART = TS_DATA.bossPortraits;
+  const MON_ACT = Object.fromEntries(Object.entries(TS_DATA.monsters).map(([k, m]) => [k, m.acts]));
+  const MON_QUOTE = Object.fromEntries(Object.entries(TS_DATA.monsters).map(([k, m]) => [k, [m.poster, m.quote]]));
+  const UNITS = TS_DATA.acts.map((a) => a.units);
   function bosses() {
     const all = {};
     for (const d of [...(window.tsBossActOneDefinitions || []), ...Object.values(window.tsBossDefinitionsV2 || {})]) all[d.id] = { ...(all[d.id] || {}), ...d };
@@ -23887,7 +23768,7 @@ newTurn = function () {
   }
   function enemies() {
     const S = rec(), B2 = bosses(), acts = [["castellan", "matriarch", "abbess"], ["collector", "marshal", "pitchmaster"], ["warden", "abbot", "saint"]];
-    const actNames = [["The Riverside Road", "Ambushes, traps and opportunistic raiders"], ["The Warlands", "Disciplined formations and coordinated support"], ["The Bellless Abbey", "Sacrifice, healing and unnatural rites"]];
+    const actNames = TS_DATA.acts.map((x) => [x.name, x.tagline]);
     return `<p class="cx-intro">Everything the road sends against you: the rank and file of each act, the monsters in their lairs, and the bosses who wait at the end of each act. Defeat a boss to read what you find afterwards.</p>` +
       [0, 1, 2].map((a) => {
         const bossHtml = acts[a].map((id) => {
