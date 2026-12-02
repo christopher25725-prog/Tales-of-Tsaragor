@@ -135,6 +135,77 @@
   // the next part of one arc as a scene, for other places that tell them (around the fire)
   window.tsEliteArcBeat = (key) => { const A = ARCS.find((x) => arcKey(x) === key); const n = A && arcNext(A); return n ? arcBeat(A, n) : null; };
 
+  /* ── around the fire: two elites from your deck talk at an inn ──
+     Once per inn, free (it doesn't use the evening). A pair with an arc tells its next
+     part, one part per arc per run; an ending still needs another run together or a
+     settled outcome, so the fire can't rush anyone into the default. Other pairs trade a
+     few lines of their own talk, framed by how they stand with each other. */
+  const deckElites = () => [...new Set((R?.deck || []).map(eidOf).filter((id) => id && STORY[id] && !killed(id)))];
+  function fireArc(A) {
+    const st = arcState(A);
+    if (st.n >= 3 || (R.tsFireArcs || {})[arcKey(A)]) return 0;
+    if (st.n < 2) return st.n + 1;
+    return arcEnd(A)?.if || together(A) > (st.at ?? -1) ? 3 : 0;
+  }
+  const arcOf = (a, b) => ARCS.find((A) => (A.a === a && A.b === b) || (A.a === b && A.b === a));
+  function firePairs() {
+    const ids = deckElites(), out = [];
+    for (let i = 0; i < ids.length; i++)
+      for (let j = i + 1; j < ids.length; j++) {
+        const A = arcOf(ids[i], ids[j]), part = A ? fireArc(A) : 0, st = A ? arcState(A) : { n: 0 };
+        out.push({ a: A ? A.a : ids[i], b: A ? A.b : ids[j], A, part, st });
+      }
+    return out.sort((x, y) => (y.part ? 2 : y.A ? 1 : 0) - (x.part ? 2 : x.A ? 1 : 0));
+  }
+  const nm = (id) => SPK[speaker("elite:" + id, id)]?.name || id;
+  const face = (id) => { const sp = SPK[speaker("elite:" + id, id)]; return sp?.img ? `<img src="${sp.img}" alt="">` : `<span>${esc((sp?.name || "?")[0])}</span>`; };
+  const fireOpen = () => R?.active?.type === "camp" && !R.active.tsFire && deckElites().length >= 2;
+  TS_EVENTS.on("stop:shown", ({ type }) => {
+    if (type !== "camp" || !fireOpen()) return;
+    const box = document.querySelector("#app .journey-stop .actions");
+    if (box && !box.querySelector(".tsf-fire")) box.insertAdjacentHTML("beforeend", `<button class="tsf-fire" onclick="tsAroundTheFire()">Around the fire · two of your elites talk (free)</button>`);
+  });
+  window.tsAroundTheFire = function () {
+    if (!fireOpen()) return;
+    const IS = { bond: "bound", rival: "rivals", peace: "at peace" };
+    const row = (p) => {
+      const sub = p.part === 3 ? `${p.A.title} · their story ends tonight` : p.part ? `${p.A.title} · part ${p.part} of 3` : p.A && p.st.is ? `${p.A.title} · ${IS[p.st.is]}` : p.A ? `${p.A.title} · again on the next road` : "a talk by the fire";
+      return `<button class="tsf-pair ${p.part ? "tsf-story" : ""}" onclick="tsFireSit('${p.a}','${p.b}')"><span class="tsf-faces">${face(p.a)}${face(p.b)}</span><span><b>${esc(nm(p.a))} &amp; ${esc(nm(p.b))}</b><i>${esc(sub)}</i></span></button>`;
+    };
+    modal(`<small>AROUND THE FIRE</small><h2>Who sits together tonight?</h2><p>The evening is still yours afterwards. Pairs marked with a story have something to settle.</p><div class="tsf-pairs">${firePairs().slice(0, 10).map(row).join("")}</div>`, true);
+  };
+  const FRAME = {
+    none: ["{a} and {b} end up on the same bench by the fire. Neither of them chose it.", "The fire burns low. {a} passes {b} the bottle without asking."],
+    bond: ["{a} and {b} sit shoulder to shoulder, the way old comrades do.", "{a} saves {b} the warm side of the fire. Nobody says anything about it."],
+    rival: ["{a} and {b} sit at opposite ends of the fire. Neither of them leaves first.", "{a} and {b} share the fire the way two dogs share a bone: watchfully."],
+    peace: ["{a} and {b} share the fire. Whatever was between them has been said.", "{a} and {b} talk late, low, about nothing much."],
+  };
+  const CLOSE = ["Nobody remembers what was said, by morning. Everybody remembers that it was.", "The fire goes out on its own. Somebody covers them both with a cloak.", "Somewhere around midnight, one of them laughs. It doesn't happen often, on this road."];
+  function talkOf(id) {
+    const st = STORY[id], pools = st?.talk || [];
+    const sg = Math.min(Math.max(0, stage(id) - 1), pools.length - 1);
+    return rnd(pools[sg] || pools[0] || ["…"]);
+  }
+  window.tsFireSit = function (a, b) {
+    if (!fireOpen()) return;
+    closeModal();
+    R.active.tsFire = true;
+    document.querySelector("#app .tsf-fire")?.remove();
+    const A = arcOf(a, b), part = A ? fireArc(A) : 0;
+    const open = (k) => ["narrator", rnd(FRAME[k]).replace("{a}", nm(a)).replace("{b}", nm(b))];
+    if (part) {
+      (R.tsFireArcs ||= {})[arcKey(A)] = true;
+      R.journal.push(`Around the fire: ${nm(A.a)} and ${nm(A.b)}. ${A.title}, part ${part} of 3.`);
+      save();
+      const beat = arcBeat(A, part);
+      return say([["narrator", "Around the fire, at the inn."], ...beat.q], beat.done);
+    }
+    const is = A ? arcState(A).is || "none" : "none";
+    R.journal.push(`Around the fire: ${nm(a)} and ${nm(b)}.`);
+    save();
+    say([open(is), ["elite:" + a, talkOf(a)], ["elite:" + b, talkOf(b)], ["narrator", rnd(CLOSE)]].map(([w, t]) => [speaker(w, w.slice(6)), t]));
+  };
+
   /* ── the next elite beat at the Horned Boar ── */
   function nextBeat() {
     const ids = Object.keys(STORY).filter((id) => !killed(id) || STORY[id].afterDeath);

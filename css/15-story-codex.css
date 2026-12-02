@@ -145,3 +145,14 @@ html body #app .battle-actions button[onclick^="tsCancelDeployment"], html body 
 .cx-tag{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--cx-line);border-radius:3px;padding:0 4px;margin-right:4px;color:var(--cx-gold)}
 .cx-enc{color:var(--cx-dim);font-size:13px!important;margin-top:12px!important}
 @media (max-width:900px){.cx-caps{grid-template-columns:1fr}.cx-cap{border-right:0;border-bottom:1px solid var(--cx-line)}.cx-people,.cx-elites,.cx-bosses{grid-template-columns:1fr}}
+/* around the fire: choose two elites (18-elite-stories.js) */
+html body #modal .tsf-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 12px; }
+html body #modal .tsf-pair { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 12px !important; background: rgba(20, 16, 12, .78) !important; border: 1px solid rgba(201, 168, 106, .35) !important; color: #efe2c8 !important; cursor: pointer; min-height: 0; }
+html body #modal .tsf-pair:hover { border-color: #e7c873 !important; background: rgba(40, 30, 20, .9) !important; }
+html body #modal .tsf-pair.tsf-story { border-color: rgba(231, 200, 115, .8) !important; box-shadow: inset 0 0 0 1px rgba(231, 200, 115, .25); }
+html body #modal .tsf-faces { display: flex; flex: none; }
+html body #modal .tsf-faces img, html body #modal .tsf-faces span { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 1.5px solid #c9a86a; background: #2a2018; display: grid; place-items: center; }
+html body #modal .tsf-faces > :last-child { margin-left: -12px; }
+html body #modal .tsf-pair b { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 16px; line-height: 1.2; }
+html body #modal .tsf-pair i { display: block; font-size: 13px; opacity: .75; margin-top: 2px; }
+html body #modal .tsf-pair.tsf-story i { color: #e7c873; opacity: 1; }
