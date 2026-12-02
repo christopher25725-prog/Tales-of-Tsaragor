@@ -9757,3 +9757,11 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-retain, .ts-manual-kw.ts-kw-re
 .tsr-profile .ts-profile-achievement em { display: block; margin-bottom: 2px; }
 .tsr-ach-toast p { color: #3a2e20 !important; opacity: 1 !important; }
 /* ── end ts-records-v2 ── */
+
+/* ── ts-keyword-row: several badges sit side by side ── */
+html :is(#app, body) .card .ts-card-info .ts-keywords {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 3px 5px !important;
+}

@@ -19810,8 +19810,23 @@ newTurn = function () {
 (function () {
   const slug = (k) => String(k).toLowerCase().replace(/\(.*$/, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "").replace(/^snared$/, "snare");
   const WORD = /\b(Guard|Toll \(\d+\)|Toll|Pike Wall|Sneak|Charge|Hunt|Devour \(\d+\)|Devour|Snared?|Hymn|Fuse \(\d+\)|Fuse|Rise|Rally|Kinship(?: \([^)]*\))?|Bounty \(\d+\)|Bounty|Wages \(\d+\)|Wages|Last Stand|Desertion|Stitch|Penance|Banner|Deploy|Retain)(?![A-Za-z])/g;
+  const LEAD = /^\s*(Guard|Charge|Hunt|Sneak|Pike Wall|Rise|Retain|Banner|Last Stand|Desertion|Stitch|Penance|Rally|Toll \(\d+\)|Devour \(\d+\)|Fuse \(\d+\)|Bounty \(\d+\)|Wages \(\d+\))\s*[.,]\s*/;
   function seal(html) {
     if (!html || html.indexOf("ts-card-info") < 0) return html;
+    // keywords that open the rules text on their own ("Charge. Hunt.") live in the badge row only
+    html = html.replace(/(<div class="ts-card-info">)((?:<div class="ts-keywords">[\s\S]*?<\/div>)?)<p class="ts-card-rules">([\s\S]*?)<\/p>/, (m, info, row, text) => {
+      const have = [...row.matchAll(/class="ts-keyword ts-keyword-[^"]*">([^<]+)</g)].map((x) => x[1].replace(/:$/, "").trim());
+      const add = [];
+      let t = text, k;
+      while ((k = t.match(LEAD))) {
+        if (!have.includes(k[1]) && !add.includes(k[1])) add.push(k[1]);
+        t = t.slice(k[0].length);
+      }
+      if (t === text) return m;
+      const extra = add.map((w) => `<span class="ts-keyword ts-keyword-${slug(w)}">${w}</span>`).join(" ");
+      if (extra) row = row ? row.replace(/<\/div>$/, " " + extra + "</div>") : '<div class="ts-keywords">' + extra + "</div>";
+      return info + row + (t.trim() ? '<p class="ts-card-rules">' + t + "</p>" : "");
+    });
     // badges: add the keyword's own colour class
     html = html.replace(/class="ts-keyword ts-keyword-([a-z-]+)/g, (m, k) => m + " ts-kw-" + slug(k));
     // a Deploy badge sits at the start of the rules text instead of on its own row
