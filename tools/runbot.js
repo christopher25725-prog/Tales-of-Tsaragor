@@ -125,6 +125,7 @@ const NAV = () => {
     await p.goto('file://' + require('path').resolve(file));
     await p.clock.runFor(1500);
     await p.evaluate(BOT); await p.evaluate(NAV);
+    await p.evaluate(() => { window.__tsEvCount = {}; for (const n of ['battle:start', 'battle:won', 'unit:deployed', 'unit:died', 'run:end', 'dialogue:closed']) TS_EVENTS.on(n, () => (window.__tsEvCount[n] = (window.__tsEvCount[n] || 0) + 1)); });
     await p.evaluate(([co, cap, guided]) => {
       window.__guided = !!guided; O.turnAnimations = false; O.motion = true; window.__autoKeep = true;
       M.unlocks = [3, 3, 3, 3];
@@ -177,9 +178,11 @@ const NAV = () => {
       await p.clock.runFor(r === 'B:end' ? 9000 : r.startsWith('B:') ? 700 : 1200);
       if (Date.now() - t0 > 14 * 60 * 1000) { errs.push('wallclock'); break; }
     }
+    const ev = await p.evaluate(() => ({ errors: window.__tsEventErrors || [], counts: window.__tsEvCount || {} }));
+    for (const e of ev.errors) errs.push('event ' + e.event + ': ' + e.message);
     const fin = await p.evaluate(() => ({ stalls: window.__stalls || [], battles: window.__battles, rescues: window.__rescue, end: window.__end, R: R && { act: R.act, hp: R.hp, max: R.max, gold: R.gold, deck: R.deck.length, wins: R.wins, trinkets: (R.trinkets || []).length, over: R.over }, log: __nav.log, dbg: { screen: typeof screen !== 'undefined' ? screen : null, B: B && { turn: B.turn, hp: B.hp, enemy: B.enemy, foes: B.foes.map((f) => f.id + ':' + f.hp), allies: B.allies.map((u) => u.id + ':' + u.hp + (u.ready ? 'R' : '')), hand: B.hand, energy: B.energy, name: B.name, keep: B.tsKeepMode }, modal: !document.getElementById('modal').classList.contains('hidden') && document.getElementById('modal').innerText.slice(0, 200), app: document.getElementById('app').innerText.slice(0, 300) }, hist: M.history?.[0] && { result: M.history[0].result, act: M.history[0].act, rec: M.history[0].rec && { where: M.history[0].rec.where, deck: M.history[0].rec.deck?.length, bosses: M.history[0].rec.bosses, minutes: M.history[0].rec.minutes } } }));
     results.push({ co, cap, seed, steps, fin, errs, recent: global.__recent }); global.__recent = [];
-    process.stdout.write(`${co}/${cap} s${seed}: ${JSON.stringify(fin.end)} wins ${fin.R?.wins} deck ${fin.R?.deck} steps ${steps} errs ${errs.length}\n`);
+    process.stdout.write(`${co}/${cap} s${seed}: ${JSON.stringify(fin.end)} wins ${fin.R?.wins} deck ${fin.R?.deck} steps ${steps} errs ${errs.length} events ${JSON.stringify(ev.counts)}\n`);
     await p.close();
   }
   if (out) fs.writeFileSync(out, JSON.stringify(results, null, 1));

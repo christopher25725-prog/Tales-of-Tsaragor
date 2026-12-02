@@ -4787,22 +4787,15 @@ function tsRewardClick(event, kind, id) {
     }
     return result;
   };
-  const oldBegin = beginRun;
-  beginRun = function () {
-    const ok = choice.captain < M.unlocks[choice.company];
-    const company = choice.company,
-      captain = choice.captain;
-    const result = oldBegin.apply(this, arguments);
-    if (ok && !testing() && R && !R.over) {
-      stats.runs++;
-      stats.companies[company] = (stats.companies[company] || 0) + 1;
-      const key = company + ":" + captain;
-      stats.captains[key] = (stats.captains[key] || 0) + 1;
-      if (!stats.firstRunAt) stats.firstRunAt = Date.now();
-      store();
-    }
-    return result;
-  };
+  TS_EVENTS.on("run:start", ({ company, captain }) => {
+    if (testing()) return;
+    stats.runs++;
+    stats.companies[company] = (stats.companies[company] || 0) + 1;
+    const key = company + ":" + captain;
+    stats.captains[key] = (stats.captains[key] || 0) + 1;
+    if (!stats.firstRunAt) stats.firstRunAt = Date.now();
+    store();
+  });
   const oldPay = pay;
   pay = function (i) {
     const id = B && B.hand && B.hand[i];
@@ -4814,23 +4807,17 @@ function tsRewardClick(event, kind, id) {
     }
     return result;
   };
-  const oldVictory = victory;
-  victory = function () {
-    if (!testing()) {
-      stats.battles++;
-      store();
-    }
-    return oldVictory.apply(this, arguments);
-  };
-  const oldFinish = finishRun;
-  finishRun = function (win, ending) {
-    if (R && !R.over && !testing()) {
-      stats.completed++;
-      if (win) stats.wins++;
-      store();
-    }
-    return oldFinish.apply(this, arguments);
-  };
+  TS_EVENTS.on("battle:won", () => {
+    if (testing()) return;
+    stats.battles++;
+    store();
+  });
+  TS_EVENTS.on("run:ending", ({ win, wasOver, company }) => {
+    if (wasOver || typeof company !== "number" || testing()) return;
+    stats.completed++;
+    if (win) stats.wins++;
+    store();
+  });
   const esc = (v) =>
     String(v).replace(
       /[&<>"']/g,
@@ -20922,23 +20909,15 @@ newTurn = function () {
 
   /* ── tracking ────────────────────────────────────────────────────── */
   const runRec = () => (R.tsRec ??= { started: Date.now(), gold: 0, played: 0, bosses: [], monsters: [], fates: {}, upgrades: [] });
-  const priorVictory = window.victory;
-  window.victory = victory = function () {
-    let info = null;
-    if (B && R) {
-      info = {
-        type: R.active?.type, boss: B.encounter?.tsBossId || R.active?.tsBossId, monster: B.tsMonster?.id, turn: B.turn,
-        hpStart: B.tsHpStart ?? B.hp, hp: B.hp, minHp: B.tsMinHp ?? B.hp, name: B.name,
-      };
-    }
-    const g = R?.gold;
-    const r = priorVictory.apply(this, arguments);
-    if (info && R && !testing()) {
-      const rec = runRec();
+  TS_EVENTS.on("battle:won", (e) => {
+    if (!R) return;
+    const info = { type: e.kind, boss: e.recordBoss, monster: e.recordMonster, turn: e.turn, hpStart: e.hpStart, hp: e.hp, minHp: e.minHp };
+    const rec = runRec();
+    if (!testing()) {
       S.battles++;
-      if (R.gold > g) {
-        S.gold += R.gold - g;
-        rec.gold += R.gold - g;
+      if (R.gold > e.goldBefore) {
+        S.gold += R.gold - e.goldBefore;
+        rec.gold += R.gold - e.goldBefore;
       }
       if (info.minHp >= info.hpStart) S.flawless++;
       if (!S.fastest || info.turn < S.fastest) S.fastest = info.turn;
@@ -20953,13 +20932,11 @@ newTurn = function () {
       }
       S.bestAct = Math.max(S.bestAct, R.act + 1);
       checkAch();
-    } else if (info && R) {
-      const rec = runRec();
+    } else {
       if (info.type === "boss" && info.boss) rec.bosses.push(info.boss);
       if (info.monster) rec.monsters.push(info.monster);
     }
-    return r;
-  };
+  });
   const priorFate = window.tsChooseEliteFate;
   if (priorFate)
     window.tsChooseEliteFate = function (choice) {
@@ -20982,21 +20959,17 @@ newTurn = function () {
     if (id && R) runRec().played++;
     return r;
   };
-  const priorRender = window.renderBattle;
-  window.renderBattle = renderBattle = function () {
-    const r = priorRender.apply(this, arguments);
-    if (B && !testing()) {
-      if (B.allies.filter((u) => u.hp > 0).length >= 6 && !S.fullFormation) {
-        S.fullFormation = 1;
-        checkAch();
-      }
-      if (B.hand.length >= 7 && !S.fullHand) {
-        S.fullHand = 1;
-        checkAch();
-      }
+  TS_EVENTS.on("battle:rendered", () => {
+    if (!B || testing()) return;
+    if (B.allies.filter((u) => u.hp > 0).length >= 6 && !S.fullFormation) {
+      S.fullFormation = 1;
+      checkAch();
     }
-    return r;
-  };
+    if (B.hand.length >= 7 && !S.fullHand) {
+      S.fullHand = 1;
+      checkAch();
+    }
+  });
   const priorChooseT = chooseTrinket;
   chooseTrinket = function (id) {
     const r = priorChooseT.apply(this, arguments);
@@ -21008,9 +20981,7 @@ newTurn = function () {
   };
   window.chooseTrinket = chooseTrinket;
   // on every map: upgrades, contracts, purse and trinkets
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
+  TS_EVENTS.on("map:shown", () => {
     if (R && !B) {
       const rec = runRec();
       for (const id of R.deck) {
@@ -21038,11 +21009,10 @@ newTurn = function () {
         checkAch();
       }
     }
-    return r;
-  };
+  });
   // the end of a run: write a full record onto the Chronicles entry
-  const priorFinish = finishRun;
-  finishRun = function (win, ending = "") {
+  let pendingRec = null;
+  TS_EVENTS.on("run:ending", ({ win, ending }) => {
     let rec = null;
     if (R && !R.over) {
       const t = runRec();
@@ -21069,8 +21039,11 @@ newTurn = function () {
             : { abandoned: true, act: R.act + 1, stop: (R.row ?? 0) + 1 },
       };
     }
-    const wasOver = R?.over;
-    const r = priorFinish.apply(this, arguments);
+    pendingRec = rec;
+  });
+  TS_EVENTS.on("run:end", ({ win, ending, wasOver }) => {
+    const rec = pendingRec;
+    pendingRec = null;
     if (rec && M.history?.[0] && !wasOver) {
       M.history[0].rec = rec;
       try {
@@ -21089,17 +21062,11 @@ newTurn = function () {
         checkAch();
       }
     }
-    return r;
-  };
-  window.finishRun = finishRun;
-  const priorBegin = beginRun;
-  beginRun = function () {
-    const r = priorBegin.apply(this, arguments);
+  });
+  TS_EVENTS.on("run:start", () => {
     if (R && !R.over) R.tsRec = { started: Date.now(), gold: 0, played: 0, bosses: [], monsters: [], fates: {}, upgrades: [] };
     setTimeout(checkAch, 200);
-    return r;
-  };
-  window.beginRun = beginRun;
+  });
 
   /* ── Chronicles of the Fallen ────────────────────────────────────── */
   const thumb = (id) => {
@@ -22171,7 +22138,15 @@ newTurn = function () {
 
   /* ── dialogue overlay ── */
   let Q = [], after = null;
+  // Dialogue is queued: a say() while another dialogue is showing waits its turn,
+  // so scenes play in the order they were asked for and none cuts another off.
+  let talking = false;
+  const waiting = [];
   function say(queue, then) {
+    // a redraw can remove the box mid-dialogue; don't let that block every later dialogue
+    if (talking && !document.querySelector(".tsb-talk")) talking = false;
+    if (talking) return void waiting.push([queue, then]);
+    talking = true;
     Q = queue.slice();
     after = then || null;
     next();
@@ -22180,9 +22155,12 @@ newTurn = function () {
     let box = document.querySelector(".tsb-talk");
     if (!Q.length) {
       box?.remove();
+      talking = false;
       const f = after;
       after = null;
       if (f) f();
+      if (!talking && waiting.length) return say(...waiting.shift());
+      if (!talking) TS_EVENTS.emit("dialogue:closed");
       return;
     }
     const [who, text] = Q.shift();
@@ -22196,6 +22174,8 @@ newTurn = function () {
   }
   window.tsBoarSkip = () => { Q = []; next(); };
   window.tsStorySay = say;
+  // run fn once no dialogue is showing (now, or when the current one closes)
+  window.tsWhenDialogueIdle = (fn) => TS_EVENTS.waitFor(() => !document.querySelector(".tsb-talk"), ["dialogue:closed"], fn);
   window.tsBoarTalk = (who) => {
     ST.talked[who] = (ST.talked[who] || 0) + 1;
     store();
@@ -22275,18 +22255,14 @@ newTurn = function () {
     return window.tsBoar();
   };
   // a finished run returns to the inn
-  const priorFinish = finishRun;
-  window.finishRun = finishRun = function () {
-    const r = priorFinish.apply(this, arguments);
+  TS_EVENTS.on("run:end", ({ win, company, captain }) => {
     const box = document.querySelector("#app .journey-stop .actions");
-    if (box) {
-      const name = R ? window.tsCaptainName(R.company, R.captain) : "";
-      box.innerHTML = `<button class="primary" onclick="tsBoar()">Return to the Horned Boar →</button><button onclick="menu()">Main menu</button>`;
-      const p = document.querySelector("#app .journey-stop article > p");
-      if (p && name) p.insertAdjacentHTML("afterend", `<p class="tsb-epitaph">${esc(arguments[0] ? `"${name} came back. Most don't. I'll tell it for half price." — the keeper` : `"Write it in the book. ${name}. Someone will be paid for this." — the keeper`)}</p>`);
-    }
-    return r;
-  };
+    if (!box) return;
+    const name = typeof company === "number" ? window.tsCaptainName(company, captain) : "";
+    box.innerHTML = `<button class="primary" onclick="tsBoar()">Return to the Horned Boar →</button><button onclick="menu()">Main menu</button>`;
+    const p = document.querySelector("#app .journey-stop article > p");
+    if (p && name) p.insertAdjacentHTML("afterend", `<p class="tsb-epitaph">${esc(win ? `"${name} came back. Most don't. I'll tell it for half price." — the keeper` : `"Write it in the book. ${name}. Someone will be paid for this." — the keeper`)}</p>`);
+  });
 })();
 /* ── end ts-horned-boar ── */
 
@@ -22363,89 +22339,58 @@ newTurn = function () {
   }
   // act starts: wait until the contract board and act modal are gone, then tell the chapter
   function whenMapClear(fn) {
-    let tries = 0;
-    const t = setInterval(() => {
-      if (++tries > 240 || !R) return clearInterval(t);
+    const clear = () => {
       const modalOpen = !document.getElementById("modal")?.classList.contains("hidden");
       const board = !!document.querySelector("#app [onclick*='Accept'], #app .tsc-board, #app .contract-board");
-      if (screen === "map" && !modalOpen && !board && !document.querySelector(".tsb-talk")) {
-        clearInterval(t);
-        fn();
-      }
-    }, 500);
+      return R && screen === "map" && !modalOpen && !board && !document.querySelector(".tsb-talk");
+    };
+    TS_EVENTS.waitFor(clear, ["map:shown", "modal:closed", "dialogue:closed"], fn);
   }
-  const priorIntro = actIntro;
-  window.actIntro = actIntro = function () {
-    const r = priorIntro.apply(this, arguments);
-    const act = R?.act;
+  TS_EVENTS.on("act:intro", ({ act }) => {
     if (act === 1 && !found("ch3")) whenMapClear(() => discover(3));
     else if (act === 2 && !found("ch5")) whenMapClear(() => discover(5));
     else whenMapClear(() => caption(rnd(LINES.start[act] || LINES.start[0])));
-    return r;
-  };
+  });
 
-  /* ── battle hooks ── */
-  const priorBegin = window.beginBattle;
-  window.beginBattle = beginBattle = function () {
-    const r = priorBegin.apply(this, arguments);
-    try {
-      if (B && !B.tsNarrStart) {
-        B.tsNarrStart = true;
-        const t = R?.active?.type;
-        setTimeout(() => {
-          if (!B) return;
-          const id = bossSpeaker();
-          if (t === "boss" && BOSS[id]) say(BOSS[id].before);
-          else if (R?.active?.monster) caption(rnd(LINES.lair));
-          else if (t === "elite") caption(rnd(LINES.elite));
-          else caption(rnd(LINES.start[R.act] || LINES.start[0]));
-        }, 900);
-      }
-    } catch (e) { console.warn("ts-story-road begin", e); }
-    return r;
-  };
-  const priorRender = window.renderBattle;
-  window.renderBattle = renderBattle = function () {
-    const r = priorRender.apply(this, arguments);
+  /* ── battle hooks (events) ── */
+  TS_EVENTS.on("battle:start", ({ kind, monster, act }) => {
+    if (!B || B.tsNarrStart) return;
+    B.tsNarrStart = true;
+    setTimeout(() => {
+      if (!B) return;
+      const id = bossSpeaker();
+      if (kind === "boss" && BOSS[id]) say(BOSS[id].before);
+      else if (monster) caption(rnd(LINES.lair));
+      else if (kind === "elite") caption(rnd(LINES.elite));
+      else caption(rnd(LINES.start[act] || LINES.start[0]));
+    }, 900);
+  });
+  TS_EVENTS.on("battle:rendered", () => {
     if (B && !B.tsNarrLow && B.hp > 0 && B.hp <= (R?.max || 0) / 2) {
       B.tsNarrLow = true;
       caption(rnd(LINES.low));
     }
-    return r;
-  };
-  const priorCleanup = cleanup;
-  window.cleanup = cleanup = function () {
-    const before = B ? B.allies.filter((u) => u.hp > 0).length : 0;
-    const r = priorCleanup.apply(this, arguments);
-    if (B && !B.tsNarrDeath && B.allies.filter((u) => u.hp > 0).length < before && !B.allies.some((u) => u.tsSacrificed && u.hp <= 0)) {
-      B.tsNarrDeath = true;
-      caption(rnd(LINES.death));
-    }
-    return r;
-  };
-  const priorVictory = window.victory;
-  window.victory = victory = function () {
-    const act = R?.act, type = R?.active?.type, id = B?.tsBoss?.id;
-    if (type === "boss") { bossSpeaker(); window.__tsLastBoss = id; }
-    const r = priorVictory.apply(this, arguments);
-    try {
-      if (type === "boss" && act < 2) {
-        const after = BOSS[id]?.after || [];
-        const n = act === 0 ? 2 : 4;
-        const chain = () => discover(n);
-        if (after.length) say(after, chain);
-        else chain();
-      } else if (type !== "boss") setTimeout(() => caption(rnd(LINES.win)), 400);
-    } catch (e) { console.warn("ts-story-road victory", e); }
-    return r;
-  };
-  const priorFinal = finalChoice;
-  window.finalChoice = finalChoice = function () {
-    const r = priorFinal.apply(this, arguments);
+  });
+  TS_EVENTS.on("unit:died", ({ side, sacrificed }) => {
+    if (side !== "ally" || sacrificed || !B || B.tsNarrDeath) return;
+    B.tsNarrDeath = true;
+    caption(rnd(LINES.death));
+  });
+  TS_EVENTS.on("battle:ending", ({ kind }) => {
+    if (kind === "boss") window.__tsLastBoss = bossSpeaker();
+  });
+  TS_EVENTS.on("battle:won", ({ kind, act }) => {
+    if (kind === "boss" && act < 2) {
+      const after = BOSS[window.__tsLastBoss]?.after || [];
+      const chain = () => discover(act === 0 ? 2 : 4);
+      if (after.length) say(after, chain);
+      else chain();
+    } else if (kind !== "boss") setTimeout(() => caption(rnd(LINES.win)), 400);
+  });
+  TS_EVENTS.on("final:choice", () => {
     const after = BOSS[window.__tsLastBoss]?.after || [];
     setTimeout(() => (after.length ? say(after, () => discover(6)) : discover(6)), 300);
-    return r;
-  };
+  });
 
   /* ── Stravos keeps the merchant's stall ── */
   const STRAVOS = [
@@ -22550,27 +22495,20 @@ newTurn = function () {
     return true;
   }
   // his runes feed on deaths
-  const priorCleanup = cleanup;
-  window.cleanup = cleanup = function () {
-    const foesBefore = B ? live(B.foes).length : 0;
-    const r = priorCleanup.apply(this, arguments);
-    if (!B) return r;
-    const deaths = Math.max(0, foesBefore - live(B.foes).length);
-    if (deaths) for (const u of live(B.allies)) {
+  TS_EVENTS.on("cleanup:done", ({ died }) => {
+    const deaths = died.filter((d) => d.side === "foe").length;
+    if (!B || !deaths) return;
+    for (const u of live(B.allies)) {
       if (!isBrakkus(u)) continue;
       const p = brakkusPath(u);
       if (p === "base") { const g = Math.min(deaths, 3 - (u.tsRune || 0)); if (g > 0) { u.atk += g; u.tsRune = (u.tsRune || 0) + g; } }
       if (p === "pupil") u.atk += deaths;
       if (p === "avenged") B.hp = Math.min(R.max, B.hp + 2 * deaths);
     }
-    return r;
-  };
-  const priorNewTurn = newTurn;
-  window.newTurn = newTurn = function () {
-    const r = priorNewTurn.apply(this, arguments);
+  });
+  TS_EVENTS.on("turn:start", () => {
     if (B) for (const u of live(B.allies)) if (isBrakkus(u) && brakkusPath(u) === "draghul") { u.hp = Math.max(1, u.hp - 1); u.atk++; }
-    return r;
-  };
+  });
 
   /* ══ Skrall the Ravager, a hunt on the Act I road ══ */
   enemy("ts_skrall", "Skrall the Ravager", 4, 30, "soldier", { text: "His axes strike twice each enemy turn. Every third enemy turn he ravages: 2 damage to all your units." });
@@ -22658,17 +22596,13 @@ newTurn = function () {
     save();
     stranger();
   };
-  const priorVictory = window.victory;
-  window.victory = victory = function () {
-    const hunt = R?.active?.tsSkrallHunt;
-    const r = priorVictory.apply(this, arguments);
-    if (hunt && R) {
+  TS_EVENTS.on("battle:won", ({ node }) => {
+    if (node?.tsSkrallHunt && R) {
       R.tsSkrallFate = "pending";
       save();
       setTimeout(skrallFate, 500);
     }
-    return r;
-  };
+  });
   function skrallFate() {
     if (R?.tsSkrallFate !== "pending") return;
     modal(
@@ -22739,13 +22673,9 @@ newTurn = function () {
     if (h && window.tsCaptainName) return window.tsCaptainName(h.company, h.captain);
     return "your mother";
   }
-  const priorCleanup2 = cleanup;
-  window.cleanup = cleanup = function () {
-    const before = B ? live(B.allies).map((u) => u) : [];
-    const r = priorCleanup2.apply(this, arguments);
-    if (B) { const gone = before.find((u) => u.hp <= 0 && !u.tsSacrificed); if (gone) B.tsLostName = C[gone.id]?.name?.split(",")[0]; }
-    return r;
-  };
+  TS_EVENTS.on("unit:died", ({ unit, side, sacrificed }) => {
+    if (B && side === "ally" && !sacrificed) B.tsLostName = C[unit.cardId || unit.id]?.name?.split(",")[0];
+  });
   function offerPact() {
     if (!B || B.hp <= 0 || !document.getElementById("modal")?.classList.contains("hidden")) return;
     const who = voice();
@@ -22774,15 +22704,12 @@ newTurn = function () {
     if (k === "iron") { R.deck.push("ts_draghul_iron"); B.hand.push("ts_draghul_iron"); R.journal.push("Took Draghul's pact: iron."); corrupt(2); }
     renderBattle();
   };
-  const priorRender = window.renderBattle;
-  window.renderBattle = renderBattle = function () {
-    const r = priorRender.apply(this, arguments);
+  TS_EVENTS.on("battle:rendered", () => {
     if (B && R && !B.tsPactOffered && B.turn >= 2 && B.hp > 0 && B.hp <= R.max * 0.3 && (R.tsPacts || 0) < 4 && !window.__autoKeep) {
       B.tsPactOffered = true;
       setTimeout(offerPact, 700);
     }
-    return r;
-  };
+  });
   window.tsOfferPact = offerPact;
   const priorHeader = header;
   window.header = header = function () {
@@ -22793,46 +22720,32 @@ newTurn = function () {
   };
 
   /* ══ Helion at the finale ══ */
-  const priorFinal = finalChoice;
-  window.finalChoice = finalChoice = function () {
-    const r = priorFinal.apply(this, arguments);
+  TS_EVENTS.on("final:choice", () => {
     const box = document.querySelector("#app .journey-stop .actions");
     if (box && !box.querySelector(".tsd-helion")) box.insertAdjacentHTML("beforeend", `<button class="tsd-helion" onclick="finishRun(true,'helion')">Take Helion's bargain. Kill the Saint with him, and serve Draghul.</button>`);
-    let tries = 0;
-    const t = setInterval(() => {
-      if (++tries > 200) return clearInterval(t);
-      if (document.querySelector(".tsb-talk")) return;
-      clearInterval(t);
+    // Dialogue is queued, so Helion speaks after the boss's last words and Chapter 6
+    // (which the story starts 300 ms after this event).
+    setTimeout(() => {
       const iron = corr() >= 3;
-      const withBrakkus = (R?.deck || []).some((id) => baseCardId(id) === "ts_brakkus");
-      const pre = withBrakkus ? [["brakkus", "Helion. Do you remember the waterboy? You taught me to swim."]] : [];
-      if (pre.length) {
-        try { const t = JSON.parse(localStorage.getItem("tsaragor_story_v1") || "{}"); t.brakkusHelion = true; localStorage.setItem("tsaragor_story_v1", JSON.stringify(t)); } catch (e) {}
-        say(pre, () => helionSpeak(iron));
+      if ((R?.deck || []).some((id) => baseCardId(id) === "ts_brakkus")) {
+        try { const t = story(); t.brakkusHelion = true; localStorage.setItem(KEY, JSON.stringify(t)); } catch (e) {}
+        say([["brakkus", "Helion. Do you remember the waterboy? You taught me to swim."]]);
       }
-      else helionSpeak(iron);
-    }, 400);
-    function helionSpeak(iron) {
       say(iron
         ? [["helion", "There you are. I can smell the iron on you, captain."], ["helion", "You said yes to him a long time ago. You just haven't said it to me yet."], ["narrator", "Helion. The Golden Captain. He doesn't ask. He holds out his hand as if you've already shaken it."]]
         : [["helion", "Captain. You've read the pages. So did I, once, at these same gates."], ["helion", "Faraday sold my company the way it sold yours. I found a better buyer."], ["helion", "Help me kill the thing under the bells, and your company walks out free and strong. Draghul pays. He always pays."], ["narrator", "Helion. The Golden Captain. He still keeps a lock of hair in his glove, and he can't remember whose it is."]]);
-    }
-    return r;
-  };
-  const priorFinish = finishRun;
-  window.finishRun = finishRun = function (win, ending) {
-    const r = priorFinish.apply(this, arguments);
-    if (win && ending === "helion") {
-      const p = document.querySelector("#app .journey-stop article > p");
-      if (p) p.textContent = "You stand beside Helion when the Saint falls. The silence breaks, and something else fills it: a song of iron. Your company walks out of the abbey stronger than any company in Tsáragor, and their weapons have started to grow into their hands. Faraday's next caravans meet a new kind of toll on the road. Draghul pays. He always pays.";
-      const h = document.querySelector("#app .journey-stop h1");
-      if (h) h.textContent = "Helion's Bargain.";
-      const ep = document.querySelector("#app .tsb-epitaph");
-      if (ep) ep.textContent = "\"They came back. I wish they hadn't.\" — the keeper";
-      storySet("helion", true);
-    }
-    return r;
-  };
+    }, 400);
+  });
+  TS_EVENTS.on("run:end", ({ win, ending }) => {
+    if (!(win && ending === "helion")) return;
+    const p = document.querySelector("#app .journey-stop article > p");
+    if (p) p.textContent = "You stand beside Helion when the Saint falls. The silence breaks, and something else fills it: a song of iron. Your company walks out of the abbey stronger than any company in Tsáragor, and their weapons have started to grow into their hands. Faraday's next caravans meet a new kind of toll on the road. Draghul pays. He always pays.";
+    const h = document.querySelector("#app .journey-stop h1");
+    if (h) h.textContent = "Helion's Bargain.";
+    const ep = document.querySelector("#app .tsb-epitaph");
+    if (ep) ep.textContent = "\"They came back. I wish they hadn't.\" — the keeper";
+    storySet("helion", true);
+  });
 })();
 /* ── end ts-draghul-helion ── */
 
@@ -22993,11 +22906,7 @@ newTurn = function () {
     }
     sv(s);
   }
-  const priorFinish = finishRun;
-  window.finishRun = finishRun = function () {
-    try { if (!document.body.classList.contains("ts-dev-active")) scanDeck(); } catch (e) {}
-    return priorFinish.apply(this, arguments);
-  };
+  TS_EVENTS.on("run:ending", ({ dev }) => { if (!dev) scanDeck(); });
   window.tsEliteProgress = (eid) => ({ met: met(eid), stage: stage(eid), pending: pending(eid), ...el(eid) });
 
   /* ── the next elite beat at the Horned Boar ── */
@@ -23021,19 +22930,11 @@ newTurn = function () {
     }
     return null;
   }
-  const priorBoar = window.tsBoar;
-  window.tsBoar = function () {
-    const r = priorBoar.apply(this, arguments);
-    let tries = 0;
-    const t = setInterval(() => {
-      if (++tries > 600 || screen !== "boar") return clearInterval(t);
-      if (document.querySelector(".tsb-talk")) return;
-      clearInterval(t);
-      const b = nextBeat();
-      if (b) setTimeout(() => say(b.q, b.done), 350);
-    }, 300);
-    return r;
-  };
+  // one elite beat per visit, after the inn's own opening dialogue (dialogue is queued)
+  TS_EVENTS.on("boar:open", () => {
+    const b = nextBeat();
+    if (b) window.tsWhenDialogueIdle(() => { if (screen === "boar") setTimeout(() => say(b.q, b.done), 350); });
+  });
   window.tsBoarRegulars = function () {
     const ids = Object.keys(STORY).filter((id) => met(id) >= 1 && !killed(id));
     ids.sort((a, b) => (pending(b) ? 1 : 0) - (pending(a) ? 1 : 0) || stage(b) - stage(a) || met(b) - met(a));
@@ -23072,73 +22973,43 @@ newTurn = function () {
     const v = sub ? STORY[id].react[key][sub] : STORY[id].react[key];
     return [Array.isArray(v) ? rnd(v) : v, id];
   };
-  const priorSummon = summon;
-  window.summon = summon = function (id) {
-    const before = B ? B.allies.slice() : [];
-    const r = priorSummon.apply(this, arguments);
-    try {
-      if (B && !B.tsEliteSpoke) {
-        const u = B.allies.find((x) => !before.includes(x));
-        const eid = u && eidOf(u.cardId || u.id);
-        const line = eid && STORY[eid]?.deploy;
-        if (line) { B.tsEliteSpoke = true; setTimeout(() => captionAs(Array.isArray(line) ? rnd(line) : line, eid), 250); }
-      }
-    } catch (e) {}
-    return r;
-  };
-  const priorBegin = window.beginBattle;
-  window.beginBattle = beginBattle = function () {
-    const r = priorBegin.apply(this, arguments);
-    if (B && R?.active?.type === "boss" && !B.tsEliteBossLine) {
-      B.tsEliteBossLine = true;
-      setTimeout(() => {
-        const id = B?.tsBoss?.id;
-        const p = id && pick("boss", id);
-        if (p && !document.querySelector(".tsb-talk")) captionAs(p[0], p[1]);
-      }, 6500);
-    }
-    return r;
-  };
-  const priorCleanup = cleanup;
-  window.cleanup = cleanup = function () {
-    const alive = B ? B.allies.filter((u) => u.hp > 0) : [];
-    const r = priorCleanup.apply(this, arguments);
-    try {
-      if (B && !B.tsEliteFallLine) {
-        const dead = alive.find((u) => u.hp <= 0);
-        const did = dead && eidOf(dead.cardId || dead.id);
-        if (did) {
-          const p = pick("fall", did);
-          if (p && p[1] !== did) { B.tsEliteFallLine = true; setTimeout(() => captionAs(p[0], p[1]), 300); }
-        }
-      }
-    } catch (e) {}
-    return r;
-  };
+  TS_EVENTS.on("unit:deployed", ({ unit }) => {
+    if (!B || B.tsEliteSpoke) return;
+    const eid = eidOf(unit.cardId || unit.id);
+    const line = eid && STORY[eid]?.deploy;
+    if (line) { B.tsEliteSpoke = true; setTimeout(() => captionAs(Array.isArray(line) ? rnd(line) : line, eid), 250); }
+  });
+  TS_EVENTS.on("battle:start", ({ kind }) => {
+    if (!B || kind !== "boss" || B.tsEliteBossLine) return;
+    B.tsEliteBossLine = true;
+    const battle = B;
+    setTimeout(() => {
+      if (B !== battle) return;
+      const id = B?.tsBoss?.id;
+      const p = id && pick("boss", id);
+      if (p) window.tsWhenDialogueIdle(() => B === battle && captionAs(p[0], p[1]));
+    }, 6500);
+  });
+  TS_EVENTS.on("unit:died", ({ unit, side }) => {
+    if (!B || side !== "ally" || B.tsEliteFallLine) return;
+    const did = eidOf(unit.cardId || unit.id);
+    if (!did) return;
+    const p = pick("fall", did);
+    if (p && p[1] !== did) { B.tsEliteFallLine = true; setTimeout(() => captionAs(p[0], p[1]), 300); }
+  });
   const react = (key, delay = 1200) => { const p = pick(key); if (p) setTimeout(() => captionAs(p[0], p[1]), delay); };
-  if (window.tsPact) { const prior = window.tsPact; window.tsPact = function (k) { const r = prior.apply(this, arguments); if (k !== "refuse") react("pact", 1800); return r; }; }
-  if (window.tsRoad) {
-    const prior = window.tsRoad;
-    window.tsRoad = function (kind, opt) {
-      const r = prior.apply(this, arguments);
-      if (kind === "messenger" && opt === "rob") react("rob");
-      if (kind === "shrine" && opt === "bleed") setTimeout(() => react("bleed", 200), 1500);
-      return r;
-    };
-  }
-  if (window.tsShopRemove) { const prior = window.tsShopRemove; window.tsShopRemove = function () { const r = prior.apply(this, arguments); react("burn", 500); return r; }; }
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const r = priorShow.apply(this, arguments);
-    try {
-      if (R?.active?.type === "camp" && !R.active.tsEliteInn) {
-        R.active.tsEliteInn = true;
-        const ids = inDeck().filter((id) => STORY[id].talk);
-        if (ids.length) { const id = rnd(ids); const t = window.tsEliteTalk(id); if (t) setTimeout(() => captionAs(t[0][1], id), 700); }
-      }
-    } catch (e) {}
-    return r;
-  };
+  TS_EVENTS.on("pact:chosen", ({ choice }) => { if (choice !== "refuse") react("pact", 1800); });
+  TS_EVENTS.on("road:choice", ({ kind, opt }) => {
+    if (kind === "messenger" && opt === "rob") react("rob");
+    if (kind === "shrine" && opt === "bleed") setTimeout(() => react("bleed", 200), 1500);
+  });
+  TS_EVENTS.on("shop:removed", () => react("burn", 500));
+  TS_EVENTS.on("stop:shown", ({ type, node }) => {
+    if (type !== "camp" || node.tsEliteInn) return;
+    node.tsEliteInn = true;
+    const ids = inDeck().filter((id) => STORY[id].talk);
+    if (ids.length) { const id = rnd(ids); const t = window.tsEliteTalk(id); if (t) setTimeout(() => captionAs(t[0][1], id), 700); }
+  });
 })();
 /* ── end ts-elite-stories engine ── */
 
@@ -23628,8 +23499,7 @@ newTurn = function () {
   const ROMAN = ["I", "II", "III"];
 
   // remember the first time Draghul makes an offer
-  const priorPact = window.tsPact;
-  if (priorPact) window.tsPact = function () { flag("metDraghul"); return priorPact.apply(this, arguments); };
+  TS_EVENTS.on("pact:chosen", () => flag("metDraghul"));
 
   /* ── captains ── */
   const CAPTAINS = TS_DATA.captains.map((co) => co.map((c) => [c.who, c.why, c.reckoning]));
@@ -23810,3 +23680,144 @@ newTurn = function () {
   };
 })();
 /* ── end ts-codex-v2 ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-events-emitters — keep this the LAST section of the file.
+   ════════════════════════════════════════════════════════════════════
+   Wraps the outermost version of each core function once and emits the
+   events described in js/events.js, so listeners see the finished result
+   of the whole wrapper chain. New features that only react to the game
+   should listen to these events instead of wrapping functions. */
+(function () {
+  const E = TS_EVENTS;
+  // Script-level function names must be reassigned directly as well as on window,
+  // because the game's own code calls them by bare name.
+  const SET = {
+    beginRun: (w) => (beginRun = w), finishRun: (w) => (finishRun = w), actIntro: (w) => (actIntro = w),
+    map: (w) => (map = w), closeModal: (w) => (closeModal = w), showStop: (w) => (showStop = w),
+    beginBattle: (w) => (beginBattle = w), renderBattle: (w) => (renderBattle = w), newTurn: (w) => (newTurn = w),
+    summon: (w) => (summon = w), cleanup: (w) => (cleanup = w), victory: (w) => (victory = w),
+    finalChoice: (w) => (finalChoice = w),
+  };
+  const wrap = (name, make) => {
+    const prior = window[name];
+    if (typeof prior !== "function") return console.warn("[TS_EVENTS] cannot wrap missing function " + name);
+    const w = make(prior);
+    window[name] = w;
+    if (SET[name]) SET[name](w);
+  };
+  const alive = (list) => (list || []).filter((u) => u && u.hp > 0);
+  const nodeOf = () => (R?.active ? { ...R.active } : null);
+  const battleInfo = () => ({
+    kind: R?.active?.type, act: R?.act, node: nodeOf(),
+    bossId: B?.tsBoss?.id || B?.encounter?.tsBossId || R?.active?.tsBossId || null,
+    monster: B?.tsMonster?.id || R?.active?.monster || null,
+    turn: B?.turn, hp: B?.hp, hpStart: B?.tsHpStart ?? B?.hp, minHp: B?.tsMinHp ?? B?.hp, name: B?.name, goldBefore: R?.gold,
+    recordBoss: B?.encounter?.tsBossId || R?.active?.tsBossId || null, // the ids the records have always used
+    recordMonster: B?.tsMonster?.id || null,
+  });
+
+  wrap("beginRun", (prior) => function () {
+    const before = R;
+    const r = prior.apply(this, arguments);
+    if (R && R !== before && !R.over) E.emit("run:start", { company: R.company, captain: R.captain });
+    return r;
+  });
+  wrap("finishRun", (prior) => function (win, ending) {
+    const p = { win: !!win, ending: ending || "", wasOver: !!R?.over, dev: document.body.classList.contains("ts-dev-active"), company: R?.company, captain: R?.captain, act: R?.act };
+    E.emit("run:ending", p);
+    const r = prior.apply(this, arguments);
+    E.emit("run:end", p);
+    return r;
+  });
+  wrap("actIntro", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    E.emit("act:intro", { act: R?.act });
+    return r;
+  });
+  wrap("map", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    E.emit("map:shown");
+    return r;
+  });
+  wrap("closeModal", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    E.emit("modal:closed");
+    return r;
+  });
+  wrap("showStop", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    if (R?.active) E.emit("stop:shown", { type: R.active.type, node: R.active });
+    return r;
+  });
+  wrap("beginBattle", (prior) => function () {
+    const before = B;
+    const r = prior.apply(this, arguments);
+    if (B && B !== before) E.emit("battle:start", battleInfo());
+    return r;
+  });
+  wrap("renderBattle", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    if (B) E.emit("battle:rendered");
+    return r;
+  });
+  wrap("newTurn", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    if (B) E.emit("turn:start", { turn: B.turn });
+    return r;
+  });
+  wrap("summon", (prior) => function () {
+    const before = B ? B.allies.slice() : [];
+    const r = prior.apply(this, arguments);
+    if (B) for (const u of B.allies) if (!before.includes(u)) E.emit("unit:deployed", { unit: u });
+    return r;
+  });
+  // Damage lands before cleanup, so a fresh casualty is already at 0 health when cleanup
+  // starts; cleanup then removes it (or saves it, e.g. the Bell That Waits). A unit died
+  // if it was on the field when cleanup began and is at 0 health afterwards. Each unit
+  // is reported once (__tsDead).
+  wrap("cleanup", (prior) => function () {
+    const before = B ? [...B.allies.map((u) => [u, "ally"]), ...B.foes.map((u) => [u, "foe"])].filter(([u]) => u && !u.__tsDead) : [];
+    const r = prior.apply(this, arguments);
+    if (B) {
+      const died = before.filter(([u]) => u.hp <= 0).map(([unit, side]) => ({ unit, side, sacrificed: !!(unit.tsSacrificed || unit.sacrificed) }));
+      died.forEach((d) => (d.unit.__tsDead = true));
+      for (const d of died) E.emit("unit:died", d);
+      E.emit("cleanup:done", { died });
+    }
+    return r;
+  });
+  wrap("victory", (prior) => function () {
+    const p = B && R ? battleInfo() : null;
+    if (p) E.emit("battle:ending", p);
+    const r = prior.apply(this, arguments);
+    if (p) E.emit("battle:won", p);
+    return r;
+  });
+  wrap("finalChoice", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    E.emit("final:choice");
+    return r;
+  });
+  wrap("tsBoar", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    E.emit("boar:open");
+    return r;
+  });
+  wrap("tsPact", (prior) => function (choice) {
+    const r = prior.apply(this, arguments);
+    E.emit("pact:chosen", { choice });
+    return r;
+  });
+  wrap("tsRoad", (prior) => function (kind, opt) {
+    const r = prior.apply(this, arguments);
+    E.emit("road:choice", { kind, opt });
+    return r;
+  });
+  wrap("tsShopRemove", (prior) => function () {
+    const r = prior.apply(this, arguments);
+    E.emit("shop:removed");
+    return r;
+  });
+})();
+/* ── end ts-events-emitters ── */
