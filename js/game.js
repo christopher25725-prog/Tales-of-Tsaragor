@@ -20541,6 +20541,19 @@ newTurn = function () {
 })();
 /* ── end ts-hand-trinkets ── */
 
+/* ── every trinket has a picture (borrowed until its own art arrives) ── */
+(function () {
+  if (typeof PORTRAIT_ART === "undefined") return;
+  const ART = window.TSARAGOR_TRINKET_ART || {};
+  const FB = { tr_flask: "bedroll", tr_chest: "purse", tr_sack: "purse", tr_warhorn: "musterdrum", tr_whiteflag: "charm", tr_lens: "hourglass", tr_ledger: "paybook", tr_pack: "purse", tr_rotgut: "candle", tr_bribe: "blackcoin", tr_crown: "heirloom", tr_maw: "twinfang", tr_veil: "censer", tr_collector: "paybook", tr_marshal: "pennant", tr_kettle: "ashglass", ts_missing_pages: "paybook" };
+  const src = (id) => PORTRAIT_ART["t_" + id] || ART[id];
+  for (const id of Object.keys(T)) {
+    if (src(id)) continue;
+    const f = FB[id] && src(FB[id]);
+    PORTRAIT_ART["t_" + id] = f || src("paybook") || src("charm");
+  }
+})();
+
 /* ════════════════════════════════════════════════════════════════════
    ts-records-v2 — richer Chronicles of the Fallen, a fuller profile and
    an achievements page
