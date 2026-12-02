@@ -9,7 +9,7 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 | Path | What it is |
 |---|---|
 | `index.html` | The page shell: header, game area, the stylesheet, and the scripts **in load order**. |
-| `css/styles.css` | All styles, in one sheet. Sections are labelled with the feature they came from. |
+| `css/01-core.css` … `15-story-codex.css` | The styles, **in cascade order** (later files override earlier ones). Each file's header says what it holds; sections inside are labelled with the feature they came from. |
 | `js/data.js` | Shared names and story text (`TS_DATA`): acts, captains, boss lines, monsters, elite bios. |
 | `js/events.js` | The game events (`TS_EVENTS`) and their payloads. |
 | `js/storage.js` | Every save (`TS_STORE`). |
@@ -20,6 +20,8 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 | `assets/` | Card art, portraits, backgrounds and music. Files are named by a short content id. |
 
 **Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are `js/game/20-events-emitters.js`, which must stay the last script. Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
+
+**CSS.** Add styles for a screen to the file that holds that screen, and prefer a more specific selector over `!important`. Most of the remaining `!important`s fight inline styles, animations or older rules; consolidating a screen's rules (checked by `npm run test:style`) is how to remove them.
 
 **Load order matters.** The `js/game/` files are plain scripts that share globals, so they work like one long file split into parts: keep their order in `index.html` (and the list in `sw.js`). `node tools/fingerprint.js` records how every global function is wired after load; compare it before and after any reshuffle.
 
@@ -38,6 +40,8 @@ The game needs no build. The tests use Playwright (`npm install` once).
 - `npm test`: syntax check, plus a smoke test that loads the game, checks the shared data in `js/data.js` is consistent, and opens the codex, the Horned Boar and a battle.
 - `npm run test:runs`: plays full games with the bot. Choose the runs with `JOBS='[[company,captain,seed],...]'`; add `GUIDED=1` to rescue the bot from deaths, so it reaches the later acts.
 - `npm run test:render`: plays 23 fixed battles (every captain, all nine bosses, elites) with frozen timers and compares the battle screen after each step (138 snapshots) with `tools/render-baseline.json`. When a visual change is intended, accept it with `node tools/render-snapshot.js --update`.
+- `npm run test:style`: opens 31 screens at desktop and phone size and compares each one's screenshot and the computed style and position of every element with `tools/style-baseline.json` (62 snapshots). Run it for any CSS change; accept intended changes with `node tools/style-snapshot.js --update`. `node tools/style-snapshot.js dirA` and `--diff dirA dirB` show exactly which elements and properties changed.
+- `npm run css:coverage`: lists the CSS rules that match nothing on those screens (`css-coverage.md`). Candidates to check by hand, not to delete blindly.
 - `npm run test:all`: all of the above.
 
 Set `CHROME_PATH` to use a specific Chrome instead of Playwright's bundled Chromium.

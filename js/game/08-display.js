@@ -1039,7 +1039,7 @@
    encounter choices (costs in red, gains in green), the captain detail
    panel and the card reward wording. Every button keeps its own onclick;
    no game state is read for anything but labels. Styles: the
-   ts-ui-woodcut-v1 block at the end of css/styles.css (classes tsu-). */
+   ts-ui-woodcut-v1 block in css/13-woodcut-ui.css (classes tsu-). */
 (function () {
   const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
