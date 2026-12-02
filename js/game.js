@@ -9675,7 +9675,57 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
       "occrelic",
     ],
   ];
+  // The Sealed Account Book: one contract for the whole road, one stage per act
+  CONTRACTS.push(
+    ["account1", "The Sealed Account Book · I", "Follow the missing escort's trail: complete two encounters.", "Campaign", "events", 2, "stage1"],
+    ["account2", "The Sealed Account Book · II", "Take the account book from the deserters: defeat two elites.", "Campaign", "elite", 2, "stage2"],
+    ["account3", "The Sealed Account Book · III", "Carry the book to the abbey: win four battles.", "Campaign", "battles", 4, "stage3"],
+  );
   const BYID = Object.fromEntries(CONTRACTS.map((c) => [c[0], c]));
+  // Who asks, and what kind of reward: ally (a named sword joins), map (next act's map changes), coin (paid now)
+  const META = {
+    noman: ["ally", "Captain Ilsa Moor of the Faraday Watch", "“Bring my people home alive and I'll lend you my best blade.”"],
+    iron: ["ally", "Old Brannoc, a retired drillmaster", "“Show me a company that holds together. I know someone who'd follow it.”"],
+    vendetta: ["ally", "Lady Cressida Vane", "“Break the warband that shamed my house. Its rival will ride with you.”"],
+    blade: ["ally", "The Widow of Harrowgate", "“My husband died alone on this road. Let no one else.”"],
+    silent: ["ally", "Brother Aldric of the roadside shrine", "“Walk the road without bleeding for it, and a pilgrim-sword will join you.”"],
+    road: ["map", "Merra the Pathfinder", "“Walk the old paths for me and I'll tell you what waits at the end of the next road.”", "informant"],
+    shrine: ["map", "The Hermit of the Hollow Shrine", "“Pay the shrine its due. It sees further than any map.”", "informant"],
+    escort: ["map", "The Wayhouse Guild", "“Keep our caravans whole and our doors will open for you on every road.”", "safehouse"],
+    march: ["map", "The Wayhouse Guild", "“Prove you can march without our beds, and you'll have them when it matters.”", "safehouse"],
+    ledger: ["map", "Stravos the caravan factor", "“Spend in my markets and I'll leave supplies along your road.”", "cache"],
+    scavenger: ["map", "The Rag-Pickers of Faraday", "“Bring us salvage. We'll stash the best of it where you'll need it.”", "cache"],
+    corpses: ["map", "The Faraday Watch", "“Clear the road of bandits and our scouts will clear the next one.”", "informant"],
+    tithe: ["coin", "The King's Tax-Reeve", "“The crown is owed. Arrive with your purse full.”"],
+    butcher: ["coin", "Gorm, the Butcher of Faraday", "“A wager: twelve of theirs before the act is out.”"],
+    coin: ["coin", "A Nameless Moneylender", "“Bleed for me. I pay well for blood.”"],
+    collector: ["coin", "The Curio Dealer", "“Find me curiosities. I collect them.”"],
+    grave: ["coin", "The Grave Robbers' Pact", "“Lighten your load. The dead don't mind.”"],
+    ration: ["coin", "The Quartermaster's Bet", "“No bought bandages. Let's see how hard you are.”"],
+    red: ["coin", "The Red Standard", "“Kill a champion and keep your coin. The Standard pays the bold.”"],
+    blood: ["coin", "The Price of Blood", "“Two champions. Then we talk payment.”"],
+    flawless: ["coin", "", ""],
+    account1: ["stage", "Stravos the caravan factor", "“My escort vanished with a sealed account book. Find it, whatever it takes, however long it takes.”"],
+    account2: ["stage", "Stravos the caravan factor", "“The deserters have my book. Take it back.”"],
+    account3: ["stage", "Stravos the caravan factor", "“The pages lead to the abbey. Bring the book there and read what was hidden.”"],
+  };
+  for (const [id, m] of Object.entries(META)) if (m[3] && BYID[id]) BYID[id][6] = m[3];
+  for (const id of Object.keys(META)) if (META[id][0] === "ally" && BYID[id]) BYID[id][6] = "ally";
+  const kindOf = (c) => (META[c[0]] || ["coin"])[0];
+  // the legendary payoff of the whole-road contract
+  T.ts_missing_pages = { name: "The Missing Pages", rare: true, text: "At the start of each battle: draw 1 card and gain 1 energy." };
+  if (typeof PORTRAIT_ART !== "undefined") PORTRAIT_ART.t_ts_missing_pages = PORTRAIT_ART.t_paybook || PORTRAIT_ART.t_heirloom;
+  // allies: your company's named mercenary first, then elite commanders not yet in your deck
+  function pickAlly(taken) {
+    const named = typeof NAMED !== "undefined" ? NAMED[R.company] : null;
+    if (named && C[named] && !(typeof tsNamedOwned === "function" && tsNamedOwned(named)) && !R.deck.includes(named) && !taken.includes(named)) return named;
+    const word = (CO[R.company]?.name || "").split(" ").pop().toLowerCase().replace(/s$/, "");
+    const roster = (window.tsEliteRoster || []).filter((e) => C[e.card] && !R.deck.includes(e.card) && !taken.includes(e.card));
+    const mine = roster.filter((e) => String(e.faction || "").toLowerCase().includes(word));
+    const near = (list) => list.filter((e) => e.act === Math.min(2, R.act + 1)).concat(list.filter((e) => e.act !== Math.min(2, R.act + 1)));
+    const pool = near(mine.length ? mine : roster);
+    return pool[Math.floor(Math.random() * Math.min(3, pool.length))]?.card || null;
+  }
   const METRICS = [
     "elite",
     "flawless",
@@ -9709,6 +9759,24 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     coin: "180 gold + heal 15",
     occrelic: "Occult trinket (or 60 gold)",
   };
+  const BOON_TEXT = {
+    safehouse: "Next act: a Safe House on every road (rest heals fully)",
+    informant: "Next act: no fog, and you learn which boss waits",
+    cache: "Next act: the first stop on every road also pays a trinket",
+  };
+  function payLabel(c) {
+    if (!c) return "";
+    const k = c[6];
+    if (k === "ally") {
+      const id = R?.tsContract?.allies?.[c[0]];
+      return id && C[id] ? C[id].name + " joins your company" : "A named sword joins your company";
+    }
+    if (BOON_TEXT[k]) return BOON_TEXT[k];
+    if (k === "stage1") return "80 gold · the trail continues in Act II";
+    if (k === "stage2") return "A rare card · the trail continues in Act III";
+    if (k === "stage3") return "The Missing Pages (legendary trinket) + 100 gold";
+    return rewardLabels[k] || "";
+  }
   function metrics() {
     return Object.fromEntries(METRICS.map((k) => [k, 0]));
   }
@@ -9723,8 +9791,15 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
         failed: false,
         m: metrics(),
         startHp: R.hp,
+        allies: {},
       };
-    return R.tsContract;
+    const s = R.tsContract;
+    if (!s.id && R.tsCampaign?.alive && R.act > 0 && BYID["account" + (R.act + 1)] && R.tsCampaign.stage === R.act) {
+      s.id = "account" + (R.act + 1);
+      s.offers = [s.id];
+      R.journal.push("The Sealed Account Book: the trail continues (stage " + (R.act + 1) + " of 3).");
+    }
+    return s;
   }
   function cdef() {
     return R?.tsContract?.id ? BYID[R.tsContract.id] : null;
@@ -9783,13 +9858,19 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
   function offers() {
     const s = state();
     if (s.offers.length) return s.offers;
-    let pool = CONTRACTS.filter(eligible),
+    let pool = CONTRACTS.filter((c) => kindOf(c) !== "stage").filter(eligible),
       groups = [
-        pool.filter((c) => ["Economy", "Exploration", "Collection"].includes(c[3])),
-        pool.filter((c) => ["Precision", "Endurance"].includes(c[3])),
-        pool.filter((c) => ["High risk", "Warfare"].includes(c[3])),
+        pool.filter((c) => kindOf(c) === "ally"),
+        R.act < 2 ? pool.filter((c) => kindOf(c) === "map") : pool.filter((c) => kindOf(c) === "coin"),
+        R.act === 0 && !R.tsCampaign ? [BYID.account1] : pool.filter((c) => kindOf(c) === "coin"),
       ];
-    s.offers = groups.map((g) => g[Math.floor(Math.random() * g.length)]?.[0]).filter(Boolean);
+    s.offers = [];
+    for (const g of groups) {
+      const left = g.filter((c) => c && !s.offers.includes(c[0]));
+      if (left.length) s.offers.push(left[Math.floor(Math.random() * left.length)][0]);
+    }
+    s.allies = s.allies || {};
+    for (const id of s.offers) if (BYID[id][6] === "ally") s.allies[id] = pickAlly(Object.values(s.allies));
     while (s.offers.length < 3) {
       const available = pool.filter((c) => !s.offers.includes(c[0]));
       if (!available.length) break;
@@ -9806,12 +9887,26 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     header();
     const cs = offers().map((id) => BYID[id]);
     document.querySelector("#app").innerHTML =
-      `<section class="ts-contract-board"><small>ACT ${R.act + 1} · COMMISSIONS FROM THE ROAD</small><h1>Choose your contract.</h1><p>Three employers offer work. Accept one commission before your company marches. You can fulfil its terms while pursuing the main campaign.</p><div class="ts-contract-offers">${cs.map((c) => `<article class="ts-contract-offer"><small>${c[3].toUpperCase()}</small><h2>${c[1]}</h2><p>${c[2]}</p><p><strong>PAY:</strong> ${rewardLabels[c[6]]}</p><button onclick="tsAcceptContract('${c[0]}')">Accept commission →</button></article>`).join("")}</div><p>Contracts expire at the end of this act. Your choice cannot be changed.</p></section>`;
+      `<section class="ts-contract-board"><small>ACT ${R.act + 1} · COMMISSIONS FROM THE ROAD</small><h1>Choose your contract.</h1><p>Three patrons offer work. Accept one before your company marches; fulfil it during the act. Allies join you, scouting pays off on the next act's map, and one contract runs the whole road.</p><div class="ts-contract-offers">${cs.map((c) => offerHTML(c)).join("")}</div><p>Contracts expire at the end of this act. Your choice cannot be changed.</p></section>`;
   };
+  function offerHTML(c) {
+    const meta = META[c[0]] || [];
+    const kind = kindOf(c);
+    const label = { ally: "AN ALLY", map: "SCOUTING · NEXT ACT", coin: c[3].toUpperCase(), stage: "A CONTRACT FOR THE WHOLE ROAD" }[kind] || c[3].toUpperCase();
+    const ally = kind === "ally" ? s0().allies?.[c[0]] : null;
+    const art = ally && CARD_ART[ally] ? `<img class="tsc-ally" src="${CARD_ART[ally]}" alt="${C[ally].name}">` : "";
+    const chain =
+      kind === "stage"
+        ? `<p class="tsc-chain">Three stages, one per act. It takes your contract slot each act. Finish all three for <b>The Missing Pages</b>: +1 energy and +1 card at the start of every battle.</p>`
+        : "";
+    return `<article class="ts-contract-offer tsc-${kind}"><small>${label}</small><h2>${c[1]}</h2>${meta[1] ? `<p class="tsc-patron">${meta[1]}</p>` : ""}${meta[2] ? `<p class="tsc-quote">${meta[2]}</p>` : ""}${art}<p>${c[2]}</p>${chain}<p><strong>PAY:</strong> ${payLabel(c)}</p><button onclick="tsAcceptContract('${c[0]}')">Accept commission →</button></article>`;
+  }
+  const s0 = () => state();
   window.tsAcceptContract = function (id) {
     const s = state();
     if (s.id || !s.offers.includes(id)) return;
     s.id = id;
+    if (id === "account1") R.tsCampaign = { alive: true, stage: 0 };
     R.journal.push("Accepted " + BYID[id][1] + " in Act " + (R.act + 1) + ".");
     save();
     map();
@@ -9862,7 +9957,41 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     R.journal.push("Contract training: " + n * 2 + " maximum health.");
   }
   function reward(kind) {
+    const c = cdef();
     switch (kind) {
+      case "ally": {
+        const id = R.tsContract?.allies?.[c?.[0]] || pickAlly([]);
+        if (id && C[id]) {
+          R.deck.push(id);
+          discover(id);
+          if (typeof tsNamedMark === "function" && typeof NAMED !== "undefined" && NAMED.includes(id)) tsNamedMark(id);
+          R.journal.push(C[id].name + " joins your company.");
+        } else R.gold += 100;
+        break;
+      }
+      case "safehouse":
+      case "informant":
+      case "cache":
+        R.tsBoons = R.tsBoons || {};
+        (R.tsBoons[R.act + 1] = R.tsBoons[R.act + 1] || []).push(kind);
+        break;
+      case "stage1":
+        R.gold += 80;
+        R.tsCampaign = { alive: true, stage: 1 };
+        break;
+      case "stage2":
+        grantCard("rare");
+        R.tsCampaign = { alive: true, stage: 2 };
+        break;
+      case "stage3":
+        R.gold += 100;
+        R.trinkets = R.trinkets || [];
+        if (!R.trinkets.includes("ts_missing_pages")) R.trinkets.push("ts_missing_pages");
+        M.seenTrinkets = M.seenTrinkets || [];
+        if (!M.seenTrinkets.includes("ts_missing_pages")) M.seenTrinkets.push("ts_missing_pages");
+        R.tsCampaign = { alive: false, stage: 3, done: true };
+        R.journal.push("The Sealed Account Book is delivered. The Missing Pages are yours.");
+        break;
       case "goldrare":
         R.gold += 100;
         grantCard("rare");
@@ -9924,7 +10053,7 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     ) {
       s.done = true;
       reward(c[6]);
-      R.journal.push("Contract completed: " + c[1] + " — " + rewardLabels[c[6]] + ".");
+      R.journal.push("Contract completed: " + c[1] + " — " + payLabel(c) + ".");
       save();
       if (typeof toast === "function") toast("Commission fulfilled: " + c[1] + "!");
     }
@@ -9935,6 +10064,10 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     update();
     if (!s.done) {
       s.failed = true;
+      if (/^account/.test(s.id) && R.tsCampaign) {
+        R.tsCampaign.alive = false;
+        R.journal.push("The Sealed Account Book: the trail goes cold.");
+      }
       R.journal.push("Contract expired: " + BYID[s.id][1] + ".");
       save();
     }
@@ -9956,10 +10089,36 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     }
     oldIntro();
   };
+  function applyBoons() {
+    const list = R?.tsBoons?.[R.act];
+    if (!list || !list.length || !R.route) return;
+    R.tsBoonsApplied = R.tsBoonsApplied || {};
+    if (R.tsBoonsApplied[R.act]) return;
+    R.tsBoonsApplied[R.act] = true;
+    const rows = R.route;
+    if (list.includes("safehouse")) {
+      const row = rows[5] && rows[5].length === 3 ? rows[5] : rows[Math.floor(rows.length / 2)];
+      for (const n of row || []) if (n.type !== "boss" && !n.done) Object.assign(n, { type: "camp", safehouse: true, mod: null, fog: false, mercenary: false });
+    }
+    if (list.includes("cache")) for (const n of rows[1] || []) if (!n.done) n.cache = true;
+    if (list.includes("informant")) {
+      rows.flat().forEach((n) => (n.fog = false));
+      const boss = rows[rows.length - 1]?.[0];
+      const pool =
+        R.act === 0
+          ? (window.tsBossActOneDefinitions || []).filter((d) => !d.act || d.act === 1)
+          : Object.values(window.tsBossDefinitionsV2 || {}).filter((d) => d.act === R.act + 1);
+      if (boss && pool.length && !boss.tsBossId) boss.tsBossId = pool[Math.floor(Math.random() * pool.length)].id;
+    }
+    R.journal.push("Your patrons' help shapes the road: " + list.map((k) => ({ safehouse: "Safe Houses", informant: "an informant's report", cache: "supply caches" })[k]).join(", ") + ".");
+    save();
+  }
+  window.tsApplyContractBoons = applyBoons;
   const oldMap = map;
   map = function () {
     if (R && !R.over) {
       state();
+      applyBoons();
       if (!R.tsContract.id) {
         tsContractBoard();
         return;
@@ -9974,7 +10133,7 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     if (host) {
       const el = document.createElement("div");
       el.className = "ts-contract-strip";
-      el.innerHTML = `<span>⚑ <b>${c[1]}</b> · ${s.done ? "FULFILLED" : s.failed ? "EXPIRED" : `${progress}/${c[5]}`} · ${rewardLabels[c[6]]}</span><button onclick="tsContractInfo()">Contract details</button>`;
+      el.innerHTML = `<span>⚑ <b>${c[1]}</b> · ${s.done ? "FULFILLED" : s.failed ? "EXPIRED" : `${progress}/${c[5]}`} · ${payLabel(c)}</span><button onclick="tsContractInfo()">Contract details</button>`;
       host.after(el);
     }
   };
@@ -9983,7 +10142,7 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
     if (!c) return;
     const s = state();
     modal(
-      `<small>ACT ${R.act + 1} · ACTIVE COMMISSION</small><h2>${c[1]}</h2><p>${c[2]}</p><p>Progress: ${Math.min(c[5], value(c))}/${c[5]}</p><p>Reward: ${rewardLabels[c[6]]}</p><p>${s.done ? "Commission fulfilled." : s.failed ? "Commission expired." : "Complete the objective before the act ends."}</p>`,
+      `<small>ACT ${R.act + 1} · ACTIVE COMMISSION</small><h2>${c[1]}</h2><p>${c[2]}</p><p>Progress: ${Math.min(c[5], value(c))}/${c[5]}</p><p>Reward: ${payLabel(c)}</p><p>${s.done ? "Commission fulfilled." : s.failed ? "Commission expired." : "Complete the objective before the act ends."}</p>`,
     );
   };
   const oldVictory = victory;
@@ -10032,6 +10191,17 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
   const oldComplete = completeStop;
   completeStop = function () {
     const type = R?.active?.type;
+    if (R?.active?.cache) {
+      const node = R.route?.flat().find((n) => n.id === R.active.id);
+      if (node && !node.cacheTaken) {
+        node.cacheTaken = true;
+        const before = (R.trinkets || []).length;
+        grantRelic("any");
+        const got = (R.trinkets || []).slice(before)[0];
+        R.journal.push(got ? "A supply cache held " + T[got].name + "." : "The supply cache held 60 gold.");
+        if (typeof toast === "function") toast(got ? "Supply cache: " + T[got].name : "Supply cache: 60 gold");
+      }
+    }
     if (type === "event") inc("events");
     return oldComplete();
   };
@@ -10056,7 +10226,32 @@ CARD_ART["nara_fen"] = "assets/2782cb9e5fdd.webp";
   const oldCamp = camp;
   camp = function (k) {
     if (k === "rest" && R?.tsContract?.m) R.tsContract.m.rest = 1;
+    if (k === "rest" && R?.active?.safehouse) {
+      R.hp = R.max;
+      R.journal.push("The Safe House: a real bed, a hot meal. Fully healed.");
+    }
     return oldCamp(k);
+  };
+  const oldShowStop = showStop;
+  showStop = function () {
+    const r = oldShowStop.apply(this, arguments);
+    if (R?.active?.safehouse) {
+      const h = document.querySelector("#app .journey-stop h1");
+      if (h) h.textContent = "A Safe House of the Wayhouse Guild.";
+      const b = document.querySelector('#app .journey-stop button[onclick*="camp(\'rest\')"]');
+      if (b) b.textContent = "Rest · heal fully";
+    }
+    return r;
+  };
+  const oldNewTurn = newTurn;
+  newTurn = function () {
+    const r = oldNewTurn.apply(this, arguments);
+    if (B && B.turn === 1 && hasT("ts_missing_pages")) {
+      B.energy++;
+      draw(1);
+      addLog("The Missing Pages: +1 energy and a card.");
+    }
+    return r;
   };
   const oldChooseReward = chooseReward;
   chooseReward = function (id) {
@@ -16726,7 +16921,17 @@ newTurn = function () {
   const roadName = (n) => (n?.road ? ROADS[R.act]?.[n.road] || n.road : "");
   const isV2 = () => !!R?.route?.flat().some((n) => n.road);
   const nodeById = (id) => R?.route?.flat().find((n) => n.id === id);
+  function bossName(id) {
+    const d = (window.tsBossDefinitionsV2 || {})[id] || (window.tsBossActOneDefinitions || []).find((x) => x.id === id);
+    return d ? d.name : "";
+  }
   function stakes(n) {
+    if (n && n.type === "boss") return n.tsBossId ? bossName(n.tsBossId) + " waits" : "";
+    if (n && n.safehouse && !n.done) return "Safe House · full heal";
+    if (n && n.cache && !n.cacheTaken) return (stakesBase(n) ? stakesBase(n) + " · " : "") + "+ a trinket";
+    return stakesBase(n);
+  }
+  function stakesBase(n) {
     if (!n || n.type === "boss") return "";
     if (n.fog && !n.done) return "Hidden in fog";
     if (n.type === "elite") return "Rare card · trinket";
@@ -16841,15 +17046,18 @@ newTurn = function () {
   }
   function stopLabel(n) {
     if (n.fog && !n.done) return "Fog";
+    if (n.safehouse) return "Safe House";
     const base = n.type === "event" ? (n.mercenary && canMeetMercenary() ? "Mercenary" : "Encounter") : TYPES[n.type][1];
-    const st = n.mod === "bounty" ? " (+20 gold)" : n.mod === "ambush" ? " (ambush)" : n.mod === "mend" ? " (heals)" : "";
+    const st = (n.mod === "bounty" ? " (+20 gold)" : n.mod === "ambush" ? " (ambush)" : n.mod === "mend" ? " (heals)" : "") + (n.cache && !n.cacheTaken ? " (+ trinket)" : "");
     return base + st;
   }
   function aheadHTML() {
     const next = R.row + 1;
-    if (next >= BOSS_ROW) return "<small>THE ROAD AHEAD</small><p class=\"tsm-final\">Only the finale remains: " + esc(ACTS[R.act].name) + "’s last stand.</p>";
+    const bossNode = R.route[BOSS_ROW]?.[0];
+    const known = bossNode?.tsBossId ? '<p class="tsm-note">Your informant reports: <b>' + esc(bossName(bossNode.tsBossId)) + "</b> waits at the finale.</p>" : "";
+    if (next >= BOSS_ROW) return "<small>THE ROAD AHEAD</small><p class=\"tsm-final\">Only the finale remains: " + esc(ACTS[R.act].name) + "’s last stand.</p>" + known;
     const s = stretchOf(next);
-    if (s < 0) return "<small>THE ROAD AHEAD</small><p>Choose your first battle. The crossroads beyond it opens three roads.</p>";
+    if (s < 0) return "<small>THE ROAD AHEAD</small><p>Choose your first battle. The crossroads beyond it opens three roads.</p>" + known;
     const start = STRETCH_START[s];
     const len = (STRETCH_START[s + 1] || BOSS_ROW) - start;
     const atCross = next === start;
@@ -16866,7 +17074,7 @@ newTurn = function () {
           );
         })
         .join("") +
-      (atCross ? "" : '<p class="tsm-note">The next crossroads lets you change roads.</p>')
+      (atCross ? "" : '<p class="tsm-note">The next crossroads lets you change roads.</p>') + known
     );
   }
   function esc(s) {
