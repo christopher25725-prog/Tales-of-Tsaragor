@@ -81,7 +81,7 @@ window.TS_DATA = {
     kestrel: { card: "ts_elite_kestrel", act: 1, bio: "A soot-faced sapper with burnt fingertips and a nervous laugh.", tie: "The Pitchmaster taught her, and together they burned the villages that wouldn't sell." },
     mirelle: { card: "ts_elite_mirelle", act: 1, bio: "A tall, proud standard-bearer with an empty pole.", tie: "She carried the Ash Marshal's banner on the night he marched his own army into the Collector's camp." },
     varric: { card: "ts_elite_varric", act: 1, bio: "An ash-grey wolf with a split muzzle and a mane of old scars, leader of the Red-Maw pack. He cannot speak; Nara, Tova Halden and the keeper tell his story.", tie: "The collectors breed Black-Maw wolves on abbey corpses, and Rimefang's pack is what they hunt to stock their kennels." },
-    tamsin: { card: "ts_elite_tamsin", act: 1, bio: "Sharp-tongued and precise, with ink on her fingers and blood on her ledger.", tie: "She pays the Oath Collector, routing soldiers' wages into debts he can buy." },
+    tamsin: { card: "ts_elite_tamsin", act: 1, bio: "Sharp-tongued and precise, with ink on his fingers and blood on his ledger.", tie: "He pays the Oath Collector, routing soldiers' wages into debts he can buy." },
     halvek: { card: "ts_elite_halvek", act: 1, bio: "A gigantic brown bear marked by old spearheads, healed by Beastmasters after a siege. He cannot speak; Abram Odell and the keeper tell his story.", tie: "Othren once tried to stitch him into something for the abbey's kennels." },
     edris: { card: "ts_elite_edris", act: 1, bio: "A lean, stubborn warden of the mountain pass, who argues doctrine with anyone.", tie: "For years he raised his pikes and let the collectors' caravans through, because the papers were in order." },
     veska: { card: "veska_thorn", act: 2, bio: "A bounty hunter with a bell on her belt that never rings.", tie: "She hunts runaways and beasts for the abbey's bounty, and she knows something about the bells nobody else does." },
@@ -274,13 +274,13 @@ TS_DATA.eliteArcs = [
     ] },
 
   { a: "rusk", b: "tamsin", title: "Forty Names",
-    meet: [["elite:rusk", "These are my papers. The ones I signed. Read them to me."], ["elite:tamsin", "…All of them?"], ["elite:rusk", "Every name."], ["narrator", "She reads forty names aloud. Then she opens her purse."], ["elite:tamsin", "I owe you, sergeant. I'll pay. All of it."]],
+    meet: [["elite:rusk", "These are my papers. The ones I signed. Read them to me."], ["elite:tamsin", "…All of them?"], ["elite:rusk", "Every name."], ["narrator", "He reads forty names aloud. Then he opens his purse."], ["elite:tamsin", "I owe you, sergeant. I'll pay. All of it."]],
     rift: [["elite:rusk", "You've been paying. A coin here, a coin there. Why?"], ["elite:tamsin", "Because I sold your levy to keep my daughter off a wagon. Elin. She's nine."], ["narrator", "Rusk is quiet for a long time."], ["elite:rusk", "I had a girl too, once. I didn't keep her either. Different wagon. Same road."]],
     ends: [
-      { if: ["killed:tamsin"], is: "peace", lines: [["elite:rusk", "She died owing me. First time a paymaster ever did that and I didn't mind."], ["keeper", "And the girl?"], ["elite:rusk", "I'm going to find out. Forty names. Forty-one now."]] },
-      { if: ["path:rusk:paid"], is: "bond", lines: [["elite:rusk", "Paid in full. Every coin she owed me. And then she kept paying."], ["elite:tamsin", "I'm buying Elin's bond, sergeant. Your coin's in it. So's your name, next to mine, as witness."], ["elite:rusk", "I can't read it."], ["elite:tamsin", "I'll read it to you. Every word. Twice."]] },
-      { if: ["path:tamsin:ledger"], is: "rival", lines: [["narrator", "The Blood Ledger has a red page now. Rusk's name is on it, under 'debts not worth collecting'."], ["elite:rusk", "She stopped paying. Said grief's a bad investment."], ["keeper", "She's wrong. It's the only one that never stops paying out."]] },
-      { is: "peace", lines: [["narrator", "Tamsin reads Rusk his papers again, one name a night. He asks her to read the last one twice. It's his own."]] },
+      { if: ["killed:tamsin"], is: "peace", lines: [["elite:rusk", "He died owing me. First time a paymaster ever did that and I didn't mind."], ["keeper", "And the girl?"], ["elite:rusk", "I'm going to find out. Forty names. Forty-one now."]] },
+      { if: ["path:rusk:paid"], is: "bond", lines: [["elite:rusk", "Paid in full. Every coin he owed me. And then he kept paying."], ["elite:tamsin", "I'm buying Elin's bond, sergeant. Your coin's in it. So's your name, next to mine, as witness."], ["elite:rusk", "I can't read it."], ["elite:tamsin", "I'll read it to you. Every word. Twice."]] },
+      { if: ["path:tamsin:ledger"], is: "rival", lines: [["narrator", "The Blood Ledger has a red page now. Rusk's name is on it, under 'debts not worth collecting'."], ["elite:rusk", "He stopped paying. Said grief's a bad investment."], ["keeper", "He's wrong. It's the only one that never stops paying out."]] },
+      { is: "peace", lines: [["narrator", "Tamsin reads Rusk his papers again, one name a night. Rusk always asks for the last one twice. It's his own."]] },
     ] },
 
   { a: "bram", b: "corven", title: "The Rope",
@@ -352,7 +352,7 @@ TS_DATA.eliteArcs = [
       { if: ["path:tamsin:general"], is: "bond", lines: [["narrator", "Elin's bond reads 'Paid in full' now, in a hand very like Wren's own. A nine-year-old girl sleeps in Faraday without a price on her."], ["elite:tamsin", "I've paid a great many debts that weren't mine, Ysolda. That's the first one I paid that was."]] },
       { if: ["path:ysolda:factor"], is: "bond", lines: [["elite:ysolda", "I took Wren's chair. The first thing I did was find one bond and tear it in half."], ["elite:tamsin", "You can't just tear up a debt."], ["elite:ysolda", "I'm the factor. Watch me."]] },
       { if: ["path:tamsin:ledger"], is: "rival", lines: [["elite:tamsin", "I don't want it corrected. I want it paid. In blood, by him."], ["elite:ysolda", "Then you'll do it without my keys. I count people onto wagons, Tamsin. I won't count one into a grave."]] },
-      { is: "peace", lines: [["narrator", "The copy of the bond lives in Tamsin's coat, folded very small. Some nights she takes it out and reads it. She hasn't decided yet."]] },
+      { is: "peace", lines: [["narrator", "The copy of the bond lives in Tamsin's coat, folded very small. Some nights he takes it out and reads it. He hasn't decided yet."]] },
     ] },
 
   { a: "veska", b: "nara", title: "Six Winters",
@@ -697,10 +697,10 @@ TS_DATA.eliteInStory = {
       bells: "Rimefang lies across the abbey's doorway at night. Nothing comes in. The ringers step over him, and he lets them.",
     },
     tamsin: {
-      expose: "Tamsin found Elin's bond in the council's papers and paid it herself, in public, in red ink. Elin came home that night.",
-      sell: "Tamsin took the silence money and bought Elin's bond outright. She never told Elin what it cost. She never told anyone.",
+      expose: "Tamsin found Elin's bond in the council's papers and paid it himself, in public, in red ink. Elin came home that night.",
+      sell: "Tamsin took the silence money and bought Elin's bond outright. He never told Elin what it cost. He never told anyone.",
       helion: "Tamsin keeps Draghul's books. Elin's bond is paid. Tamsin's isn't, and never will be.",
-      bells: "Tamsin pays the ringers' wages: nothing, in a ledger she keeps perfectly. Elin visits every spring, and pulls one rope.",
+      bells: "Tamsin pays the ringers' wages: nothing, in a ledger he keeps perfectly. Elin visits every spring, and pulls one rope.",
     },
     halvek: {
       expose: "Grond went back to the mountains. A shepherd says a scarred bear watches his flock now, and nothing else comes near it.",

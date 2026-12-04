@@ -234,7 +234,7 @@
 
   base("ts_elite_tamsin", "Tamsin", { cost: 2, atk: 1, hp: 3 }, "Deploy: spend 10 gold to give all allies +1 Attack this battle.");
   path("ts_elite_tamsin", "general", "Tamsin, Paymaster General", 2, 1, 4, "While you carry 100 or more gold, every unit you deploy gains +1/+1.", {},
-    "Rite · The loan: when she joins she lends you 100 gold. Repay 150 at an Inn before the next act's boss, or she leaves and her debt collector joins that fight.", "“Paid back with interest. I knew you were good for it.”");
+    "Rite · The loan: when he joins he lends you 100 gold. Repay 150 at an Inn before the next act's boss, or he leaves and his debt collector joins that fight.", "“Paid back with interest. I knew you were good for it.”");
   path("ts_elite_tamsin", "levy", "Tamsin, Keeper of the Levy", 2, 2, 4, "Your Recruits have +1 Attack. Whenever one dies, gain 3 gold.", {},
     "The levy rolls: win a battle with 4 Recruits on the field.", "“Every name on the roll is worth something. Even the dead ones.”");
   path("ts_elite_tamsin", "ledger", "Tamsin, the Blood Ledger", 2, 1, 3, "Deploy: spend up to 30 gold; 1 damage to the enemy captain for every 3 gold spent.", {},

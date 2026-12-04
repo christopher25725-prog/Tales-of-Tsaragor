@@ -455,7 +455,7 @@
       sergeant: [["me", "New levy. Fresh recruits. And every one of them learns their letters before they learn the pike."], ["me", "Nobody makes an X in my levy. Not ever again."], ["keeper", "Levy Sergeant. Teaching boys to read so they can read their own debts. That's progress, around here."]],
       last: [["me", "I carry them now. In the ledger. Every name I sold."], ["me", "When one of ours falls, I write it in. And I make the enemy pay for the ink."], ["keeper", "The Last Levy. A man and a list, and the list keeps getting longer."]],
     },
-    talk: [["Still waiting on my wages, captain.", "A sergeant's only as good as his levy. Mine's in a ledger."], ["One X. That's all it took.", "If you see Tamsin Bloodledger, tell her Rusk is learning to read."], ["Every name's paid or written. That's the most I can do.", "The levy marches. Somebody has to remember why."]],
+    talk: [["Still waiting on my wages, captain.", "A sergeant's only as good as his levy. Mine's in a ledger."], ["One X. That's all it took.", "If you see Tamsin Bloodledger, tell him Rusk is learning to read."], ["Every name's paid or written. That's the most I can do.", "The levy marches. Somebody has to remember why."]],
     react: { rob: "Somebody's wages, those.", fall: { tamsin: "Hah. Who's going to read me the ledger now?" } },
   };
   S.hessa = {
@@ -584,12 +584,12 @@
   S.tamsin = {
     short: "Tamsin", doing: "writing in a ledger with red ink",
     deploy: ["Paid in full. Now earn it.", "Wages are posted. Fight."],
-    s1: [["me", "Tamsin Bloodledger. Paymaster. Every name on the roll is worth something, captain. Even the dead ones."], ["keeper", "Ink on her fingers. Blood on her ledger. Pays her tab in exact change and a receipt."], ["me", "I pay the Collector. Somebody has to keep the books straight."]],
+    s1: [["me", "Tamsin Bloodledger. Paymaster. Every name on the roll is worth something, captain. Even the dead ones."], ["keeper", "Ink on his fingers. Blood on his ledger. Pays his tab in exact change and a receipt."], ["me", "I pay the Collector. Somebody has to keep the books straight."]],
     s2: [["me", "You've worked it out. I route wages into debts, and the Collector buys the debts."], ["me", "I owe him too. My daughter is the collateral. Elin. She's nine."], ["me", "Every coin I steal from men like Rusk keeps my girl off his wagon one more month."]],
     s3: {
-      general: [["me", "Paid back with interest. I bought Elin back. She's home."], ["me", "And the books still need keeping, captain. Someone will keep them. Better me."], ["keeper", "Paymaster General. She saved her girl and kept the machine running. I won't judge her. Much."]],
-      levy: [["me", "I paid Rusk's men. Every coin. Out of my own purse."], ["me", "It ruined me. Elin and I share a room above the stables now. She thinks it's an adventure."], ["keeper", "Keeper of the Levy. Poorest woman in Faraday. Sleeps like a baby."]],
-      ledger: [["me", "I found out what a Collector costs. Exactly. To the copper."], ["me", "I paid it. He's not collecting any more."], ["keeper", "The Blood Ledger. She closed his account the only way that counts."]],
+      general: [["me", "Paid back with interest. I bought Elin back. She's home."], ["me", "And the books still need keeping, captain. Someone will keep them. Better me."], ["keeper", "Paymaster General. He saved his girl and kept the machine running. I won't judge him. Much."]],
+      levy: [["me", "I paid Rusk's men. Every coin. Out of my own purse."], ["me", "It ruined me. Elin and I share a room above the stables now. She thinks it's an adventure."], ["keeper", "Keeper of the Levy. Poorest man in Faraday. Sleeps like a baby."]],
+      ledger: [["me", "I found out what a Collector costs. Exactly. To the copper."], ["me", "I paid it. He's not collecting any more."], ["keeper", "The Blood Ledger. He closed the Collector's account the only way that counts."]],
     },
     talk: [["Every name is worth something.", "Receipts, captain. Always receipts."], ["Elin's nine. She likes horses.", "One more month. Always one more month."], ["The books balance.", "Some debts you pay. Some you end."]],
     react: { boss: { collector: "Hello, creditor. Let's settle up." }, rob: "That's a debt you've just opened, captain.", fall: { rusk: "Rusk… I'll read the names. All of them." } },
@@ -820,12 +820,12 @@
       ["wren", "I'll keep this copy, if you don't mind. Mine has a few errors."],
       ["keeper", "He thanked him. That's the worst thing I've heard said at that table, and I've heard plenty."]] },
     { key: "tamsin+wren", a: "tamsin", when: (s) => wrenHere() && !!(s.links || {})["tamsin+ysolda"], lines: [
-      ["narrator", "Tamsin waits until the Boar is half empty. Then she lays Ysolda's copy of the bond on Factor Wren's table, seal up."],
+      ["narrator", "Tamsin waits until the Boar is half empty. Then he lays Ysolda's copy of the bond on Factor Wren's table, seal up."],
       ["wren", "Ah. Ysolda kept copies. Of course he did."],
       ["wren", "I buy a great many debts, Tamsin. Somebody has to keep them honest."],
       ["elite:tamsin", "You bought a nine-year-old girl."],
       ["wren", "I bought paper. What the Collector did with it is between him and the abbey."],
-      ["narrator", "Tamsin takes out her red ink and writes Wren's name in her own ledger, on the page where she keeps the debts she means to collect."]] },
+      ["narrator", "Tamsin takes out his red ink and writes Wren's name in his own ledger, on the page where he keeps the debts he means to collect."]] },
     { key: "sistervale+ilse", a: "sistervale", when: () => ledCaptain(1, 2), lines: [
       ["narrator", "Sister Vale and Ilse Varro share a bench by the hearth: the Silent Abbot's daughter-in-faith, and his real one."],
       ["cap:1:2", "He never once spoke my name. Twenty years. He took a vow of silence the week I was born, did you know that?"],
