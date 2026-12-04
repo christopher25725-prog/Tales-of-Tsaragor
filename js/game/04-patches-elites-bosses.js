@@ -1814,10 +1814,10 @@
     ts_token_edris: "assets/d26717894d8f.jpg",
     ts_token_motherwax: "assets/4ff7109d95d5.jpg",
     ts_token_othren: "assets/679338e8fee6.jpg",
-    ts_token_sistervale: "assets/1b33d6e79d25.jpg",
-    ts_token_pale: "assets/b5a7df49acd6.jpg",
-    ts_token_rhett: "assets/3fb1b44c68bc.jpg",
-    ts_token_alwen: "assets/2b427fe957df.jpg",
+    ts_token_sistervale: "assets/4c104452e466.jpg",
+    ts_token_pale: "assets/e4fc609857a4.jpg",
+    ts_token_rhett: "assets/a74bc58838b5.jpg",
+    ts_token_alwen: "assets/e4c76e2f4e0e.jpg",
     ts_token_penitent: "assets/df667c857de0.jpg",
   };
   for (const [id, src] of Object.entries(art)) {
