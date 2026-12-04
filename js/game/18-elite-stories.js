@@ -487,12 +487,12 @@
   S.ysolda = {
     short: "Ysolda", doing: "counting the Boar's spoons",
     deploy: ["Eat after. Fight now.", "Rations are packed. Don't waste them by dying."],
-    s1: [["me", "Ysolda. Quartermaster. Rations, rope and receipts, captain. Keep all three and you'll outlive most heroes."], ["keeper", "She's counted my spoons twice. Found one missing. It was in Reiner's pocket."], ["reiner", "Lies."]],
+    s1: [["me", "Ysolda. Quartermaster. Rations, rope and receipts, captain. Keep all three and you'll outlive most heroes."], ["keeper", "He's counted my spoons twice. Found one missing. It was in Reiner's pocket."], ["reiner", "Lies."]],
     s2: [["me", "I quartermastered Wren's escort. The one that went missing."], ["me", "Chains, wax, rations for forty, water for forty. I packed it all. I knew what wax in the ears meant."], ["me", "I fed them well, captain. Twice a day. Counted every one of them in and out. That's what I tell myself at night."]],
     s3: {
-      factor: [["me", "Wren's moving on. Faraday needs a new factor. I've applied."], ["me", "I'll run it honestly. Every caravan counted, every count true."], ["keeper", "She means it, too. The trouble is honest books are still books. I give it a year."]],
+      factor: [["me", "Wren's moving on. Faraday needs a new factor. I've applied."], ["me", "I'll run it honestly. Every caravan counted, every count true."], ["keeper", "He means it, too. The trouble is honest books are still books. I give it a year."]],
       hoard: [["me", "Every coin I hoard buys somebody out of the ledger. I've bought eleven."], ["me", "I'll count them too. Eleven in, eleven out. That's the only sum I care about now."], ["keeper", "The Hoard-Keeper. Miser's habits, saint's arithmetic."]],
-      kitchen: [["me", "Ten pots a night. Nobody in this company goes hungry again."], ["me", "And I don't count. Not portions, not heads. Nobody's a number at my fire."], ["keeper", "Mother of the Camp. She threw her tally book in the stew. Best stew I've had."]],
+      kitchen: [["me", "Ten pots a night. Nobody in this company goes hungry again."], ["me", "And I don't count. Not portions, not heads. Nobody's a number at my fire."], ["keeper", "Father of the Camp. He threw his tally book in the stew. Best stew I've had."]],
     },
     talk: [["Rations, rope and receipts.", "Eat. I mean it. Eat."], ["Forty in. I never counted them out.", "Wax for the ears. I ordered extra. Can you believe that? Extra."], ["Pots on. Nobody's counted tonight.", "Whatever's on your plate, you're worth more than it."]],
     react: { boss: { collector: "I've seen his ledgers. Neater than mine. That's what frightens me." }, bleed: "Blood's not a ration, captain. Don't spend it like one." },
@@ -818,10 +818,10 @@
       ["elite:ysolda", "Every crate I packed for your escort. Signed in your hand, counted in mine."],
       ["wren", "Thank you, Ysolda. You were always accurate. It's why I hired you."],
       ["wren", "I'll keep this copy, if you don't mind. Mine has a few errors."],
-      ["keeper", "He thanked her. That's the worst thing I've heard said at that table, and I've heard plenty."]] },
+      ["keeper", "He thanked him. That's the worst thing I've heard said at that table, and I've heard plenty."]] },
     { key: "tamsin+wren", a: "tamsin", when: (s) => wrenHere() && !!(s.links || {})["tamsin+ysolda"], lines: [
       ["narrator", "Tamsin waits until the Boar is half empty. Then she lays Ysolda's copy of the bond on Factor Wren's table, seal up."],
-      ["wren", "Ah. Ysolda kept copies. Of course she did."],
+      ["wren", "Ah. Ysolda kept copies. Of course he did."],
       ["wren", "I buy a great many debts, Tamsin. Somebody has to keep them honest."],
       ["elite:tamsin", "You bought a nine-year-old girl."],
       ["wren", "I bought paper. What the Collector did with it is between him and the abbey."],

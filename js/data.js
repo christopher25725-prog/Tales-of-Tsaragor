@@ -74,7 +74,7 @@ window.TS_DATA = {
     rusk: { card: "ts_elite_rusk", act: 0, bio: "A levy sergeant with a ledger he can't read and a knife he can.", tie: "Tamsin Bloodledger paid his band's wages to the Oath Collector, and his men were sold as debtors." },
     hessa: { card: "ts_elite_hessa", act: 0, bio: "A quiet scout who talks to her crows more than to people.", tie: "She scouted routes for Wren's caravans, and saw where the escort really went." },
     bram: { card: "ts_elite_bram", act: 0, bio: "A charming deserter who always sits nearest the door.", tie: "He ran the night his regiment was marched to the Collector." },
-    ysolda: { card: "ts_elite_ysolda", act: 0, bio: "Brisk, practical, always counting.", tie: "She quartermastered Wren's escort, and she packed the chains and the wax." },
+    ysolda: { card: "ts_elite_ysolda", act: 0, bio: "Brisk, practical, always counting.", tie: "He quartermastered Wren's escort, and he packed the chains and the wax." },
     corven: { card: "ts_elite_corven", act: 0, bio: "A hard, upright officer who hangs deserters and sleeps well.", tie: "Wren paid him per neck, and the Castellan was his old commander." },
     sereth: { card: "sereth_cinder", act: 1, bio: "A Scarlet Plague confessor who smells of smoke and speaks softly.", tie: "His confessors burn villages that sell to the abbey before the silence can take them. “A burned man can't be silenced.”" },
     dorran: { card: "ts_elite_dorran", act: 1, bio: "A scarred shield-bearer who doesn't sit down in taverns.", tie: "Ashen Pike Square, where his unit held for nine days, was sold to the enemy on the tenth. The Reliquary Warden keeps his men's bones on a shelf." },
@@ -308,9 +308,9 @@ TS_DATA.eliteArcs = [
     meet: [["elite:ysolda", "I packed wax for Wren's escorts. You smuggled people out of them."], ["elite:maela", "Then we've met before, in a manner of speaking. Your wax, my wire."], ["elite:ysolda", "I'd like to pay for some of your runs. Quietly."]],
     rift: [["elite:maela", "Stop paying me. Wren's clerks have started asking where your money goes."], ["elite:ysolda", "Let them ask. I counted every one of those people onto the wagons."], ["elite:maela", "And if they follow your coin, it leads to my door, and then to every family I've hidden behind it."], ["elite:ysolda", "Then I'll count more carefully."]],
     ends: [
-      { if: ["path:ysolda:factor"], is: "rival", lines: [["narrator", "Ysolda took the factor's chair in Faraday: Wren's old job, his old ledgers, his old seal."], ["elite:maela", "She says she'll run it honestly."], ["elite:ysolda", "I will."], ["elite:maela", "That's what worries me. An honest ledger's the most dangerous thing in Faraday."]] },
+      { if: ["path:ysolda:factor"], is: "rival", lines: [["narrator", "Ysolda took the factor's chair in Faraday: Wren's old job, his old ledgers, his old seal."], ["elite:maela", "He says he'll run it honestly."], ["elite:ysolda", "I will."], ["elite:maela", "That's what worries me. An honest ledger's the most dangerous thing in Faraday."]] },
       { if: ["path:maela:turncoat"], is: "rival", lines: [["elite:ysolda", "You sold the routes, Maela. The ones I paid for."], ["elite:maela", "You paid. They paid more."], ["elite:ysolda", "I'll remember the price. I remember all of them."]] },
-      { if: ["path:ysolda:kitchen"], is: "bond", lines: [["narrator", "Ysolda's camp kitchen feeds whoever comes in off Maela's Black Road. Nobody asks their names until they've eaten."], ["elite:maela", "She counts them in. Every one. Then she feeds them twice a day."], ["elite:ysolda", "Old habits. Better use."]] },
+      { if: ["path:ysolda:kitchen"], is: "bond", lines: [["narrator", "Ysolda's camp kitchen feeds whoever comes in off Maela's Black Road. Nobody asks their names until they've eaten."], ["elite:maela", "He counts them in. Every one. Then he feeds them twice a day."], ["elite:ysolda", "Old habits. Better use."]] },
       { is: "peace", lines: [["elite:ysolda", "I pay in rations now. Nobody audits a sack of oats."], ["elite:maela", "That's smarter than coin."], ["elite:ysolda", "I've had a long time to think about what wagons carry."]] },
     ] },
 
@@ -521,8 +521,8 @@ TS_DATA.eliteArcs = [
     meet: [["elite:ysolda", "Your levy. Forty men. They came through my kitchen on Wren's escort."], ["elite:rusk", "You fed them?"], ["elite:ysolda", "Twice a day. Counted every one."], ["elite:rusk", "…Were they hungry?"], ["elite:ysolda", "Not with me. I made sure of that."]],
     rift: [["elite:rusk", "You knew where they were going."], ["elite:ysolda", "I packed the wax. I knew."], ["elite:rusk", "And you fed them anyway. Like cattle."], ["elite:ysolda", "Like men, sergeant. I fed them like men. It was the only thing on that wagon I could choose."]],
     ends: [
-      { if: ["path:ysolda:kitchen"], is: "bond", lines: [["narrator", "Rusk eats in Ysolda's camp kitchen now. He sits where his levy sat. She counts him in, twice a day."], ["elite:rusk", "One. She says it every time. One. It's the best thing anyone's ever counted me as."]] },
-      { if: ["path:rusk:last"], is: "peace", lines: [["elite:rusk", "The last levy. That's me. She saved me a plate anyway. Forty-one plates, every night. Forty empty."]] },
+      { if: ["path:ysolda:kitchen"], is: "bond", lines: [["narrator", "Rusk eats in Ysolda's camp kitchen now. He sits where his levy sat. Ysolda counts him in, twice a day."], ["elite:rusk", "One. He says it every time. One. It's the best thing anyone's ever counted me as."]] },
+      { if: ["path:rusk:last"], is: "peace", lines: [["elite:rusk", "The last levy. That's me. He saved me a plate anyway. Forty-one plates, every night. Forty empty."]] },
       { is: "peace", lines: [["keeper", "She cooks. He eats. They don't talk about the wagon. Some nights that's what friendship looks like, in the Boar."]] },
     ] },
 ];
@@ -655,10 +655,10 @@ TS_DATA.eliteInStory = {
       bells: "Bram didn't run. He meant to, every night for a month. Then he stopped meaning to, and took the rope.",
     },
     ysolda: {
-      expose: "Ysolda handed the council every ledger she'd ever kept. It took four carts. They're still reading.",
-      sell: "Ysolda kept Wren's ledgers, and Wren kept paying her to keep them. She's never been richer, or slept worse.",
+      expose: "Ysolda handed the council every ledger he'd ever kept. It took four carts. They're still reading.",
+      sell: "Ysolda kept Wren's ledgers, and Wren kept paying him to keep them. He's never been richer, or slept worse.",
       helion: "Ysolda keeps Draghul's accounts. Neat, honest, complete. Iron, by the ton.",
-      bells: "Ysolda runs the abbey kitchen. She counts the ringers in, twice a day, and none of them is ever missing.",
+      bells: "Ysolda runs the abbey kitchen. He counts the ringers in, twice a day, and none of them is ever missing.",
     },
     corven: {
       expose: "Corven arrested the council members himself, with his own rope. He didn't hang anyone. He wrote down every name.",

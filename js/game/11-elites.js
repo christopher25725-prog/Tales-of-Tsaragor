@@ -177,10 +177,10 @@
 
   base("ts_elite_ysolda", "Ysolda", { cost: 3, atk: 1, hp: 6 }, "Deploy: shuffle 2 Rations into your draw pile (0 cost: heal an ally for 3).");
   path("ts_elite_ysolda", "factor", "Ysolda, Faraday's Factor", 3, 2, 6, "Deploy: +1 maximum energy this battle. Shuffle 2 Faraday Rations into your draw pile (they also draw a card).", {},
-    "Rite · Supply the Garrison: next act Faraday offers her contract — spend 150 gold at merchants.", "“Faraday's books are balanced. Now let me balance yours.”");
+    "Rite · Supply the Garrison: next act Faraday offers his contract — spend 150 gold at merchants.", "“Faraday's books are balanced. Now let me balance yours.”");
   path("ts_elite_ysolda", "hoard", "Ysolda, the Hoard-Keeper", 3, 1, 7, "Deploy: shuffle 2 Rations into your draw pile. All allies gain 1 Armor for every 50 gold you carry (up to 5).", {},
     "The hoard: carry 250 gold at once.", "“A full chest is the best armour there is.”");
-  path("ts_elite_ysolda", "kitchen", "Ysolda, Mother of the Camp", 3, 1, 6, "Deploy: shuffle 2 Camp Rations into your draw pile (heal 5, +1 Attack). Resting at an Inn heals 10 more.", {},
+  path("ts_elite_ysolda", "kitchen", "Ysolda, Father of the Camp", 3, 1, 6, "Deploy: shuffle 2 Camp Rations into your draw pile (heal 5, +1 Attack). Resting at an Inn heals 10 more.", {},
     "The field kitchen: play 10 Rations in one act.", "“Ten pots a night. Nobody in this company goes hungry again.”");
 
   base("ts_elite_corven", "Corven", { cost: 2, atk: 3, hp: 6 }, "Rally: the deployed unit gains +1/+1.");
