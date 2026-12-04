@@ -511,12 +511,12 @@ function tsRewardClick(event, kind, id) {
     },
   };
   Object.assign(T, specialRelics);
-  PORTRAIT_ART["t_ts_crowsign"] = "assets/64b066609e51.png";
-  PORTRAIT_ART["t_ts_bonewhistle"] = "assets/073403133403.png";
-  PORTRAIT_ART["t_ts_votive"] = "assets/4760254d6b5f.png";
-  PORTRAIT_ART["t_ts_ironseal"] = "assets/201a50c0b8df.png";
-  PORTRAIT_ART["t_ts_roadtithe"] = "assets/a1bf9033afc6.png";
-  PORTRAIT_ART["t_ts_wolfglass"] = "assets/5721a23f2ec6.png";
+  PORTRAIT_ART["t_ts_crowsign"] = "assets/8a1e2429b671.webp";
+  PORTRAIT_ART["t_ts_bonewhistle"] = "assets/7314d32526bc.webp";
+  PORTRAIT_ART["t_ts_votive"] = "assets/f63469eeb4af.webp";
+  PORTRAIT_ART["t_ts_ironseal"] = "assets/e7bdea63f578.webp";
+  PORTRAIT_ART["t_ts_roadtithe"] = "assets/1c6333ed9ef8.webp";
+  PORTRAIT_ART["t_ts_wolfglass"] = "assets/0202ce5de5b6.webp";
 
   // Never offer encounter-exclusive prizes through ordinary victory, elite, or shop pools.
   for (let i = 0; i < REWARDS.length; i++)

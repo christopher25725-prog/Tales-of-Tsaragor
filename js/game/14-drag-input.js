@@ -171,6 +171,7 @@
 (function () {
   if (typeof PORTRAIT_ART === "undefined") return;
   const ART = {
+    t_garran_chain: "assets/8eb86239e1d9.webp",
     t_sereth_censer: "assets/003f8ef10d9e.webp",
     t_tr_bribe: "assets/4a7b7fd432e9.webp",
     t_tr_chest: "assets/328183b86f7d.webp",
