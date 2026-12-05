@@ -120,18 +120,18 @@
   "elements": 92
  },
  "battle-start@desktop": {
-  "styles": "e89db4494b76ba6a",
-  "png": "4ee6a2ee2fa73a36",
-  "elements": 289
+  "styles": "1e5058ac38545c61",
+  "png": "c48c418d47da0c9d",
+  "elements": 292
  },
  "battle-start@phone": {
-  "styles": "3babd73b32171597",
+  "styles": "55170be53eff4fc6",
   "png": "a1cf8a73fcd0fd30",
-  "elements": 289
+  "elements": 292
  },
  "battle-deployed@desktop": {
   "styles": "a926697c83234d6d",
-  "png": "a74bb3286ead384f",
+  "png": "8e680482cb587512",
   "elements": 300
  },
  "battle-deployed@phone": {
@@ -140,28 +140,28 @@
   "elements": 300
  },
  "battle-boss-act1@desktop": {
-  "styles": "5940cc4e2b55957e",
-  "png": "9cbe165b9b6864e9",
-  "elements": 296
+  "styles": "3b87aae74e92a538",
+  "png": "b441eacedcc78ee4",
+  "elements": 298
  },
  "battle-boss-act1@phone": {
-  "styles": "bebc04b29504a39f",
+  "styles": "002bea35bacbd706",
   "png": "d8be0a34228def5a",
-  "elements": 296
+  "elements": 298
  },
  "battle-boss-act3@desktop": {
-  "styles": "c7510b4e72952c0c",
-  "png": "e410e751ab062668",
-  "elements": 310
+  "styles": "a0195d971be81525",
+  "png": "b03a17b3b8b0b141",
+  "elements": 311
  },
  "battle-boss-act3@phone": {
-  "styles": "4add91e5d4e689cf",
+  "styles": "d537b56c91ad25fb",
   "png": "01cef1a984f078d7",
-  "elements": 310
+  "elements": 311
  },
  "battle-elite@desktop": {
   "styles": "474efd1a47270404",
-  "png": "b0b051b90a6a433e",
+  "png": "f9be964793fddf02",
   "elements": 289
  },
  "battle-elite@phone": {
@@ -170,24 +170,24 @@
   "elements": 289
  },
  "battle-low-health@desktop": {
-  "styles": "9aa8b6f50f99aaa3",
-  "png": "6b522f8b63cc01dd",
-  "elements": 296
+  "styles": "b869f20a6dba3fa4",
+  "png": "1fe3a5db36a80ade",
+  "elements": 297
  },
  "battle-low-health@phone": {
-  "styles": "c8f59ae0e53ef0bc",
+  "styles": "31c54e19b646f3ab",
   "png": "26857a42a6836008",
-  "elements": 296
+  "elements": 297
  },
  "reward@desktop": {
-  "styles": "1ed41a7b6450dc02",
-  "png": "78da8d6c44a9150b",
-  "elements": 128
+  "styles": "bbf4ea511d290cf8",
+  "png": "13866c6b91037aae",
+  "elements": 130
  },
  "reward@phone": {
-  "styles": "a0828da7c19af8cb",
-  "png": "42f34fc20faa2b27",
-  "elements": 128
+  "styles": "bc5cc89f80aede45",
+  "png": "9c9e92f720852b14",
+  "elements": 130
  },
  "deck@desktop": {
   "styles": "9a32fa410386eec8",

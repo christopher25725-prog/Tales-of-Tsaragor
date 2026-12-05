@@ -628,6 +628,9 @@
     return B.allies.find((x) => !before.has(x));
   }
 
+  // shared with ts-keywords-for-all (end of this file), which gives these keywords to ordinary units and enemies
+  window.tsKw = { fx, fxOf, K, alive, foesA, adj, grow, temp, armor, pop, log, snare, hymn, fuse, strongest, opposite, tollFor };
+
   /* ── pickers (Fuse target, Stitch, Isel's heresy, Alwen's relics) ── */
   function pick(kind, src, data) {
     (B.tsPicks ??= []).push({ kind, src: src.uid, ...data });
@@ -1210,13 +1213,14 @@
       const t = tollFor(u).amt;
       if (t) chips.push("Toll " + t);
       if (C[K(u)]?.tsRise && !(B.tsRiseUses || {})[K(u) + "@" + (u.tsOrigin || u.uid)]) chips.push("Rise");
+      chips.push(...(window.tsKwChips?.(u, true) || []));
       if (!chips.length) continue;
       const el = slots[u.slot];
       if (el && !el.querySelector(".tsr-chip")) el.insertAdjacentHTML("beforeend", `<span class="tsr-chip">${chips.join(" · ")}</span>`);
     }
     const fslots = document.querySelectorAll(".battle .enemy-formation .formation-slot");
     for (const f of foesA()) {
-      const tags = [f.tsSnared && "Snared", f.tsHymn && "Hymn", f.tsFuse && "Fuse"].filter(Boolean);
+      const tags = [f.tsSnared && "Snared", f.tsHymn && "Hymn", f.tsFuse && "Fuse", ...(window.tsKwChips?.(f, false) || [])].filter(Boolean);
       const el = fslots[f.slot];
       if (tags.length && el && !el.querySelector(".tsr-chip")) el.insertAdjacentHTML("beforeend", `<span class="tsr-chip tsr-foe">${tags.join(" · ")}</span>`);
     }
@@ -2273,3 +2277,274 @@
   };
 })();
 /* ── end ts-keyword-seals ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-keywords-for-all — the elite keywords on ordinary units and enemies
+   ════════════════════════════════════════════════════════════════════
+   Your units use the elite engine above (card flags tsToll, tsSneak, tsRise,
+   tsHunt, tsLS and FX hooks for Penance, Rally and Snare). Enemy units get
+   their own small engine below: Toll and Pike Wall when you attack them,
+   Hunt (06 targetFor), Snare, Hymn and Fuse on arrival, Penance, Rise,
+   Bounty, Last Stand and Desertion. */
+(function () {
+  const W = window.tsKw;
+  if (!W) return;
+  const { fx, alive, foesA, adj, grow, armor, pop, log, snare, opposite } = W;
+  const name = (u) => C[u?.cardId || u?.id]?.name || "a unit";
+  const set = (id, o) => C[id] && Object.assign(C[id], o);
+
+  /* ── 1. your units ─────────────────────────────────────────────── */
+  set("guard", { text: "Guard. Toll (1).", tsToll: 1 });
+  set("rider", { text: "Sneak. Attacks past enemy Guards.", tsSneak: true });
+  set("pike", { text: "Guard. Pike Wall: allies next to it have Toll (1).", tsPikeCard: 1 });
+  set("warder", { text: "Guard. Toll (1).", tsToll: 1 });
+  set("bear", { text: "Guard. Toll (1).", tsToll: 1 });
+  set("raven", { text: "Charge. Hunt.", tsHunt: true });
+  set("duelist", { text: "Last Stand: attacks twice while it is your only unit.", tsLS: 1 });
+  set("veteran", { atk: 3, hp: 4, text: "Last Stand: attacks twice while it is your only unit.", tsLS: 1 });
+  set("avenger", { atk: 4, hp: 5, text: "Charge. Rise.", tsRise: "once" });
+  set("ts_plague_zealot", { text: "Penance: at the start of your turn it loses 1 Health and gains +1 Attack." });
+  set("ts_plague_revenant", { text: "Rise.", tsRise: "once" });
+  set("ts_wing_vanguard", { text: "Rally: gains +1 Attack whenever you deploy a unit next to it." });
+  set("ts_wing_banner", { text: "Guard. Rally: a unit deployed next to it gains 2 Armor." });
+  set("ts_forsaken_oathguard", { text: "Guard. Toll (2).", tsToll: 2 });
+  set("ts_forsaken_blade", { text: "Last Stand: attacks twice while it is your only unit.", tsLS: 1 });
+  set("ts_beast_alpha", { text: "Rally: a Beast deployed next to it gains +1 Attack." });
+  set("ts_beast_tamer", { text: "Handler. Deploy: Snare the enemy unit opposite." });
+  const nextTo = (u, n) => n && u !== n && Math.abs(n.slot - u.slot) === 1;
+  fx("ts_plague_zealot", null, { turn: (u) => { u.hp -= 1; grow(u, 1); pop(u, true, "Penance"); } });
+  fx("ts_wing_vanguard", null, { allyDeploy: (u, n) => nextTo(u, n) && (grow(u, 1), pop(u, true, "Rally +1")) });
+  fx("ts_wing_banner", null, { allyDeploy: (u, n) => nextTo(u, n) && (armor(n, 2), pop(n, true, "Rally")) });
+  fx("ts_beast_alpha", null, { allyDeploy: (u, n) => nextTo(u, n) && C[n.cardId || n.id]?.beast && (grow(n, 1), pop(n, true, "Rally +1")) });
+  fx("ts_beast_tamer", null, { deploy: (u) => snare(opposite(u)) });
+  // Pike Wall on a card: the unit carries it (pikeFrom reads u.tsPikeWall)
+  const priorSummon = summon;
+  summon = function (id) {
+    const before = B ? new Set(B.allies) : null;
+    const r = priorSummon.apply(this, arguments);
+    if (B && before) for (const u of B.allies) if (!before.has(u) && C[u.cardId || u.id]?.tsPikeCard) u.tsPikeWall = C[u.cardId || u.id].tsPikeCard;
+    return r;
+  };
+
+  /* ── 2. enemy units ────────────────────────────────────────────── */
+  const foe = (id, o) => set(id, o);
+  foe("tollguard", { text: "Guard. Toll (1).", tsToll: 1 });
+  foe("ashpike", { text: "Guard. Pike Wall: enemies next to it have Toll (1).", tsPikeCard: 1 });
+  foe("cutpurse", { text: "Bounty (3). Desertion.", tsBounty: 3, tsDesert: true });
+  foe("asharcher", { text: "Desertion.", tsDesert: true });
+  foe("warhound", { text: "Hunt: ignores Guard and attacks your weakest unit.", tsHunt: true });
+  foe("poacher", { text: "Hunt: ignores Guard and attacks your weakest unit.", tsHunt: true });
+  foe("marauder", { text: "Last Stand: +2 Attack while it is the only enemy unit.", tsLS: 2 });
+  foe("cutthroat_captain", { text: "Bounty (4). Formation: adjacent enemy raiders gain +1 attack.", tsBounty: 4 });
+  foe("road_trapper", { text: "Deploy: Snare the unit opposite and deal 1 damage to it.", tsArrive: "snare" });
+  foe("sapper", { text: "Deploy: strips up to 2 Armor from your units. Fuse (2) on your strongest unit: 4 damage.", tsArrive: "fuse" });
+  foe("shade", { text: "Deploy: Hymn on your strongest unit: it cannot attack next turn.", tsArrive: "hymn" });
+  foe("penitent", { text: "Guard. Penance: each enemy turn it loses 1 Health, and the other enemy units deal +1 damage that turn.", tsPenance: true });
+  foe("abomination", { hp: 4, text: "Rise.", tsRise: "once" });
+  // act III enemies are tougher (06 adds +1 Attack); the plan entries above stay the same ids
+
+  const isFoe = (u) => !!(B && u && B.foes.includes(u));
+  const fc = (u) => C[u?.id] || {};
+  const allyStrongest = () => alive().slice().sort((a, b) => effectiveAttack(b) - effectiveAttack(a) || b.hp - a.hp)[0];
+  const allyOpposite = (u) => {
+    const l = alive();
+    return l.find((a) => a.slot === u.slot) || l.sort((a, b) => Math.abs(a.slot - u.slot) - Math.abs(b.slot - u.slot))[0];
+  };
+  const hold = (a, kind) => {
+    if (!a) return;
+    a.tsHold = kind;
+    log((kind === "Hymn" ? "HYMN: " : "SNARE: ") + name(a) + " cannot attack next turn.");
+    pop(a, true, kind);
+  };
+  window.tsEnemyArrives = function (u) {
+    const k = fc(u).tsArrive;
+    if (!k || !alive().length) return;
+    if (k === "snare") {
+      const v = allyOpposite(u);
+      hold(v, "Snared");
+      tsDamageUnit(v, 1);
+      cleanup();
+    } else if (k === "hymn") hold(allyStrongest(), "Hymn");
+    else if (k === "fuse") {
+      const v = allyStrongest();
+      (B.tsEFuses ??= []).push({ uid: v.uid, left: 2, dmg: 4 });
+      log("FUSE: a charge is planted on " + name(v) + " (2 turns).");
+      pop(v, true, "Fuse 2");
+    }
+  };
+  // enemy Toll and Pike Wall: your attacker pays first
+  function foeToll(f) {
+    let t = fc(f).tsToll || 0;
+    for (const o of foesA()) if (o !== f && Math.abs(o.slot - f.slot) === 1 && fc(o).tsPikeCard) t = Math.max(t, fc(o).tsPikeCard);
+    return t;
+  }
+  const priorTarget = enemyTarget;
+  enemyTarget = function (i) {
+    if (B && !targeting && attack !== null && i >= 0) {
+      const u = B.allies[attack],
+        f = B.foes[i];
+      if (u?.tsHoldNow) return toast(name(u) + " is " + (u.tsHoldNow === "Hymn" ? "silenced by a Hymn" : "Snared") + " this turn.");
+      const legal = u && u.ready && f && f.hp > 0 && (unitSneaks(u) || !B.foes.some(unitGuard) || unitGuard(f));
+      const t = legal ? foeToll(f) : 0;
+      if (t > 0) {
+        tsDamageUnit(u, t);
+        pop(u, true, "Toll −" + t);
+        if (u.hp <= 0) {
+          log(name(u) + " dies paying " + name(f) + "'s toll.");
+          u.ready = false;
+          attack = null;
+          cleanup();
+          if (!checkEnd()) renderBattle();
+          return;
+        }
+      }
+    }
+    return priorTarget.apply(this, arguments);
+  };
+  window.enemyTarget = enemyTarget;
+  // Last Stand and Penance on enemy attacks
+  const priorEA = enemyAttack;
+  enemyAttack = function (f) {
+    let a = priorEA.apply(this, arguments);
+    if (!B || !f || !isFoe(f)) return a;
+    const live = foesA();
+    if (fc(f).tsLS && live.length === 1 && live[0] === f) a += fc(f).tsLS;
+    if (B.tsEPenance && !fc(f).tsPenance) a += B.tsEPenance;
+    return Math.max(0, a);
+  };
+  window.enemyAttack = enemyAttack;
+  // start of the enemy turn: Penance, enemy Fuses, enemies rising
+  // called once per real enemy turn from 06 (endTurn), before the enemies act; true = battle over
+  window.tsEnemyTurnStart = function () {
+    {
+      try {
+        B.tsEPenance = 0;
+        for (const a of B.allies) delete a.tsHoldNow;
+        for (const f of foesA())
+          if (fc(f).tsPenance) {
+            f.hp -= 1;
+            B.tsEPenance++;
+            pop(f, false, "Penance");
+          }
+        if (B.tsEPenance) log("PENANCE: the other enemy units deal +" + B.tsEPenance + " damage this turn.");
+        if (B.tsEFuses?.length) {
+          const keep = [];
+          for (const z of B.tsEFuses) {
+            if (--z.left > 0) {
+              keep.push(z);
+              continue;
+            }
+            const v = B.allies.find((a) => a.uid === z.uid && a.hp > 0);
+            if (v) {
+              tsDamageUnit(v, z.dmg);
+              log("BOOM: the sapper's charge hits " + name(v) + " for " + z.dmg + ".");
+              pop(v, true, "BOOM −" + z.dmg);
+            }
+          }
+          B.tsEFuses = keep;
+        }
+        if (B.tsERise?.length) {
+          for (const r0 of B.tsERise.splice(0)) {
+            if (B.foes.length >= 6) continue;
+            const u = unit(r0.id);
+            u.hp = 1;
+            u.atk = r0.atk;
+            u.tsRisen = true;
+            const used = new Set(B.foes.map((x) => x.slot));
+            u.slot = used.has(r0.slot) ? [0, 1, 2, 3, 4, 5].find((s) => !used.has(s)) : r0.slot;
+            B.foes.push(u);
+            log(name(u) + " RISES.");
+            pop(u, false, "Rise");
+          }
+        }
+        cleanup();
+        return !!checkEnd();
+      } catch (e) {
+        console.warn("ts-keywords-for-all", e);
+      }
+    }
+    return false;
+  };
+  // your turn begins: Snared / Hymned units stay put
+  const priorTurn = newTurn;
+  newTurn = function () {
+    const r = priorTurn.apply(this, arguments);
+    if (!B) return r;
+    B.tsEPenance = 0;
+    for (const a of B.allies)
+      if (a.tsHold) {
+        a.tsHoldNow = a.tsHold;
+        a.ready = false;
+        delete a.tsHold;
+      }
+    return r;
+  };
+  // deaths: Rise, Bounty; Desertion when the enemy commander is below half
+  const priorClean = cleanup;
+  cleanup = function () {
+    if (!B) return priorClean.apply(this, arguments);
+    const beforeA = [...B.allies],
+      beforeF = [...B.foes];
+    const r = priorClean.apply(this, arguments);
+    if (!B) return r;
+    try {
+      const goneF = beforeF.filter((f) => !B.foes.includes(f) && f.hp <= 0);
+      for (const f of goneF)
+        if (fc(f).tsRise && !f.tsRisen) {
+          f.tsRisen = true;
+          (B.tsERise ??= []).push({ id: f.id, slot: f.slot, atk: f.atk });
+          log(name(f) + " will rise again.");
+        }
+      const goneA = beforeA.filter((a) => !B.allies.includes(a) && a.hp <= 0 && !a.tsSacrificed).length;
+      const bounty = foesA().reduce((n, f) => n + (fc(f).tsBounty || 0), 0);
+      if (goneA && bounty && R) {
+        const take = Math.min(R.gold, goneA * bounty);
+        if (take) {
+          R.gold -= take;
+          log("BOUNTY: the enemy takes " + take + " gold for your fallen.");
+        }
+      }
+      if (B.enemy > 0 && B.enemy < B.enemyMax / 2) {
+        const run = foesA().filter((f) => fc(f).tsDesert);
+        for (const f of run) {
+          B.foes.splice(B.foes.indexOf(f), 1);
+          log(name(f) + " deserts the enemy line.");
+        }
+      }
+    } catch (e) {
+      console.warn("ts-keywords-for-all", e);
+    }
+    return r;
+  };
+  // badges on the board
+  window.tsKwChips = function (u, mine) {
+    const out = [];
+    if (mine) {
+      if (u.tsHoldNow) out.push(u.tsHoldNow === "Hymn" ? "Hymn" : "Snared");
+      else if (u.tsHold) out.push(u.tsHold === "Hymn" ? "Hymn next turn" : "Snared next turn");
+      const z = (B.tsEFuses || []).find((x) => x.uid === u.uid);
+      if (z) out.push("Fuse " + z.left);
+    } else {
+      const t = foeToll(u);
+      if (t) out.push("Toll " + t);
+      if (fc(u).tsRise && !u.tsRisen) out.push("Rise");
+      if (fc(u).tsBounty) out.push("Bounty " + fc(u).tsBounty);
+    }
+    return out;
+  };
+  // the glossary now speaks for both sides
+  Object.assign(window.tsEliteKeywords || {}, {
+    Toll: "A unit that attacks this one takes X damage first.",
+    Snare: "The snared unit skips its next attack.",
+    Fuse: "Plants a charge on a unit that explodes after X turns.",
+    Rise: "The first time this unit dies each battle, it comes back at the start of its side's next turn with 1 Health.",
+    Bounty: "While this unit lives, every unit its side defeats is worth X gold: you earn it, or the enemy takes it from you.",
+    "Last Stand": "Active only while this is the last unit on its side of the field.",
+    Desertion: "This unit leaves the battle once its commander falls below half health.",
+    Penance: "At the start of its side's turn, this unit loses 1 Health to power its effect.",
+    Rally: "Triggers when a unit is deployed next to this one.",
+    Hymn: "Silences a unit: it cannot attack this round.",
+    "Pike Wall": "Units next to this one have Toll.",
+  });
+})();
+/* ── end ts-keywords-for-all ── */

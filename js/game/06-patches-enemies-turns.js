@@ -53,7 +53,7 @@
     const allies = B.allies.filter((u) => u.hp > 0);
     // HUNT: the Matriarch ignores Guard and captain-pressure targeting.
     // Prefer the lowest-health surviving unit, with Vulnerable as a tiebreaker.
-    if (f.id === "ts_black_maw_matriarch_unit") {
+    if (f.id === "ts_black_maw_matriarch_unit" || C[f.id]?.tsHunt) {
       if (!allies.length) return null;
       return allies
         .slice()
@@ -198,6 +198,8 @@
         }
       }
     }
+    // Penance, enemy Fuses and risen enemies (ts-keywords-for-all in 11-elites.js)
+    if (window.tsEnemyTurnStart?.()) return;
     assignEnemySlots();
     // Each enemy acts from its actual slot; formations persist as troops fall.
     for (const f of [...B.foes]) {
@@ -325,14 +327,9 @@
         u.atk++;
         addLog(C[id].name + " is rallied by the War Drummer.");
       }
-      if (id === "road_trapper") {
-        const victim = B.allies.find((a) => a.hp > 0 && a.slot === u.slot);
-        if (victim) {
-          tsDamageUnit(victim, 2);
-          addLog("Road Trapper traps " + C[victim.id].name + " for 2 damage.");
-          cleanup();
-        }
-      }
+      // Keywords on arrival (Snare, Hymn, Fuse): ts-keywords-for-all in 11-elites.js
+      window.tsEnemyArrives?.(u);
+      if (checkEnd()) return;
       if (id === "knife_runner") {
         const victim =
           B.allies.find((a) => a.hp > 0 && a.slot === u.slot) ||
