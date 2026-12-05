@@ -63,7 +63,7 @@ html body .intro.main-menu {
   background:
     linear-gradient(90deg, rgba(12, 11, 9, .94) 0, rgba(12, 11, 9, .78) 30%, rgba(12, 11, 9, .12) 62%, rgba(12, 11, 9, .35) 100%),
     linear-gradient(180deg, rgba(12, 11, 9, .45), transparent 25%, transparent 72%, rgba(12, 11, 9, .85)),
-    url("../assets/ef7c63dbdc9c.webp") 62% 40% / cover no-repeat, var(--tsu-bg) !important;
+    url("../assets/5790be2a2f6b.webp") 62% 40% / cover no-repeat, var(--tsu-bg) !important;
 }
 html body .intro.main-menu { position: relative !important; }
 html body .intro.main-menu > .tsu-frame {
