@@ -1599,7 +1599,10 @@
         active = false;
       }
       // Resolve after the visual strike; preserve existing attack, counterattack, Guard, armor and death logic.
-      if (B && B.allies.includes(attacker) && attacker.ready) resolveAttack.call(window, i);
+      if (B && B.allies.includes(attacker) && attacker.ready) {
+        resolveAttack.call(window, i);
+        window.tsAfterAllyAttack?.(attacker); // Last Stand, Last Charge … (11-elites.js)
+      }
     })();
   };
 })();

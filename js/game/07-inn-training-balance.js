@@ -1292,6 +1292,9 @@ newTurn = function () {
         case "huntTarget":
           if (t) t.hunt = true;
           break;
+        case "custom": // [custom, name, arg] — effects registered in window.TS_RW_CUSTOM (11-elites.js)
+          window.TS_RW_CUSTOM?.[a]?.(ctx, b);
+          break;
       }
     }
   }
@@ -2073,7 +2076,7 @@ newTurn = function () {
     delete B.rwCapPick;
     if (battleCardCost(B.hand[i]) > B.energy) return toast("Not enough energy.");
     if (!needsMet(c)) return;
-    if (c.target) {
+    if (c.target && c.target !== "none") { // "none": plays at once, like a card with no target
       targeting = targeting?.i === i ? null : { i };
       attack = null;
       tsDeployChoice = null;

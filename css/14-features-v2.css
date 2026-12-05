@@ -181,6 +181,10 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-toll, .ts-manual-kw.ts-kw-toll
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-pike-wall, .ts-manual-kw.ts-kw-pike-wall { background: #4e5a66 !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-sneak, .ts-manual-kw.ts-kw-sneak { background: #2f4a2a !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-hunt, .ts-manual-kw.ts-kw-hunt { background: #5f7020 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-unbreakable, .ts-manual-kw.ts-kw-unbreakable { background: #7a6326 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-reap, .ts-manual-kw.ts-kw-reap { background: #6e2424 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-last-charge, .ts-manual-kw.ts-kw-last-charge { background: #8a4416 !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-bone-ward, .ts-manual-kw.ts-kw-bone-ward { background: #5e574a !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-devour, .ts-manual-kw.ts-kw-devour { background: #7d1d3f !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-snare, .ts-manual-kw.ts-kw-snare { background: #1f6058 !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-charge, .ts-manual-kw.ts-kw-charge { background: #a3302a !important; }

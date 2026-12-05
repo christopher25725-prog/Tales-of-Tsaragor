@@ -1028,22 +1028,27 @@
     const a = !targeting && attack !== null ? B?.allies?.[attack] : null;
     const wasReady = a?.ready;
     const r = priorEnemyTarget.apply(this, arguments);
-    if (a && wasReady && !a.ready && a.hp > 0 && B) {
-      fxOf(a).attacked?.(a);
-      const ls = C[K(a)]?.tsLS || 0;
-      if (ls && alive().length === 1) {
-        B.tsLS = B.tsLS || {};
-        const used = B.tsLS[a.uid + ":" + B.turn] || 0;
-        if (used < ls) {
-          B.tsLS[a.uid + ":" + B.turn] = used + 1;
-          a.ready = true;
-          log("LAST STAND: " + nm(a) + " attacks again.");
-          renderBattle();
-        }
-      }
-    }
+    // with the strike animation on (03's player-attack cinematic) the attack lands later,
+    // and the cinematic calls tsAfterAllyAttack itself
+    if (a && wasReady && !a.ready) afterAttack(a);
     return r;
   };
+  function afterAttack(a) {
+    if (!B || !a || a.hp <= 0 || a.ready || !B.allies.includes(a)) return;
+    fxOf(a).attacked?.(a);
+    const ls = C[K(a)]?.tsLS || 0;
+    if (ls && alive().length === 1) {
+      B.tsLS = B.tsLS || {};
+      const used = B.tsLS[a.uid + ":" + B.turn] || 0;
+      if (used < ls) {
+        B.tsLS[a.uid + ":" + B.turn] = used + 1;
+        a.ready = true;
+        log("LAST STAND: " + nm(a) + " attacks again.");
+      }
+    }
+    if (a.ready) renderBattle();
+  }
+  window.tsAfterAllyAttack = afterAttack;
   enemyTarget = block(enemyTarget);
   window.enemyTarget = enemyTarget;
   const priorAllyTarget = allyTarget;
@@ -2220,8 +2225,8 @@
    ════════════════════════════════════════════════════════════════════ */
 (function () {
   const slug = (k) => String(k).toLowerCase().replace(/\(.*$/, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "").replace(/^snared$/, "snare");
-  const WORD = /\b(Guard|Toll \(\d+\)|Toll|Pike Wall|Sneak|Charge|Hunt|Devour \(\d+\)|Devour|Snared?|Hymn|Fuse \(\d+\)|Fuse|Rise|Rally|Kinship(?: \([^)]*\))?|Bounty \(\d+\)|Bounty|Wages \(\d+\)|Wages|Last Stand|Desertion|Stitch|Penance|Banner|Deploy|Retain)(?![A-Za-z])/g;
-  const LEAD = /^\s*(Guard|Charge|Hunt|Sneak|Pike Wall|Rise|Retain|Banner|Last Stand|Desertion|Stitch|Penance|Rally|Toll \(\d+\)|Devour \(\d+\)|Fuse \(\d+\)|Bounty \(\d+\)|Wages \(\d+\))\s*[.,]\s*/;
+  const WORD = /\b(Guard|Toll \(\d+\)|Toll|Pike Wall|Sneak|Charge|Hunt|Devour \(\d+\)|Devour|Snared?|Hymn|Fuse \(\d+\)|Fuse|Rise|Rally|Kinship(?: \([^)]*\))?|Bounty \(\d+\)|Bounty|Wages \(\d+\)|Wages|Last Stand|Last Charge|Unbreakable|Reap|Bone Ward(?: \(\d+\))?|Desertion|Stitch|Penance|Banner|Deploy|Retain)(?![A-Za-z])/g;
+  const LEAD = /^\s*(Guard|Charge|Hunt|Sneak|Pike Wall|Rise|Unbreakable|Retain|Banner|Last Stand|Desertion|Stitch|Penance|Rally|Toll \(\d+\)|Devour \(\d+\)|Fuse \(\d+\)|Bounty \(\d+\)|Wages \(\d+\))\s*[.,]\s*/;
   function seal(html) {
     if (!html || html.indexOf("ts-card-info") < 0) return html;
     // keywords that open the rules text on their own ("Charge. Hunt.") live in the badge row only
@@ -2545,6 +2550,541 @@
     Rally: "Triggers when a unit is deployed next to this one.",
     Hymn: "Silences a unit: it cannot attack this round.",
     "Pike Wall": "Units next to this one have Toll.",
+    Unbreakable: "The first time this unit would die each battle, it stays standing with 1 Health and gains Armor.",
+    Reap: "When this unit kills a unit, it may attack again (once per turn).",
+    "Last Charge": "This unit attacks twice each turn.",
+    "Bone Ward": "This unit takes less damage from every hit.",
   });
 })();
 /* ── end ts-keywords-for-all ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-boss-cards-v2 — boss reward cards worth a boss
+   ════════════════════════════════════════════════════════════════════
+   The four cards you claim after a boss used to be ordinary units at a
+   legendary label. Each now carries a piece of its boss (the Castellan's
+   Unbreakable, the Marshal's Last Charge, the Abbot's silence …) and both
+   of its trained paths are rewritten to match (they replace the paths in
+   09's ts-boss-card-paths).
+   The bosses still field these cards in their waves. Enemy copies keep
+   their old numbers and text (OLD, applied to each enemy as it arrives),
+   and everything new runs from your side only: the tsx flags below are read
+   through the elite FX hooks and the rw ops, which never fire for enemies.
+   Base cards keep their old Guard and Charge, because enemies read those
+   from the same card; trained paths are free to change them. */
+(function () {
+  const W = window.tsKw;
+  if (!W || typeof cardUpgradePaths === "undefined") return;
+  const { K, alive, foesA, adj, grow, temp, armor, pop, log, hymn, strongest } = W;
+  const FX = window.tsEliteFX;
+  const name = (u) => C[K(u)]?.name || "a unit";
+  const healCap = (n) => (B.hp = Math.min(R.max, B.hp + n));
+  const isFollower = (u) => C[K(u)]?.role === "follower" || u.id === "follower";
+  const isBeast = (u) => !!C[K(u)]?.beast;
+  const isWolf = (u) => !!C[K(u)]?.wolf;
+  const FILTER = { all: () => true, follower: isFollower, beast: isBeast, wolf: isWolf };
+  const spec = (u) => C[K(u)]?.tsx || {};
+  const mine = (u) => !!(B && u && B.allies.includes(u));
+
+  /* ── 1. the effects (tsx flags), as elite FX hooks ─────────────────── */
+  const GENERIC = {
+    deploy(u) {
+      const s = spec(u);
+      if (s.hunt) u.hunt = true;
+      if (s.devour) u.devour = s.devour;
+    },
+    allyDeploy(u, n) {
+      const s = spec(u);
+      if (s.enterArmor) armor(n, s.enterArmor);
+      if (s.adjCharge && Math.abs(n.slot - u.slot) === 1) {
+        if (s.adjArmor) armor(n, s.adjArmor);
+        if (!n.ready) (n.ready = true), pop(n, true, "Charge");
+      }
+    },
+    turn(u) {
+      const s = spec(u);
+      if (s.penance && u.hp > 0) {
+        u.hp -= 1;
+        alive().forEach((a) => a !== u && temp(a, 1));
+        pop(u, true, "Penance");
+      }
+      if (s.turnArmor) [u, ...adj(u)].forEach((a) => armor(a, s.turnArmor));
+      if (s.hymnStrong) {
+        const f = strongest(1)[0];
+        if (f) hymn(f);
+      }
+      if (s.turnFollower && B.allies.length < 6) summon("follower");
+    },
+    kill(u) {
+      const s = spec(u);
+      if (s.reapGrow) grow(u, s.reapGrow, s.reapGrow);
+      if (s.killHeal) healCap(s.killHeal);
+      if (s.reap && u.tsxReap !== B.turn) {
+        u.tsxReap = B.turn;
+        u.rwReadyPending = true; // 07's cleanup readies it
+        log(name(u) + " reaps, and may attack again.");
+      }
+    },
+    attacked(a) {
+      if (spec(a).twice && a.tsxTwice !== B.turn) {
+        a.tsxTwice = B.turn;
+        a.ready = true;
+        log("LAST CHARGE: " + name(a) + " attacks again.");
+      }
+    },
+    aura(s, u) {
+      const x = spec(s).aura;
+      return x && u !== s && (FILTER[x.f || "all"] || FILTER.all)(u) ? x.n : 0;
+    },
+    foeAtk(s) {
+      return -(spec(s).foeAtk || 0);
+    },
+    foeDeath(s) {
+      const x = spec(s);
+      if (x.foeDeathHeal) healCap(x.foeDeathHeal);
+      if (x.foeDeathGold) R.gold += x.foeDeathGold;
+    },
+    death(u) {
+      if (spec(u).pups) for (let i = 0; i < spec(u).pups; i++) (B.tsPupQueue ??= []).push(u.slot);
+    },
+    chip(u) {
+      return spec(u).unbreak && !u.tsxUnbroken ? "Unbreakable" : "";
+    },
+  };
+
+  // Unbreakable: the first time it would die each battle, it stays at 1 Health
+  const priorCleanup = cleanup;
+  cleanup = function () {
+    if (B) {
+      for (const u of B.allies)
+        if (u.hp <= 0 && !u.sacrificed && !u.tsSacrificed && spec(u).unbreak && !u.tsxUnbroken) {
+          u.tsxUnbroken = true;
+          u.hp = 1;
+          armor(u, spec(u).unbreak);
+          log("UNBREAKABLE: " + name(u) + " will not fall.");
+          pop(u, true, "Unbreakable");
+        }
+      enemyCopies();
+    }
+    return priorCleanup.apply(this, arguments);
+  };
+  window.cleanup = cleanup;
+  // Ward: takes less damage from every hit
+  const priorDmg = tsDamageUnit;
+  tsDamageUnit = function (u, n) {
+    if (B && n > 0 && mine(u) && spec(u).ward) n = Math.max(0, n - spec(u).ward);
+    return priorDmg.call(this, u, n);
+  };
+  window.tsDamageUnit = tsDamageUnit;
+
+  // tactics that read the result: "if it dies, draw 2"
+  const custom = (window.TS_RW_CUSTOM ??= {});
+  const killed = (ctx) => ctx.target && ctx.target !== "commander" && ctx.target.hp <= 0;
+  custom.ifKilledDraw = (ctx, n) => killed(ctx) && draw(n);
+  custom.ifKilledEnergy = (ctx, n) => killed(ctx) && (B.energy += n);
+  custom.hymnTarget = (ctx) => ctx.target && ctx.target !== "commander" && hymn(ctx.target);
+
+  /* ── 2. enemy copies keep the old card ─────────────────────────────── */
+  const OLD = {};
+  function enemyCopies() {
+    for (const f of B?.foes || []) {
+      const o = OLD[f.id];
+      if (!o || f.tsxOld) continue;
+      f.tsxOld = true;
+      f.atk += o.atk - C[f.id].atk;
+      f.max += o.hp - C[f.id].hp;
+      f.hp += o.hp - C[f.id].hp;
+    }
+  }
+  TS_RENDER.battle.step("boss-cards-v2", { before: () => B && enemyCopies() });
+  const priorEA = enemyAttack;
+  enemyAttack = function (f) {
+    if (B && f && OLD[f.id] && !f.tsxOld) enemyCopies();
+    return priorEA.apply(this, arguments);
+  };
+  window.enemyAttack = enemyAttack;
+  // an enemy copy's card shows the old text
+  const priorCard = window.card;
+  window.card = card = function (id, extra = "", u = null) {
+    const o = OLD[id];
+    if (!o || !String(extra).includes("enemy-card")) return priorCard.apply(this, arguments);
+    const now = C[id].text;
+    C[id].text = o.text;
+    try {
+      return priorCard.apply(this, arguments);
+    } finally {
+      C[id].text = now;
+    }
+  };
+
+  /* ── 3. the cards ──────────────────────────────────────────────────── */
+  // base: changes to the card (its new text says everything it does).
+  // paths: two trained versions, written out in full.
+  const U = (name, cost, atk, hp, text, more = {}) => ({ name, cost, atk, hp, text, ...more });
+  const S = (name, cost, text, ops, more = {}) => ({ name, cost, text, effect: "rwSpell", target: "none", rw: { ops }, ...more });
+  const T = (text, cost, ops, more = {}) => ({ text, cost, effect: "rwSpell", target: "none", rw: { ops }, ...more });
+  const DEF = {
+    // ── Act I · the Iron Castellan: Unbreakable, armour, the gate holds
+    ts_cast_bulwark: {
+      base: { atk: 3, hp: 8, entry: null, text: "Guard. Unbreakable. Deploy: gain 5 Armor.", rw: { deploy: [["armorSelf", 5]] }, tsx: { unbreak: 3 } },
+      paths: {
+        gatehouse: U("Gatehouse Bulwark", 3, 3, 9, "Guard. Unbreakable. Deploy: it gains 5 Armor and adjacent allies gain 3 Armor.", { rw: { deploy: [["armorSelf", 5], ["armorAdj", 3]] } }),
+        doorward: U("Iron Doorward", 2, 3, 7, "Guard. Unbreakable. Deploy: gain 5 Armor."),
+      },
+    },
+    ts_cast_standard: {
+      base: { atk: 2, hp: 6, entry: null, text: "Your other units have +1 Attack and enter the field with 2 Armor.", tsx: { aura: { n: 1 }, enterArmor: 2 } },
+      paths: {
+        banner: U("Castellan's Banner", 3, 2, 7, "Your other units have +1 Attack and enter the field with 3 Armor. Unbreakable.", { tsx: { aura: { n: 1 }, enterArmor: 3, unbreak: 2 } }),
+        rallying: U("Rallying Standard", 2, 1, 5, "Your other units have +1 Attack and enter the field with 2 Armor."),
+      },
+    },
+    ts_cast_halberd: {
+      base: { atk: 5, hp: 5, text: "Charge. Reap: when it kills a unit it may attack again (once per turn) and gains +1/+1.", tsx: { reap: true, reapGrow: 1 } },
+      paths: {
+        gate: U("Gate Halberdier", 3, 5, 7, "Guard. Reap: when it kills a unit it may attack again (once per turn) and gains +1/+1.", { entry: null, guard: true }),
+        captain: U("Halberd Captain", 3, 6, 5, "Charge. Reap. Deploy: adjacent allies gain +1 Attack.", { rw: { deploy: [["atkAdj", 1]] } }),
+      },
+    },
+    ts_cast_hold: {
+      base: T("Give your units +1 Attack and 3 Armor this battle. Draw a card.", 2, [["growAllies", 1], ["armorAllies", 3], ["draw", 1]]),
+      paths: {
+        line: S("Hold the Line", 2, "Give your units +2 Attack and 3 Armor this battle. Draw a card.", [["growAllies", 2], ["armorAllies", 3], ["draw", 1]]),
+        bar: S("Bar the Gate", 1, "Give your units 4 Armor and heal your captain for 5. Draw a card.", [["armorAllies", 4], ["healCaptain", 5], ["draw", 1]]),
+      },
+    },
+    // ── Act I · the Black-Maw Matriarch: Hunt, Devour, the pack
+    ts_maw_stalker: {
+      base: { text: "Hunt. Devour (3). Gains +1 Attack for each other allied Wolf.", tsx: { hunt: true, devour: 3 } },
+      paths: {
+        pack: U("Pack Stalker", 3, 4, 5, "Hunt. Devour (3). Gains +1 Attack for each other allied Wolf. Your other Wolves have +1 Attack.", { tsx: { hunt: true, devour: 3, aura: { n: 1, f: "wolf" } } }),
+        alpha: U("Black-Maw Alpha", 4, 5, 6, "Charge. Hunt. Devour (4). Gains +1 Attack for each other allied Wolf.", { entry: "ready", tsx: { hunt: true, devour: 4 } }),
+      },
+    },
+    ts_maw_cub: {
+      base: { text: "Death: draw a card and summon two Pups.", tsx: { pups: 2 } },
+      paths: {
+        yearling: U("Moonfang Yearling", 1, 2, 3, "Grows +1/+1 at the start of your turn. Death: draw a card and summon two Pups.", { rw: { turn: [["growSelf"]] } }),
+        runt: U("Moonfang Runt", 0, 1, 2, "Death: draw a card and summon two Pups."),
+      },
+    },
+    ts_maw_hunter: {
+      base: { text: "Charge. Deals +3 damage to wounded enemy units. Reap: when it kills a unit it may attack again (once per turn).", rw: { vsWounded: 3 }, tsx: { reap: true } },
+      paths: {
+        tracker: U("Bloodtrail Tracker", 3, 5, 3, "Charge. Hunt. Deals +3 damage to wounded enemy units. Reap.", { rw: { vsWounded: 3 }, tsx: { reap: true, hunt: true } }),
+        ravager: U("Bloodtrail Ravager", 3, 6, 4, "Charge. Devour (3). Reap: when it kills a unit it may attack again (once per turn).", { rw: { vsWounded: 0 }, tsx: { reap: true, devour: 3 } }),
+      },
+    },
+    ts_maw_howl: {
+      base: T("Give your units +1 Attack this battle. Your Beasts gain +1 more and can attack now.", 2, [["growAllies", 1], ["growAllies", 1, { f: "beast" }], ["readyAllies", "beast"]]),
+      paths: {
+        moon: S("Moon Howl", 2, "Give your Beasts +2 Attack and +2 Health this battle. They can attack now.", [["growAllies", 2, { f: "beast", h: 2 }], ["readyAllies", "beast"]]),
+        hunting: S("Hunting Howl", 1, "Give your units +2 Attack this turn. Your Beasts can attack now.", [["tempAllies", 2], ["readyAllies", "beast"]]),
+      },
+    },
+    // ── Act I · the Ashen Abbess: followers, ash, what the dead give back
+    ts_abb_devotee: {
+      base: { text: "Death: draw a card and deal 2 damage to all enemy units.", rw: { death: [["hitFoes", 2]] } },
+      paths: {
+        zealot: U("Ashbound Zealot", 2, 3, 4, "Death: draw a card and deal 2 damage to all enemy units."),
+        penitent: U("Ashbound Penitent", 2, 2, 3, "Death: draw a card, deal 2 damage to all enemy units and heal your captain for 3.", { rw: { death: [["hitFoes", 2], ["healCaptain", 3]] } }),
+      },
+    },
+    ts_abb_censer: {
+      base: { text: "Deploy: summon two Plague Followers. Your Followers have +2 Attack.", tsx: { aura: { n: 2, f: "follower" } } },
+      paths: {
+        thurible: U("Thurible Bearer", 3, 2, 7, "Deploy: summon two Plague Followers. Your Followers have +2 Attack. At the start of your turn, heal your captain for 2.", { rw: { turn: [["healCaptain", 2]] } }),
+        priest: U("Censer Priest", 3, 3, 6, "Deploy: summon two Plague Followers. Your Followers have +1 Attack. At the start of your turn, summon a Plague Follower.", { tsx: { aura: { n: 1, f: "follower" }, turnFollower: true } }),
+      },
+    },
+    ts_abb_martyr: {
+      base: { text: "Death: gain 2 energy and deal 2 damage to every enemy, including their captain.", rw: { death: [["energy", 1], ["hitAll", 2]] } },
+      paths: {
+        saint: U("Cinder Saint", 3, 3, 5, "Death: gain 2 energy and deal 3 damage to every enemy, including their captain.", { rw: { death: [["energy", 1], ["hitAll", 3]] } }),
+        kindled: U("Kindled Martyr", 2, 3, 4, "Death: gain 2 energy and deal 2 damage to every enemy, including their captain."),
+      },
+    },
+    ts_abb_offering: {
+      base: T("Deal 6 damage to an enemy. If it dies, draw 2 cards.", 2, [["hitTarget", 6], ["custom", "ifKilledDraw", 2]], { target: "enemy", damaging: true }),
+      paths: {
+        searing: S("Searing Offering", 2, "Deal 8 damage to an enemy. If it dies, draw 2 cards.", [["hitTarget", 8], ["custom", "ifKilledDraw", 2]], { target: "enemy", damaging: true }),
+        tithe: S("Ash Tithe", 2, "Deal 6 damage to an enemy. Heal your captain for the damage dealt.", [["hitTarget", 6], ["healDealt"]], { target: "enemy", damaging: true }),
+      },
+    },
+    // ── Act II · the Oath Collector: debts paid in cards, health and gold
+    ts_col_scribe: {
+      base: { text: "Deploy: draw a card. Death or sacrifice: draw 2 cards and gain 1 energy.", rw: { deploy: [["draw", 1]], death: [["draw", 2], ["energy", 1]] } },
+      paths: {
+        keeper: U("Ledger Keeper", 2, 2, 6, "Deploy: draw a card. Death or sacrifice: draw 2 cards and gain 1 energy."),
+        auditor: U("Debt Auditor", 1, 1, 4, "Deploy: draw a card. Death or sacrifice: draw 2 cards and gain 1 energy."),
+      },
+    },
+    ts_col_enforcer: {
+      base: { text: "Guard. Deploy: gain 4 Armor. Whenever an enemy unit dies, your captain heals 2.", rw: { deploy: [["armorSelf", 4]] }, tsx: { foeDeathHeal: 2 } },
+      paths: {
+        warden: U("Debt Warden", 3, 4, 7, "Guard. Unbreakable. Deploy: gain 4 Armor. Whenever an enemy unit dies, your captain heals 2.", { tsx: { foeDeathHeal: 2, unbreak: 2 } }),
+        bailiff: U("Bailiff", 3, 5, 5, "Guard. Deploy: gain 4 Armor. Whenever an enemy unit dies, your captain heals 2 and you gain 3 gold.", { tsx: { foeDeathHeal: 2, foeDeathGold: 3 } }),
+      },
+    },
+    ts_col_hound: {
+      base: { hp: 4, text: "Charge. Hunt. When it kills a unit, your captain heals 3.", tsx: { hunt: true, killHeal: 3 } },
+      paths: {
+        blood: U("Bloodhound", 2, 3, 4, "Charge. Hunt. Deals +2 damage to wounded enemy units. When it kills a unit, your captain heals 3.", { rw: { vsWounded: 2 } }),
+        collar: U("Collared Hound", 2, 4, 5, "Charge. Hunt. When it kills a unit, your captain heals 3."),
+      },
+    },
+    ts_col_call: {
+      base: T("Deal 6 damage to an enemy. Heal your captain for the damage dealt. If it dies, gain 1 energy.", 2, [["hitTarget", 6], ["healDealt"], ["custom", "ifKilledEnergy", 1]], { target: "enemy", damaging: true }),
+      paths: {
+        foreclose: S("Foreclose", 3, "Deal 9 damage to an enemy. Heal your captain for the damage dealt. If it dies, gain 2 energy.", [["hitTarget", 9], ["healDealt"], ["custom", "ifKilledEnergy", 2]], { target: "enemy", damaging: true }),
+        interest: S("Collect the Interest", 1, "Deal 4 damage to an enemy. Heal your captain for the damage dealt. Draw a card.", [["hitTarget", 4], ["healDealt"], ["draw", 1]], { target: "enemy", damaging: true }),
+      },
+    },
+    // ── Act II · the Ash Marshal: the charge, twice
+    ts_mar_bearer: {
+      base: { text: "Your other units have +1 Attack. Units deployed next to it can attack at once.", rw: {}, tsx: { aura: { n: 1 }, adjCharge: true } },
+      paths: {
+        reclaimed: U("Reclaimed Standard", 3, 1, 7, "Your other units have +1 Attack. Units deployed next to it can attack at once and gain 2 Armor.", { tsx: { aura: { n: 1 }, adjCharge: true, adjArmor: 2 } }),
+        ragged: U("Ragged Bannerman", 2, 1, 5, "Your other units have +1 Attack. Units deployed next to it can attack at once."),
+      },
+    },
+    ts_mar_lancer: {
+      base: { text: "Charge. Last Charge: attacks twice each turn.", tsx: { twice: true } },
+      paths: {
+        outrider: U("Ashen Outrider", 3, 5, 3, "Charge. Last Charge: attacks twice each turn."),
+        captain: U("Lance Captain", 3, 4, 4, "Charge. Last Charge: attacks twice each turn. Deploy: adjacent allies gain +1 Attack.", { rw: { deploy: [["atkAdj", 1]] } }),
+      },
+    },
+    ts_mar_marksman: {
+      base: { text: "Deploy and at the start of your turn: deal 1 damage to all enemy units.", rw: { deploy: [["hitFoes", 1]], turn: [["hitFoes", 1]] } },
+      paths: {
+        volley: U("Volley Marksman", 2, 3, 4, "Deploy and at the start of your turn: deal 1 damage to all enemy units."),
+        sharpshooter: U("Oathless Sharpshooter", 3, 3, 3, "Deploy: deal 2 damage to all enemy units. At the start of your turn: deal 1 damage to all enemy units.", { rw: { deploy: [["hitFoes", 2]], turn: [["hitFoes", 1]] } }),
+      },
+    },
+    ts_mar_raise: {
+      base: T("Give your units +1 Attack and 2 Armor this battle. They can attack now.", 2, [["growAllies", 1], ["armorAllies", 2], ["readyAllies"]]),
+      paths: {
+        rises: S("The Standard Rises", 2, "Give your units +1 Attack and 3 Armor this battle. They can attack now.", [["growAllies", 1], ["armorAllies", 3], ["readyAllies"]]),
+        rally: S("Rally to the Rag", 1, "Give your units +1 Attack this battle. They can attack now.", [["growAllies", 1], ["readyAllies"]]),
+      },
+    },
+    // ── Act II · the Pitchmaster: fire on everything, the captain included
+    ts_pit_sapper: {
+      base: { text: "Deploy: deal 3 damage to the enemy captain. Death: deal 2 damage to all enemy units.", rw: { deploy: [["hitCommander", 3]], death: [["hitFoes", 2]] } },
+      paths: {
+        mine: U("Mine Sapper", 2, 2, 3, "Deploy: deal 5 damage to the enemy captain. Death: deal 2 damage to all enemy units.", { rw: { deploy: [["hitCommander", 5]] } }),
+        trench: U("Trench Sapper", 2, 2, 5, "Deploy: deal 3 damage to the enemy captain. Death: deal 3 damage to every enemy, including their captain.", { rw: { death: [["hitAll", 3]] } }),
+      },
+    },
+    ts_pit_arbalist: {
+      base: { text: "Deploy and at the start of your turn: deal 1 damage to every enemy, including their captain.", rw: { deploy: [["hitAll", 1]], turn: [["hitAll", 1]] } },
+      paths: {
+        heavy: U("Heavy Arbalist", 3, 3, 6, "Deploy and at the start of your turn: deal 1 damage to every enemy, including their captain."),
+        rampart: U("Rampart Arbalist", 3, 3, 4, "At the start of your turn: deal 2 damage to every enemy, including their captain.", { rw: { turn: [["hitAll", 2]] } }),
+      },
+    },
+    ts_pit_mantlet: {
+      base: { text: "Guard. Deploy: adjacent allies gain 3 Armor. At the start of your turn, it and adjacent allies gain 1 Armor.", rw: { deploy: [["armorAdj", 3]] }, tsx: { turnArmor: 1 } },
+      paths: {
+        iron: U("Iron Mantlet", 2, 1, 8, "Guard. Deploy: adjacent allies gain 3 Armor. At the start of your turn, it and adjacent allies gain 2 Armor.", { tsx: { turnArmor: 2 } }),
+        rolling: U("Rolling Mantlet", 2, 3, 6, "Guard. Deploy: it and adjacent allies gain 3 Armor. At the start of your turn, it and adjacent allies gain 1 Armor.", { rw: { deploy: [["armorAdj", 3], ["armorSelf", 3]] } }),
+      },
+    },
+    ts_pit_barrage: {
+      base: T("Deal 3 damage to every enemy, including their captain.", 2, [["hitAll", 3]], { damaging: true }),
+      paths: {
+        burning: S("Burning Barrage", 3, "Deal 4 damage to every enemy, including their captain.", [["hitAll", 4]], { damaging: true }),
+        volley: S("Pitch Volley", 1, "Deal 2 damage to every enemy, including their captain. Draw a card.", [["hitAll", 2], ["draw", 1]], { damaging: true }),
+      },
+    },
+    // ── Act III · the Saint Beneath the Bells: the bells, the hymn, penance
+    ts_sai_ringer: {
+      base: { text: "At the start of your turn: deal 1 damage to all enemy units, and a Hymn silences the strongest one (it cannot attack next turn).", tsx: { hymnStrong: true } },
+      paths: {
+        great: U("Great-Bell Ringer", 3, 2, 6, "At the start of your turn: deal 1 damage to all enemy units, and a Hymn silences the strongest one."),
+        toll: U("Toll-Keeper", 3, 2, 4, "At the start of your turn: deal 1 damage to every enemy, including their captain, and a Hymn silences the strongest enemy unit.", { rw: { turn: [["hitAll", 1]] } }),
+      },
+    },
+    ts_sai_choir: {
+      base: { text: "At the start of your turn, heal your captain for 2 and your units for 1.", rw: { turn: [["healCaptain", 2], ["healAllies", 1]] } },
+      paths: {
+        cantor: U("Ash Cantor", 2, 1, 5, "At the start of your turn, heal your captain for 3 and your units for 2.", { rw: { turn: [["healCaptain", 3], ["healAllies", 2]] } }),
+        embers: U("Choir of Embers", 1, 1, 3, "At the start of your turn, heal your captain for 2 and your units for 1."),
+      },
+    },
+    ts_sai_penitent: {
+      base: { text: "Guard. Unbreakable. Penance: at the start of your turn it loses 1 Health and your other units gain +1 Attack this turn.", tsx: { unbreak: 3, penance: true } },
+      paths: {
+        martyr: U("Bellbound Martyr", 3, 3, 8, "Guard. Unbreakable. Penance. Death: heal your captain for 5.", { rw: { death: [["healCaptain", 5]] } }),
+        chained: U("Chained Penitent", 3, 5, 7, "Guard. Unbreakable. Penance: at the start of your turn it loses 1 Health and your other units gain +1 Attack this turn."),
+      },
+    },
+    ts_sai_toll: {
+      base: T("All enemy units lose 2 Attack. Deal 2 damage to every enemy, including their captain.", 2, [["weakenFoes", 2], ["hitAll", 2]], { damaging: true }),
+      paths: {
+        final: S("The Final Toll", 3, "All enemy units lose 2 Attack. Deal 3 damage to every enemy, including their captain.", [["weakenFoes", 2], ["hitAll", 3]], { damaging: true }),
+        silent: S("The Silent Toll", 1, "All enemy units lose 2 Attack. Draw a card.", [["weakenFoes", 2], ["draw", 1]]),
+      },
+    },
+    // ── Act III · the Reliquary Warden: bone ward, relics
+    ts_rel_acolyte: {
+      base: { text: "Death or sacrifice: draw a card and your units gain 2 Armor.", rw: { death: [["draw", 1], ["armorAllies", 2]] } },
+      paths: {
+        reliquarist: U("Bone Reliquarist", 1, 1, 4, "Death or sacrifice: draw a card and your units gain 2 Armor."),
+        ossuary: U("Ossuary Acolyte", 1, 2, 3, "Death or sacrifice: draw 2 cards and your units gain 2 Armor.", { rw: { death: [["draw", 2], ["armorAllies", 2]] } }),
+      },
+    },
+    ts_rel_guard: {
+      base: { text: "Guard. Bone Ward: takes 1 less damage from every hit. Deploy: gain 4 Armor.", rw: { deploy: [["armorSelf", 4]] }, tsx: { ward: 1 } },
+      paths: {
+        ossuary: U("Ossuary Guard", 3, 2, 8, "Guard. Bone Ward (2): takes 2 less damage from every hit. Deploy: gain 4 Armor.", { tsx: { ward: 2 } }),
+        shield: U("Relic Shield", 3, 3, 7, "Guard. Bone Ward. Deploy: it gains 4 Armor and adjacent allies gain 2 Armor.", { rw: { deploy: [["armorSelf", 4], ["armorAdj", 2]] } }),
+      },
+    },
+    ts_rel_knight: {
+      base: { text: "Deals +3 damage to wounded enemy units. Reap: when it kills a unit it may attack again (once per turn) and gains +1/+1.", rw: { vsWounded: 3 }, tsx: { reap: true, reapGrow: 1 } },
+      paths: {
+        champion: U("Hollow Champion", 4, 6, 7, "Bone Ward. Deals +3 damage to wounded enemy units. Reap: it may attack again (once per turn) and gains +1/+1.", { tsx: { reap: true, reapGrow: 1, ward: 1 } }),
+        reaper: U("Hollow Reaper", 4, 5, 6, "Charge. Deals +3 damage to wounded enemy units. Reap: it may attack again (once per turn) and gains +1/+1.", { entry: "ready" }),
+      },
+    },
+    ts_rel_claim: {
+      base: T("Give an ally +3 Attack, +3 Health and 2 Armor.", 1, [["growTarget", 3, 3], ["armorTarget", 2]], { target: "ally" }),
+      paths: {
+        saint: S("The Saint's Relic", 1, "Give an ally +4 Attack and +4 Health.", [["growTarget", 4, 4]], { target: "ally" }),
+        armour: S("Reliquary Armour", 1, "Give an ally +2 Attack, 4 Armor and Bone Ward (it takes 1 less damage from every hit).", [["growTarget", 2], ["armorTarget", 4], ["custom", "wardTarget", 1]], { target: "ally" }),
+      },
+    },
+    // ── Act III · the Silent Abbot: silence
+    ts_abt_brother: {
+      base: { text: "While it stands, enemy units have −1 Attack. Deploy: all enemy units lose 1 Attack.", tsx: { foeAtk: 1 } },
+      paths: {
+        elder: U("Silent Elder", 2, 2, 7, "While it stands, enemy units have −1 Attack. Deploy: all enemy units lose 1 Attack."),
+        hush: U("Hush-Brother", 3, 2, 5, "While it stands, enemy units have −2 Attack. Deploy: all enemy units lose 1 Attack.", { tsx: { foeAtk: 2 } }),
+      },
+    },
+    ts_abt_vowkeeper: {
+      base: { text: "Guard. Unbreakable. At the start of your turn, it and adjacent allies gain 2 Armor.", tsx: { unbreak: 3, turnArmor: 2 } },
+      paths: {
+        sworn: U("Sworn Vowkeeper", 3, 3, 8, "Guard. Unbreakable. At the start of your turn, it and adjacent allies gain 2 Armor."),
+        breaker: U("Vow-Breaker", 3, 5, 6, "Guard. Unbreakable. At the start of your turn, it and adjacent allies gain 1 Armor.", { tsx: { unbreak: 3, turnArmor: 1 } }),
+      },
+    },
+    ts_abt_herald: {
+      base: { text: "Death or sacrifice: all enemy units lose 2 Attack.", rw: { death: [["weakenFoes", 2]] } },
+      paths: {
+        crier: U("Tongueless Crier", 1, 2, 3, "Death or sacrifice: all enemy units lose 2 Attack and you draw a card.", { rw: { death: [["weakenFoes", 2], ["draw", 1]] } }),
+        silent: U("Silent Herald", 2, 3, 3, "Death or sacrifice: all enemy units lose 3 Attack.", { rw: { death: [["weakenFoes", 3]] } }),
+      },
+    },
+    ts_abt_vow: {
+      base: T("An enemy unit loses 3 Attack, and a Hymn silences it (it cannot attack next turn). Draw a card.", 1, [["weakenTarget", 3], ["custom", "hymnTarget"], ["draw", 1]], { target: "foeUnit" }),
+      paths: {
+        eternal: S("Eternal Vow", 1, "An enemy unit loses 5 Attack, and a Hymn silences it. Draw a card.", [["weakenTarget", 5], ["custom", "hymnTarget"], ["draw", 1]], { target: "foeUnit" }),
+        stillness: S("Vow of Stillness", 0, "An enemy unit loses 2 Attack, and a Hymn silences it.", [["weakenTarget", 2], ["custom", "hymnTarget"]], { target: "foeUnit" }),
+      },
+    },
+  };
+  custom.wardTarget = (ctx) => {
+    if (ctx.target && ctx.target !== "commander") ctx.target.tsxWard = (ctx.target.tsxWard || 0) + 1;
+  };
+  // a ward from Reliquary Armour lives on the unit, not the card
+  const priorDmg2 = tsDamageUnit;
+  tsDamageUnit = function (u, n) {
+    if (B && n > 0 && mine(u) && u.tsxWard) n = Math.max(0, n - u.tsxWard);
+    return priorDmg2.call(this, u, n);
+  };
+  window.tsDamageUnit = tsDamageUnit;
+
+  /* ── 4. apply: base cards, paths, hooks ────────────────────────────── */
+  const DROP_OLD = ["damage", "rally"]; // old spell effects replaced by rwSpell
+  // the Torn Standard-Bearer's +1 is now an aura, not a deploy buff (its enemy side, enemyAura, stays)
+  if (C.ts_mar_bearer?.rw) delete C.ts_mar_bearer.rw.deploy;
+  for (const [id, d] of Object.entries(DEF)) {
+    const c = C[id];
+    if (!c) continue;
+    if (c.type === "unit") OLD[id] = { atk: c.atk, hp: c.hp, text: c.text };
+    const { cost, ...rest } = d.base;
+    if (c.type === "unit") {
+      // a unit's rw hooks add to what it had; its new text says what it does
+      Object.assign(c, { ...rest, rw: { ...(c.rw || {}), ...(rest.rw || {}) } });
+    } else {
+      if (DROP_OLD.includes(c.effect) || rest.effect) Object.assign(c, rest);
+      if (cost != null) c.cost = cost;
+    }
+    if (cost != null && c.type === "unit") c.cost = cost;
+    FX[id] = { ...(FX[id] || {}), ...GENERIC };
+    for (const [key, p] of Object.entries(d.paths)) {
+      if (c.type === "unit") p.rw = { ...(c.rw || {}), ...(p.rw || {}) };
+      p.art = CARD_ART[id] || EMBEDDED_ASSETS[c.img];
+      p.lore = CARD_LORE[id] || "";
+      (cardUpgradePaths[id] ??= {})[key] = p;
+      const tk = "trained:" + id + ":" + key;
+      delete C[tk]; // registered from 09's older paths; register again from the new card
+      const t = C[registerTrainedCard(id, key)];
+      if (t) Object.assign(t, { rarity: c.rarity, rare: c.rare, uncommon: c.uncommon });
+      FX[tk] = { ...(FX[tk] || {}), ...GENERIC };
+    }
+    // paths that don't mention Guard or Charge in their text lose the base card's
+    for (const key of Object.keys(d.paths)) {
+      const t = C["trained:" + id + ":" + key];
+      if (!t || t.type !== "unit") continue;
+      if (!/\bGuard\b/.test(t.text)) t.guard = false;
+      if (!/\bCharge\b/.test(t.text) && t.entry === "ready") t.entry = null;
+    }
+  }
+  window.TS_BOSS_CARDS_V2 = { DEF, OLD };
+})();
+/* ── end ts-boss-cards-v2 ── */
+
+/* ── ts-faction-card-paths: trained paths for the company cards found on the road ──
+   Each company has two faction cards (02's factionByCompany). Murrow's Wings had
+   paths (07); the Plague, the Forsaken and the Beastmasters' six had none. */
+(function () {
+  if (typeof cardUpgradePaths === "undefined") return;
+  const U = (name, cost, atk, hp, text, more = {}) => ({ name, cost, atk, hp, text, ...more });
+  const S = (name, cost, text, ops, more = {}) => ({ name, cost, text, effect: "rwSpell", target: "none", rw: { ops }, ...more });
+  const PATHS = {
+    // The Scarlet Plague
+    ts_cinder_witness: {
+      ashen: U("Ashen Witness", 2, 3, 4, "Death or sacrifice: draw a card."),
+      confessor: U("Cinder Confessor", 2, 2, 3, "Death or sacrifice: draw a card and deal 2 damage to all enemy units.", { rw: { death: [["hitFoes", 2]] } }),
+    },
+    ts_blood_ledger: {
+      red: S("The Red Ledger", 1, "Lose 2 health; draw 2 cards and gain 1 energy.", [["loseHp", 2], ["draw", 2], ["energy", 1]]),
+      debts: S("Ledger of Debts", 0, "Lose 3 health; draw 2 cards.", [["loseHp", 3], ["draw", 2]]),
+    },
+    // The Forsaken
+    ts_iron_remnant: {
+      veteran: U("Iron Veteran", 3, 3, 8, "Guard. Deploy: gain 3 Armor.", { rw: { deploy: [["armorSelf", 3]] } }),
+      captain: U("Remnant Captain", 3, 4, 7, "Guard. Deploy: adjacent allies gain 2 Armor.", { rw: { deploy: [["armorAdj", 2]] } }),
+    },
+    ts_final_resolve: {
+      blood: S("Blood Oath", 1, "Give an ally +2 Attack and +2 Health for this battle.", [["growTarget", 2, 2]], { target: "ally" }),
+      iron: S("Oath of Iron", 1, "Give an ally +2 Attack and 3 Armor.", [["growTarget", 2], ["armorTarget", 3]], { target: "ally" }),
+    },
+    // The Beastmasters
+    ts_moon_hound: {
+      alpha: U("Moon-Scarred Alpha", 2, 3, 5, "Hunt: ignores Guard and attacks the weakest enemy unit. Gains +1 Attack for each other deployed Wolf.", { hunt: true }),
+      silver: U("Silver-Scarred Hound", 2, 4, 4, "Charge. Gains +1 Attack for each other deployed Wolf.", { entry: "ready" }),
+    },
+    ts_wild_covenant: {
+      deep: S("Deep Covenant", 1, "Give a beast +2 Attack and +3 Health. Requires a living handler.", [["growTarget", 2, 3]], { target: "beast", needs: "handler" }),
+      open: S("Open Covenant", 1, "Give a beast +1 Attack and +3 Health. No handler needed.", [["growTarget", 1, 3]], { target: "beast" }),
+    },
+  };
+  for (const [base, paths] of Object.entries(PATHS)) {
+    const b = C[base];
+    if (!b) continue;
+    for (const [key, p] of Object.entries(paths)) {
+      if (b.type === "unit") p.rw = { ...(b.rw || {}), ...(p.rw || {}) };
+      p.art = CARD_ART[base] || EMBEDDED_ASSETS[b.img];
+      p.lore = CARD_LORE[base] || "";
+      (cardUpgradePaths[base] ??= {})[key] = p;
+      const t = C[registerTrainedCard(base, key)];
+      if (t) Object.assign(t, { rarity: b.rarity, rare: b.rare, uncommon: b.uncommon });
+    }
+  }
+})();
+/* ── end ts-faction-card-paths ── */
