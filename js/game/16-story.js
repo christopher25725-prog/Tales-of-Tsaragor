@@ -108,9 +108,11 @@
     const h = hist()[0];
     if (!h) return null;
     const name = window.tsCaptainName(h.company, h.captain);
-    const comp = CO[h.company]?.name || "a company";
+    // "led the Forsaken", "the Beastmasters"; Comp starts a sentence
+    const raw = CO[h.company]?.name || "a company";
+    const comp = raw.startsWith("The ") ? "the " + raw.slice(4) : raw === "Beastmasters" ? "the Beastmasters" : raw;
+    const Comp = comp[0].toUpperCase() + comp.slice(1);
     const r = h.rec || {};
-    const deck = r.deck?.length ? r.deck.length + " cards" : "too few cards";
     if (h.win && h.ending === "bells")
       return `${name} took ${comp} up to the abbey and never came down. On a still night you can hear them from the north window, if you know what you're listening for. Bells. They're still ringing.`;
     if (h.win && h.ending === "helion")
@@ -119,13 +121,24 @@
       return `${name} brought ${comp} home richer. They drank here for a week and never once said what was in those pages. Wren paid for every round.`;
     if (h.win)
       return `${name} carried the pages into the council hall with ${comp} at their back. The council thanked them warmly, and hired the next company the same afternoon.`;
+    // told the way the keeper would tell it: places and enemies, no acts, turns or card counts
     const w = r.where;
-    const foe = w?.enemy || (h.act === 1 ? "the Riverside road" : h.act === 2 ? "the Ashen March" : "the abbey");
-    const when = w?.turn ? ` on the ${w.turn}${["th", "st", "nd", "rd"][w.turn % 10 > 3 || [11, 12, 13].includes(w.turn % 100) ? 0 : w.turn % 10]} turn` : "";
+    const place = ["the Riverside road", "the Ashen March", "the road to the abbey"][(w?.act || h.act || 1) - 1] || "the road";
+    if (w?.abandoned)
+      return rnd([
+        `${name} gave up the contract somewhere on ${place} and sent ${comp} home. No shame in it. Well. Some shame.`,
+        `${name} turned ${comp} around on ${place}. Came back through that door without a word and drank alone. I didn't charge for the ale.`,
+      ]);
+    // "the False Tollhouse", "the Roadside Cutpurses"; named people stay as they are
+    const en = w?.enemy || "";
+    const foe = !en ? null : /^The /.test(en) ? "the " + en.slice(4) : /s$/.test(en) && !/,| the | of /.test(en) ? "the " + en : en;
+    if (!foe)
+      return `${name} took ${comp} out on ${place} and didn't come back. I wrote the name in my book. Somebody else wrote it in theirs.`;
     return rnd([
-      `${name} took ${comp} up the road with ${deck} and a good deal of hope. ${foe} ended it${when}, in Act ${h.act}. I wrote the name in my book. Somebody else wrote it in theirs.`,
-      `${comp}, under ${name}. Act ${h.act}, against ${foe}${when}. They fought well, which is what everyone says, and nobody can check.`,
-      `${name}. ${comp}. Act ${h.act}. ${foe}. That's the whole story, and it cost them more than five silver.`,
+      `${name} led ${comp} out along ${place}. They met ${foe} there, and that was the end of it. I wrote the name in my book. Somebody else wrote it in theirs.`,
+      `${Comp} made it as far as ${place} under ${name}. Then they ran into ${foe}. They fought well, people say. People always say that.`,
+      `You want to hear about ${name}? Took ${comp} out on ${place} and met ${foe}. Not many walk away from that. They didn't either.`,
+      `${name}'s last night under my roof, they were laughing about ${foe}. Said it'd be easy money. ${Comp} lie buried somewhere on ${place} now.`,
     ]);
   }
 
