@@ -1109,8 +1109,7 @@
     }
     if (art && !art.dataset.tsu) {
       art.dataset.tsu = "1";
-      const small = art.querySelector(":scope > small");
-      if (small) small.textContent = "A dark fantasy mercenary chronicle";
+      art.querySelector(":scope > small")?.remove(); // no kicker above the title
       const h1 = art.querySelector("h1");
       if (h1) {
         h1.innerHTML = "<span>Tales of</span><span>Tsaragor</span>";
@@ -1119,11 +1118,14 @@
         rule.setAttribute("aria-hidden", "true");
         rule.innerHTML = "<i></i>" + ICON.diamond + "<i></i>";
         h1.after(rule);
+        const sub = document.createElement("p");
+        sub.className = "tsu-subtitle";
+        sub.textContent = "The Bellless Abbey";
+        rule.after(sub);
       }
       const cap = art.querySelector(".menu-caption");
       if (cap) cap.textContent = cap.innerHTML.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-      const foot = art.querySelector(".menu-foot");
-      if (foot) foot.textContent = "Four companies · twelve captains · three acts";
+      art.querySelector(".menu-foot")?.remove(); // no strapline at the bottom
     }
     const r = run();
     const label = (b) => {

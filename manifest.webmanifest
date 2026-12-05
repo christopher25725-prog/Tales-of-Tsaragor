@@ -1,7 +1,7 @@
 {
- "name": "Tales of Tsaragor",
+ "name": "Tales of Tsaragor: The Bellless Abbey",
  "short_name": "Tsaragor",
- "description": "Tales of Tsaragor · The Bellless Abbey: a mercenary deckbuilding roguelike.",
+ "description": "Tales of Tsaragor: The Bellless Abbey, a mercenary deckbuilding roguelike.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

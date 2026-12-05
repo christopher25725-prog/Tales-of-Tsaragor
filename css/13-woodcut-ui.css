@@ -85,6 +85,8 @@ html body .intro.main-menu h1 span + span { font-size: 84px !important; letter-s
 .tsu-rule { display: flex; align-items: center; gap: 10px; color: #8c7a58; margin-top: -8px; }
 .tsu-rule i { flex: 1; height: 1px; background: currentColor; }
 .tsu-rule svg { display: block; }
+html body .intro.main-menu .tsu-subtitle { margin: -10px 0 0 !important; font: 400 30px/1.05 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: 5px !important; color: #d8c08a !important; text-shadow: 0 2px 8px #000 !important; }
+@media (max-width: 520px) { html body .intro.main-menu .tsu-subtitle { font-size: 23px !important; letter-spacing: 3px !important; } }
 html body .intro.main-menu .menu-caption { margin: 0 !important; font: italic 19px/1.4 var(--tsu-body) !important; color: #c9bba0 !important; border: 0 !important; padding: 0 !important; }
 html body .intro.main-menu .menu-buttons { display: flex !important; flex-direction: column !important; gap: 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; }
 html body .intro.main-menu .menu-buttons > button.tsu-item {

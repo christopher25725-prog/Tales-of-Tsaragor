@@ -1,13 +1,13 @@
 {
  "menu@desktop": {
-  "styles": "fbbecfcead1dd08f",
-  "png": "53714478cfaf01fa",
-  "elements": 91
+  "styles": "215c7bc6b7c3ce78",
+  "png": "5bebbd80b9391031",
+  "elements": 90
  },
  "menu@phone": {
-  "styles": "98f9ad04631104d6",
-  "png": "bf366dcd75e379e6",
-  "elements": 91
+  "styles": "56463dde6f2daf83",
+  "png": "7f43d39c83792d1a",
+  "elements": 90
  },
  "boar@desktop": {
   "styles": "4dee97e6e6e2d379",
@@ -131,7 +131,7 @@
  },
  "battle-deployed@desktop": {
   "styles": "a926697c83234d6d",
-  "png": "8e680482cb587512",
+  "png": "a74bb3286ead384f",
   "elements": 300
  },
  "battle-deployed@phone": {
@@ -161,7 +161,7 @@
  },
  "battle-elite@desktop": {
   "styles": "474efd1a47270404",
-  "png": "f9be964793fddf02",
+  "png": "b0b051b90a6a433e",
   "elements": 289
  },
  "battle-elite@phone": {
@@ -210,54 +210,54 @@
   "elements": 146
  },
  "codex-cards@desktop": {
-  "styles": "ba021d1d10d6cf0f",
-  "png": "e89a5c70cd4259c0",
-  "elements": 1312
+  "styles": "08d24ff66e0b3ebd",
+  "png": "67b89b99e3ccb0e4",
+  "elements": 1311
  },
  "codex-cards@phone": {
-  "styles": "e17f99a15285c9ea",
+  "styles": "0a680dadfd7d91f7",
   "png": "3cc1aadab5e5a896",
-  "elements": 1312
+  "elements": 1311
  },
  "codex-companies@desktop": {
-  "styles": "de224cf95482b2a3",
-  "png": "b36a4cc004bf152f",
-  "elements": 392
+  "styles": "2816cc02bbd1ebc6",
+  "png": "ba0b53a23f53f30c",
+  "elements": 391
  },
  "codex-companies@phone": {
-  "styles": "20d8bf6a21341099",
+  "styles": "c7f0f7eba9546df2",
   "png": "2a80c40a5ac8cd63",
-  "elements": 392
+  "elements": 391
  },
  "codex-heroes@desktop": {
-  "styles": "c3ed03035e32801b",
-  "png": "d56dd365b015c687",
-  "elements": 388
+  "styles": "d015fd1ffd33d18d",
+  "png": "426719e715603be6",
+  "elements": 387
  },
  "codex-heroes@phone": {
-  "styles": "6477a87a26e585c2",
+  "styles": "7f3aef698e5d5fc0",
   "png": "b97f1fa48142ca13",
-  "elements": 388
+  "elements": 387
  },
  "codex-trinkets@desktop": {
-  "styles": "f67f07983e94473e",
-  "png": "8f227392fa7c47db",
-  "elements": 364
+  "styles": "f4301bc85c30afc2",
+  "png": "83f37510d306be41",
+  "elements": 363
  },
  "codex-trinkets@phone": {
-  "styles": "7ae881c55a966bae",
+  "styles": "a6364ff3c3ef5a7a",
   "png": "f19603480482e2b6",
-  "elements": 364
+  "elements": 363
  },
  "codex-enemies@desktop": {
-  "styles": "a1280453ba6d8a6d",
-  "png": "899e6a4ccb389fd9",
-  "elements": 416
+  "styles": "91ae2b44291bdda5",
+  "png": "b7713977b5c70851",
+  "elements": 415
  },
  "codex-enemies@phone": {
-  "styles": "69eef3325c590c13",
+  "styles": "a5e9b8ff1abacbfc",
   "png": "7797d71852805fd3",
-  "elements": 416
+  "elements": 415
  },
  "profile@desktop": {
   "styles": "878b174b195f9b15",
@@ -270,24 +270,24 @@
   "elements": 247
  },
  "chronicles@desktop": {
-  "styles": "94bba10791d845e5",
-  "png": "46c17e70474de5de",
-  "elements": 97
+  "styles": "4d723e7dc64aec55",
+  "png": "c75559465f156a1a",
+  "elements": 96
  },
  "chronicles@phone": {
-  "styles": "07a9ae48903769cc",
+  "styles": "56fffcf952334d10",
   "png": "ba461e46b286c6cb",
-  "elements": 97
+  "elements": 96
  },
  "options@desktop": {
-  "styles": "8f2099a505b612cf",
-  "png": "0c59836f8bdad471",
-  "elements": 122
+  "styles": "88f12f7c008e0796",
+  "png": "a956838bc6615313",
+  "elements": 121
  },
  "options@phone": {
-  "styles": "9c5d6751dc89e3a8",
+  "styles": "bb8728123a195887",
   "png": "7a1d2cbaacb417d8",
-  "elements": 122
+  "elements": 121
  },
  "run-end@desktop": {
   "styles": "2da252668ddd86c2",
