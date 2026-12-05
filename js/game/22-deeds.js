@@ -386,7 +386,18 @@
       btn.textContent = n ? `Train · ${n} ready · free` : "Train · no deeds done yet";
       btn.disabled = false; // even with none ready it shows who is close
       btn.classList.toggle("tsx-has-ready", n > 0);
+      btn.parentNode.prepend(btn); // train first, then choose how to spend the evening
     }
+    // training doesn't take the evening, so the inn says so
+    const intro = document.querySelector("#app .journey-stop article > p");
+    if (intro && /Choose how to spend the evening/.test(intro.textContent))
+      intro.textContent = "The innkeeper offers a room and space to drill. Train whoever has earned it, then choose how to spend the evening.";
+    const relabel = () => {
+      const d = document.querySelector("#app .journey-stop .tsu-divider span");
+      if (d) d.textContent = "Train freely · then choose one";
+      return !!d;
+    };
+    if (!relabel()) requestAnimationFrame(() => relabel() || setTimeout(relabel, 60));
     const bad = scarred().length;
     if (btn && bad && !document.querySelector("#app .tsx-surgeon"))
       btn.insertAdjacentHTML("afterend", `<button class="tsx-surgeon" onclick="tsTendScars()">See the surgeon · ${SURGEON} gold a scar</button>`);
