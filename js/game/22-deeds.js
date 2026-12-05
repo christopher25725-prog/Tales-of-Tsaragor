@@ -9,7 +9,7 @@
    damage, archers deal it, cavalry and beasts kill, supports hold the
    field, followers fall, tactics are played). A card that has done its
    deed is Ready, and an inn trains every Ready card for free (no cap;
-   training no longer takes the evening). A trained card then works on a
+   training takes the evening, like resting). A trained card then works on a
    second deed, which makes it a Veteran: +1/+1 for units, a free draw for
    tactics, and a gilded frame.
    A unit trained at the inn takes a name ("Old Tam, Recruit"). A unit
@@ -345,7 +345,8 @@
       .map((k, i) => (stage(k) === 1 && eligible(k) && !recAt(i)?.ready ? `<li><b>${C[k].name}</b> · ${deedLine(k, recAt(i)).replace(/^Deed: /, "")}</li>` : ""))
       .filter(Boolean);
     modal(
-      `<h2>Train your company</h2><p>${ready.length ? "Every card that has done its deed can be trained tonight, free of charge." : "No card has done its deed yet."}</p><div class="grid">${opts}</div>` +
+      `<h2>Train your company</h2><p>${ready.length ? "Every card that has done its deed can be trained tonight, free of charge. Training takes the evening: there's no rest after it." : "No card has done its deed yet."}</p><div class="grid">${opts}</div>` +
+        (R.active.tsxTrained ? `<button type="button" onclick="closeModal()">Done for the night</button>` : "") +
         (working.length ? `<details class="tsx-working"><summary>Still proving themselves (${working.length})</summary><ul>${working.join("")}</ul></details>` : ""),
       true,
     );
@@ -364,10 +365,10 @@
       R.deck[index] = trained;
       const rec = moveRecord(id, k, index);
       R.journal.push("Trained " + C[id].name + " as " + titled(trained, rec) + " at the inn.");
+      R.active.tsxTrained = true;
       save();
       if (readyIdx().length) return showInnTraining();
-      closeModal();
-      return showStop();
+      return closeModal(); // ends the evening (below)
     }
     // the drill yard and the merchant: their own price, any card
     const r = priorTrain.apply(this, arguments);
@@ -375,7 +376,15 @@
     return r;
   };
   window.trainInnCard = trainInnCard;
-  // the inn's buttons: free training (it no longer takes the evening) and the surgeon
+  // training takes the evening: once a card is trained, closing the list ends the visit
+  const priorClose = closeModal;
+  closeModal = function () {
+    const r = priorClose.apply(this, arguments);
+    if (innProper() && R.active.tsxTrained) completeStop();
+    return r;
+  };
+  window.closeModal = closeModal;
+  // the inn's buttons: free training and the surgeon
   const priorStop = showStop;
   showStop = function () {
     const r = priorStop.apply(this, arguments);
@@ -383,21 +392,10 @@
     const btn = document.querySelector(`#app .journey-stop button[onclick="camp('train')"]`);
     if (btn) {
       const n = readyIdx().length;
-      btn.textContent = n ? `Train · ${n} ready · free` : "Train · no deeds done yet";
+      btn.textContent = n ? `Train · ${n} ready` : "Train · no deeds done yet";
       btn.disabled = false; // even with none ready it shows who is close
       btn.classList.toggle("tsx-has-ready", n > 0);
-      btn.parentNode.prepend(btn); // train first, then choose how to spend the evening
     }
-    // training doesn't take the evening, so the inn says so
-    const intro = document.querySelector("#app .journey-stop article > p");
-    if (intro && /Choose how to spend the evening/.test(intro.textContent))
-      intro.textContent = "The innkeeper offers a room and space to drill. Train whoever has earned it, then choose how to spend the evening.";
-    const relabel = () => {
-      const d = document.querySelector("#app .journey-stop .tsu-divider span");
-      if (d) d.textContent = "Train freely · then choose one";
-      return !!d;
-    };
-    if (!relabel()) requestAnimationFrame(() => relabel() || setTimeout(relabel, 60));
     const bad = scarred().length;
     if (btn && bad && !document.querySelector("#app .tsx-surgeon"))
       btn.insertAdjacentHTML("afterend", `<button class="tsx-surgeon" onclick="tsTendScars()">See the surgeon · ${SURGEON} gold a scar</button>`);
