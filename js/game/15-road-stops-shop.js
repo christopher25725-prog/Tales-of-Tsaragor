@@ -430,6 +430,21 @@
     render();
   };
 
+  // a card on the table can be bought once: it leaves the stock when you buy it
+  const priorBuy = buy;
+  window.buy = buy = function (id) {
+    const a = A(),
+      had = R?.deck?.length;
+    const r = priorBuy.apply(this, arguments);
+    if (a?.type === "shop" && R.deck.length > had && a.stock?.includes(id)) {
+      a.stock.splice(a.stock.indexOf(id), 1);
+      if (a.tsSale === id) delete a.tsSale;
+      save();
+      render();
+    }
+    return r;
+  };
+
   // training bought at the merchant: train without leaving the shop
   const priorTrain = trainInnCard;
   window.trainInnCard = trainInnCard = function (index, path) {
