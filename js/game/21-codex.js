@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/21-codex.js
    Codex v2: Companies & Captains, Heroes & Villains, Enemies.
-   Part 21 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 21 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 23458–23657 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-codex-v2 — Companies & Captains, Heroes & Villains, Enemies

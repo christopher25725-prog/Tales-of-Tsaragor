@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/15-road-stops-shop.js
    Decision stops on the road (roads v3) and the travelling merchant v2.
-   Part 15 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 15 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 21474–21947 of js/game.js. */
 /* ── ts-road-stops: decision stops on the road (roads v3) ──
    Each is a small trade-off. A stop can turn into a fight (forcing the toll

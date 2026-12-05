@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/08-display.js
    Display only: upgrade art, card frames v2, battle effects, battle layout, rarities v2, the woodcut menus.
-   Part 8 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 8 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 14770–16051 of js/game.js. */
 /* ── ts-upgrade-art: images made for upgrade paths ── */
 (function () {

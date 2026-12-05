@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/09-bosses-monsters.js
    Bosses v2 (Iron Castellan rework, three bosses per act for Acts II–III), boss art v2, monster hunts, Hunt effects.
-   Part 9 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 9 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 16052–17277 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-bosses-v2 — the Iron Castellan rework and three bosses each for

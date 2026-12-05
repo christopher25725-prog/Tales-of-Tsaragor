@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/13-records.js
    Chronicles of the Fallen, records and achievements.
-   Part 13 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 13 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 20761–21160 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-records-v2 — richer Chronicles of the Fallen, a fuller profile and
@@ -246,6 +246,7 @@
         fates: { ...(R.tsEliteFates || t.fates || {}) },
         upgrades: R.deck.filter((id) => /^trained:/.test(id) && (window.tsEliteV2?.[id.split(":")[1]] || id.split(":")[1] === "mara_vesk")),
         contracts: t.contracts || 0,
+        veterans: window.tsVeteransOfRun?.() || [],
         minutes: Math.round((Date.now() - (t.started || Date.now())) / 60000),
         where: win
           ? null
@@ -321,6 +322,8 @@
           ? `<details${i === 0 ? " open" : ""}><summary>The company's last muster · ${rec.deck.length} cards</summary><div class="tsr-deck">${deckList(rec.deck)}</div>${
               rec.trinkets.length ? `<h4>Trinkets</h4><p class="tsr-trinkets">${rec.trinkets.filter((id) => T[id]).map((id) => esc(T[id].name)).join(" · ")}</p>` : ""
             }${rec.upgrades.length ? `<h4>Elite upgrades</h4><p>${rec.upgrades.map((id) => esc(C[id]?.name || id)).join(" · ")}</p>` : ""}${fateLine ? `<h4>Elites met</h4><p>${fateLine}</p>` : ""}${
+              rec.veterans?.length ? `<h4>Veterans</h4><p>${rec.veterans.map((v) => esc(v.name + ", " + v.card) + (v.vet ? " ✦" : "") + (v.scar ? " · " + esc(v.scar) : "") + (v.falls ? " · fell " + v.falls + (v.falls === 1 ? " time" : " times") : "")).join("<br>")}</p>` : ""
+            }${
               rec.bosses.length || rec.monsters.length ? `<h4>Defeated</h4><p>${[...rec.bosses.map(bossName), ...rec.monsters.map(monsterName)].map(esc).join(" · ")}</p>` : ""
             }</details>`
           : `<p class="muted">Recorded before detailed chronicles were kept.</p>`;

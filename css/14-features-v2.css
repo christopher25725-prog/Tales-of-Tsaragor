@@ -342,3 +342,22 @@ html body #app .tss-curios .trinket-card .trinket-art { max-height: 150px; objec
 html body #app .tss-curios .trinket-card h3 { font-size: 19px !important; }
 html body #app .tss-curios .relic-flavour { display: none; }
 
+
+/* ── ts-deeds: names, deeds, scars, Veterans (22-deeds.js) ── */
+.card .tsx-of { display: block; font-size: .62em; letter-spacing: .5px; opacity: .85; margin-top: 1px; }
+.tsx-deckcard { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tsx-deckcard .tsx-deed { max-width: 190px; text-align: center; font-size: 11.5px; line-height: 1.25; color: #c9b48a; font-style: italic; }
+.tsx-deckcard.tsx-done .tsx-deed { color: #f0cf7a; font-style: normal; font-weight: 600; }
+html body :is(#app, #modal) .card .tsx-scar, html body :is(#app, #modal) .card.tsf .tsx-scar { position: absolute !important; top: 34px !important; right: 4px !important; left: auto !important; bottom: auto !important; width: auto !important; height: auto !important; margin: 0 !important; z-index: 6 !important; display: inline-block !important; padding: 1px 6px !important; border-radius: 3px !important; font: 600 9.5px/1.45 var(--tsu-display, serif) !important; letter-spacing: .6px !important; text-transform: uppercase; color: #f4e9d0 !important; box-shadow: 0 1px 3px #0009 !important; transform: none !important; }
+html body :is(#app, #modal) .card .tsx-scar.good { background: #3f5b34 !important; }
+html body :is(#app, #modal) .card .tsx-scar.bad { background: #7a2626 !important; }
+/* a Veteran: a gilded frame with a slow sheen */
+html body :is(#app, #modal) .card.tsx-vet.tsx-vet.tsx-vet { outline: 2px solid #e2bd5e !important; outline-offset: 1px; box-shadow: 0 0 16px 3px #e2bd5e99 !important; }
+html body :is(#app, #modal) .card.tsx-vet.tsx-vet.tsx-vet::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 7; border-radius: inherit; background: linear-gradient(115deg, transparent 35%, #fff3cc66 48%, transparent 60%); background-size: 260% 100%; animation: tsx-sheen 4.5s ease-in-out infinite; }
+@keyframes tsx-sheen { 0% { background-position: 130% 0; } 60%, 100% { background-position: -130% 0; } }
+@media (prefers-reduced-motion: reduce) { html body :is(#app, #modal) .card.tsx-vet.tsx-vet.tsx-vet::after { animation: none; } }
+.journey-stop button.tsx-has-ready { box-shadow: 0 0 0 1px #d9b45a, 0 0 10px #d9b45a66; }
+.tsx-working { margin-top: 14px; text-align: left; }
+.tsx-working summary { cursor: pointer; color: #c9b48a; }
+.tsx-working ul { margin: 8px 0 0 18px; columns: 2; font-size: 13px; line-height: 1.5; }
+@media (max-width: 620px) { .tsx-working ul { columns: 1; } }

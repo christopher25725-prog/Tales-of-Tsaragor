@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/12-trinkets-hand.js
    Trinkets v2, the hand rules (draw 3, keep 2), hand trinkets, trinket pictures.
-   Part 12 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 12 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 19953–20760 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-trinkets-v2 — every trinket reworked and handled in one place

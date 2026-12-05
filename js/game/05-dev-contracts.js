@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/05-dev-contracts.js
    Developer mode, the contract system, codex repairs, deathrattle and the company gallery.
-   Part 5 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 5 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 9306–10538 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-developer-mode-v1

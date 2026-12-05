@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/20-ring-the-bells.js
    Chapter 8 and the true ending: Ring the Bells.
-   Part 20 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 20 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. */
 
 /* ── ts-ring-the-bells ──

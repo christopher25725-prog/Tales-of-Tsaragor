@@ -1,6 +1,6 @@
 /* Tales of Tsaragor — js/game/07-inn-training-balance.js
    Card training at the inn, and balance pass v1.
-   Part 7 of 22. The parts load in order (see index.html); later parts wrap earlier ones,
+   Part 7 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 12554–14769 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════
    ts-inn-card-training
