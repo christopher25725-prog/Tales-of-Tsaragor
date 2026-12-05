@@ -395,6 +395,12 @@
       btn.textContent = n ? `Train · ${n} ready` : "Train · no deeds done yet";
       btn.disabled = false; // even with none ready it shows who is close
       btn.classList.toggle("tsx-has-ready", n > 0);
+      // Rest first, Train right below it
+      const rest = document.querySelector(`#app .journey-stop button[onclick="camp('rest')"]`);
+      if (rest && rest.parentNode === btn.parentNode) {
+        btn.parentNode.prepend(rest);
+        rest.after(btn);
+      }
     }
     const bad = scarred().length;
     if (btn && bad && !document.querySelector("#app .tsx-surgeon"))
