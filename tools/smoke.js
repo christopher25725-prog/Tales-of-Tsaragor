@@ -145,6 +145,37 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     return out;
   });
   screens.forEach((m) => check(false, 'screen: ' + m));
+
+  // 4. The prologue plays through on a fresh profile and leaves no run or history behind
+  const pro = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  pro.on('pageerror', (e) => errors.push('prologue: ' + e.message));
+  await pro.goto(INDEX);
+  await pro.waitForTimeout(1000);
+  const prologue = await pro.evaluate(async () => {
+    const out = [], wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const skip = async () => { while (document.querySelector('.tsb-talk')) { tsBoarSkip(); await wait(30); } };
+    if (!document.querySelector('.tspro-scene')) return ['prologue did not start on a fresh profile'];
+    tsPrologueAnswer('who', 'cult'); tsPrologueAnswer('carried', 'nail');
+    tsPrologueGate(); tsPrologueGateChoice('away'); tsPrologueRaid();
+    tsPrologueFight('raid'); await wait(1500); await skip();
+    if (!B || R?.tsPrologue !== 'raid') out.push('raid battle did not start');
+    B.enemy = 0; checkEnd(); await wait(100);
+    tsPrologueFight('helion'); await wait(1500); await skip();
+    if (!B || R?.tsPrologue !== 'helion') out.push('Golden Guard battle did not start');
+    B.enemy = Math.floor(B.enemyMax / 2); renderBattle(); await wait(1200);
+    for (let i = 0; i < 20 && !document.querySelector('.tspro-scene'); i++) { await skip(); await wait(150); }
+    if (!/Faraday/.test(document.querySelector('.tspro-scene h1')?.textContent || '')) out.push('Helion did not end the night');
+    tsPrologueDone(); await wait(800);
+    if (!/fall down/.test(document.querySelector('.tsb-talk')?.textContent || '')) out.push('Boar did not greet the stumbling stranger');
+    await skip();
+    const s = TS_STORE.get('story');
+    if (s.origin?.who !== 'cult' || s.origin?.carried !== 'nail' || s.origin?.gate !== 'away') out.push('origin not saved: ' + JSON.stringify(s.origin));
+    if (!s.seen.prologueDone || !s.seen.stumble) out.push('prologue not marked done');
+    if (TS_STORE.get('run')) out.push('the prologue left a run behind');
+    if ((M.history || []).length) out.push('the prologue wrote run history');
+    return out;
+  });
+  prologue.forEach((m) => check(false, 'prologue: ' + m));
   errors.forEach((m) => check(false, 'page error: ' + m));
 
   await browser.close();

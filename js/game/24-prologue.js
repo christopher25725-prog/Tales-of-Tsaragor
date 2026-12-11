@@ -1,0 +1,309 @@
+/* Tales of Tsaragor — js/game/24-prologue.js
+   The prologue: who you were, the night Helion sold his camp, and how you stumbled into the Horned Boar.
+   Part 24 of 24. Loads AFTER the event emitters on purpose: its wrappers of victory, finishRun,
+   newTurn and header must be outermost, so a prologue battle never reaches the records, the
+   run history or the story hooks. */
+/* ── ts-prologue ──
+   Plays once per profile (story.seen.prologueDone), on the first boot of a new profile, or on
+   the next boot of an older profile that hasn't seen it (unless a real run is in progress).
+   Flow:
+     1. questions: origin (mercenary / Ca'lestra follower / prisoner) and what you carried out;
+     2. the camp, a short text scene;
+     3. the river gate, one choice (stop / look away / help);
+     4. raiders over the palisade, a battle you win (the tutorial);
+     5. the Golden Guard, a battle you can't win: Helion steps in at your third turn
+        (or sooner, if you get them to half health, win, or fall);
+     6. some time later, you stumble into the Horned Boar, not remembering.
+   Saved in story.origin = { who, carried, gate, at }. The battles run on a throwaway R
+   with R.tsPrologue = "raid" | "helion"; it is cleared before the Boar opens.
+   Tests: window.__tsNoPrologue = true (in an init script) keeps it from starting.
+   Dev: tsPrologue() replays from the camp scene, tsPrologue(true) from the questions. */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const story = () => TS_STORE.get("story");
+  const setStory = (fn) => TS_STORE.update("story", fn);
+  const origin = () => story().origin || null;
+  const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
+  SPK.memory = { name: "A memory", mark: "❂", tone: "#3b3340" };
+
+  /* ── backgrounds (existing art) ── */
+  const ART = {
+    camp: "assets/1bb4a83ebcbc.webp",
+    gate: "assets/b04ad29245a7.webp",
+    cage: "assets/9efcde0700ff.webp",
+    fire: "assets/e5af1ad1b9c1.webp",
+    faraday: "assets/d9cb21fcdd72.webp",
+  };
+
+  /* ── the questions ── */
+  const ORIGINS = {
+    merc: {
+      label: "A sword in the Golden Captain's company.",
+      mem: "Gold-trimmed mail. A captain who knew your name and said it like a promise.",
+      co: 0,
+    },
+    cult: {
+      label: "A follower of the quiet goddess.",
+      mem: "Wax in your ears. A prayer you were never allowed to say aloud. A sign drawn under your collar.",
+      co: 1,
+    },
+    prisoner: {
+      label: "Somebody's property.",
+      mem: "A cage on a wagon bed. A chain. Being counted every morning by a man who never looked up.",
+      co: 2,
+    },
+  };
+  const CARRIED = {
+    coin: { label: "A gold coin, still warm from somebody's hand.", later: "a gold coin with the Golden Captain's face worn off it" },
+    bell: { label: "A small bell with no tongue.", later: "a small bell with no tongue" },
+    nail: { label: "An iron nail, hot enough to hurt.", later: "an iron nail that is still, somehow, warm" },
+  };
+
+  /* ── the night, by origin ── */
+  const CAMP = {
+    open: "The camp sat in a bend of the river: three hundred souls under one banner. Soldiers, cooks, farriers, and children who ran water up from the river for a copper a day. Helion's company. They called him the Golden Captain, and nobody in that camp could remember a contract he had lost.",
+    merc: "You had marched under his banner for four years. You knew the watchwords, the songs, and which of the cooks watered the ale. That night you had the second watch at the river gate.",
+    cult: "You had come to the camp the way the goddess's people go everywhere: quietly, under another name. You carried water, mended harness, and listened. The quiet goddess wanted to know what the Golden Captain was about to buy.",
+    prisoner: "You were not one of his. You were something he carried: chained in a cage on the back of a wagon with five others, fed once a day, counted every morning. Nobody told you who had paid for you, or who was going to.",
+    close: "It was a warm night. A boy was singing by the water barrels. You remember that. You remember almost nothing after it.",
+  };
+  const GATE = {
+    merc: {
+      art: "gate",
+      text: "Past midnight there's a knock at the river gate: three short, one long. Anders has the gate with you. He doesn't ask for the watchword. He just lifts the bar, and men in grey cloaks come through without a lantern between them. \"Captain's guests,\" Anders says. \"Don't look at them.\"",
+      stop: "Draw your sword and call the watch.",
+      away: "Look away. The captain's business is the captain's.",
+      help: "Help Anders with the bar.",
+    },
+    cult: {
+      art: "gate",
+      text: "Past midnight you're down at the river with the water skins when Anders lifts the bar of the river gate for men in grey cloaks. No lantern. The last of them passes close, and under his hood he draws the quiet goddess's sign at you with one finger. He knows what you are.",
+      stop: "Shout for the watch.",
+      away: "Lower your eyes and keep filling the skins.",
+      help: "Answer the sign.",
+    },
+    prisoner: {
+      art: "cage",
+      text: "Past midnight the cage wagon rocks as someone climbs onto the step. Anders, with a lantern, and behind him men in grey cloaks. They don't look at the others. They look at you. One of them counts on his fingers, nods, and writes something down. \"That one,\" he says. \"Alive.\"",
+      stop: "Rattle the cage and scream for anyone.",
+      away: "Stay silent. Make yourself small.",
+      help: "Hold the stranger's eye.",
+    },
+  };
+  const AFTER_GATE = {
+    stop: "Nobody comes. Nobody was ever going to come. Somewhere behind the tents, the first fire catches.",
+    away: "It's the easiest thing you've ever done. A moment later, behind the tents, the first fire catches.",
+    help: "Whatever it meant, it changed nothing. Or it changed everything. Behind the tents, the first fire catches.",
+  };
+  const RAID = {
+    merc: "Raiders come over the palisade with torches in their teeth. Your squad is already running towards you. Somebody shoves a shield into your hands.",
+    cult: "Raiders come over the palisade with torches. The camp's cooks and farriers look around for someone to tell them what to do, and for some reason they look at you.",
+    prisoner: "Raiders come over the palisade with torches. A burning tent collapses onto the cage wagon and the door springs open. Somebody throws you a sword, hilt first. The other prisoners are already out.",
+  };
+  const GUARD = {
+    open: "The raiders break and run, and only then do you see they were never the attack. They were the noise. Down the main lane, between the burning tents, the Golden Guard is walking in step. Helion's own. They aren't fighting the fire. They're killing everyone who runs from it.",
+    merc: "Your own banner. Your own brothers. One of them raises a hand to you, as if in greeting, then levels his spear.",
+    cult: "The man in the grey cloak walks behind them, writing names.",
+    prisoner: "The man in the grey cloak points at you.",
+  };
+  const HELION = {
+    merc: "You were one of my best. I'm sorry it has to be you. No. I'm sorry it has to be tonight.",
+    cult: "The goddess's little mouse. Run home and tell her she was outbid.",
+    prisoner: "Not that one. That one's already paid for. Leave it breathing.",
+  };
+  const TIPS = [
+    ["memory", "Your hand is at the bottom. Play a unit onto the field: it costs energy, shown on the card."],
+    ["memory", "A unit on the field can attack once a turn. Drag it onto an enemy, or onto the enemy commander."],
+    ["memory", "Bring the commander's health to nothing and the raiders break. End your turn when you're out of moves."],
+  ];
+
+  /* ── the two battles' enemies ── */
+  enemy("ts_pro_blade", "Golden Blade", 3, 4, "soldier");
+  enemy("ts_pro_shield", "Golden Shield", 2, 6, "soldier", { guard: true });
+  CARD_ART.ts_pro_blade = CARD_ART.marauder || CARD_ART.cutpurse;
+  CARD_ART.ts_pro_shield = CARD_ART.tollguard || CARD_ART.cutpurse;
+  CARD_LORE.ts_pro_blade = "Helion's own guard wear gold on their mail and keep step even through fire.";
+  CARD_LORE.ts_pro_shield = "The Golden Guard never break formation. That night they didn't need to.";
+  ENEMY_PORTRAIT_CARDS.ts_golden = "bannerman";
+  const BATTLES = {
+    raid: { name: "Raiders over the Palisade", hp: 14, plan: [["cutpurse"], ["slinger"], ["cutpurse"]], rule: "Torches and knives. They want the camp burning.", kind: "raiders" },
+    helion: {
+      name: "The Golden Guard",
+      hp: 40,
+      plan: [["ts_pro_shield", "ts_pro_blade"], ["ts_pro_blade"], ["ts_pro_shield", "ts_pro_blade"]],
+      rule: "Helion's own guard. They don't stop.",
+      kind: "ts_golden",
+    },
+  };
+
+  /* ── screens ── */
+  const busy = () => !!R?.tsPrologue && !R.over;
+  function scene(artKey, label, title, text, actions) {
+    screen = "prologue";
+    B = null;
+    closeModal();
+    document.body.classList.remove("menu-open");
+    $("#stats").innerHTML = "";
+    $("#app").innerHTML =
+      `<section class="journey-stop road-stop-scene road-stop-inn tspro-scene" style="--road-stop-art:url('${ART[artKey]}')"><article>` +
+      `<small>${esc(label)}</small><h1>${esc(title)}</h1>${(Array.isArray(text) ? text : [text]).map((p) => `<p>${esc(p)}</p>`).join("")}` +
+      `<div class="actions tspro-actions">${actions}</div></article></section>`;
+    window.scrollTo?.(0, 0);
+  }
+  const ROMAN = ["I", "II", "III"];
+  // a choice drawn the way the woodcut UI draws choices, with room for a second line
+  const choice = (i, call, label, mem) =>
+    `<button class="tsu-choice tspro-choice" data-tsu="1" aria-label="${esc(label)}" onclick="${call}"><span class="tsu-ring">${ROMAN[i]}</span><span class="tsu-ct">${esc(label)}${mem ? `<i class="tspro-mem">${esc(mem)}</i>` : ""}</span><span></span></button>`;
+  const btn = (label, call, primary) => `<button class="${primary ? "primary" : ""}" onclick="${call}">${esc(label)}</button>`;
+
+  let draft = {};
+  function askOrigin() {
+    draft = {};
+    scene("camp", "SOME THINGS YOU REMEMBER. MOST YOU DON'T.", "Before the fire, who were you?",
+      ["It comes back in pieces, and the pieces don't always fit."],
+      Object.entries(ORIGINS).map(([k, o], i) => choice(i, `tsPrologueAnswer('who','${k}')`, o.label, o.mem)).join(""));
+  }
+  function askCarried() {
+    scene("fire", "SOME THINGS YOU REMEMBER. MOST YOU DON'T.", "What did you carry out of the camp?",
+      ["Your hand was closed around something. It still is."],
+      Object.entries(CARRIED).map(([k, c], i) => choice(i, `tsPrologueAnswer('carried','${k}')`, c.label)).join(""));
+  }
+  window.tsPrologueAnswer = (q, v) => {
+    draft[q] = v;
+    if (q === "who") return askCarried();
+    setStory((s) => { s.origin = { who: draft.who, carried: draft.carried, gate: null, at: Date.now() }; });
+    camp();
+  };
+  function camp() {
+    const o = origin();
+    scene("camp", "BEFORE", "The Golden Captain's camp", [CAMP.open, CAMP[o.who], CAMP.close], btn("Remember →", "tsPrologueGate()", true));
+  }
+  window.tsPrologueGate = () => {
+    const g = GATE[origin().who];
+    scene(g.art, "THE SECOND WATCH", "The river gate", g.text, ["stop", "away", "help"].map((k) => btn(g[k], `tsPrologueGateChoice('${k}')`)).join(""));
+  };
+  window.tsPrologueGateChoice = (k) => {
+    setStory((s) => { s.origin = Object.assign({}, s.origin, { gate: k }); });
+    scene(GATE[origin().who].art, "THE SECOND WATCH", "The river gate", [AFTER_GATE[k], "Then they all catch at once."], btn("Run towards the shouting →", "tsPrologueRaid()", true));
+  };
+  window.tsPrologueRaid = () => scene("fire", "THE CAMP BURNS", "Over the palisade", RAID[origin().who], btn("Fight →", "tsPrologueFight('raid')", true));
+
+  /* ── a battle on a throwaway run ── */
+  window.tsPrologueFight = (step) => {
+    const o = origin();
+    const co = ORIGINS[o.who]?.co ?? 0;
+    const deck = startingDeck(co, 0);
+    R = {
+      v: 2, company: co, captain: 0, hp: 30, max: 30, gold: 0, deck, act: 0, row: 0, lane: 1,
+      route: [], reward: null, over: false, wins: 0, journal: [], started: Date.now(), trinkets: [],
+      active: { id: "prologue-" + step, row: 0, lane: 1, type: "battle", done: false, from: [], encounter: JSON.parse(JSON.stringify(BATTLES[step])) },
+      tsPrologue: step,
+    };
+    deck.forEach(discover);
+    document.body.dataset.act = 0;
+    beginBattle();
+    if (step === "raid") window.tsWhenDialogueIdle(() => B && R?.tsPrologue === "raid" && window.tsStorySay(TIPS));
+  };
+
+  // quiet the road's narrator and the elites: nothing on the road has happened yet
+  const priorTurn = window.newTurn;
+  window.newTurn = newTurn = function () {
+    if (B && busy()) Object.assign(B, { tsNarrStart: true, tsNarrLow: true, tsNarrDeath: true, tsEliteSpoke: true, tsEliteFallLine: true, tsPactOffered: true });
+    const r = priorTurn.apply(this, arguments);
+    if (B && R?.tsPrologue === "helion" && B.turn >= 3) helionStepsIn();
+    return r;
+  };
+  const priorHeader = window.header;
+  window.header = header = function () {
+    const r = priorHeader.apply(this, arguments);
+    if (busy()) $("#stats").innerHTML = `The night of the fire<br>♥ ${B ? B.hp : R.hp}/${R.max}`;
+    return r;
+  };
+  TS_EVENTS.on("battle:rendered", () => {
+    if (B && R?.tsPrologue === "helion" && B.enemy <= B.enemyMax / 2) helionStepsIn();
+  });
+
+  // winning the raid moves on; nothing reaches the rewards or the records
+  const priorVictory = window.victory;
+  window.victory = victory = function () {
+    if (!busy()) return priorVictory.apply(this, arguments);
+    if (R.tsPrologue === "helion") return helionStepsIn();
+    B = null;
+    R = null;
+    TS_STORE.set("run", null);
+    const o = origin();
+    scene("fire", "THE CAMP BURNS", "Gold in the smoke", [GUARD.open, GUARD[o.who]], btn("Stand →", "tsPrologueFight('helion')", true));
+  };
+  // falling in the raid: try again; falling to the Guard, or leaving: Helion has his night
+  const priorFinish = window.finishRun;
+  window.finishRun = finishRun = function (win) {
+    if (!busy()) return priorFinish.apply(this, arguments);
+    if (R.tsPrologue === "raid" && B && !win)
+      return window.tsStorySay([["memory", "Not like this. Not yet. You remember getting back up."]], () => window.tsPrologueFight("raid"));
+    if (R.tsPrologue === "helion" && B) return helionStepsIn();
+    return stumble();
+  };
+
+  /* ── Helion steps in ── */
+  function helionStepsIn() {
+    if (!B || B.tsHelion) return;
+    B.tsHelion = true;
+    const who = origin()?.who || "merc";
+    document.body.insertAdjacentHTML("beforeend", '<div class="tspro-veil"></div>');
+    setTimeout(() => window.tsStorySay(
+      [
+        ["memory", "The Golden Guard steps aside. All of them at once, as if they heard an order you didn't."],
+        ["helion", HELION[who]],
+        ["helion", "Draghul pays. He always pays."],
+        ["memory", "He opens his hand. Something in the iron answers him: in the swords, in the nails, in the buckles of your coat."],
+      ],
+      () => {
+        if (B) {
+          B.allies = [];
+          B.hand = [];
+          B.hp = 1;
+          try { renderBattle(); } catch (e) {}
+        }
+        window.tsStorySay(
+          [
+            ["memory", "Everyone beside you falls at once."],
+            ["memory", "The last thing you see is the boy from the water barrels, staring at the Golden Captain with his mouth open."],
+            ["memory", "Then nothing."],
+          ],
+          stumble,
+        );
+      },
+    ), 500);
+  }
+
+  /* ── some time later ── */
+  function stumble() {
+    document.querySelectorAll(".tspro-veil").forEach((v) => v.remove());
+    B = null;
+    R = null;
+    TS_STORE.set("run", null);
+    const o = origin() || {};
+    const held = CARRIED[o.carried]?.later || "something you can't name";
+    scene("faraday", "LATER. YOU DON'T KNOW HOW MUCH LATER.", "Faraday", [
+      "Days. A season. Longer. You don't remember the road, only that your feet are bleeding and the boots aren't yours.",
+      `Your hand is closed around ${held}, and it won't open.`,
+      "A town at the head of a trade road. Lamps in the rain. A sign creaking over a door: a boar, with a pair of horns nobody asked it to have. You stumble in.",
+    ], btn("Push the door open →", "tsPrologueDone()", true));
+  }
+  window.tsPrologueDone = () => {
+    setStory((s) => { s.seen.prologueDone = true; });
+    window.tsBoar();
+  };
+
+  /* ── when it plays ── */
+  window.tsPrologue = (fresh) => {
+    if (R?.tsPrologue) { R = null; TS_STORE.set("run", null); }
+    if (fresh || !origin()) return askOrigin();
+    camp();
+  };
+  // the test tools set __tsNoPrologue so their screens stay the ones they always captured
+  const wanted = () => !window.__tsNoPrologue && !story().seen?.prologueDone && (!R || R.over || R.tsPrologue);
+  // the first menu is drawn before this file loads; replace it straight away
+  if (wanted()) window.tsPrologue();
+})();
+/* ── end ts-prologue ── */

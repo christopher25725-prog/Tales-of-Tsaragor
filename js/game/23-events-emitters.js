@@ -1,5 +1,6 @@
 /* Tales of Tsaragor — js/game/23-events-emitters.js
-   Event emitters. MUST load last: wraps the outermost version of each core function.
+   Event emitters. MUST load after every feature file: wraps the outermost version of each core function.
+   (24-prologue.js comes after it on purpose: it must be outermost to stop a prologue battle reaching rewards, records or history.)
    Part 23 of 23. The parts load in order (see index.html); later parts wrap earlier ones,
    so keep the order. Formerly lines 23658–23798 of js/game.js. */
 /* ════════════════════════════════════════════════════════════════════

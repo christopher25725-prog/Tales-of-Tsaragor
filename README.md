@@ -16,10 +16,11 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 | `js/render.js` | Render pipelines (`TS_PIPELINE`): a screen = a core draw function plus named steps. |
 | `js/game/01-core.js` | The core game: cards, companies, the run, the road, battles, rewards, rendering. |
 | `js/game/02-…` to `22-…` | Features in the order they extend the core: combat, elites and bosses, contracts, enemies, inn training and balance, display, bosses v2 and monsters (with the `TS_BOSSES` registry), the map, elites v2, trinkets and the hand, records, drag input, road stops and the shop, the story, elite stories, captain threads, the true ending (Ring the Bells), the codex, card deeds and veterans. Each file's header says what it holds. |
-| `js/game/23-events-emitters.js` | Emits the game events. **Must load last.** |
+| `js/game/23-events-emitters.js` | Emits the game events. Must load after every feature file. |
+| `js/game/24-prologue.js` | The prologue: the origin questions, the night Helion sold his camp (two battles), and stumbling into the Horned Boar. Loads **after** the emitters on purpose: its wrappers must be outermost, so a prologue battle never reaches the rewards, the records or the run history. |
 | `assets/` | Card art, portraits, backgrounds and music. Files are named by a short content id. |
 
-**Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are `js/game/23-events-emitters.js`, which must stay the last script. Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
+**Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are `js/game/23-events-emitters.js`, which must stay the last feature script (only the prologue comes after it). Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
 
 **CSS.** Add styles for a screen to the file that holds that screen, and prefer a more specific selector over `!important`. Most of the remaining `!important`s fight inline styles, animations or older rules; consolidating a screen's rules (checked by `npm run test:style`) is how to remove them.
 

@@ -191,3 +191,10 @@ html body #app .journey-stop.tse-ending-art { background: linear-gradient(90deg,
 @media (max-width: 760px) { html body #app .journey-stop.tse-ending-art { background: linear-gradient(0deg, rgba(10, 9, 7, .9), rgba(10, 9, 7, .55)), var(--tse-art) center / cover no-repeat !important; } }
 /* codex: not yet seen (21-codex.js) */
 .cx-unknown .cx-blank{display:grid;place-items:center}.cx-unknown .cx-blank b{font-family:"TS Cardo",Georgia,serif;font-size:34px;color:rgba(231,200,115,.45)}.cx-unit.cx-unknown .cx-blank b{font-size:22px}
+
+/* ── ts-prologue (24-prologue.js): the questions, the night of the fire, Faraday ── */
+.tspro-scene article { width: min(100%, 640px); }
+.tspro-scene article > p { font-family: "TS Crimson", Georgia, serif; font-size: 19px; line-height: 1.5; }
+html .tspro-scene .tspro-choice .tspro-mem { display: block; margin-top: 4px; font-family: "TS Crimson", Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.35; font-variant: normal; text-transform: none; letter-spacing: 0; opacity: .75; }
+.tspro-veil { position: fixed; inset: 0; z-index: 65; background: rgba(0, 0, 0, .35); animation: tsproDark 4s ease-in forwards; }
+@keyframes tsproDark { to { background: rgba(0, 0, 0, .8); } }

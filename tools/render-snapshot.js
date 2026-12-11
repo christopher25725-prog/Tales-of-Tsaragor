@@ -40,6 +40,7 @@ SCENARIOS.push({ name: 'elite-0', co: 1, cap: 0, act: 0, type: 'elite' }, { name
       let a = 1234567;
       Math.random = () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
       HTMLMediaElement.prototype.play = () => Promise.resolve();
+      window.__tsNoPrologue = true;
     });
     await p.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
     await p.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));

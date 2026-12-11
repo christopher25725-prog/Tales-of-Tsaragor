@@ -342,6 +342,25 @@
     ST.visits++;
     window.__tsBoarChapterTold = 0;
     const todo = ch.map((c) => c.n).filter((n) => REVEAL[n] && !ST.seen[n]);
+    // after the prologue (24-prologue.js): you stumble in, not remembering how you got here
+    if (ST.origin && ST.seen.prologueDone && !ST.seen.stumble) {
+      ST.seen.prologue = true;
+      ST.seen.stumble = true;
+      store();
+      const MARK = {
+        merc: "Gold trim on that collar, under the mud. I'd cut it off before anyone else sees it.",
+        cult: "There's wax in your ear. I won't ask whose prayer that is. Don't tell me.",
+        prisoner: "That's a chain mark on your wrist. Nobody here will ask about it. Nobody here asks about anything.",
+      };
+      return say([
+        ["keeper", "Sit down before you fall down. No, not on the floor. There."],
+        ["reiner", "Look at this one. Went down the well already, by the look of it, and the well spat it back up."],
+        ["keeper", "You don't know where you are. I've seen that look before. Faraday. The Horned Boar. You walked in with nothing but whatever's in that fist."],
+        ["keeper", MARK[ST.origin.who] || MARK.merc],
+        ["keeper", "Somebody with nothing to remember has nothing to lose. Factor Wren is hiring companies at the corner table. Nobody else will take his contract: there's a man in the woods towards Riverside with axes where his hands should be."],
+        ["keeper", "Talk to him when you can stand. I'll put the ale on your tab. Everyone's on a tab here."],
+      ]);
+    }
     if (!ST.seen.prologue) {
       ST.seen.prologue = true;
       store();
