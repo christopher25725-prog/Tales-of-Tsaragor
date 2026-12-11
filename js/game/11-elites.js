@@ -3088,3 +3088,106 @@
   }
 })();
 /* ── end ts-faction-card-paths ── */
+
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-boss-card-upgrade-art — own art for the 72 boss-card upgrades and the
+   12 company-card upgrades (made with ChatGPT, 2026-12-12). Must come after
+   ts-boss-cards-v2 and ts-faction-card-paths, which create these paths.
+   ════════════════════════════════════════════════════════════════════ */
+(function () {
+  const ART = {
+    "ts_cast_bulwark:gatehouse": "assets/bed588502435.webp",
+    "ts_cast_bulwark:doorward": "assets/3865737c7615.webp",
+    "ts_cast_standard:banner": "assets/9b22d29e8833.webp",
+    "ts_cast_standard:rallying": "assets/3411f6313a75.webp",
+    "ts_cast_halberd:gate": "assets/c671b4fa06c9.webp",
+    "ts_cast_halberd:captain": "assets/201f6349ab47.webp",
+    "ts_cast_hold:line": "assets/5c64153581bf.webp",
+    "ts_cast_hold:bar": "assets/47b5afc8d909.webp",
+    "ts_maw_stalker:pack": "assets/9b866e32a3cc.webp",
+    "ts_maw_stalker:alpha": "assets/bcdb9904c657.webp",
+    "ts_maw_cub:yearling": "assets/24d340fd4774.webp",
+    "ts_maw_cub:runt": "assets/e88809c209fd.webp",
+    "ts_maw_hunter:tracker": "assets/e35625dcc09b.webp",
+    "ts_maw_hunter:ravager": "assets/cb11c692490d.webp",
+    "ts_abb_devotee:zealot": "assets/22be6c1f5914.webp",
+    "ts_abb_devotee:penitent": "assets/96958194fb56.webp",
+    "ts_abb_censer:thurible": "assets/7d39739d3983.webp",
+    "ts_abb_censer:priest": "assets/441af7f066ee.webp",
+    "ts_abb_martyr:saint": "assets/a554ea06e156.webp",
+    "ts_abb_martyr:kindled": "assets/02be288e064c.webp",
+    "ts_abb_offering:searing": "assets/028c855f1ca0.webp",
+    "ts_abb_offering:tithe": "assets/1be50dfbb06e.webp",
+    "ts_col_scribe:keeper": "assets/95d0481137ec.webp",
+    "ts_col_scribe:auditor": "assets/cc741c4d3a1a.webp",
+    "ts_col_enforcer:warden": "assets/f114f109b36d.webp",
+    "ts_col_enforcer:bailiff": "assets/abb80aa1f21b.webp",
+    "ts_col_hound:blood": "assets/18237e36e83a.webp",
+    "ts_col_hound:collar": "assets/e7d437ec4133.webp",
+    "ts_col_call:foreclose": "assets/af605875bd72.webp",
+    "ts_col_call:interest": "assets/5f597d74f6d0.webp",
+    "ts_mar_bearer:reclaimed": "assets/5fd0ed31ecd6.webp",
+    "ts_mar_bearer:ragged": "assets/89bf32545e53.webp",
+    "ts_mar_lancer:outrider": "assets/3850457eb778.webp",
+    "ts_mar_lancer:captain": "assets/707394761bbe.webp",
+    "ts_mar_marksman:volley": "assets/4bb83b1a53e8.webp",
+    "ts_mar_marksman:sharpshooter": "assets/6fc3cf519f92.webp",
+    "ts_mar_raise:rises": "assets/e7f252f702cc.webp",
+    "ts_mar_raise:rally": "assets/f805be093f97.webp",
+    "ts_sai_choir:cantor": "assets/6147a229c0e3.webp",
+    "ts_sai_choir:embers": "assets/1850d97d260d.webp",
+    "ts_rel_claim:saint": "assets/0f2db356b68f.webp",
+    "ts_rel_claim:armour": "assets/4bd179008c65.webp",
+    "ts_abt_brother:elder": "assets/e1d0ffdf2c38.webp",
+    "ts_abt_brother:hush": "assets/98fe5c585375.webp",
+    "ts_abt_vowkeeper:sworn": "assets/ff8187efb0f1.webp",
+    "ts_abt_vowkeeper:breaker": "assets/0e038513cca6.webp",
+    "ts_abt_herald:crier": "assets/3fb3be99bf1d.webp",
+    "ts_abt_herald:silent": "assets/55b3146b16a9.webp",
+    "ts_abt_vow:eternal": "assets/63789d937552.webp",
+    "ts_abt_vow:stillness": "assets/3f03cfa26386.webp",
+    "ts_cinder_witness:ashen": "assets/a91f50d89283.webp",
+    "ts_cinder_witness:confessor": "assets/b5d900d68dde.webp",
+    "ts_blood_ledger:red": "assets/eac7b2aca49f.webp",
+    "ts_blood_ledger:debts": "assets/f980f840fa8f.webp",
+    "ts_iron_remnant:veteran": "assets/7f6e2b645fc0.webp",
+    "ts_iron_remnant:captain": "assets/07e69525285b.webp",
+    "ts_final_resolve:blood": "assets/c8830741beba.webp",
+    "ts_final_resolve:iron": "assets/8f6e823774a8.webp",
+    "ts_wild_covenant:deep": "assets/df86531653e1.webp",
+    "ts_wild_covenant:open": "assets/151bcce15fbe.webp",
+    "ts_pit_sapper:mine": "assets/b82cca181724.webp",
+    "ts_pit_sapper:trench": "assets/6e4c5376b9ae.webp",
+    "ts_maw_howl:moon": "assets/22555bfddde6.webp",
+    "ts_maw_howl:hunting": "assets/8d4c364d2224.webp",
+    "ts_pit_arbalist:heavy": "assets/4d3e2d37a4d8.webp",
+    "ts_pit_arbalist:rampart": "assets/47dedac92655.webp",
+    "ts_pit_mantlet:iron": "assets/8d79bf5e3a09.webp",
+    "ts_pit_mantlet:rolling": "assets/b58ac88cdaa7.webp",
+    "ts_pit_barrage:burning": "assets/d3fdd31f688f.webp",
+    "ts_pit_barrage:volley": "assets/c00edf08128f.webp",
+    "ts_sai_ringer:great": "assets/55cfecc29880.webp",
+    "ts_sai_ringer:toll": "assets/941e0c7ff850.webp",
+    "ts_sai_penitent:martyr": "assets/d5448981ab31.webp",
+    "ts_sai_penitent:chained": "assets/6284c42487dc.webp",
+    "ts_sai_toll:final": "assets/c26b509720a9.webp",
+    "ts_sai_toll:silent": "assets/1744d080b5cf.webp",
+    "ts_rel_acolyte:reliquarist": "assets/632ad52d71f8.webp",
+    "ts_rel_acolyte:ossuary": "assets/925f9c4d91f7.webp",
+    "ts_rel_guard:ossuary": "assets/3b6edcde6d61.webp",
+    "ts_rel_guard:shield": "assets/0cc4f130db51.webp",
+    "ts_rel_knight:champion": "assets/2d686bf1cfe5.webp",
+    "ts_rel_knight:reaper": "assets/70632f3201e3.webp",
+    "ts_moon_hound:alpha": "assets/7c3f1d4b9408.webp",
+    "ts_moon_hound:silver": "assets/6114b10acc46.webp"
+  };
+  for (const [k, src] of Object.entries(ART)) {
+    const [base, key] = k.split(":");
+    const p = cardUpgradePaths[base]?.[key];
+    if (!p) continue;
+    p.art = src;
+    CARD_ART["trained:" + base + ":" + key] = src;
+  }
+})();
+/* ── end ts-boss-card-upgrade-art ── */
