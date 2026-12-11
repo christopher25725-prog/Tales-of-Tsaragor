@@ -3191,3 +3191,72 @@
   }
 })();
 /* ── end ts-boss-card-upgrade-art ── */
+
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-elite-decks-v3 — every elite fights with a deck that fits who they are
+   (2026-12-12). Three waves of enemy and company cards per elite; the paced
+   plan in 06 (ts-elite-route-and-deck-correction-v2) still decides when each
+   wave arrives. The elite's own card joins the fight once, on the fifth enemy
+   turn. Replaces the four generic company templates from ts-elite-company-decks-v1.
+   ════════════════════════════════════════════════════════════════════ */
+(function () {
+  const roster = window.tsEliteRoster;
+  if (!Array.isArray(roster)) return;
+  const DECKS = {
+    garran: { waves: [["tollguard", "cutpurse"], ["guard", "slinger"], ["ts_forsaken_oathguard", "tollguard"]], rule: "Garran's tollmen hold the road: Guards and Tolls. Garran joins the line on the fifth turn." },
+    maela: { waves: [["road_trapper", "cutpurse"], ["poacher", "knife_runner"], ["cutthroat_captain", "marauder"]], rule: "Maela's smugglers snare and run. Maela springs her own trap on the fifth turn." },
+    orric: { waves: [["tollguard", "guard"], ["pike", "surgeon"], ["warder", "ts_wing_banner"]], rule: "Orric keeps the gate shut with shields and pikes. He steps into the gateway on the fifth turn." },
+    rusk: { waves: [["recruit", "free_recruit"], ["recruit", "cutpurse"], ["ts_cap_3", "marauder"]], rule: "Rusk's unpaid levy comes in numbers. Rusk himself shows up on the fifth turn, still owed." },
+    hessa: { waves: [["raven", "slinger"], ["raven", "poacher"], ["falconer", "warhound"]], rule: "Crows and hunters strike your weakest first. Hessa slips in on the fifth turn." },
+    bram: { waves: [["knife_runner", "cutpurse"], ["asharcher", "rider"], ["ts_forsaken_blade", "duelist"]], rule: "Deserters fight hard and leave early. Bram rides in on the fifth turn." },
+    ysolda: { waves: [["guard", "surgeon"], ["field_medic", "archer"], ["sentinel", "ts_cap_0"]], rule: "Ysolda's supply line patches its wounded. She takes the field on the fifth turn." },
+    corven: { waves: [["guard", "archer"], ["sergeant", "tollguard"], ["ts_wing_vanguard", "standard"]], rule: "Corven's road wardens march in good order. Corven takes command on the fifth turn." },
+    sereth: { waves: [["follower", "ts_abb_wither_devotee"], ["ts_cap_13", "acolyte"], ["ts_abb_wither_martyr", "ts_plague_revenant"]], rule: "Sereth's faithful burn as they fall. Sereth walks into the smoke on the fifth turn." },
+    dorran: { waves: [["guard", "asharcher"], ["shieldwall", "warder"], ["ts_cap_18", "shieldwall"]], rule: "A wall of shields that barely moves. Dorran locks it shut on the fifth turn." },
+    kestrel: { waves: [["sapper", "knife_runner"], ["sapper", "asharcher"], ["arbalest", "duelist"]], rule: "Sappers strip your armour and light fuses. Kestrel brings the big charge on the fifth turn." },
+    mirelle: { waves: [["bannerman", "recruit"], ["ts_mar_bearer", "veteran"], ["ts_mar_lancer", "ashen_sergeant"]], rule: "They rally to a banner with no flag. Mirelle raises the empty pole on the fifth turn." },
+    varric: { waves: [["wolf", "pup"], ["warhound", "wolf"], ["ts_maw_stalker", "ts_beast_alpha"]], rule: "The Red-Maw pack hunts your weakest. Rimefang leads the charge on the fifth turn." },
+    tamsin: { waves: [["cutpurse", "ts_col_scribe"], ["ts_col_hound", "cutthroat_captain"], ["ts_col_enforcer", "asharcher"]], rule: "Paid men, collecting on every fallen ally. Tamsin comes to settle the account on the fifth turn." },
+    halvek: { waves: [["handler", "warhound"], ["bear", "raven"], ["ts_cap_31", "wolf"]], rule: "Handlers and their beasts. Grond himself wakes on the fifth turn." },
+    edris: { waves: [["pike", "archer"], ["ashpike", "pike"], ["ts_cast_halberd", "ashpike"]], rule: "Pikes at the pass: every flank bites back. Edris holds the centre from the fifth turn." },
+    veska: { waves: [["warhound", "raven"], ["ts_col_hound", "handler"], ["bear", "ts_maw_hunter"]], rule: "Hounds and hunters run you down. Veska comes to collect on the fifth turn." },
+    motherwax: { waves: [["wax_martyr", "follower"], ["choir", "wax_martyr"], ["penitent", "ts_sai_penitent"]], rule: "Candle-bearers who burn your captain as they gutter out. Mother Wax lights her own on the fifth turn." },
+    othren: { waves: [["flesh_stitcher", "abomination"], ["horror", "flesh_stitcher"], ["horror", "abomination"]], rule: "Stitched horrors, kept whole by their surgeons. Othren comes to work on the fifth turn." },
+    sistervale: { waves: [["choir", "hollow_novice"], ["shade", "ts_abt_brother"], ["confessor", "ts_sai_ringer"]], rule: "A silent choir that stills your strongest. Sister Vale begins her hymn on the fifth turn." },
+    pale: { waves: [["confessor", "shade"], ["silent_executioner", "ts_abt_herald"], ["silent_executioner", "ts_rel_knight"]], rule: "Confessors weaken, executioners finish. The Pale Confessor takes your confession on the fifth turn." },
+    rhett: { waves: [["ts_tok_gravebound", "ts_tok_gravebound"], ["ts_plague_revenant", "reliquary_keeper"], ["abomination", "avenger"]], rule: "The dead here don't stay down. Rhett gets up to join them on the fifth turn." },
+    alwen: { waves: [["ts_rel_acolyte", "reliquary_keeper"], ["ts_rel_guard", "shieldwall"], ["ts_rel_knight", "reliquary_keeper"]], rule: "Relic-guards in bone and gold. Alwen opens her reliquary on the fifth turn." },
+    penitent: { waves: [["penitent", "hollow_novice"], ["ts_sai_penitent", "wax_martyr"], ["penitent", "ts_abb_wither_martyr"]], rule: "Penitents who bleed to make the others stronger. The Last Penitent kneels on the fifth turn." }
+  };
+  const KEEP = { warcry: true, procession: true }; // these kinds have their own mechanic rule
+  for (const e of roster) {
+    const d = DECKS[e.id];
+    if (!d) continue;
+    const waves = d.waves.map((w) => w.filter((id) => C[id]));
+    if (waves.some((w) => !w.length)) continue;
+    e.deck = waves;
+    e.plan = waves;
+    e.tsSig = C[e.card] ? e.card : null;
+    e.rule = KEEP[e.kind] ? e.rule + " " + d.rule : d.rule;
+  }
+  window.tsEliteDecks = DECKS;
+  // the elite's own unit arrives once, on the fifth enemy turn
+  const SIG_TURN = 4;
+  const priorBegin = window.beginBattle;
+  window.beginBattle = beginBattle = function () {
+    const r = priorBegin.apply(this, arguments);
+    if (B && R?.active?.type === "elite" && !B.tsSigPlaced) {
+      const e = roster.find((x) => x.id === B.encounter?.champion);
+      const plan = B.encounter?.plan;
+      if (e?.tsSig && Array.isArray(plan) && plan.length > SIG_TURN) {
+        B.encounter.plan = plan.map((w) => w.slice());
+        B.encounter.plan[SIG_TURN] = [e.tsSig, ...B.encounter.plan[SIG_TURN]].slice(0, 2);
+        B.encounter.rule = e.rule;
+        B.tsSigPlaced = true;
+      }
+    }
+    return r;
+  };
+})();
+/* ── end ts-elite-decks-v3 ── */
