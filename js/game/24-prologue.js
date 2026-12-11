@@ -26,13 +26,19 @@
   const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
   SPK.memory = { name: "A memory", mark: "❂", tone: "#3b3340" };
 
-  /* ── backgrounds (existing art) ── */
+  /* ── art (made for the prologue with ChatGPT, 2026-12-11) ── */
   const ART = {
-    camp: "assets/1bb4a83ebcbc.webp",
-    gate: "assets/b04ad29245a7.webp",
-    cage: "assets/9efcde0700ff.webp",
-    fire: "assets/e5af1ad1b9c1.webp",
-    faraday: "assets/d9cb21fcdd72.webp",
+    camp: "assets/76955abe97b2.webp", // the camp in the river bend, the night before
+    gate: "assets/7124a112dfd6.webp", // the river gate, grey cloaks coming in
+    cage: "assets/177f7a6d8239.webp", // the cage wagon, being counted
+    fire: "assets/c921e878f207.webp", // raiders over the burning palisade
+    guard: "assets/344ee31e06e4.webp", // the Golden Guard in the burning lane
+    faraday: "assets/76ab9ffb2050.webp", // rain, Faraday, the Horned Boar's sign
+  };
+  // the battlefield behind each prologue battle: body.tspro-field-<step> (css/15-story-codex.css)
+  const setField = (step) => {
+    document.body.classList.remove("tspro-field-raid", "tspro-field-helion");
+    if (step) document.body.classList.add("tspro-field-" + step);
   };
 
   /* ── the questions ── */
@@ -120,11 +126,11 @@
   /* ── the two battles' enemies ── */
   enemy("ts_pro_blade", "Golden Blade", 3, 4, "soldier");
   enemy("ts_pro_shield", "Golden Shield", 2, 6, "soldier", { guard: true });
-  CARD_ART.ts_pro_blade = CARD_ART.marauder || CARD_ART.cutpurse;
-  CARD_ART.ts_pro_shield = CARD_ART.tollguard || CARD_ART.cutpurse;
+  CARD_ART.ts_pro_blade = "assets/fe0bdfde5d57.webp";
+  CARD_ART.ts_pro_shield = "assets/88f5da1da7f6.webp";
   CARD_LORE.ts_pro_blade = "Helion's own guard wear gold on their mail and keep step even through fire.";
   CARD_LORE.ts_pro_shield = "The Golden Guard never break formation. That night they didn't need to.";
-  ENEMY_PORTRAIT_CARDS.ts_golden = "bannerman";
+  ENEMY_PORTRAIT_CARDS.ts_golden = "ts_pro_shield";
   const BATTLES = {
     raid: { name: "Raiders over the Palisade", hp: 14, plan: [["cutpurse"], ["slinger"], ["cutpurse"]], rule: "Torches and knives. They want the camp burning.", kind: "raiders" },
     helion: {
@@ -139,13 +145,15 @@
   /* ── screens ── */
   const busy = () => !!R?.tsPrologue && !R.over;
   function scene(artKey, label, title, text, actions) {
+    setField(null);
+    try { hideArtPreview(); } catch (e) {} // a card hovered as the battle ended stays up otherwise
     screen = "prologue";
     B = null;
     closeModal();
     document.body.classList.remove("menu-open");
     $("#stats").innerHTML = "";
     $("#app").innerHTML =
-      `<section class="journey-stop road-stop-scene road-stop-inn tspro-scene" style="--road-stop-art:url('${ART[artKey]}')"><article>` +
+      `<section class="journey-stop road-stop-scene road-stop-inn tspro-scene" style="--road-stop-art:url('${new URL(ART[artKey], location.href).href}')"><article>` +
       `<small>${esc(label)}</small><h1>${esc(title)}</h1>${(Array.isArray(text) ? text : [text]).map((p) => `<p>${esc(p)}</p>`).join("")}` +
       `<div class="actions tspro-actions">${actions}</div></article></section>`;
     window.scrollTo?.(0, 0);
@@ -164,7 +172,7 @@
       Object.entries(ORIGINS).map(([k, o], i) => choice(i, `tsPrologueAnswer('who','${k}')`, o.label, o.mem)).join(""));
   }
   function askCarried() {
-    scene("fire", "SOME THINGS YOU REMEMBER. MOST YOU DON'T.", "What did you carry out of the camp?",
+    scene("faraday", "SOME THINGS YOU REMEMBER. MOST YOU DON'T.", "What did you carry out of the camp?",
       ["Your hand was closed around something. It still is."],
       Object.entries(CARRIED).map(([k, c], i) => choice(i, `tsPrologueAnswer('carried','${k}')`, c.label)).join(""));
   }
@@ -201,6 +209,7 @@
     };
     deck.forEach(discover);
     document.body.dataset.act = 0;
+    setField(step);
     beginBattle();
     if (step === "raid") window.tsWhenDialogueIdle(() => B && R?.tsPrologue === "raid" && window.tsStorySay(TIPS));
   };
@@ -232,7 +241,7 @@
     R = null;
     TS_STORE.set("run", null);
     const o = origin();
-    scene("fire", "THE CAMP BURNS", "Gold in the smoke", [GUARD.open, GUARD[o.who]], btn("Stand →", "tsPrologueFight('helion')", true));
+    scene("guard", "THE CAMP BURNS", "Gold in the smoke", [GUARD.open, GUARD[o.who]], btn("Stand →", "tsPrologueFight('helion')", true));
   };
   // falling in the raid: try again; falling to the Guard, or leaving: Helion has his night
   const priorFinish = window.finishRun;
