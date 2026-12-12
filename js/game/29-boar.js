@@ -36,6 +36,7 @@
     if (!bits.length) bits.push(m.runs ? "You've worked for them, but never all the way through." : "Hasn't worked with you yet.");
     return bits.join(" ");
   }
+  const BOARD_ART = "assets/ba4c27baf8ff.webp"; // the noticeboard by the door
   const RUMOURS = {
     brakkus: "Stravos swears he saw a man with axes for hands in the woods towards Riverside. Again.",
     anders: "There's a drunk at the ford who won't stop talking about a gate he should have kept shut.",
@@ -60,7 +61,7 @@
     const st = story(), chosen = st.rumour;
     const pats = Object.keys(window.tsPatrons || {});
     modal(
-      `<div class="tsbb-board"><small>THE HORNED BOAR · BY THE DOOR</small><h2>The Noticeboard</h2>` +
+      `<div class="tsbb-board"><small>THE HORNED BOAR · BY THE DOOR</small><h2>The Noticeboard</h2><img class="tsbb-art" src="${esc(BOARD_ART)}" alt="">` +
         `<p class="tsbb-intro">Contracts, bills and old notices, nailed over each other. Every patron on the road has a corner of it.</p>` +
         `<h3>Patrons</h3><div class="tsbb-patrons">${pats.map((pid) => `<div class="tsbb-patron">${PATRON_ART(pid) ? `<span class="tsbb-face" style="background-image:url('${esc(PATRON_ART(pid))}')"></span>` : ""}<div><b>${esc(window.tsPatrons[pid].name)}</b><i>${esc(window.tsPatrons[pid].chain)}</i><p>${esc(patronLine(pid))}</p></div></div>`).join("")}</div>` +
         `<h3>Rumours from the road</h3><p class="tsbb-intro">Follow one, and you'll find it on your next run.</p><div class="tsbb-rumours">${rumourOffer().map((id) => `<button class="tsbb-rumour ${chosen === id ? "on" : ""}" onclick="tsBoarRumour('${id}')"><span>“${esc(RUMOURS[id])}”</span><i>${chosen === id ? "You're following this one" : "Follow this rumour"}</i></button>`).join("")}</div>` +
@@ -75,7 +76,9 @@
   };
 
   /* ════════ 2. The back room ════════ */
-  const BACK_ART = "assets/6260ce305a3b.webp"; // the Draghul's Own painting (28-iron.js)
+  // The same door, one painting per Iron tier: wood, iron bands, all iron, the arch.
+  const DOOR_ART = ["assets/521e0972ef20.webp", "assets/032d49b2d00f.webp", "assets/0dd9da9579cf.webp", "assets/c07b824bfc4b.webp"];
+  const doorArt = () => DOOR_ART[Math.max(0, Math.min(3, iron().tier || 0))];
   const BOONS = {
     purse: ["Iron in the purse", "Start your next run with 75 more gold."],
     skin: ["Iron skin", "Start your next run with 8 more maximum health."],
@@ -91,7 +94,7 @@
       "There is no door behind the bar any more. There's an iron arch, and a red glow, and a chair waiting for you."][I.tier];
     const reiner = ["Reiner laughs at the newcomers, as always.", "Reiner coughs when you pass, a dry metal sound.", "Reiner's hands shake around his cup. He doesn't look at the door.", "Reiner is slumped over the bar. His eyes are the colour of old bronze."][I.tier];
     modal(
-      `<div class="tsbb-back"><small>THE HORNED BOAR · BEHIND THE BAR</small><h2>The Back Room</h2><img class="tsbb-art" src="${esc(BACK_ART)}" alt="">` +
+      `<div class="tsbb-back"><small>THE HORNED BOAR · BEHIND THE BAR</small><h2>The Back Room</h2><img class="tsbb-art tsbb-door" src="${esc(doorArt())}" alt="">` +
         `<p>${esc(tierLine)}</p><p class="tsbb-iron">✠ Lifetime Iron ${I.total} · ${esc(I.name)}${I.next ? ` · ${esc(["Iron-touched", "Iron-sworn", "Draghul's own"][I.tier])} at ${I.next}` : ""}</p><p><i>${esc(reiner)}</i></p>` +
         (took
           ? `<p class="tsbb-took">Draghul has already given you something for the next road: <b>${esc(BOONS[st.ironBoon]?.[0] || "his attention")}</b>. "Go on, then. Spend it."</p>`
@@ -184,8 +187,8 @@
       if (col && !col.querySelector(".tsb-board")) {
         const rum = story().rumour;
         col.insertAdjacentHTML("beforeend",
-          `<article class="tsb-card tsb-board"><small>BY THE DOOR</small><h3>The Noticeboard</h3><p>${rum ? `You're following a rumour: “${esc(RUMOURS[rum] || "")}”` : "Patrons and their memories, and rumours from the road."}</p><button onclick="tsBoarBoard()">Read the board →</button></article>` +
-          (unlockedBack() ? `<article class="tsb-card tsb-back"><small>BEHIND THE BAR</small><h3>The Back Room</h3><p>✠ Lifetime Iron ${iron().total} · ${esc(iron().name)}</p><button onclick="tsBoarBack()">Go through the door →</button></article>` : ""));
+          `<article class="tsb-card tsb-board"><img class="tsbb-thumb" src="${esc(BOARD_ART)}" alt=""><small>BY THE DOOR</small><h3>The Noticeboard</h3><p>${rum ? `You're following a rumour: “${esc(RUMOURS[rum] || "")}”` : "Patrons and their memories, and rumours from the road."}</p><button onclick="tsBoarBoard()">Read the board →</button></article>` +
+          (unlockedBack() ? `<article class="tsb-card tsb-back"><img class="tsbb-thumb" src="${esc(doorArt())}" alt=""><small>BEHIND THE BAR</small><h3>The Back Room</h3><p>✠ Lifetime Iron ${iron().total} · ${esc(iron().name)}</p><button onclick="tsBoarBack()">Go through the door →</button></article>` : ""));
       }
     } catch (e) { console.error("Boar hub:", e); }
     betweenRuns();

@@ -264,3 +264,7 @@ html body #app .tsb-card button { margin-top: 6px; }
 .tsbb-iron { font-weight: 600; color: #c4573a; }
 .tsbb-took { font-style: italic; }
 html body #app .tsb-card.tsb-back h3, html body #app .tsb-card.tsb-back p { color: #f0dcc4 !important; }
+/* Horned Boar hub art: noticeboard and the back-room door (one painting per Iron tier) */
+html body #app .tsb-card .tsbb-thumb { display: block; width: calc(100% + 0px); height: 96px; object-fit: cover; border-radius: 6px; margin: 0 0 8px; }
+html body #app .tsb-card.tsb-back .tsbb-thumb { object-position: 50% 35%; box-shadow: 0 0 14px rgba(200, 50, 20, .25); }
+.tsbb-art.tsbb-door { width: min(100%, 380px); max-height: none; aspect-ratio: 1; margin: 8px auto 12px; box-shadow: 0 0 22px rgba(200, 50, 20, .25); }
