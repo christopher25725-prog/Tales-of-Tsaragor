@@ -230,3 +230,9 @@ body.tsh-wax-broken .card .tsh-seal { opacity: 0.45; transform: rotate(18deg); }
 .campaign-node.tsh-msg .campaign-marker { color: #9fc0e0; text-shadow: 0 0 8px rgba(159, 192, 224, 0.7); }
 .campaign-node.tsh-msg .campaign-node-name { color: #cfe0f0; }
 .campaign-node.tsh-grave .campaign-marker { color: #b7c2b0; text-shadow: 0 0 8px rgba(183, 194, 176, 0.6); }
+/* codex: upgrade paths you've found */
+.ts-codex-upgrade-card { position: relative; }
+body .ts-codex-upgrade-card .ts-path-count { position: absolute !important; right: 6px !important; left: auto !important; top: 6px !important; margin: 0 !important; width: auto !important; z-index: 6; padding: 2px 7px; border-radius: 10px; font: 600 11px/1.4 var(--sans, Inter, sans-serif); color: #f3e7c9; background: rgba(28, 20, 12, 0.82); border: 1px solid rgba(214, 178, 106, 0.55); pointer-events: none; }
+.ts-codex-upgrade-card .ts-path-count.done { color: #1d1408; background: #d6b26a; }
+.ts-path-found { margin: 0 0 10px; font-style: italic; opacity: 0.85; }
+.ts-locked-path { opacity: 0.8; }

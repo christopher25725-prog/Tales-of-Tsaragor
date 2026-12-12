@@ -19,6 +19,7 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 | `js/game/23-events-emitters.js` | Emits the game events. Must load after every feature file. |
 | `js/game/24-prologue.js` | The prologue: the origin questions, the night Helion sold his camp (two battles), and stumbling into the Horned Boar. Loads **after** the emitters on purpose: its wrappers must be outermost, so a prologue battle never reaches the rewards, the records or the run history. |
 | `js/game/25-happenings.js` | The happenings: rare characters, one or two per run (`tsHappening(id)`), and the guest wall at the Horned Boar. All built: Brakkus, Anders, the Crimson One, Tigress, Helion and the Golden Guard, the Shepherd, the Messenger and the Gravedigger (Brakkus lives in 16-story.js). |
+| `js/game/26-happenings-codex.js` | Codex pages and achievements for the happenings, and upgrade paths that stay hidden in the codex until you unlock them. |
 | `assets/` | Card art, portraits, backgrounds and music. Files are named by a short content id. |
 
 **Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are `js/game/23-events-emitters.js`, which must stay the last feature script (only the prologue comes after it). Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
