@@ -70,12 +70,13 @@
 
   /* ── the card grid: how many paths of each card you've found ── */
   function badges() {
+    if (all()) return; // the developer library shows every path, so the counter says nothing there
     for (const el of document.querySelectorAll("#modal .ts-codex-upgrade-card[data-upgrade-card]")) {
       if (el.querySelector(".ts-path-count")) continue;
       const id = el.dataset.upgradeCard, ps = pathsOf(id);
       if (!ps.length) continue;
       const n = ps.filter((p) => unlocked(id, p)).length;
-      el.insertAdjacentHTML("beforeend", `<span class="ts-path-count ${n === ps.length ? "done" : ""}" title="Upgrade paths discovered">⇮ ${n}/${ps.length}</span>`);
+      el.insertAdjacentHTML("beforeend", `<span class="ts-path-count ${n === ps.length ? "done" : ""}" title="Upgrade paths discovered">⇮ ${n}/${ps.length} paths</span>`);
     }
   }
   const priorFaction = window.codexCardsFaction;
