@@ -268,3 +268,24 @@ html body #app .tsb-card.tsb-back h3, html body #app .tsb-card.tsb-back p { colo
 html body #app .tsb-card .tsbb-thumb { display: block; width: calc(100% + 0px); height: 96px; object-fit: cover; border-radius: 6px; margin: 0 0 8px; }
 html body #app .tsb-card.tsb-back .tsbb-thumb { object-position: 50% 35%; box-shadow: 0 0 14px rgba(200, 50, 20, .25); }
 .tsbb-art.tsbb-door { width: min(100%, 380px); max-height: none; aspect-ratio: 1; margin: 8px auto 12px; box-shadow: 0 0 22px rgba(200, 50, 20, .25); }
+/* The Keeper's tab (30-keeper.js) */
+.tsk-tab h3 { font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; margin: 16px 0 6px; }
+.tsk-intro, .tsk-how { font-style: italic; opacity: .85; }
+.tsk-how { font-size: .9em; }
+.tsk-count { font-size: 1.15em; color: #b8862e; margin: 6px 0; }
+.tsk-count i { font-size: .8em; opacity: .7; }
+.tsk-items, .tsk-guests { display: grid; gap: 8px; }
+.tsk-item, .tsk-guest { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid rgba(184, 134, 46, .35); border-radius: 6px; background: rgba(255, 255, 255, .03); }
+.tsk-item > div, .tsk-guest > div { flex: 1; }
+.tsk-item b, .tsk-guest b { display: block; }
+.tsk-item p, .tsk-guest p { margin: 2px 0 0; font-size: .92em; opacity: .9; }
+.tsk-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 4px; }
+.tsk-item button, .tsk-guest button { white-space: nowrap; }
+.tsk-item.owned { opacity: .75; }
+.tsk-owned { white-space: nowrap; font-size: .85em; color: #b8862e; }
+.tsk-face { width: 56px; height: 56px; flex: none; border-radius: 50%; background: center 20% / cover; border: 2px solid #b8862e; }
+.tsk-guest.on { border-color: #b8862e; box-shadow: 0 0 0 1px #b8862e inset; }
+.tsk-guest.away { opacity: .55; }
+.tsk-note { margin-top: 8px; font-style: italic; color: #7a5a1e; }
+html body #app .tsb-card.tsb-tab { margin-top: 18px; }
+@media (max-width: 640px) { .tsk-item, .tsk-guest { flex-wrap: wrap; } }

@@ -1,0 +1,289 @@
+/* Tales of Tsaragor — js/game/30-keeper.js
+   The Keeper's tab (2026-12-12). Part 30, loads after 29-boar.js.
+
+   Every run ends with the Keeper chalking tales on your tab: one for coming back, one per
+   act finale you beat, one per happening on your road, two more for a win. Tales buy
+   things that stay bought (story.tab): no stat boosts, only things that open up the world.
+
+   The catalogue is window.tsKeeperItems: { id, shelf, name, text, cost, ok?, art? }.
+   Later parts add their own shelves (cards, patron cards, starting swaps, trophies,
+   road stops, card backs, songs). This part adds the first one:
+
+   A bed for a guest → useful guests. One guest from the wall rides with you for a run,
+   each with something from their own story. If the run is lost, they're away from the
+   wall for two runs. */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const story = () => TS_STORE.get("story");
+  const setStory = (fn) => TS_STORE.update("story", fn);
+  const hist = () => (Array.isArray(M?.history) ? M.history : []);
+  const dev = () => document.body.classList.contains("ts-dev-active");
+  const real = () => R && !R.tsPrologue && !dev();
+
+  /* ════════ tales ════════ */
+  function tales() {
+    const st = story();
+    if (st.tales) return st.tales;
+    // a returning company already has a few stories to its name
+    const start = Math.min(20, hist().length * 2);
+    const t = { have: start, total: start, last: 0 };
+    setStory((s) => { s.tales = t; });
+    return t;
+  }
+  const addTales = (n) => setStory((s) => { const t = s.tales || tales(); s.tales = { ...t, have: t.have + n, total: t.total + n, last: n }; });
+  const owned = (id) => !!story().tab?.[id];
+  window.tsTales = () => tales().have;
+  window.tsTabOwned = owned;
+
+  function earned(win) {
+    const finales = win ? 3 : R.act || 0;
+    const haps = (R.tsHap || []).length;
+    return { n: 1 + finales + haps + (win ? 2 : 0), finales, haps, win };
+  }
+  TS_EVENTS.on("run:ending", ({ win, dev: d } = {}) => {
+    if (d || !R || R.tsPrologue || dev() || R.tsTalesCounted) return;
+    R.tsTalesCounted = true;
+    tales();
+    const e = earned(!!win);
+    addTales(e.n);
+    R.tsTalesNote = e;
+  });
+  TS_EVENTS.on("run:end", () => {
+    const e = R?.tsTalesNote;
+    const box = document.querySelector("#app .journey-stop article");
+    if (!e || !box || box.querySelector(".tsk-note")) return;
+    const why = ["coming back", e.finales && `${e.finales} act finale${e.finales > 1 ? "s" : ""}`, e.haps && `${e.haps} strange road${e.haps > 1 ? "s" : ""}`, e.win && "a win"].filter(Boolean).join(", ");
+    box.insertAdjacentHTML("beforeend", `<p class="tsk-note">✎ The Keeper chalks ${e.n} tale${e.n > 1 ? "s" : ""} on your tab (${esc(why)}). You have ${tales().have}.</p>`);
+  });
+
+  /* ════════ the catalogue ════════ */
+  const ITEMS = (window.tsKeeperItems ??= []);
+  ITEMS.push({
+    id: "bed", shelf: "Upstairs", cost: 6, name: "A bed for a guest",
+    text: "The Keeper makes up the spare room. One guest from the wall can ride with you each run, and bring something from their own story.",
+  });
+  window.tsKeeperBuy = function (id) {
+    const it = ITEMS.find((x) => x.id === id);
+    if (!it || owned(id) || tales().have < it.cost || (it.ok && !it.ok())) return;
+    setStory((s) => { s.tab = { ...(s.tab || {}), [id]: Date.now() }; s.tales = { ...s.tales, have: s.tales.have - it.cost }; });
+    it.bought?.();
+    window.toast?.(`${it.name} · on your tab`);
+    window.tsCheckAchievements?.();
+    window.tsKeeperTab(id);
+  };
+
+  /* ════════ useful guests ════════ */
+  const ST = () => story();
+  const GUESTS = {
+    anders: {
+      name: "Anders", happening: "anders",
+      ok: () => ST().anders?.fate === "spared",
+      img: () => CARD_ART.ts_anders,
+      boon: "He joins your deck with his ring of keys, and opens a locked cellar in every act: gold and a rare card, but something always follows you through.",
+      line: [["anders", "Got my keys. Got my bottle. Water, I mean. It's water."]],
+      apply() {
+        R.deck.push("ts_anders");
+        R.tsAnders = { with: true, cloaks: true, guest: true };
+        const ev = (R.route || []).slice(1, 6).flat().filter((n) => n.type === "event" && !n.done && !n.dstop && !n.mercenary && !n.tsBrakkus && !n.tsAnders);
+        const n = rnd(ev);
+        if (n) n.tsCellar = true;
+      },
+    },
+    tigress: {
+      name: "Tigress", happening: "tigress",
+      ok: () => (ST().tigress?.beaten || 0) > 0,
+      img: () => CARD_ART.ts_tigress,
+      boon: "She joins your company for the run. The beast goes where the food is.",
+      line: [["tigress", "The beast is hungry. Point it at something."]],
+      apply() { R.deck.push("ts_tigress"); },
+    },
+    messenger: {
+      name: "The Messenger", happening: "messenger",
+      ok: () => !!ST().messenger?.done,
+      img: () => CARD_ART.ts_courier,
+      boon: "He carries one last order: the fog over Act I lifts, and the Courier rides with you.",
+      line: [["messenger", "One more letter. Mine, this time. Here's the road ahead, as it's going to be."]],
+      apply() {
+        R.deck.push("ts_courier");
+        (R.route || []).flat().forEach((n) => (n.fog = false));
+      },
+    },
+    gravedigger: {
+      name: "The Gravedigger", happening: "gravedigger",
+      ok: () => !!ST().gravedigger?.met && !ST().gravedigger?.buried,
+      img: () => window.tsGravediggerArt?.digger,
+      boon: "He digs one grave before you leave town. Bury a card from your starting deck, and someone who rode with you in an earlier loop rises in its place, Forsaken, with Rise.",
+      line: [["gravedigger", "One grave before you go. Somebody's been waiting."]],
+      apply() { R.tsGuestGrave = { who: graveName() }; },
+    },
+    shep_pilgrims: {
+      name: "A freed pilgrim",
+      ok: () => (ST().shepherd?.freed || []).some((id) => C[id]),
+      img: () => { const f = (ST().shepherd?.freed || []).filter((id) => C[id]); return CARD_ART[f[f.length - 1]]; },
+      boon: "One of the pilgrims you freed from the Shepherd joins your company. They'd rather walk with you than sit and listen to the bell.",
+      line: [["narrator", "One of the freed pilgrims is waiting at the door with a pack. They don't ask. They just fall in behind the company."]],
+      apply() {
+        const f = (ST().shepherd?.freed || []).filter((id) => C[id]);
+        if (f.length) R.deck.push(rnd(f));
+      },
+    },
+  };
+  const awayFor = (k) => Math.max(0, (ST().guestAway?.[k] || 0) - hist().length);
+  const invitable = () => Object.entries(GUESTS).filter(([k, g]) => { try { return g.ok(); } catch (e) { return false; } });
+  window.tsKeeperGuests = GUESTS;
+
+  // hide guests who are away from the wall
+  const list = window.tsBoarGuestList || [];
+  for (let i = 0; i < list.length; i++) {
+    const f = list[i];
+    list[i] = () => { const g = f(); return g && GUESTS[g.key] && awayFor(g.key) ? null : g; };
+  }
+  // keep the guest's own happening off the road while they ride with you
+  for (const [k, g] of Object.entries(GUESTS)) {
+    const H = window.TS_HAPPENINGS?.[g.happening];
+    if (!H) continue;
+    const prev = H.ok;
+    H.ok = () => ST().guestNext !== k && (!prev || prev());
+  }
+
+  window.tsKeeperInvite = function (k) {
+    if (!owned("bed") || !GUESTS[k] || awayFor(k)) return;
+    setStory((s) => { s.guestNext = s.guestNext === k ? null : k; });
+    window.tsKeeperTab("guests");
+  };
+
+  TS_EVENTS.on("run:start", () => {
+    const k = ST().guestNext, g = GUESTS[k];
+    if (!real() || !g || !owned("bed")) return;
+    setStory((s) => { s.guestNext = null; });
+    let ok = false;
+    try { ok = g.ok(); } catch (e) {}
+    if (!ok || awayFor(k)) return;
+    g.apply();
+    R.tsGuest = k;
+    if (typeof discover === "function") R.deck.forEach((id) => discover(baseCardId(id)));
+    R.journal.push(`${g.name} rode out with you from the Horned Boar.`);
+    R.tsGuestHello = true;
+    save();
+  });
+  TS_EVENTS.on("map:shown", () => {
+    if (!R?.tsGuestHello) return;
+    R.tsGuestHello = false;
+    const g = GUESTS[R.tsGuest];
+    (window.tsWhenDialogueIdle || ((f) => setTimeout(f, 800)))(() => say(g.line, () => { if (R.tsGuestGrave && !R.tsGuestGrave.done) graveModal(); }));
+  });
+  TS_EVENTS.on("run:ending", ({ win, dev: d } = {}) => {
+    const k = R?.tsGuest;
+    if (d || dev() || !k || win || R.tsGuestCounted) return;
+    R.tsGuestCounted = true;
+    setStory((s) => { s.guestAway = { ...(s.guestAway || {}), [k]: hist().length + 3 }; });
+  });
+  TS_EVENTS.on("run:ending", ({ win, dev: d } = {}) => {
+    if (d || dev() || !win || !R?.tsGuest) return;
+    setStory((s) => { s.guestWins = (s.guestWins || 0) + 1; });
+  });
+
+  /* the Gravedigger's grave before you go */
+  function graveName() {
+    const inDeck = new Set((R.deck || []).map(baseCardId));
+    const names = (ST().gravedigger?.names || []).filter((id) => C[id] && !inDeck.has(id));
+    if (names.length) return rnd(names.slice(0, 6));
+    const mine = (window.tsEliteRoster || []).filter((e) => C[e.card] && !inDeck.has(e.card) && M?.tsHeroes?.[e.id] === "recruited");
+    return mine.length ? rnd(mine).card : null;
+  }
+  function graveModal() {
+    const gr = R?.tsGuestGrave, who = gr?.who;
+    if (!gr || gr.done) return;
+    const pool = R.deck.map((id, i) => [id, i]).filter(([id]) => C[id]?.type === "unit" && !C[id].token);
+    if (!who || !C[who] || !window.tsRegisterRisen || !pool.length) {
+      gr.done = true;
+      return say([["gravedigger", "Nobody's name on it yet. There will be. Go on."]]);
+    }
+    window.__tsGuestGrave = pool.map((p) => p[1]);
+    modal(
+      `<h2>One grave before you go</h2><p>The marker says ${esc(C[who].name.toUpperCase())}. "Something of equal weight goes in," he says, "and they come out."</p>` +
+        `<div class="grid">${pool.map(([id, i]) => `<button type="button" class="unit-button" onclick="tsKeeperGrave(${i})">${card(id)}</button>`).join("")}</div>` +
+        `<div class="actions"><button onclick="tsKeeperGrave(-1)">Let them rest</button></div>`,
+      true,
+    );
+  }
+  window.tsKeeperGrave = function (i) {
+    const gr = R?.tsGuestGrave, ok = window.__tsGuestGrave;
+    window.__tsGuestGrave = null;
+    closeModal();
+    if (!gr || gr.done) return;
+    gr.done = true;
+    if (i < 0 || !ok?.includes(i) || !R.deck[i]) {
+      R.journal.push("The Gravedigger filled the grave back in. They'll keep.");
+      save();
+      return;
+    }
+    const gone = R.deck[i], k = window.tsRegisterRisen(gr.who);
+    R.deck.splice(i, 1);
+    R.deck.push(k);
+    if (typeof discover === "function") discover(gr.who);
+    R.journal.push(`Buried ${C[gone].name} at the edge of town. ${C[gr.who].name} rose from the Gravedigger's grave.`);
+    save();
+    say([["narrator", `${C[gone].name} goes into the ground, and ${C[gr.who].name} climbs out, grey with river clay.`], ["gravedigger", "Look after this one. I'm running out of ground."]]);
+    if (screen === "map") try { map(); } catch (e) {}
+  };
+
+  /* ════════ the tab, at the bar ════════ */
+  window.tsKeeperTab = function (focus) {
+    const t = tales(), st = ST();
+    const shelves = [...new Set(ITEMS.map((x) => x.shelf))];
+    const item = (it) => {
+      const have = owned(it.id), can = t.have >= it.cost && (!it.ok || it.ok());
+      return `<div class="tsk-item ${have ? "owned" : ""}">${it.art ? `<img src="${esc(it.art)}" alt="">` : ""}<div><b>${esc(it.name)}</b><p>${esc(it.text)}</p></div>` +
+        (have ? `<span class="tsk-owned">On your tab ✓</span>` : `<button ${can ? "" : "disabled"} onclick="tsKeeperBuy('${it.id}')">${it.cost} tales</button>`) + `</div>`;
+    };
+    let guests = "";
+    if (owned("bed")) {
+      const inv = invitable();
+      guests = `<h3>A guest for the road</h3><p class="tsk-intro">The spare room's made up. Ask one guest to ride with you on the next run. Lose the run, and they'll be away from the wall for a while.</p>` +
+        (inv.length
+          ? `<div class="tsk-guests">${inv.map(([k, g]) => {
+              const away = awayFor(k), on = st.guestNext === k, img = g.img?.();
+              return `<div class="tsk-guest ${on ? "on" : ""} ${away ? "away" : ""}">${img ? `<span class="tsk-face" style="background-image:url('${esc(img)}')"></span>` : ""}<div><b>${esc(g.name)}</b><p>${esc(g.boon)}</p></div>` +
+                (away ? `<span class="tsk-owned">Away · back in ${away} run${away > 1 ? "s" : ""}</span>` : `<button onclick="tsKeeperInvite('${k}')">${on ? "Riding with you ✓" : "Ask them along"}</button>`) + `</div>`;
+            }).join("")}</div>`
+          : `<p class="tsk-intro">Nobody on the wall yet who can travel. Strange things happen on the road. Some of them end up here.</p>`);
+    }
+    modal(
+      `<div class="tsk-tab"><small>THE HORNED BOAR · AT THE BAR</small><h2>The Keeper's Tab</h2>` +
+        `<p class="tsk-intro">"Everyone who comes back has a story. I write them down. Some of them, I'll take as payment."</p>` +
+        `<p class="tsk-count">✎ ${t.have} tale${t.have === 1 ? "" : "s"} on your tab <i>· ${t.total} told in all</i></p>` +
+        `<p class="tsk-how">Every run earns tales: 1 for coming back, 1 for each act finale you beat, 1 for each strange road, 2 more for a win.</p>` +
+        shelves.map((s) => `<h3>${esc(s)}</h3><div class="tsk-items">${ITEMS.filter((x) => x.shelf === s).map(item).join("")}</div>`).join("") +
+        guests + `</div>`,
+      true,
+    );
+    if (focus === "guests") document.querySelector("#modal .tsk-guests")?.scrollIntoView?.({ block: "nearest" });
+  };
+
+  /* the card at the Boar, under the noticeboard */
+  const priorBoar = window.tsBoar;
+  window.tsBoar = function () {
+    const r = priorBoar.apply(this, arguments);
+    try {
+      const col = document.querySelector("#app .tsb-boar .tsb-col");
+      if (col && !col.querySelector(".tsb-tab")) {
+        const t = tales(), g = GUESTS[ST().guestNext];
+        const html = `<article class="tsb-card tsb-tab"><small>AT THE BAR</small><h3>The Keeper's Tab</h3><p>✎ ${t.have} tale${t.have === 1 ? "" : "s"} on your tab.${g && owned("bed") ? ` ${esc(g.name)} is riding with you next run.` : ""}</p><button onclick="tsKeeperTab()">Settle up →</button></article>`;
+        const board = col.querySelector(".tsb-board");
+        if (board) board.insertAdjacentHTML("afterend", html); else col.insertAdjacentHTML("beforeend", html);
+      }
+    } catch (e) { console.error("Keeper's tab:", e); }
+    return r;
+  };
+
+  /* achievements */
+  const ACH = window.tsAchievements;
+  if (Array.isArray(ACH)) ACH.push(
+    ["tab_first", "The Loop", "On the Slate", "Buy something on the Keeper's tab.", () => Object.keys(story().tab || {}).length > 0, "✎"],
+    ["tab_guest", "The Loop", "Good Company", "Win a run with a guest from the Horned Boar riding with you.", () => (story().guestWins || 0) > 0, "⌂"],
+  );
+})();
+/* ── end ts-keeper ── */
