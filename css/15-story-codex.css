@@ -1306,3 +1306,69 @@ html body #app .tssp-both .tssp-cards .card { width: 196px !important; min-heigh
 }
 /* ── end ts-spoils ── */
 html body #app .tssp button.tssp-pick.on .card { box-shadow: 0 0 0 1px #000, 0 0 0 3px #e0b862, 0 0 26px rgba(232,190,100,.4), 0 18px 30px rgba(0,0,0,.8) !important; }
+
+/* ── ts-merchant: the travelling merchant as a market cart (js/game/45-merchant.js) ── */
+#app > .tsm { position: relative; min-height: calc(100vh - 61px); box-sizing: border-box; padding: 18px 48px 24px; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+  background: linear-gradient(90deg, rgba(10,8,6,.9) 0%, rgba(10,8,6,.76) 55%, rgba(10,8,6,.12) 82%), linear-gradient(0deg, rgba(10,8,6,.85), transparent 42%), var(--road-stop-art, none) right center / cover no-repeat, #0c0a08; }
+.tsm small { font: 600 11px/1.2 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
+.tsm .tsm-top { display: flex; align-items: flex-start; gap: 24px; }
+.tsm .tsm-head { flex: 1; }
+.tsm h1 { margin: 4px 0 0; font: 400 36px/1.08 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+.tsm .tsm-say { width: 300px; flex: none; padding: 12px 16px; border-radius: 10px; background: rgba(244,234,210,.93); color: #2a1d10; font: italic 16px/1.35 "TS Crimson", Georgia, serif; position: relative; margin-right: 20px; }
+.tsm .tsm-say::after { content: ""; position: absolute; left: 60px; bottom: -11px; border: 11px solid transparent; border-bottom: 0; border-top-color: rgba(244,234,210,.93); }
+.tsm .tsm-empty { margin: 0; font: italic 16px "TS Crimson", Georgia, serif; color: #a89a80; }
+
+/* the rope with the cards */
+.tsm .tsm-line { position: relative; width: min(1040px, 72vw); padding-top: 6px; }
+.tsm .tsm-rope { position: absolute; left: -28px; right: -28px; top: 0; width: calc(100% + 56px); height: 44px; }
+.tsm .tsm-rope path { fill: none; stroke: #8a6a3a; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.tsm .tsm-wares { position: relative; display: flex; gap: 18px; padding: 10px 8px 0; min-height: 120px; }
+.tsm .tsm-ware { --w: min(166px, calc((min(1040px, 72vw) - 16px - (var(--n) - 1) * 18px) / var(--n))); display: flex; flex-direction: column; align-items: center; transform: rotate(var(--t, 0deg)); transform-origin: 50% 0; transition: transform .2s; }
+.tsm .tsm-ware:hover { transform: rotate(0deg) translateY(4px); z-index: 4; }
+.tsm .tsm-peg { width: 14px; height: 14px; border-radius: 50%; background: #6b4a26; border: 2px solid #2a1c10; margin-bottom: -7px; position: relative; z-index: 3; }
+html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: calc(var(--w) * 1.5) !important; box-shadow: 0 14px 28px rgba(0,0,0,.6); }
+#app .tsm button.tsm-tag { margin-top: -10px; position: relative; z-index: 3; padding: 4px 12px 5px; background: #efe1bf; color: #3a2814; border: 0; border-radius: 2px; box-shadow: 0 6px 12px rgba(0,0,0,.5); font: 18px "TS Cardo", Georgia, serif; cursor: pointer; transform: rotate(calc(var(--t, 0deg) * -1.5)); transition: background .15s, transform .15s; white-space: nowrap; }
+#app .tsm button.tsm-tag:hover:not(:disabled) { background: #fff3d2; transform: rotate(0deg) scale(1.06); border: 0; }
+#app .tsm button.tsm-tag:disabled { background: #b9ae95; color: #6a5c46; opacity: .85; }
+.tsm .tsm-tag b { font: 600 9.5px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; margin-right: 6px; }
+.tsm .tsm-tag b.sale { color: #a3322a; }
+.tsm .tsm-tag b.trained { color: #2f6a35; }
+
+/* the cloth, the signs, the purse */
+.tsm .tsm-low { display: flex; align-items: flex-end; gap: 28px; margin-top: auto; padding-top: 14px; }
+.tsm .tsm-cloth { width: 470px; flex: none; min-height: 220px; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; gap: 24px; padding: 18px 18px 16px; border-radius: 10px; background: radial-gradient(ellipse at 50% 40%, #5a1a14, #34100c 75%); border: 1px solid rgba(224,184,98,.25); box-shadow: 0 20px 40px rgba(0,0,0,.6); }
+.tsm .tsm-curio { flex: 1; max-width: 190px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.tsm .tsm-disc { width: 84px; height: 84px; border-radius: 50%; overflow: hidden; border: 3px solid #b8c4cf; box-shadow: 0 10px 22px rgba(0,0,0,.6); display: grid; place-items: center; background: #1a140c; cursor: help; }
+.tsm .tsm-curio.rare .tsm-disc { border-color: #e0b862; box-shadow: 0 0 26px rgba(224,184,98,.3), 0 10px 22px rgba(0,0,0,.6); }
+.tsm .tsm-disc img { width: 100%; height: 100%; object-fit: cover; }
+.tsm .tsm-disc i { font: normal 28px "TS Cardo", Georgia, serif; color: #e0b862; }
+.tsm .tsm-curio small { font-size: 9.5px; letter-spacing: .16em; color: #b8c4cf; }
+.tsm .tsm-curio.rare small { color: #e0b862; }
+.tsm .tsm-curio b { font: 400 17px/1.05 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+.tsm .tsm-curio > span { font: 14px/1.25 "TS Crimson", Georgia, serif; color: #ecd6b8; }
+.tsm .tsm-curio em { font: italic 12.5px/1.25 "TS Crimson", Georgia, serif; color: #c4a88a; }
+#app .tsm .tsm-curio button.tsm-tag { margin-top: 4px; transform: none; font-size: 16px; }
+.tsm .tsm-signs { width: 420px; flex: none; display: flex; flex-direction: column; gap: 7px; }
+#app .tsm button.tsm-sign { display: block; width: 100%; text-align: left; padding: 8px 14px; background: linear-gradient(180deg, #5a3d22, #3e2914); border: 1px solid #1e140a; border-radius: 3px; box-shadow: 0 8px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,160,.15); color: #f6e6c4; cursor: pointer; transition: transform .15s, filter .15s; }
+#app .tsm button.tsm-sign:hover:not(:disabled) { transform: translateX(4px); filter: brightness(1.15); border-color: #e0b862; background: linear-gradient(180deg, #5a3d22, #3e2914); }
+#app .tsm button.tsm-sign:disabled { opacity: .5; }
+.tsm .tsm-sh { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.tsm .tsm-sh b { font: 400 17px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #f6e6c4; }
+.tsm .tsm-sh i { font: normal 16px "TS Cardo", Georgia, serif; color: #f3d18a; white-space: nowrap; }
+.tsm .tsm-st { display: block; font: 11.5px/1.25 Inter, sans-serif; color: #d9c49e; margin-top: 2px; }
+.tsm .tsm-side { flex: 1; display: flex; flex-direction: column; align-items: flex-end; justify-content: flex-end; gap: 14px; margin: 0 52px 0 0; }
+.tsm .tsm-side .tsr-inn { margin: 0; }
+.tsm .tsm-purse { display: flex; align-items: center; gap: 10px; padding: 8px 18px 8px 10px; border-radius: 30px; background: rgba(14,11,8,.88); border: 1px solid rgba(224,184,98,.4); }
+.tsm .tsm-coin { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6d98e, #b07a22 70%, #6e4810); }
+.tsm .tsm-purse > b { font: 400 26px "TS Cardo", Georgia, serif; color: #f3d18a; }
+.tsm .tsm-purse > span { font: 13px/1.25 Inter, sans-serif; color: #b3a58a; }
+.tsm .tsm-purse small { font: 12px Inter, sans-serif; letter-spacing: 0; text-transform: none; color: #8f826a; }
+#app .tsm button.tsm-go { padding: 12px 24px; border: 1px solid #f3d18a; background: #a3322a; color: #fff4e0; border-radius: 3px; font: 19px "TS Cardo", Georgia, serif; cursor: pointer; }
+#app .tsm button.tsm-go:hover { background: #b83c32; border-color: #fff0c0; }
+@media (max-width: 1150px) {
+  .tsm .tsm-line { width: 100%; }
+  .tsm .tsm-wares { flex-wrap: wrap; }
+  .tsm .tsm-low { flex-wrap: wrap; }
+  .tsm .tsm-say { display: none; }
+}
+/* ── end ts-merchant ── */

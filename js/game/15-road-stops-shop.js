@@ -372,6 +372,8 @@
       const id = d.querySelector("button")?.getAttribute("onclick").match(/'([^']+)'/)?.[1];
       if (id && !T[id]?.pool && /MERCHANT ONLY/i.test(d.textContent)) d.classList.add("tsr-shop-only");
     });
+    // 45-merchant.js lays the stall out as a market cart once the other wrappers have run
+    if (window.tsMerchantDraw) queueMicrotask(window.tsMerchantDraw);
   }
 
   function pay(n) {
