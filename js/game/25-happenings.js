@@ -1479,3 +1479,380 @@
   window.tsHelionArt = ART;
 })();
 /* ── end ts-happening-helion ── */
+
+/* ── ts-happening-shepherd: Ca'lestra's pilgrim train ──
+   The kindest stop on the road. Once met, her cart follows the company and turns up once in
+   each stretch of Acts I and II. Her blessings are free and gentle, and each leaves a wax seal
+   on the card (a "trained:<id>:wax_<kind>" copy, so it can't be trained afterwards):
+   Hush (costs 1 less), Calm (+2 Health), Stillness (Guard), or Rest (she takes the card away
+   for good). In Act III, at the Abbey gate, everyone you gave her fights you, wax-eared, and
+   your sealed cards go quiet at the worst moment. Beat her and the seals break. */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const story = () => TS_STORE.get("story");
+  const SL = () => story().shepherd || {};
+  const setSL = (o) => TS_STORE.update("story", (s) => { s.shepherd = { ...(s.shepherd || {}), ...o }; });
+  const live = (a) => (a || []).filter((u) => u.hp > 0);
+  const abs = (p) => new URL(p, location.href).href;
+  const nm = (u) => C[u?.cardId || u?.id]?.name || "a unit";
+
+  window.TS_HAPPENINGS.shepherd = { name: "The Shepherd" };
+
+  const ART = {
+    cart: "assets/2ceab97e4674.webp",
+    gate: "assets/ac278aa7896b.webp",
+    shepherd: "assets/be980818a9d2.webp",
+    pilgrim: "assets/bb66076e0ada.webp",
+    crook: "assets/f8efaba9bde7.webp",
+  };
+  window.tsStorySpeakers = window.tsStorySpeakers || {};
+  window.tsStorySpeakers.shepherd = { name: "The Shepherd", sub: "of the pilgrim train", img: ART.shepherd, zoom: true };
+
+  /* ── wax-sealed cards ── */
+  const KINDS = {
+    hush: { name: "Hush", text: "costs 1 less", units: false },
+    calm: { name: "Calm", text: "+2 Health", units: true },
+    still: { name: "Stillness", text: "gains Guard", units: true },
+  };
+  const isWax = (id) => /^trained:[^:]+:wax_/.test(String(id));
+  function registerWax(base, kind) {
+    const key = "trained:" + base + ":wax_" + kind;
+    if (C[key]) return key;
+    const b = C[base];
+    if (!b || !KINDS[kind]) return null;
+    const w = { ...b, tsWax: kind };
+    if (kind === "hush") w.cost = Math.max(0, (b.cost || 0) - 1);
+    if (kind === "calm") w.hp = (b.hp || 0) + 2;
+    if (kind === "still") w.guard = true;
+    if (R?.tsShep?.broken && w.type === "unit") w.atk = (w.atk || 0) + 1;
+    w.text = (b.text ? b.text + " " : "") + `Wax-sealed: ${KINDS[kind].name}.`;
+    Object.defineProperty(C, key, { value: w, configurable: true });
+    CARD_ART[key] = CARD_ART[base] || (typeof EMBEDDED_ASSETS !== "undefined" ? EMBEDDED_ASSETS[b.img] : "");
+    CARD_LORE[key] = "A small, pretty wax seal sits on the corner of the card. It has been very quiet since.";
+    return key;
+  }
+  const restoreWax = () => { for (const id of R?.deck || []) if (isWax(id) && !C[id]) { const [, base, k] = String(id).split(":"); registerWax(base, k.slice(4)); } };
+  restoreWax();
+  TS_EVENTS.on("run:start", restoreWax);
+  // her blessings only take untrained cards; a sealed card can't be trained later
+  const priorCanTrain = canTrainCard;
+  window.canTrainCard = canTrainCard = (id) => (isWax(id) ? false : priorCanTrain(id));
+  // the broken seals: the overlay cracks, the art comes back
+  const markBroken = () => document.body.classList.toggle("tsh-wax-broken", !!R?.tsShep?.broken);
+  TS_EVENTS.on("battle:rendered", () => {
+    markBroken();
+    // hand cards aren't tagged with their card id, so mark the sealed ones here
+    for (const hc of document.querySelectorAll("#app .hand .hand-card")) {
+      const m = /play\((\d+)\)/.exec(hc.querySelector(".unit-button")?.getAttribute("onclick") || "");
+      const id = m && B?.hand?.[+m[1]];
+      const el = hc.querySelector(".card");
+      if (!el) continue;
+      el.classList.toggle("tsh-wax-card", isWax(id));
+      if (isWax(id) && !el.querySelector(".tsh-seal")) el.insertAdjacentHTML("beforeend", '<span class="tsh-seal" aria-hidden="true">✥</span>');
+    }
+  });
+  TS_EVENTS.on("map:shown", markBroken);
+  TS_EVENTS.on("stop:shown", markBroken);
+
+  /* ── the Abbey gate's own: the pilgrims and the Shepherd ── */
+  enemy("ts_wax_pilgrim", "Wax-Eared Pilgrim", 2, 4, "soldier", { text: "It doesn't flinch. It can't hear you." });
+  enemy("ts_shepherd_foe", "The Shepherd", 3, 16, "soldier", { guard: true, text: "Guard. Every second turn she hushes your strongest unit: it can't attack." });
+  CARD_ART.ts_wax_pilgrim = ART.pilgrim;
+  CARD_ART.ts_shepherd_foe = ART.shepherd;
+  CARD_LORE.ts_wax_pilgrim = "They come to her for peace. She gives them silence, which she thinks is the same thing.";
+  CARD_LORE.ts_shepherd_foe = "\"Hush now. It's nearly over.\"";
+  ENEMY_PORTRAIT_CARDS.ts_shepherd = "ts_shepherd_foe";
+
+  /* ── her crook ── */
+  T.ts_shep_crook = { name: "The Shepherd's Crook", rare: true, eventOnly: true, text: "Once per battle, the strongest enemy unit skips its first attack." };
+  PORTRAIT_ART.t_ts_shep_crook = ART.crook;
+  TS_EVENTS.on("turn:start", () => {
+    if (!B || !R?.trinkets?.includes("ts_shep_crook") || B.tsCrookUsed) return;
+    const f = live(B.foes).filter((x) => x.atk > 0).sort((a, b) => b.atk - a.atk)[0];
+    if (!f) return;
+    B.tsCrookUsed = true;
+    f.tsQuiet = B.turn;
+    addLog("THE SHEPHERD'S CROOK: " + nm(f) + " goes quiet this turn.");
+  });
+
+  /* ── the map: meeting in Act I, then her cart in every stretch ── */
+  const SH = () => R?.tsShep;
+  const plainStop = (x) => !x.dstop && !x.mercenary && !x.monster && !x.tsBrakkus && !x.tsAnders && !x.tsCrimsonCart && !x.tsCellar && !x.tsTigressMeet && !x.tsGold && !x.tsGoldOffer && !x.tsRed && !x.tsGreyCloaks && !x.tsShepCart && !x.tsShepMeet;
+  function placeCarts(rows, stretches) {
+    for (const [a, b] of stretches) {
+      const pool = rows.slice(a, b).flat().filter((x) => !x.done && plainStop(x));
+      const x = rnd(pool.filter((y) => y.type === "event")) || rnd(pool.filter((y) => y.type === "battle"));
+      if (x) { x.type = "event"; x.tsShepCart = true; x.encounter = null; }
+    }
+  }
+  const priorRoute = makeRoute;
+  window.makeRoute = makeRoute = function (act) {
+    const rows = priorRoute.apply(this, arguments);
+    if (act === 0 && window.tsHappening("shepherd")) {
+      const n = rnd(rows.slice(1, 3).flat().filter((x) => x.type === "event" && plainStop(x))) || rnd(rows.slice(1, 3).flat().filter((x) => x.type === "battle" && plainStop(x)));
+      if (n) { n.type = "event"; n.tsShepMeet = true; }
+    }
+    if (act === 1 && SH()) placeCarts(rows, [[1, 3], [3, 6], [6, 9]]);
+    if (act === 2 && SH()) {
+      const x = rnd(rows.slice(4, 8).flat().filter((y) => y.type === "battle" && plainStop(y)));
+      if (x) { x.tsShepGate = true; x.encounter = null; }
+    }
+    return rows;
+  };
+  const LABEL = {
+    tsShepMeet: ["✥", "A Quiet Cart", "A woman with a cart and a candle. No price, she says"],
+    tsShepCart: ["✥", "The Shepherd's Cart", "Her cart again. She has followed you. \"Let me ease your burden\""],
+    tsShepGate: ["✥", "The Abbey Gate", "The Shepherd, and everyone you gave her"],
+  };
+  const priorMap = window.map;
+  window.map = map = function () {
+    const r = priorMap.apply(this, arguments);
+    for (const n of (R?.route || []).flat()) {
+      if (n.done || n.fog) continue;
+      const k = Object.keys(LABEL).find((k) => n[k]);
+      if (!k) continue;
+      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
+      if (!btn) continue;
+      btn.classList.add("tsh-wax");
+      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
+      if (m) m.textContent = LABEL[k][0];
+      if (name) name.textContent = LABEL[k][1];
+      btn.title = LABEL[k][2];
+    }
+    return r;
+  };
+
+  /* ── the stops ── */
+  function scene(art, label, title, paras, actions) {
+    screen = "stop";
+    header();
+    $("#app").innerHTML =
+      `<section class="journey-stop road-stop-scene tsh-scene" style="--road-stop-art:url('${abs(art)}')"><article>` +
+      `<small>${esc(label)}</small><h1>${esc(title)}</h1>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}` +
+      `<div class="actions">${actions}</div></article></section>`;
+    // this stop replaces showStop, so it reports itself once, the way showStop would
+    const a = R?.active;
+    if (a && !a.tsShepShown) { a.tsShepShown = true; TS_EVENTS.emit("stop:shown", { type: a.type, node: a }); }
+  }
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a?.type === "event" && (a.tsShepMeet || a.tsShepCart) && !a.tsRite) return cartStop();
+    return priorShow.apply(this, arguments);
+  };
+  const uses = () => (SH() ? SH().blessed + SH().given.length : 0);
+  const BLESS = (a) => {
+    const unitsLeft = R.deck.some((id) => !isWax(id) && C[id]?.type === "unit" && id === baseCardId(id));
+    const anyLeft = R.deck.some((id) => !isWax(id) && id === baseCardId(id));
+    const b = (k, label, sub, ok) => `<button ${ok ? "" : "disabled"} onclick="tsShepBless('${k}')">${label} · ${sub}</button>`;
+    return b("hush", "Hush", "a card costs 1 less", anyLeft) +
+      b("calm", "Calm", "a unit gets +2 Health", unitsLeft) +
+      b("still", "Stillness", "a unit gains Guard", unitsLeft) +
+      b("rest", "Rest", "she takes a card away for good", R.deck.length > 8) +
+      `<button onclick="tsShepBless('leave')">${a.tsShepMeet ? "Thank her and walk on" : "Walk past her cart"}</button>`;
+  };
+  function cartStop() {
+    const a = R.active;
+    if (a.tsShepMeet && !SH()) {
+      R.tsShep = { blessed: 0, given: [], met: true };
+      setSL({ met: (SL().met || 0) + 1 });
+    }
+    if (a.tsDone) return scene(ART.cart, "THE PILGRIM ROAD", a.tsShepMeet ? "A Quiet Cart" : "The Shepherd's Cart", [a.tsDone], `<button class="primary" onclick="completeStop()">Continue →</button>`);
+    const who = story().origin?.who;
+    const paras = a.tsShepMeet
+      ? [
+          "A small covered cart waits by the road, and beside it a woman in plain grey pilgrim robes holds out a lit candle, as if she has been expecting you.",
+          "Behind her a line of pilgrims stands perfectly still. Every one of them has pale wax in their ears. None of them looks up.",
+          who === "cult"
+            ? "\"Oh,\" she says softly. \"You were one of ours once, weren't you? I can tell. You still listen for the bells.\""
+            : SL().met > 1
+              ? "\"You've walked with me before,\" she says. \"You were calmer, then. Let me ease your burden. There's no price. There never is.\""
+              : "\"You look so tired,\" she says. \"Let me ease your burden. There's no price. I only want you to rest.\"",
+        ]
+      : [
+          rnd([
+            "Her cart is waiting at the side of the road again. You didn't see it overtake you. You never do.",
+            "The candle first, then the cart, then her. The pilgrims behind her have grown in number.",
+            "She is sitting on the step of her cart, humming something with no tune. She stops when she sees you, and smiles.",
+          ]),
+          `"Let me ease your burden," the Shepherd says. ${uses() ? `"You've let me help ${uses()} time${uses() > 1 ? "s" : ""} already. Doesn't it feel lighter?"` : "\"Still carrying everything yourself?\""}`,
+        ];
+    scene(ART.cart, "THE PILGRIM ROAD", a.tsShepMeet ? "A Quiet Cart" : "The Shepherd's Cart", paras, BLESS(a));
+  }
+  window.tsShepBless = function (k) {
+    const a = R?.active;
+    if (!a || a.tsDone || !SH()) return;
+    if (k === "leave") {
+      a.tsDone = a.tsShepMeet ? "She doesn't seem to mind. \"I'll be on the road,\" she says. \"I'm always on the road.\"" : "She watches you go. She doesn't call after you. She doesn't need to.";
+      save();
+      return cartStop();
+    }
+    const pool = R.deck.map((id, i) => [id, i]).filter(([id]) => k === "rest" || (!isWax(id) && id === baseCardId(id) && (!KINDS[k].units || C[id]?.type === "unit")));
+    window.__tsShepPick = { k, idx: pool.map((p) => p[1]) };
+    modal(
+      `<h2>${k === "rest" ? "Rest · she takes one card away for good" : KINDS[k].name + " · " + KINDS[k].text}</h2>` +
+        `<div class="grid">${pool.map(([id, i]) => `<button type="button" class="unit-button" onclick="tsShepPick(${i})">${card(id)}</button>`).join("")}</div>`,
+      true,
+    );
+  };
+  window.tsShepPick = function (i) {
+    const p = window.__tsShepPick, a = R?.active;
+    window.__tsShepPick = null;
+    closeModal();
+    if (!p || !a || a.tsDone || !p.idx.includes(i) || !R.deck[i]) return;
+    const id = R.deck[i];
+    if (p.k === "rest") {
+      R.deck.splice(i, 1);
+      SH().given.push(baseCardId(id));
+      a.tsDone = `She takes ${C[id].name} by the hand and leads them to the back of the line. Someone presses wax into their ears. They look so peaceful.`;
+      R.journal.push(`The Shepherd took ${C[id].name} into her pilgrim train.`);
+    } else {
+      const w = registerWax(id, p.k);
+      if (!w) return;
+      R.deck[i] = w;
+      SH().blessed++;
+      a.tsDone = `She warms a little wax in the candle and presses a seal onto ${C[id].name}. ${p.k === "hush" ? "It weighs less now." : p.k === "calm" ? "It breathes slower now." : "It stands very still now."} It's very pretty. It's very quiet.`;
+      R.journal.push(`The Shepherd blessed ${C[id].name}: ${KINDS[p.k].name}.`);
+    }
+    if (a.tsShepMeet && R.act === 0) placeCarts(R.route, [[a.row + 2, a.row + 5], [a.row + 5, 9]]); // she follows you
+    save();
+    cartStop();
+  };
+  // even if you walk on at the meeting, her cart follows you
+  TS_EVENTS.on("stop:shown", ({ node } = {}) => {
+    if (!node?.tsShepMeet || node.tsShepPlaced || !SH()) return;
+    node.tsShepPlaced = true;
+    if (R.act === 0) placeCarts(R.route, [[node.row + 2, node.row + 5], [node.row + 5, 9]]);
+  });
+
+  /* ── Act III: the Abbey gate ── */
+  const priorChoose = chooseEncounter;
+  window.chooseEncounter = chooseEncounter = function () {
+    const a = R?.active;
+    if (a?.tsShepGate && !a.encounter && SH()) {
+      const given = SH().given.slice(0, 6), n = uses();
+      const waves = [];
+      if (n <= 1) waves.push(["ts_wax_pilgrim"], ["ts_wax_pilgrim"], ["ts_shepherd_foe"]);
+      else {
+        for (let i = 0; i < given.length; i += 2) waves.push(given.slice(i, i + 2));
+        while (waves.length < 2) waves.push(["ts_wax_pilgrim", "ts_wax_pilgrim"]);
+        waves.splice(1, 0, ["ts_wax_pilgrim"]);
+        waves.push(["ts_shepherd_foe", "ts_wax_pilgrim"]);
+      }
+      a.encounter = {
+        name: "The Shepherd at the Abbey Gate",
+        hp: n <= 1 ? 20 : Math.min(30 + 5 * n, 70),
+        plan: waves,
+        rule: "Everyone you gave her stands at the gate, wax in their ears. Every second turn your wax-sealed units go quiet and can't attack.",
+        kind: "ts_shepherd",
+        tsShepGate: true,
+      };
+    }
+    return priorChoose.apply(this, arguments);
+  };
+  // the gate comes into view before the fight
+  const priorBegin = beginBattle;
+  window.beginBattle = beginBattle = function () {
+    const a = R?.active;
+    if (a?.tsShepGate && !a.tsGateSeen && SH()) {
+      a.tsGateSeen = true;
+      const n = uses();
+      scene(ART.gate, "THE BELLLESS ABBEY", "The Abbey Gate", n <= 1
+        ? ["The Abbey's bell tower stands empty against the sky. Candles burn on every step, and there's almost no one at the gate: two pilgrims and the Shepherd, waiting with her candle."]
+        : [
+            "The Abbey's bell tower stands empty against the sky. Candles burn on every step, wax running down the stone like something melting.",
+            `The courtyard is full. Pilgrims, and soldiers in armour you know: ${[...new Set(SH().given)].map((id) => C[id]?.name).filter(Boolean).slice(0, 4).join(", ") || "faces you gave her"}. Wax in every ear. Not one of them looks at you.`,
+          ], `<button class="primary" onclick="beginBattle()">Walk up to the gate</button>`);
+      return;
+    }
+    return priorBegin.apply(this, arguments);
+  };
+  TS_EVENTS.on("battle:start", () => {
+    if (!B || !R?.active?.tsShepGate) return;
+    B.tsShepGate = true;
+    const n = uses();
+    setTimeout(() => say(n <= 1
+      ? [["narrator", "The Abbey gate is open. There's almost no one here: two pilgrims, and the Shepherd, sitting on the steps with her candle."], ["shepherd", "You never really let me help you. That's all right. Not everyone is ready to be quiet."]]
+      : [["narrator", "The gate is crowded. Every face you gave her is here, wax in their ears, eyes down. They don't know you any more."], ["shepherd", "Look how peaceful they are. You did this. You and I, together. Now let me finish."]]), 400);
+  });
+  TS_EVENTS.on("turn:start", () => {
+    if (!B?.tsShepGate) return;
+    if (B.turn % 2 === 0) {
+      const sealed = live(B.allies).filter((u) => isWax(u.cardId || u.id));
+      for (const u of sealed) u.ready = false;
+      if (sealed.length) addLog(`THE WAX HOLDS: ${sealed.length} of your sealed unit${sealed.length > 1 ? "s go" : " goes"} quiet this turn.`);
+    } else if (live(B.foes).some((f) => f.id === "ts_shepherd_foe")) {
+      const s = live(B.allies).sort((a, b) => b.atk - a.atk)[0];
+      if (s) { s.ready = false; addLog("THE SHEPHERD hushes " + nm(s) + ". It can't attack this turn."); }
+    }
+  });
+  TS_EVENTS.on("battle:won", ({ node }) => {
+    if (!node?.tsShepGate || !SH() || SH().beaten) return;
+    SH().beaten = true;
+    SH().broken = true;
+    const sealed = [...new Set(R.deck.filter(isWax))];
+    for (const id of sealed) if (C[id]?.type === "unit") C[id].atk++;
+    if (!R.trinkets.includes("ts_shep_crook")) R.trinkets.push("ts_shep_crook");
+    R.tsShepRegister = true;
+    setSL({ beaten: (SL().beaten || 0) + 1, freed: [...new Set([...(SL().freed || []), ...SH().given])].slice(-12) });
+    R.journal.push("Beat the Shepherd at the Abbey gate. The seals broke. You took her crook and her register.");
+    save();
+    setTimeout(() => {
+      say([
+        ["narrator", "She sits down on the Abbey steps as if she's very tired, and the candle goes out."],
+        ["shepherd", "I only wanted it to be quiet. Is that so terrible? Everything is so loud…"],
+        ["narrator", "One by one the seals on your cards crack, and the wax falls away. The pilgrims at the gate pick the wax out of their ears, slowly, wincing at the noise of the world."],
+        ["narrator", "In her cart: her crook, and a thick book. Every pilgrim she ever led, by name, and who they were sold to."],
+      ], () => (SH().given.length ? freedPick() : null));
+    }, 500);
+  });
+  // the cards she took don't flood back: keep up to one, the rest go home to the Boar
+  function freedPick() {
+    const g = [...new Set(SH().given)];
+    modal(
+      `<h2>The freed pilgrims</h2><p>One of them can come back with you. The rest are going home, to the Horned Boar.</p>` +
+        `<div class="grid">${g.map((id) => `<button type="button" class="unit-button" onclick="tsShepFreed('${id}')">${card(id)}</button>`).join("")}</div>` +
+        `<div class="actions"><button onclick="tsShepFreed('')">Let them all go home</button></div>`,
+      true,
+    );
+  }
+  window.tsShepFreed = function (id) {
+    closeModal();
+    if (!SH() || SH().freedDone) return;
+    SH().freedDone = true;
+    if (id && SH().given.includes(id)) {
+      R.deck.push(id);
+      R.journal.push(`${C[id].name} came back from the pilgrim train.`);
+    }
+    save();
+  };
+  // the register is evidence: the Expose ending notes it
+  const priorFinish = finishRun;
+  window.finishRun = finishRun = function (win, ending) {
+    if (win && ending === "expose" && R?.tsShepRegister) R.journal.push("You laid the Shepherd's register beside the contract: every pilgrim she led, and who bought them.");
+    return priorFinish.apply(this, arguments);
+  };
+
+  /* ── traces at the Horned Boar ── */
+  window.tsBoarGuestList.push(() => {
+    const f = SL().freed || [];
+    if (!f.length) return null;
+    const id = f[f.length - 1];
+    if (!C[id]) return null;
+    return {
+      key: "shep_pilgrims",
+      name: f.length > 1 ? `${f.length} freed pilgrims` : C[id].name,
+      img: CARD_ART[id],
+      line: rnd([
+        "They flinch at every loud noise. They laugh too loud, too. Nobody minds.",
+        "One of them keeps asking the Keeper to ring the bell over the door. Just to hear it.",
+        "\"She was so kind,\" one says, picking at old wax in her ear. \"That was the worst part.\"",
+      ]),
+    };
+  });
+  window.tsShepherdArt = ART;
+  window.tsRegisterWax = registerWax;
+})();
+/* ── end ts-happening-shepherd ── */

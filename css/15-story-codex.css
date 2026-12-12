@@ -217,3 +217,13 @@ html body.tspro-field-helion { --tspro-field: url("../assets/344ee31e06e4.webp")
 .campaign-node.tsh-red { filter: drop-shadow(0 0 4px rgba(160, 20, 20, 0.55)); }
 .campaign-node.tsh-claw .campaign-marker { color: #e08a2a; text-shadow: 0 0 8px rgba(224, 138, 42, 0.6); }
 .campaign-node.tsh-gold .campaign-marker { color: #e3b74a; text-shadow: 0 0 9px rgba(227, 183, 74, 0.75); }
+/* the Shepherd's wax seals */
+.campaign-node.tsh-wax .campaign-marker { color: #ece3c8; text-shadow: 0 0 8px rgba(236, 227, 200, 0.7); }
+.card[data-entry*=":wax_"], .card.tsh-wax-card { position: relative; box-shadow: inset 0 0 0 3px rgba(236, 227, 200, 0.55), 0 0 12px rgba(236, 227, 200, 0.25); }
+.card[data-entry*=":wax_"] img, .card.tsh-wax-card img { filter: saturate(0.45) brightness(1.05) sepia(0.15); }
+.card[data-entry*=":wax_"]::after, .card.tsh-wax-card::after { content: "✥"; position: absolute; right: 6px; top: 6px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; color: #8a7a55; background: radial-gradient(circle at 35% 35%, #fbf3dc, #d9cba4 70%, #b9a879); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); pointer-events: none; }
+body.tsh-wax-broken .card[data-entry*=":wax_"] img, .card.tsh-wax-card img { filter: none; }
+body.tsh-wax-broken .card[data-entry*=":wax_"]::after, .card.tsh-wax-card::after { content: "✥"; opacity: 0.45; transform: rotate(18deg); background: radial-gradient(circle at 35% 35%, #e9dfc4, #b7a985 70%); clip-path: polygon(0 0, 100% 0, 100% 45%, 60% 55%, 100% 70%, 100% 100%, 0 100%); }
+body .card .tsh-seal { position: absolute !important; left: 7px !important; right: auto !important; top: 40px !important; margin: 0 !important; z-index: 5; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: #8a7a55; background: radial-gradient(circle at 35% 35%, #fbf3dc, #d9cba4 70%, #b9a879); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); pointer-events: none; }
+.card.tsh-wax-card::after { display: none; }
+body.tsh-wax-broken .card .tsh-seal { opacity: 0.45; transform: rotate(18deg); }
