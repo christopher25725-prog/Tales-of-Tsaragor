@@ -82,13 +82,13 @@
     const m = S.peek(id, "meta"), st = S.peek(id, "story"), run = S.peek(id, "run");
     const hist = (m.history || []).filter((h) => h && typeof h.company === "number");
     const caps = (m.unlocks || [1, 1, 1, 1]).reduce((n, u) => n + Math.min(3, u || 1), 0);
-    const chapter = Math.max(1, ...Object.keys(st.seen || {}).map(Number).filter((n) => n > 0 && n < 9));
+    const chapter = Math.max(1, ...Object.keys(st.seen || {}).map(Number).filter((n) => n > 0 && n < 10));
     if (!hist.length && !run) return "A fresh start: no runs yet.";
     return [
       `${hist.length} run${hist.length === 1 ? "" : "s"} recorded`,
       `${hist.filter((h) => h.win).length} victor${hist.filter((h) => h.win).length === 1 ? "y" : "ies"}`,
       `${caps} of 12 captains`,
-      `chapter ${chapter} of 8`,
+      `chapter ${chapter} of 9`,
       ...(run && !run.over ? [`a run in progress (Act ${(run.act || 0) + 1})`] : []),
     ].join(" · ");
   }

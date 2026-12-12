@@ -65,6 +65,9 @@
     { n: 8, title: "Ring the Bells", test: () => bells().ready,
       text: "Veska Thorn found the abbey's bells, buried under the old ringing-house. Isel knows the hymn that names the dead, and Sereth sings it with her. Ring the bells and every voice Ca'lestra took cries out at once. Her silence breaks, and so does the bargain that keeps Faraday clean. The plague fears only one thing more than silence: a bell that never stops. Somebody will have to keep ringing." },
   ];
+  // Chapter 9 (2026-12-12): time loops, and Reiner is the one looping it.
+  CHAPTERS.push({ n: 9, title: "The Voice at the Bar", test: () => !!load()?.found?.bells,
+    text: "Before the abbey turned to Ca'lestra, it rang for someone else. When the bells came down, his voice went with them, and what was left of him sat down at the bar of the Horned Boar. Reiner. All the power he had left was enough to turn time back, to the night you stumbled in, again and again. His list is every company he sent down the road to ring the bells for him. Yours was the one that did." });
   const unlocked = () => CHAPTERS.filter((c) => c.test());
   window.tsStoryChapter = () => unlocked().length;
   // has a particular chapter been unlocked (and, with told, also told at the Boar)?
@@ -169,9 +172,14 @@
         ["reiner", rnd(runs === 0
           ? ["You wanna get killed, boy? Just jump down the next well you find. No need to travel that far.", "Another one for the Riverside road! Somebody start a collection for the widows."]
           : [`That's ${runs} compan${runs === 1 ? "y" : "ies"} I've watched walk out that door. ${runs === 1 ? "It" : "Not one of them"} came back the same.`, "Back again? The well's still there, you know. Cheaper and quicker.", "I'd buy you a drink, but I've learned not to get attached."])],
+        ...(runs >= 1 && !load()?.found?.bells ? [["reiner", rnd(["I'd swear you've sat on that exact stool before. Same mud on your boots, too.", "Back already? You only just left. …Never mind. I'm drunk.", "Funny thing about the well. Whatever goes down it comes back up eventually. Usually here."])]] : []),
+        ...(winsCount() >= 1 && !load()?.found?.bells ? [["reiner", "You won? Good. Now do it again. …Don't look at me like that. I don't know why I said it either."]] : []),
         ...(ch >= 3 ? [["reiner", "Wax in their ears, they say. Like cattle that mustn't hear the slaughter."]] : []),
+        ...(ch >= 5 && !load()?.found?.bells ? [["reiner", "There used to be bells up at that abbey. Lovely sound. You could hear them from here. …How would I know that? I've never been."]] : []),
         ...(runs >= 5 ? [["reiner", "I keep a list, you know. Of the companies. Somebody ought to remember them for free."]] : []),
-        ...(seen7() ? [["reiner", "I knew. Everyone at the bar knew. We drink to forget the part where we knew."]] : []),
+        ...(seen7() ? [["reiner", rnd(["I knew. Everyone at the bar knew. We drink to forget the part where we knew.", "The keeper's book starts the day he opened this inn. My list starts earlier. Much earlier."])]] : []),
+        ...(ST?.seen?.[8] && !load()?.found?.bells ? [["reiner", "Ring them. Please. I'd tell you more, but my throat won't let me. It never has."]] : []),
+        ...(ST?.seen?.[9] ? [["reiner", rnd(["Hear that? From the north window. That's me. Strange, listening to yourself from across town.", "I'm still keeping the list. It's shorter now. I like it shorter.", "You can call me Reiner. It's the name the keeper gave me when I couldn't say my own."])]] : []),
       ],
       stravos: [
         ["stravos", rnd(["You! Did you find my goods? A carpet, Thorian silk, worth more than everything you own. If you find it, it is mine.", "I go out with every company now. Someone has to sell you bandages at a fair price.", "Do not look at me like that. I am a merchant, not a coward. The two are often confused."])],
@@ -219,7 +227,7 @@
     2: [["keeper", "Your company brought back something heavier than coin. A tollbook from the Riverside fort."], ["stravos", "I read it! I can read, you know. It does not count money. It counts heads. Mine would have been worth, what, four silver?"], ["keeper", "And every page with the factor's seal at the bottom. Drink up. Wren will be in soon, and he'll smile at you."]],
     3: [["reiner", "Heard your lot got past the river. Further than most."], ["keeper", "They found the escort's tracks. Chains in the wagon beds. Wax in the dead men's ears."], ["wren", "A tragedy. Bandits, I expect. The account book is what matters, captain. Bring it back and we'll say no more about it."]],
     4: [["keeper", "The Oath Collector kept a ledger. Your company brought me a page of it."], ["keeper", "Debts bought, debtors sold, and one place at the bottom of every line: the Abbey."], ["stravos", "There is no dignity in it! A man should be robbed for his carpets, not for himself."]],
-    5: [["keeper", "So you've seen the abbey. No bells. No tongues. No names spoken."], ["keeper", "There's a name on those walls, though. I'll say it once, quietly. Ca'lestra."], ["reiner", "…don't."], ["keeper", "The goddess of silence. Thrown out of heaven for wanting the world quiet. Somebody up there let her back in."]],
+    5: [["keeper", "So you've seen the abbey. No bells. No tongues. No names spoken."], ["keeper", "There's a name on those walls, though. I'll say it once, quietly. Ca'lestra."], ["reiner", "…don't."], ["keeper", "The goddess of silence. Thrown out of heaven for wanting the world quiet. Somebody up there let her back in."], ["keeper", "Before her, that abbey rang for someone else. Nobody remembers who. Bells don't keep names."], ["narrator", "Reiner puts his cup down very carefully, and doesn't laugh at anyone for the rest of the night."]],
     6: [["keeper", "You've read the missing pages. Faraday's council, all of them, signing for heads like they're buying grain."], ["keeper", "The plague never comes here. You know why now. Every company that leaves my inn is part of the payment. So was yours."], ["wren", "Sit down, captain. You know what this town is. The question is what you'll do about it, and how much you'll want paying."]],
   };
   // Chapter 7 reads your own losses out of the account book, so it is built when it plays.
@@ -235,7 +243,7 @@
       ...(fallen.length ? named : none),
       ...more,
       ...(fallen.length ? [["keeper", "Your companies. Every one you led and lost. Somebody wrote them down before they ever left my inn."]] : [["keeper", "You haven't lost a company yet. The book is patient. It has the line ready."]]),
-      ["reiner", "…I kept a list too. Mine's shorter. Mine's only got the ones I liked."],
+      ["reiner", "…I keep a list too. Mine's longer."],
       ["keeper", "The contract was never about the road. Faraday hires a company. The road wears it down. The abbey collects whatever's left. Wren signs for the delivery."],
       ["captain", "And who chooses the company?"],
       ["keeper", "I do."],
@@ -243,8 +251,24 @@
       ["captain", "You sold us."],
       ["keeper", "I sold your story. The company you sold yourself, the day you took the contract. I only wrote the price down."],
       ["keeper", "Hit me if you like. Most of them would have. I'll still be here when you come back. Somebody has to tell it right."],
+      ["narrator", "Reiner has his own list out on the bar. It's longer than the keeper's book. Some of the companies on it are yours, under captains you don't remember leading."],
+      ["reiner", "Don't ask me how. I'd tell you if I could. Something took my voice a long time ago, and it only left me enough for jokes."],
     ];
   };
+
+  // Chapter 9: after the bells are rung, Reiner can finally say who he was.
+  REVEAL[9] = () => [
+    ["keeper", "His stool's empty. First time since I opened. Go on, he's waiting outside. He asked for you."],
+    ["narrator", "Reiner is standing in the yard, looking north. You've heard his voice a hundred times. You've never heard it like this: clear, low, and very old."],
+    ["reiner", "Listen. That's them. That's me."],
+    ["reiner", "The abbey rang for me once. When they turned to her, they took my bells down and buried them, and my voice went into the ground with them."],
+    ["reiner", "What was left of me sat down at a bar and drank. I had enough strength for one thing. I could turn the night back. Back to the night you stumbled through that door."],
+    ["reiner", "So I did. Every time your company fell, I turned it back and laughed at you, and sent you down the road again. That's my list. Every one of them was you, trying."],
+    ["narrator", "You ask him the only thing that matters. Why you."],
+    ["reiner", "I caught you in Helion's camp, the night the gate opened. Everyone else in that camp was screaming. You were listening. I needed someone who'd listen."],
+    ["reiner", "I'm sorry about the well jokes. They were the only true things I was allowed to say."],
+    ["keeper", "He came back in afterwards and bought a round. For everyone. First time in all these years. Reiner, or whatever his name is. I'm keeping Reiner."],
+  ];
 
   // Chapter 8 brings the three who know about the bells to one table.
   REVEAL[8] = () => {
@@ -260,6 +284,8 @@
       ["reiner", "…so Faraday dies."],
       ["keeper", "Unless somebody keeps ringing. The plague fears one thing more than silence: a bell that never stops. Day and night, in shifts, for as long as the ringers live."],
       ["keeper", "Whoever rings them doesn't come back here, captain. Think about that before you sign Wren's next contract."],
+      ["narrator", "Reiner hasn't stood up from his stool in all the time you've known him. He stands up now."],
+      ["reiner", "Ring them."],
     ];
   };
 
@@ -385,7 +411,7 @@
     modal(
       '<small>WHAT THE COMPANY KNOWS</small><h2>The story so far</h2>' +
         unlocked().map((c) => `<h3>${c.n}. ${esc(c.title)}</h3><p>${esc(c.text)}</p>`).join("") +
-        `<p class="muted">${8 - unlocked().length} chapters remain. Some of them only open after more than one company has paid for them.</p>`,
+        `<p class="muted">${CHAPTERS.length - unlocked().length} chapters remain. Some of them only open after more than one company has paid for them.</p>`,
     );
   };
   window.tsBoarContract = function () {

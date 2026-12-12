@@ -170,7 +170,7 @@
         p.textContent =
           "The bells ring, and the silence breaks. Every voice Ca'lestra took cries out at once in the black water" +
           (dead.length ? `, ${dead.join(" and ")} among them,` : "") +
-          " and then goes quiet in the ordinary way, the way the dead are meant to. The goddess's hold on Faraday breaks with her silence, and the plague turns towards the clean town. It stops at the abbey gates. The only thing it fears more than silence is a bell that never stops. Your company stays. They ring in shifts, day and night, and they will for the rest of their lives. Faraday lives. Nobody there will ever know why.";
+          " and then goes quiet in the ordinary way, the way the dead are meant to. The goddess's hold on Faraday breaks with her silence, and the plague turns towards the clean town. It stops at the abbey gates. The only thing it fears more than silence is a bell that never stops. Your company stays. They ring in shifts, day and night, and they will for the rest of their lives. Faraday lives. Nobody there will ever know why. At the Horned Boar, Reiner's stool is empty for the first time anyone can remember.";
       if (ep) ep.textContent = "\"Best story I ever sold. Shame none of them will hear me tell it.\" — the keeper";
       TS_STORE.update("story", (s) => { s.found.bells = (s.found.bells || 0) + 1; });
     } else if (!win) {
