@@ -447,3 +447,95 @@ html body #app .tsbr-leave { margin: 0 !important; padding: 3px 10px !important;
   html body #app .tsbr-sign { flex: 1; }
 }
 /* ── end ts-boar-room ── */
+
+/* ── ts-map-chart: the act on one screen (js/game/36-map-chart.js) ── */
+html body #app .tsmc-rail { display: none; }
+html body #app .tsmc-next { display: none; }
+@media (min-width: 1100px) {
+  html body #app section.ts-campaign-layout.tsmc { display: grid !important; grid-template-columns: 240px max-content minmax(300px, 1fr) !important; gap: 22px; align-items: start; padding: 16px 22px 0; min-height: calc(100svh - var(--tsmc-top, 60px)); box-sizing: border-box; background: radial-gradient(ellipse at 45% 40%, #1d1913, #0b0a08 70%) !important; }
+  html body #app .tsmc .ts-campaign-map { padding: 12px 14px 14px !important; border-radius: 4px; box-shadow: 0 0 0 1px #6b4e2e, 0 0 0 6px #1a140e, 0 0 0 7px #6b4e2e, 0 20px 50px rgba(0,0,0,.7); }
+  html body #app .tsmc .campaign-map-heading { padding: 0 !important; margin: 0 0 4px !important; min-height: 0 !important; }
+  html body #app .tsmc .campaign-map-heading h2 { font-size: 26px !important; margin: 2px 0 0 !important; }
+  html body #app .tsmc .campaign-map-heading p, html body #app .tsmc .act-atmosphere, html body #app .tsmc .campaign-map-footer { display: none !important; }
+  html body #app .tsmc .ts-campaign-map.tsm-v2 .campaign-parchment { height: max(500px, calc(100svh - var(--tsmc-top, 60px) - 140px)) !important; min-height: 0 !important; width: auto !important; aspect-ratio: 1049 / 1320; margin: 6px 0 0 !important; max-width: none !important; border-width: 0 !important; background: none !important; }
+  html body #app .tsmc .campaign-node { width: 40px !important; height: 40px !important; }
+  html body #app .tsmc .campaign-node .campaign-node-name, html body #app .tsmc .campaign-node .tsm-stake, html body #app .tsmc .campaign-node .campaign-node-stage { display: none !important; }
+  html body #app .tsmc .campaign-node.boss-node { width: 52px !important; height: 52px !important; }
+  html body #app .tsmc .campaign-node.tsmc-picked .campaign-marker { outline: 2px solid #f3d18a; outline-offset: 3px; }
+  html body #app .tsmc .tsm-road-label { transform: translate(-50%, calc(-100% - 17px)); font-size: 12px; padding: 2px 8px 1px; }
+
+  /* the acts */
+  html body #app .tsmc-rail { display: flex; flex-direction: column; gap: 0; color: #f0e6d0; padding-top: 4px; }
+  html body #app .tsmc-cap { font-size: 11px; letter-spacing: .2em; color: #d9a85a; margin-bottom: 10px; }
+  html body #app .tsmc-act { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid rgba(184,134,46,.3); border-radius: 6px; background: rgba(18,15,11,.92); }
+  html body #app .tsmc-act.tsmc-here { border-color: #e0b862; box-shadow: 0 0 18px rgba(224,184,98,.18); }
+  html body #app .tsmc-act.tsmc-done { opacity: .8; }
+  html body #app .tsmc-act.tsmc-ahead { opacity: .55; }
+  html body #app .tsmc-thumb { width: 50px; height: 68px; flex: 0 0 50px; border-radius: 3px; background-size: cover; background-position: center; }
+  html body #app .tsmc-act.tsmc-ahead .tsmc-thumb { filter: grayscale(.7) brightness(.6); }
+  html body #app .tsmc-act small { display: block; font-size: 10.5px; letter-spacing: .16em; color: #d9a85a; }
+  html body #app .tsmc-act b { display: block; font-family: "TS Cardo", Georgia, serif; font-weight: 400; font-size: 17px; line-height: 1.15; }
+  html body #app .tsmc-act i { display: block; font-style: normal; font-size: 12px; color: #cdbd9c; margin: 2px 0 3px; }
+  html body #app .tsmc-act em { display: block; font-style: normal; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #a89a80; }
+  html body #app .tsmc-act.tsmc-done em { color: #9fd08a; }
+  html body #app .tsmc-act.tsmc-here em { color: #f3d18a; }
+  html body #app .tsmc-link { display: block; height: 14px; margin-left: 34px; border-left: 2px dashed rgba(224,184,98,.45); }
+  html body #app .tsmc-rail .ts-contract-strip { margin-top: 16px !important; display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 8px; padding: 12px 14px !important; border: 1px solid rgba(184,134,46,.35) !important; border-radius: 6px; background: rgba(18,15,11,.92) !important; font-size: 13px; line-height: 1.45; width: auto !important; }
+  /* the right side: the next stop, then the old sidebar, scrolling on its own */
+  html body #app .tsmc .campaign-sidebar { position: sticky; top: calc(var(--tsmc-top, 60px) + 16px); max-height: calc(100svh - var(--tsmc-top, 60px) - 32px); overflow-y: auto; box-sizing: border-box; padding-bottom: 84px !important; width: auto !important; }
+  html body #app .tsmc-next { display: block; margin: -4px -4px 16px; padding: 16px 18px; border: 1px solid rgba(184,134,46,.45); border-radius: 6px; background: linear-gradient(180deg, #2a1e10, #17130f); color: #f0e6d0; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  html body #app .tsmc-next.tsmc-open { border-color: #e0b862; }
+  html body #app .tsmc-next small { display: block; font-size: 10.5px !important; letter-spacing: .18em; color: #f3d18a !important; margin: 0 !important; }
+  html body #app .tsmc-nhead { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
+  html body #app .tsmc-nmark { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%; display: grid; place-items: center; background: #dccfae; color: #2a2016; font-size: 22px; }
+  html body #app .tsmc-next.tsmc-open .tsmc-nmark { box-shadow: 0 0 0 3px rgba(243,209,138,.55), 0 0 18px 4px rgba(243,209,138,.4); }
+  html body #app .tsmc-nhead b { display: block; font-family: "TS Cardo", Georgia, serif; font-weight: 400; font-size: 24px; line-height: 1.1; color: #f6ecd4 !important; }
+  html body #app .tsmc-nhead i { display: block; font-style: normal; font-size: 12.5px; color: #e0c48a; }
+  html body #app .tsmc-next p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: #e6dac2 !important; }
+  html body #app .tsmc-next p.tsmc-road { font-size: 12.5px; color: #cdbd9c !important; font-style: italic; }
+  html body #app .tsmc-next .tsmc-march { display: block; width: 100%; margin-top: 8px !important; padding: 11px !important; font-family: "TS Cardo", Georgia, serif; font-size: 17px !important; font-variant: normal !important; text-transform: none !important; letter-spacing: 0 !important; background: #a3322a !important; color: #fff4e0 !important; border: 1px solid #f3d18a !important; border-radius: 4px; cursor: pointer; }
+  html body #app .tsmc-next .tsmc-march:hover { background: #b83c30 !important; }
+}
+
+@media (min-width: 1100px) and (max-height: 820px) {
+  html body #app .tsmc .tsm-road-label { font-size: 10px; letter-spacing: .3px; padding: 1px 6px 0; transform: translate(-50%, calc(-100% - 15px)); }
+  html body #app .tsmc .campaign-node { width: 34px !important; height: 34px !important; }
+  html body #app .tsmc .campaign-node .campaign-marker { width: 26px !important; height: 26px !important; font-size: 14px !important; }
+}
+
+/* ── ts-between-acts ── */
+html body #app section.tsba { min-height: calc(100svh - 60px); box-sizing: border-box; padding: 34px clamp(18px, 5vw, 90px) 40px; background: radial-gradient(ellipse at 50% 55%, #221c14, #0b0a08 72%); color: #f0e6d0; }
+html body #app .tsba-top { display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; max-width: 1260px; margin: 0 auto; }
+html body #app .tsba-top small { font-size: 11px; letter-spacing: .24em; color: #d9a85a; }
+html body #app .tsba-top h1 { margin: 6px 0; font-size: clamp(36px, 4vw, 52px); line-height: 1; color: #efe2c8 !important; }
+html body #app .tsba-top p { margin: 0; font-family: "TS Crimson", Georgia, serif; font-style: italic; font-size: 19px; color: #d8cbb0; }
+html body #app .tsba-top .tsba-now { font-family: inherit; font-style: normal; font-size: 13px; color: #cdbd9c; text-align: right; line-height: 1.6; flex: 0 0 auto; }
+html body #app .tsba-row { display: flex; align-items: center; max-width: 1260px; margin: 30px auto 0; }
+html body #app .tsba-panel { position: relative; flex: 1 1 0; min-width: 0; height: min(520px, calc(100svh - 330px)); min-height: 420px; border-radius: 4px; overflow: hidden; background-size: cover; background-position: center; box-shadow: 0 0 0 1px #6b4e2e, 0 18px 40px rgba(0,0,0,.6); }
+html body #app .tsba-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,.5), rgba(10,8,6,.1) 35%, rgba(10,8,6,.92) 76%); }
+html body #app .tsba-done { filter: saturate(.55) sepia(.25); }
+html body #app .tsba-next { box-shadow: 0 0 0 2px #e0b862, 0 0 40px rgba(224,184,98,.35), 0 18px 40px rgba(0,0,0,.6); }
+html body #app .tsba-ahead { filter: grayscale(.6) brightness(.55); }
+html body #app .tsba-head { position: absolute; left: 20px; right: 20px; top: 18px; }
+html body #app .tsba-head small { font-size: 10.5px; letter-spacing: .22em; color: #e6dac2; }
+html body #app .tsba-next .tsba-head small { color: #f3d18a; }
+html body #app .tsba-panel h2 { margin: 2px 0 0; font-size: 25px; color: #f6ecd4 !important; }
+html body #app .tsba-foot { position: absolute; left: 20px; right: 20px; bottom: 18px; font-size: 13px; line-height: 1.5; color: #e6dac2; }
+html body #app .tsba-foot p { margin: 0 0 6px; color: #e6dac2 !important; }
+html body #app .tsba-panel .tsba-quote { font-family: "TS Crimson", Georgia, serif; font-style: italic; font-size: 16px; color: #f0e6d0 !important; }
+html body #app .tsba-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
+html body #app .tsba-stamp { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%) rotate(-12deg); padding: 8px 22px; border: 3px double #b8382a; color: #d9503c; font-family: "TS Cardo", Georgia, serif; font-size: 30px; letter-spacing: .2em; text-transform: uppercase; background: rgba(240,220,196,.12); }
+html body #app .tsba-road { flex: 0 0 60px; height: 0; border-top: 2.5px dashed rgba(239,227,196,.45); }
+html body #app .tsba-road.tsba-walked { border-top: 4px solid #f3d18a; }
+html body #app .tsba-acts { display: flex; gap: 14px; justify-content: center; align-items: center; margin-top: 30px; }
+html body #app .tsba-acts .primary { padding: 14px 30px !important; font-family: "TS Cardo", Georgia, serif; font-size: 21px; }
+@media (max-width: 900px) {
+  html body #app .tsba-top { flex-direction: column; align-items: flex-start; }
+  html body #app .tsba-top .tsba-now { text-align: left; }
+  html body #app .tsba-row { flex-direction: column; align-items: stretch; }
+  html body #app .tsba-panel { flex: none; height: 300px; min-height: 0; }
+  html body #app .tsba-road { flex: 0 0 22px; height: 22px; width: 0; margin: 0 auto; border-top: 0; border-left: 2.5px dashed rgba(239,227,196,.45); }
+  html body #app .tsba-road.tsba-walked { border-left: 4px solid #f3d18a; }
+  html body #app .tsba-acts { flex-direction: column-reverse; align-items: stretch; }
+}
+/* ── end ts-map-chart ── */
