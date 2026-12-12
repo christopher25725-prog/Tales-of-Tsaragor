@@ -539,3 +539,50 @@ html body #app .tsba-acts .primary { padding: 14px 30px !important; font-family:
   html body #app .tsba-acts { flex-direction: column-reverse; align-items: stretch; }
 }
 /* ── end ts-map-chart ── */
+
+/* ── ts-menu-doors: the main menu as three ways in (js/game/37-menu-doors.js) ── */
+html body .intro.main-menu.tsmd-on > article { display: none !important; }
+html body .intro.main-menu.tsmd-on { display: flex !important; align-items: center; justify-content: center; }
+html body .intro.main-menu.tsmd-on::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(12,11,9,.5), rgba(12,11,9,.9) 75%); }
+html body .tsmd { position: relative; z-index: 2; width: min(1160px, 100%); padding: 48px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; color: #efe2c8; }
+html body .tsmd-title { text-align: center; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; }
+html body .tsmd-title span { display: block; font-size: 22px; letter-spacing: .3em; }
+html body .tsmd-title h1 { margin: 0 !important; font-size: clamp(52px, 6vw, 74px) !important; font-weight: 400; letter-spacing: .1em; line-height: 1 !important; color: #efe2c8 !important; }
+html body .tsmd-title p { margin: 8px 0 0; font-size: 19px; letter-spacing: .2em; color: #d9b874; }
+html body .tsmd-cards { display: flex; gap: 30px; justify-content: center; margin-top: 40px; width: 100%; }
+html body .tsmd-card { position: relative; flex: 0 1 340px; height: 400px; padding: 0 !important; margin: 0 !important; border-radius: 4px !important; overflow: hidden; text-align: left; color: #f0e6d0 !important; background: #14110d !important; border: 1px solid rgba(201,168,106,.45) !important; box-shadow: 0 18px 40px rgba(0,0,0,.6) !important; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
+html body .tsmd-card:hover, html body .tsmd-card:focus-visible { transform: translateY(-4px); border-color: #f3d18a !important; }
+html body .tsmd-hot { border-color: #e0b862 !important; box-shadow: 0 0 36px rgba(224,184,98,.3), 0 18px 40px rgba(0,0,0,.6) !important; }
+html body .tsmd-art { position: absolute; inset: 0; background-size: cover; background-position: center 40%; transition: transform .4s; }
+html body .tsmd-card:hover .tsmd-art { transform: scale(1.04); }
+html body .tsmd-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,.15) 0%, rgba(10,8,6,.2) 40%, rgba(10,8,6,.94) 72%); }
+html body .tsmd-face { position: absolute; left: 22px; top: 22px; width: 62px; height: 62px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 2px solid #e0b862; box-shadow: 0 4px 12px rgba(0,0,0,.6); }
+html body .tsmd-text { position: absolute; left: 22px; right: 22px; bottom: 20px; }
+html body .tsmd-text small { display: block; font: 600 10.5px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; color: #d9a85a; }
+html body .tsmd-hot .tsmd-text small { color: #f3d18a; }
+html body .tsmd-text b { display: block; margin: 4px 0 6px; font: 400 30px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #f6ecd4; }
+html body .tsmd-text i { display: block; min-height: 42px; font: italic 15px/1.4 "TS Crimson", Georgia, serif; color: #e6dac2; }
+html body .tsmd-text em { display: inline-block; margin-top: 12px; padding: 9px 16px; border: 1px solid rgba(240,230,208,.4); border-radius: 3px; font: normal 17px "TS Cardo", Georgia, serif; color: #fff4e0; }
+html body .tsmd-hot .tsmd-text em { background: #a3322a; border-color: #f3d18a; }
+html body .tsmd-links { display: flex; flex-wrap: wrap; gap: 6px 30px; justify-content: center; margin-top: 44px; }
+html body .tsmd-links button { margin: 0 !important; padding: 6px 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; color: #e0b862 !important; font: 17px "TS Cardo", Georgia, serif; font-variant: small-caps; letter-spacing: .04em; cursor: pointer; }
+html body .tsmd-links button:hover { color: #f3d18a !important; text-decoration: underline; }
+@media (max-width: 900px) {
+  html body .tsmd { padding: 28px 16px 90px; }
+  html body .tsmd-cards { flex-direction: column; align-items: stretch; gap: 14px; margin-top: 26px; }
+  html body .tsmd-card { flex: none; height: 210px; }
+  html body .tsmd-face { width: 48px; height: 48px; left: 16px; top: 16px; }
+  html body .tsmd-text { left: 16px; right: 16px; bottom: 14px; }
+  html body .tsmd-text b { font-size: 25px; margin: 2px 0 4px; }
+  html body .tsmd-text i { min-height: 0; font-size: 14px; }
+  html body .tsmd-text em { margin-top: 8px; padding: 6px 12px; font-size: 15px; }
+  html body .tsmd-links { margin-top: 26px; gap: 4px 20px; }
+}
+@media (min-width: 901px) and (max-height: 760px) {
+  html body .tsmd { padding-top: 28px; }
+  html body .tsmd-cards { margin-top: 24px; }
+  html body .tsmd-card { height: 330px; }
+  html body .tsmd-links { margin-top: 26px; }
+}
+body.menu-open .tsn-caption { display: none !important; }
+/* ── end ts-menu-doors ── */
