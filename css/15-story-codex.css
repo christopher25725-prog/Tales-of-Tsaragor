@@ -862,3 +862,67 @@ html body #app .tsre-won .tsre-foot { align-items: flex-end; }
   html body #app .tsre-foot { flex-direction: column; align-items: stretch; }
 }
 /* ── end ts-run-end ── */
+
+/* ── ts-company-select: the line-up (js/game/41-company-select.js) ── */
+html body #app .tscs { position: relative; box-sizing: border-box; min-height: calc(100svh - 61px); padding: 18px 32px 22px; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 12px; color: #f0e6d0; overflow: hidden;
+  background: linear-gradient(180deg, rgba(var(--deep), .84) 0%, rgba(var(--deep), .55) 42%, rgba(10, 8, 6, .97) 76%), var(--tscs-art) center 40% / cover no-repeat, #0d0c0a; }
+html body #app .tscs small { display: block; font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
+html body #app .tscs-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--acc); }
+html body #app .tscs-tab { all: unset; box-sizing: border-box; cursor: pointer; flex: 1; min-width: 0; height: 54px; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 0 12px;
+  border-radius: 4px 4px 0 0; border: 1px solid rgba(255, 255, 255, .08); border-bottom: 0; background: rgba(14, 11, 8, .72); color: #b3a58a; transition: background .15s, color .15s; }
+html body #app .tscs-tab:hover { color: #f0e6d0; background: rgba(var(--deep), .55); }
+html body #app .tscs-tab:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+html body #app .tscs-tab.on { background: linear-gradient(180deg, rgba(var(--deep), 1), rgba(15, 13, 10, .6)); border-color: var(--acc); color: #fbf2dc; }
+html body #app .tscs-tab .tscs-sig { color: var(--acc); font-size: 20px; }
+html body #app .tscs-tab b { font: 400 19px "TS Cardo", Georgia, serif; font-variant-caps: small-caps; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #app .tscs-tab small { color: var(--acc); font-size: 9.5px; letter-spacing: .1em; }
+html body #app .tscs-desc { margin: 0 !important; text-align: center; font: italic 17px/1.3 "TS Crimson", Georgia, serif !important; color: #d6cbb4 !important; }
+html body #app .tscs-stage { display: flex; justify-content: center; align-items: flex-end; gap: 26px; min-height: 300px; height: clamp(300px, calc(100svh - 61px - 340px), 560px); }
+html body #app .tscs-cap { all: unset; box-sizing: border-box; position: relative; height: 84%; aspect-ratio: 27 / 42; border-radius: 6px; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 16px 40px rgba(0, 0, 0, .6); transition: transform .15s, box-shadow .15s; }
+html body #app .tscs-cap:hover:not(.on):not(.locked) { transform: translateY(-6px); }
+html body #app .tscs-cap:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+html body #app .tscs-cap.on { height: 100%; aspect-ratio: 34 / 50; border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc), 0 0 60px rgba(var(--deep), .9), 0 24px 50px rgba(0, 0, 0, .7); cursor: default; }
+html body #app .tscs-cap.locked { cursor: not-allowed; }
+html body #app .tscs-cap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; filter: grayscale(.55) brightness(.62); transition: filter .15s; }
+html body #app .tscs-cap:hover img { filter: grayscale(.2) brightness(.8); }
+html body #app .tscs-cap.on img { filter: none; }
+html body #app .tscs-cap.locked img, html body #app .tscs-cap.locked:hover img { filter: grayscale(1) brightness(.38); }
+html body #app .tscs-plate { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 14px 14px; text-align: center; background: linear-gradient(transparent, rgba(8, 6, 4, .95)); }
+html body #app .tscs-plate small { color: var(--acc); }
+html body #app .tscs-cap.locked .tscs-plate small { color: #8f826a; }
+html body #app .tscs-plate b { display: block; margin-top: 4px; font: 400 22px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #c9bc9f; }
+html body #app .tscs-cap.on .tscs-plate b { font-size: 30px; color: #fbf2dc; }
+html body #app .tscs-plate em { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 4px; font: italic 17px "TS Crimson", Georgia, serif; color: var(--acc); }
+html body #app .tscs-plate em.tscs-lock { font: normal 12.5px/1.3 Inter, system-ui, sans-serif; color: #a8997e; }
+html body #app .tscs-bar { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 270px; gap: 28px; align-items: center; padding: 14px 24px; margin-right: 52px; border: 1px solid rgba(184, 134, 46, .35); border-radius: 6px; background: rgba(16, 12, 9, .94); }
+html body #app .tscs-tabs { margin-right: 0; }
+html body #app .tscs-abs { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+html body #app .tscs-ab p { margin: 3px 0 0 !important; font: 15px/1.4 "TS Crimson", Georgia, serif !important; color: #f0e6d0 !important; }
+html body #app .tscs-active small { color: #e0855e; }
+html body #app .tscs-lore { margin: 2px 0 0 !important; font: italic 14px/1.35 "TS Crimson", Georgia, serif !important; color: #a89a80 !important; }
+html body #app .tscs-deck { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+html body #app .tscs-count { order: -1; }
+html body #app .tscs-fan { display: flex; align-items: flex-end; padding: 4px 0 6px 6px; }
+html body #app .tscs-card { position: relative; flex: none; width: 84px; margin-left: calc(-1 * var(--ov, 30px)); border-radius: 5px; overflow: hidden; border: 1px solid #3a2c1c; background: #e6d9bd; box-shadow: 0 6px 14px rgba(0, 0, 0, .55);
+  transform: rotate(var(--r)) translateY(var(--y)); transition: transform .15s; }
+html body #app .tscs-card:first-child { margin-left: 0; }
+html body #app .tscs-card:hover { transform: translateY(-12px) scale(1.08); z-index: 3; }
+html body #app .tscs-card img, html body #app .tscs-card > span { display: block; width: 100%; height: 76px; object-fit: cover; background: #3a2c1c; }
+html body #app .tscs-card i { position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: #1a140c; color: #f3d18a; font: normal 600 11px/20px Inter, system-ui, sans-serif; text-align: center; }
+html body #app .tscs-card em { position: absolute; right: 4px; top: 4px; padding: 1px 6px; border-radius: 9px; background: rgba(10, 8, 6, .85); color: #f6ecd4; font: normal 600 11px/16px Inter, system-ui, sans-serif; }
+html body #app .tscs-card b { display: block; height: 28px; padding: 3px 5px; font: 400 11px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d12; overflow: hidden; }
+html body #app .tscs-go { display: flex; flex-direction: column; gap: 10px; }
+html body #app .tscs-go > .primary { width: 100% !important; margin: 0 !important; min-height: 52px; padding: 12px 20px !important; border: 1px solid #f3d18a !important; border-radius: 3px !important; background: #a3322a !important; color: #fff4e0 !important; font: 20px "TS Cardo", Georgia, serif !important; cursor: pointer; }
+html body #app .tscs-go > .primary:hover { filter: brightness(1.12); }
+html body #app .tscs-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 12.5px Inter, system-ui, sans-serif; color: #b8aa8c; }
+html body #app .tscs-meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body #app .tscs-back { all: unset; cursor: pointer; flex: none; color: #cdbd9c; font: 13px Inter, system-ui, sans-serif; padding: 6px 0; }
+html body #app .tscs-back:hover { color: #f3d18a; }
+@media (max-width: 1100px) {
+  html body #app .tscs { padding: 12px 14px 18px; }
+  html body #app .tscs-tab b { font-size: 15px; }
+  html body #app .tscs-stage { gap: 12px; height: 380px; }
+  html body #app .tscs-bar { grid-template-columns: 1fr; margin-right: 0; }
+}
+/* ── end ts-company-select ── */
