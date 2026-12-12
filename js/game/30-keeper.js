@@ -231,12 +231,14 @@
   };
 
   /* ════════ the tab, at the bar ════════ */
+  const SHELF_INTRO = (window.tsKeeperShelfIntro ??= {});
+  SHELF_INTRO["The Regulars"] = "Cards from the Boar's own regulars. Once one is on your tab, it can turn up in card rewards and with merchants, for any company.";
   window.tsKeeperTab = function (focus) {
     const t = tales(), st = ST();
     const shelves = [...new Set(ITEMS.map((x) => x.shelf))];
     const item = (it) => {
       const have = owned(it.id), can = t.have >= it.cost && (!it.ok || it.ok());
-      return `<div class="tsk-item ${have ? "owned" : ""}">${it.art ? `<img src="${esc(it.art)}" alt="">` : ""}<div><b>${esc(it.name)}</b><p>${esc(it.text)}</p></div>` +
+      return `<div class="tsk-item ${have ? "owned" : ""} ${it.card ? "tsk-carditem" : ""}">${it.card ? `<div class="tsk-card">${card(it.card)}</div>` : it.art ? `<img src="${esc(it.art)}" alt="">` : ""}<div><b>${esc(it.name)}</b><p>${esc(it.text)}</p></div>` +
         (have ? `<span class="tsk-owned">On your tab ✓</span>` : `<button ${can ? "" : "disabled"} onclick="tsKeeperBuy('${it.id}')">${it.cost} tales</button>`) + `</div>`;
     };
     let guests = "";
@@ -256,7 +258,7 @@
         `<p class="tsk-intro">"Everyone who comes back has a story. I write them down. Some of them, I'll take as payment."</p>` +
         `<p class="tsk-count">✎ ${t.have} tale${t.have === 1 ? "" : "s"} on your tab <i>· ${t.total} told in all</i></p>` +
         `<p class="tsk-how">Every run earns tales: 1 for coming back, 1 for each act finale you beat, 1 for each strange road, 2 more for a win.</p>` +
-        shelves.map((s) => `<h3>${esc(s)}</h3><div class="tsk-items">${ITEMS.filter((x) => x.shelf === s).map(item).join("")}</div>`).join("") +
+        shelves.map((s) => `<h3>${esc(s)}</h3>${SHELF_INTRO[s] ? `<p class="tsk-intro">${esc(SHELF_INTRO[s])}</p>` : ""}<div class="tsk-items">${ITEMS.filter((x) => x.shelf === s).map(item).join("")}</div>`).join("") +
         guests + `</div>`,
       true,
     );
@@ -279,11 +281,76 @@
     return r;
   };
 
+  /* ════════ the Regulars: Boar cards, found on the road once they're on your tab ════════
+     Six cards for any company. Bought one at a time; owned ones can turn up in card rewards
+     (one slot, about a third of the time) and with merchants (about half of the visits). */
+  const REG = {
+    ts_boar_orders: { cost: 5, who: "The Keeper" },
+    ts_boar_tankard: { cost: 3, who: "Reiner" },
+    ts_boar_bard: { cost: 4, who: "The bard by the fire" },
+    ts_boar_dog: { cost: 3, who: "The Keeper's old dog" },
+    ts_boar_brawler: { cost: 4, who: "Whoever started it" },
+    ts_boar_cobbler: { cost: 4, who: "The cobbler" },
+  };
+  spell("ts_boar_orders", "Last Orders", 2, "Ready all allied units. They gain +1 Attack this turn.", "rwSpell", "supplies", { target: "none", rw: { ops: [["readyAllies"], ["tempAllies", 1]] }, rare: true, tsBoar: true });
+  spell("ts_boar_tankard", "Reiner's Tankard", 0, "Heal your captain for 3 and draw a card.", "rwSpell", "supplies", { target: "none", rw: { ops: [["healCaptain", 3], ["draw", 1]] }, uncommon: true, tsBoar: true });
+  troop("ts_boar_bard", "The Boar's Bard", 2, 1, 3, "vow", "support", { uncommon: true, tsBoar: true, text: "Deploy: adjacent allies gain +1 Attack.", rw: { deploy: [["atkAdj", 1]] } });
+  troop("ts_boar_dog", "The Keeper's Dog", 1, 2, 2, "hound", "beast", { beast: true, guard: true, tsBoar: true, text: "Guard. Death: heal your captain for 2.", rw: { death: [["healCaptain", 2]] } });
+  troop("ts_boar_brawler", "Barroom Brawler", 3, 3, 3, "soldier", "infantry", { entry: "ready", uncommon: true, tsBoar: true, text: "Charge. Deploy: deal 1 damage to every enemy unit.", rw: { deploy: [["hitFoes", 1]] } });
+  troop("ts_boar_cobbler", "The Cobbler", 2, 1, 4, "soldier", "support", { uncommon: true, tsBoar: true, text: "Deploy: give all other allies 1 Armor.", rw: { deploy: [["armorAllies", 1]] } });
+  Object.assign(CARD_ART, {
+    ts_boar_orders: "assets/34aa7b937c9a.webp", ts_boar_tankard: "assets/a814f3900745.webp", ts_boar_bard: "assets/81ac34d5759f.webp",
+    ts_boar_dog: "assets/e08a79808e31.webp", ts_boar_brawler: "assets/db9a48133ead.webp", ts_boar_cobbler: "assets/e213d76a8ae7.webp",
+  });
+  Object.assign(CARD_LORE, {
+    ts_boar_orders: "The Keeper rings the bell, and every mercenary in the room is on their feet before it stops.",
+    ts_boar_tankard: "Reiner has never once washed it. He says the taste is the point.",
+    ts_boar_bard: "He's never been on the road. His songs about it are better than the real thing.",
+    ts_boar_dog: "He doesn't like you. He'll still bite whoever comes for you.",
+    ts_boar_brawler: "Nobody remembers who threw the first chair. Everybody remembers who threw the last one.",
+    ts_boar_cobbler: "Forty pairs of boots, and not one of them paid for. He follows the company to collect.",
+  });
+  const regShelf = { ts_boar_orders: "Last Orders", ts_boar_tankard: "Reiner's Tankard", ts_boar_bard: "The Boar's Bard", ts_boar_dog: "The Keeper's Dog", ts_boar_brawler: "Barroom Brawler", ts_boar_cobbler: "The Cobbler" };
+  for (const [id, r] of Object.entries(REG))
+    ITEMS.push({
+      id: "reg:" + id, shelf: "The Regulars", cost: r.cost, name: regShelf[id], card: id,
+      text: r.who + ".",
+      get art() { return CARD_ART[id]; },
+      bought() { if (typeof discover === "function") discover(id); },
+    });
+  const regs = () => Object.keys(REG).filter((id) => owned("reg:" + id));
+  window.tsBoarRegulars = regs;
+  const priorChoices = cardChoices;
+  window.cardChoices = cardChoices = function (rare) {
+    const out = priorChoices.apply(this, arguments);
+    try {
+      const mine = regs().filter((id) => !out.includes(id) && (!rare || C[id].rare));
+      if (R && !R.tsPrologue && mine.length && out.length && Math.random() < (window.__tsRegForce ? 1 : 0.33)) out[out.length - 1] = rnd(mine);
+    } catch (e) {}
+    return out;
+  };
+  const priorShopReg = window.shop;
+  window.shop = shop = function () {
+    const r = priorShopReg.apply(this, arguments);
+    const a = R?.active;
+    if (a?.type === "shop" && Array.isArray(a.stock) && !a.tsRegChecked) {
+      a.tsRegChecked = true;
+      const mine = regs().filter((id) => !a.stock.includes(id));
+      if (mine.length && Math.random() < (window.__tsRegForce ? 1 : 0.5)) {
+        a.stock.push(rnd(mine));
+        save();
+        return priorShopReg.apply(this, arguments);
+      }
+    }
+    return r;
+  };
+
   /* achievements */
   const ACH = window.tsAchievements;
   if (Array.isArray(ACH)) ACH.push(
     ["tab_first", "The Loop", "On the Slate", "Buy something on the Keeper's tab.", () => Object.keys(story().tab || {}).length > 0, "✎"],
     ["tab_guest", "The Loop", "Good Company", "Win a run with a guest from the Horned Boar riding with you.", () => (story().guestWins || 0) > 0, "⌂"],
+    ["tab_regulars", "The Loop", "Everybody Knows Your Name", "Put all six of the Regulars on your tab.", () => regs().length >= 6, "🍺", () => [regs().length, 6]],
   );
 })();
 /* ── end ts-keeper ── */

@@ -289,3 +289,10 @@ html body #app .tsb-card.tsb-back .tsbb-thumb { object-position: 50% 35%; box-sh
 .tsk-note { margin-top: 8px; font-style: italic; color: #7a5a1e; }
 html body #app .tsb-card.tsb-tab { margin-top: 18px; }
 @media (max-width: 640px) { .tsk-item, .tsk-guest { flex-wrap: wrap; } }
+.tsk-item.tsk-carditem { align-items: center; }
+.tsk-item > div.tsk-card { flex: none; width: 128px; }
+.tsk-card .card { transform: scale(.82); transform-origin: top left; width: 156px; margin-bottom: -40px; }
+.tsk-items:has(> .tsk-carditem) { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.tsk-item.tsk-carditem { display: grid; grid-template-columns: 128px 1fr; grid-template-rows: 1fr auto; column-gap: 12px; align-items: start; }
+.tsk-item.tsk-carditem > .tsk-card { grid-row: 1 / 3; }
+.tsk-item.tsk-carditem > button, .tsk-item.tsk-carditem > .tsk-owned { justify-self: start; align-self: end; }
