@@ -377,7 +377,12 @@
     ["account2", "The Sealed Account Book · II", "Take the account book from the deserters: defeat two elites.", "Campaign", "elite", 2, "stage2"],
     ["account3", "The Sealed Account Book · III", "Carry the book to the abbey: win four battles.", "Campaign", "battles", 4, "stage3"],
   );
-  const BYID = Object.fromEntries(CONTRACTS.map((c) => [c[0], c]));
+  // Patron jobs (js/game/27-contracts.js) register in window.tsJobs and read like contract rows:
+  // [id, name, text, label, "job", goal, "job"]. The old counter contracts above stay defined so
+  // saved runs keep working, but the board no longer offers them (2026-12-12 rework).
+  const JOBS = () => window.tsJobs || {};
+  const jobRow = (id) => { const j = JOBS()[id]; return j ? [id, j.name, j.text, j.label || "A commission", "job", j.goal || 1, "job"] : undefined; };
+  const BYID = new Proxy(Object.fromEntries(CONTRACTS.map((c) => [c[0], c])), { get: (t, k) => (k in t ? t[k] : jobRow(k)) });
   // Who asks, and what kind of reward: ally (a named sword joins), map (next act's map changes), coin (paid now)
   const META = {
     noman: ["ally", "Captain Ilsa Moor of the Faraday Watch", "“Bring my people home alive and I'll lend you my best blade.”"],
@@ -424,7 +429,7 @@
   const ACT_ONLY = { hunt_wyrm: [0], hunt_hound: [1], hunt_golem: [1, 2], hunt_belleater: [2], fogwalk: [0, 1, 2] };
   const MONSTER_OF = { hunt_wyrm: "wyrm", hunt_hound: "hound", hunt_golem: "golem", hunt_belleater: "belleater" };
   for (const id of Object.keys(META)) if (META[id][0] === "ally" && BYID[id]) BYID[id][6] = "ally";
-  const kindOf = (c) => (META[c[0]] || ["coin"])[0];
+  const kindOf = (c) => (c?.[4] === "job" ? "job" : (META[c[0]] || ["coin"])[0]);
   // the legendary payoff of the whole-road contract
   T.ts_missing_pages = { name: "The Missing Pages", rare: true, text: "Gain 1 extra energy on your first turn of each battle, and draw 2 extra cards at the start of your second turn." };
   if (typeof PORTRAIT_ART !== "undefined") PORTRAIT_ART.t_ts_missing_pages = PORTRAIT_ART.t_paybook || PORTRAIT_ART.t_heirloom;
@@ -484,6 +489,7 @@
       const id = R?.tsContract?.allies?.[c[0]];
       return id && C[id] ? C[id].name + " joins your company" : "A named sword joins your company";
     }
+    if (k === "job") { const j = JOBS()[c[0]]; return (typeof j?.pay === "function" ? j.pay() : j?.pay) || ""; }
     if (BOON_TEXT[k]) return BOON_TEXT[k];
     if (/^trinket:/.test(k)) {
       const t = T[k.slice(8)];
@@ -540,6 +546,8 @@
         return m.events >= 2 && m.sacrifice ? 2 : Math.min(1, m.events);
       case "leanEnd":
         return R.deck.length <= 10 ? 1 : 0;
+      case "job":
+        return +(JOBS()[c[0]]?.progress?.() || 0);
       default:
         return m[c[4]] || 0;
     }
@@ -581,27 +589,17 @@
   function offers() {
     const s = state();
     if (s.offers.length) return s.offers;
-    let pool = CONTRACTS.filter((c) => kindOf(c) !== "stage").filter(eligible),
-      of = (...kinds) => pool.filter((c) => kinds.includes(kindOf(c))),
-      groups = [
-        of("ally"),
-        R.act < 2 ? (Math.random() < 0.5 ? of("map") : of("hunt")) : of("hunt", "challenge"),
-        R.act === 0 && !R.tsCampaign ? [BYID.account1] : Math.random() < 0.6 ? of("challenge", "hunt") : of("coin", "challenge"),
-      ];
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    const hunts = CONTRACTS.filter((c) => kindOf(c) === "hunt").filter(eligible).map((c) => c[0]);
+    const jobs = typeof window.tsJobOffers === "function" ? window.tsJobOffers() : [];
     s.offers = [];
-    for (const g of groups) {
-      const left = g.filter((c) => c && !s.offers.includes(c[0]));
-      if (left.length) s.offers.push(left[Math.floor(Math.random() * left.length)][0]);
-    }
-    s.allies = s.allies || {};
-    for (const id of s.offers)
-      if (BYID[id][6] === "ally")
-        s.allies[id] = FIXED_ALLY[id] && C[FIXED_ALLY[id]] && !R.deck.includes(FIXED_ALLY[id]) ? FIXED_ALLY[id] : pickAlly(Object.values(s.allies));
-    while (s.offers.length < 3) {
-      const available = pool.filter((c) => !s.offers.includes(c[0]));
-      if (!available.length) break;
-      s.offers.push(available[Math.floor(Math.random() * available.length)][0]);
-    }
+    // a patron whose chain you are following always offers the next stage
+    const cont = jobs.filter((j) => j.cont);
+    if (cont.length) s.offers.push(cont[0].id);
+    const others = jobs.filter((j) => !j.cont && !s.offers.includes(j.id));
+    if (hunts.length && Math.random() < 0.45) s.offers.push(pick(hunts));
+    while (s.offers.length < 3 && others.length) s.offers.push(others.splice(Math.floor(Math.random() * others.length), 1)[0].id);
+    for (const h of hunts) if (s.offers.length < 3 && !s.offers.includes(h)) s.offers.push(h);
     save();
     return s.offers;
   }
@@ -613,11 +611,16 @@
     header();
     const cs = offers().map((id) => BYID[id]);
     document.querySelector("#app").innerHTML =
-      `<section class="ts-contract-board"><small>ACT ${R.act + 1} · COMMISSIONS FROM THE ROAD</small><h1>Choose your contract.</h1><p>Three patrons offer work. Accept one before your company marches; fulfil it during the act. Allies join you, scouting pays off on the next act's map, and one contract runs the whole road.</p><div class="ts-contract-offers">${cs.map((c) => offerHTML(c)).join("")}</div><p>Contracts expire at the end of this act. Your choice cannot be changed.</p></section>`;
+      `<section class="ts-contract-board"><small>ACT ${R.act + 1} · COMMISSIONS FROM THE ROAD</small><h1>Choose your contract.</h1><p>Patrons on the road offer work. Accept one before your company marches. Each patron's work runs across the acts, and they remember how you treated them.</p><div class="ts-contract-offers">${cs.map((c) => offerHTML(c)).join("")}</div><p>Contracts expire at the end of this act. Your choice cannot be changed.</p></section>`;
   };
   function offerHTML(c) {
-    const meta = META[c[0]] || [];
     const kind = kindOf(c);
+    if (kind === "job") {
+      const j = JOBS()[c[0]];
+      const q = typeof j.quote === "function" ? j.quote() : j.quote;
+      return `<article class="ts-contract-offer tsc-job tsc-${j.patron}"><small>${j.label}</small><h2>${c[1]}</h2><p class="tsc-patron">${j.patronName}</p>${q ? `<p class="tsc-quote">${q}</p>` : ""}${j.art ? `<img class="tsc-ally tsc-patron-art" src="${j.art}" alt="${j.patronName}">` : ""}<p>${c[2]}</p>${j.chain ? `<p class="tsc-chain">${j.chain}</p>` : ""}<p><strong>PAY:</strong> ${payLabel(c)}</p><button onclick="tsAcceptContract('${c[0]}')">Accept commission →</button></article>`;
+    }
+    const meta = META[c[0]] || [];
     const label = { ally: "AN ALLY", map: "SCOUTING · NEXT ACT", hunt: "MONSTER HUNT", challenge: "A CHALLENGE", coin: c[3].toUpperCase(), stage: "A CONTRACT FOR THE WHOLE ROAD" }[kind] || c[3].toUpperCase();
     const mon = kind === "hunt" && window.tsMonsters?.[MONSTER_OF[c[0]]];
     const monArt = mon && CARD_ART[mon.unit] ? `<img class="tsc-ally tsc-monster" src="${CARD_ART[mon.unit]}" alt="${mon.name}">` : "";
@@ -635,6 +638,7 @@
     if (s.id || !s.offers.includes(id)) return;
     s.id = id;
     if (id === "account1") R.tsCampaign = { alive: true, stage: 0 };
+    try { JOBS()[id]?.accept?.(); } catch (e) { console.error("contract accept", e); }
     if (MONSTER_OF[id] && typeof window.tsPlaceMonster === "function") {
       const node = window.tsPlaceMonster(MONSTER_OF[id]);
       if (node) R.journal.push("The lair of " + window.tsMonsters[MONSTER_OF[id]].name + " is marked on your map.");
@@ -701,6 +705,9 @@
       return;
     }
     switch (kind) {
+      case "job":
+        try { JOBS()[c?.[0]]?.reward?.(); } catch (e) { console.error("contract reward", e); }
+        break;
       case "ally": {
         const id = R.tsContract?.allies?.[c?.[0]] || pickAlly([]);
         if (id && C[id]) {
@@ -802,6 +809,8 @@
       if (typeof toast === "function") toast("Commission fulfilled: " + c[1] + "!");
     }
   }
+  window.tsContractCheck = () => { try { update(); } catch (e) {} };
+  window.tsContractState = () => (R?.tsContract?.id ? R.tsContract : null);
   function finishAct() {
     const s = state();
     if (!s.id || s.done) return;
@@ -812,6 +821,7 @@
         R.tsCampaign.alive = false;
         R.journal.push("The Sealed Account Book: the trail goes cold.");
       }
+      try { JOBS()[s.id]?.fail?.(); } catch (e) { console.error("contract fail", e); }
       R.journal.push("Contract expired: " + BYID[s.id][1] + ".");
       save();
     }

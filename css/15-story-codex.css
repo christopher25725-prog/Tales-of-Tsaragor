@@ -233,3 +233,7 @@ body.tsh-wax-broken .card .tsh-seal { opacity: 0.45; transform: rotate(18deg); }
 /* codex: upgrade paths you've found */
 .ts-path-found { margin: 0 0 10px; font-style: italic; opacity: 0.85; }
 .ts-locked-path { opacity: 0.8; }
+/* patron contracts: their targets on the map */
+.campaign-node.tsj-node .campaign-marker { color: #e9c98a; text-shadow: 0 0 8px rgba(233, 201, 138, 0.7); }
+.campaign-node.tsj-node .campaign-node-name { color: #f1dcae; }
+.ts-contract-offer .tsc-patron-art { object-position: center 25%; }
