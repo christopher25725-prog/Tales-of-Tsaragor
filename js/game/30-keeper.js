@@ -444,6 +444,118 @@
     return d;
   };
 
+  /* ════════ upgrade paths for the tab's cards: two each, trained at an inn like any company card ════════
+     Same format as 07-inn-training-balance.js: unit paths keep the base card's rw hooks unless
+     they bring their own (rwReplace). Art per path in PATH_ART (base → [first, second]). */
+  const U = (name, cost, atk, hp, text, more = {}) => ({ name, cost, atk, hp, text, ...more });
+  const S = (name, cost, text, ops, more = {}) => ({ name, cost, text, effect: "rwSpell", rw: { ops }, ...more });
+  const TAB_PATHS = {
+    // the Regulars
+    ts_boar_orders: {
+      lockin: S("The Lock-In", 2, "Ready all allied units. They gain +2 Attack this turn.", [["readyAllies"], ["tempAllies", 2]], { target: "none", lore: "The Keeper bars the door. Nobody leaves until it's settled." }),
+      house: S("On the House", 1, "Ready all allied units. Draw a card.", [["readyAllies"], ["draw", 1]], { target: "none", lore: "\"This one's on me. Don't get used to it.\"" }),
+    },
+    ts_boar_tankard: {
+      bottomless: S("The Bottomless Tankard", 0, "Heal your captain for 5 and draw a card.", [["healCaptain", 5], ["draw", 1]], { target: "none", lore: "It's never been empty. Reiner says that's the trick of it." }),
+      round: S("Reiner's Round", 0, "Heal your captain for 2. Your units gain +1 Attack this turn.", [["healCaptain", 2], ["tempAllies", 1]], { target: "none", lore: "\"A round for the whole company! On the newcomers!\"" }),
+    },
+    ts_boar_bard: {
+      battle: U("The Battle Bard", 2, 2, 4, "Deploy: adjacent allies gain +1 Attack and 1 Armor.", { rw: { deploy: [["atkAdj", 1], ["armorAdj", 1]] }, rwReplace: true, lore: "He came along to write the song. Now he's in it." }),
+      song: U("Song of the Last Run", 2, 1, 4, "Deploy: adjacent allies gain +1 Attack. Draw a card.", { rw: { deploy: [["atkAdj", 1], ["draw", 1]] }, rwReplace: true, lore: "He sings about a run you don't remember. Every word of it is true." }),
+    },
+    ts_boar_dog: {
+      old: U("The Old Guard Dog", 1, 2, 4, "Guard. Death: heal your captain for 3.", { rw: { death: [["healCaptain", 3]] }, rwReplace: true, lore: "He sleeps across the doorway. Nobody has ever stepped over him." }),
+      hound: U("Hound of the Boar", 2, 3, 3, "Guard. Charge. Death: heal your captain for 2.", { entry: "ready", lore: "He's never liked you. He likes whoever's coming at you even less." }),
+    },
+    ts_boar_brawler: {
+      chair: U("The Chair-Breaker", 3, 4, 4, "Charge. Deploy: deal 1 damage to every enemy unit.", { lore: "The Keeper keeps a stack of spare chairs. For him." }),
+      last: U("Last One Standing", 3, 3, 5, "Charge. Guard. Deploy: deal 1 damage to every enemy unit.", { guard: true, lore: "When it's over, he's always the one still on his feet." }),
+    },
+    ts_boar_cobbler: {
+      master: U("The Master Cobbler", 2, 1, 5, "Deploy: give all other allies 2 Armor.", { rw: { deploy: [["armorAllies", 2]] }, rwReplace: true, lore: "Good boots are armour too. Ask anyone who's had bad ones." }),
+      debt: U("The Debt Collector", 2, 2, 4, "Deploy: give all other allies 1 Armor and gain 10 gold.", { rw: { deploy: [["armorAllies", 1], ["custom", "tsGold", 10]] }, rwReplace: true, lore: "Forty pairs. He's written down every one." }),
+    },
+    // the patrons
+    ts_pat_book: {
+      second: S("The Second Ledger", 1, "Draw 2 cards. Gain 20 gold.", [["draw", 2], ["custom", "tsGold", 20]], { target: "none", lore: "There's always a second book. Stravos keeps the real numbers in it." }),
+      called: S("Debts Called In", 1, "Draw 3 cards.", [["draw", 3]], { target: "none", lore: "Every name in the book, visited in one night." }),
+    },
+    ts_pat_deserters: {
+      loyal: U("Hask's Loyalists", 2, 3, 4, "Charge.", { tsDesert: false, lore: "The ones who stayed with Hask to the end. They don't run any more." }),
+      turncoats: U("The Turncoats", 2, 4, 3, "Charge. Sneak. Desertion.", { tsSneak: true, lore: "They know every gap in the line. They made most of them." }),
+    },
+    ts_pat_wagonguard: {
+      strongbox: U("The Strongbox Guard", 3, 2, 8, "Guard. Toll (2). Death: gain 15 gold.", { tsToll: 2, lore: "Chained to the strongbox. Wren holds the only key." }),
+      paymaster: U("Wren's Paymaster", 3, 3, 6, "Guard. Toll (1). Death: gain 30 gold.", { rw: { death: [["custom", "tsGold", 30]] }, rwReplace: true, lore: "He carries the wages. Everyone knows it, and nobody's tried twice." }),
+    },
+    ts_pat_seal: {
+      great: S("The Factor's Great Seal", 1, "Give an allied unit 6 Armor and Guard.", [["armorTarget", 6], ["guardTarget"]], { target: "ally", lore: "The big seal. Wren only uses it for things he can't afford to lose." }),
+      broken: S("The Broken Seal", 0, "Give an allied unit 3 Armor and Guard.", [["armorTarget", 3], ["guardTarget"]], { target: "ally", lore: "Cracked down the middle. It still keeps people out." }),
+    },
+    ts_pat_warrant: {
+      dead: S("Dead or Alive", 1, "Deal 4 damage to an enemy unit. If it dies, gain 15 gold.", [["hitTarget", 4], ["custom", "tsIfKilledGold", 15]], { target: "foeUnit", damaging: true, lore: "Ilsa prefers alive. She doesn't insist." }),
+      signed: S("Signed by Ilsa", 1, "Deal 3 damage to an enemy unit. If it dies, draw a card and gain 10 gold.", [["hitTarget", 3], ["custom", "ifKilledDraw", 1], ["custom", "tsIfKilledGold", 10]], { target: "foeUnit", damaging: true, lore: "Her own hand, her own seal. Every watchman on the road will help you serve it." }),
+    },
+    ts_pat_crossbow: {
+      marksman: U("Watch Marksman", 3, 4, 3, "Deploy: deal 1 damage to an enemy unit of your choice.", { lore: "One bolt, one rooftop, one night's work." }),
+      sergeant: U("Sergeant of the Watch", 3, 3, 5, "Guard. Deploy: deal 1 damage to an enemy unit of your choice.", { guard: true, lore: "Shield in one hand, crossbow in the other. The Watch doesn't retreat from its own walls." }),
+    },
+    ts_pat_knife: {
+      twice: U("Paid Twice", 2, 4, 2, "Sneak. Charge.", { entry: "ready", lore: "Paid by both sides. Only one of them gets what they paid for." }),
+      remembers: U("The Knife Who Remembers", 2, 3, 3, "Sneak. Death: draw a card.", { rw: { death: [["draw", 1]] }, lore: "He's done this before, in another loop. He remembers how it ends." }),
+    },
+    ts_pat_ledger: {
+      name: S("A Name in the Ledger", 0, "Sacrifice an allied unit. Gain 2 energy and draw 2 cards.", [["sacTarget"], ["draw", 2]], { target: "ally", lore: "Write it in red, and it costs nothing at all. For now." }),
+      settled: S("Settled Accounts", 1, "Sacrifice an allied unit. Gain 2 energy, draw 2 cards and gain 15 gold.", [["sacTarget"], ["draw", 2], ["custom", "tsGold", 15]], { target: "ally", lore: "The buyers always balance their books. Always." }),
+    },
+    ts_pat_toll: {
+      true: S("The Toll Rings True", 3, "Deal 3 damage to every enemy unit. Your captain loses 2 health.", [["hitFoes", 3], ["loseHp", 2]], { target: "none", damaging: true, lore: "The bell remembers its name. So, for a moment, does everyone who hears it." }),
+      muffled: S("The Muffled Toll", 2, "Deal 2 damage to every enemy unit.", [["hitFoes", 2]], { target: "none", damaging: true, lore: "Wrapped in sackcloth, so only the enemy hears it." }),
+    },
+    ts_pat_ringer: {
+      orsound: U("Ringer of Orsound", 2, 1, 6, "Guard. Toll (3).", { tsToll: 3, lore: "His eyes have gone the colour of old bronze. He doesn't seem to mind." }),
+      rests: U("The Ringer Who Rests", 2, 2, 5, "Guard. Toll (2). Death: heal your captain for 3.", { rw: { death: [["healCaptain", 3]] }, lore: "When he finally lets go of the rope, he sleeps for the first time in a hundred years." }),
+    },
+    // the company chest
+    ts_kit_wings: {
+      stand: S("Murrow's Last Stand", 1, "Deal 4 damage to an enemy. Your units gain 2 Armor.", [["hitTarget", 4], ["armorAllies", 2]], { target: "enemy", damaging: true, lore: "The banner doesn't fall while anyone can hold it." }),
+      charge: S("Murrow's Charge", 1, "Deal 5 damage to an enemy. Your units gain +1 Attack this turn.", [["hitTarget", 5], ["tempAllies", 1]], { target: "enemy", damaging: true, lore: "Where the banner goes, the Wings go." }),
+    },
+    ts_kit_plague: {
+      long: S("The Long Fever", 1, "Deal 5 damage to an enemy. Heal your captain for 3.", [["hitTarget", 5], ["healCaptain", 3]], { target: "enemy", damaging: true, lore: "Some fevers break. The faithful pray for the other kind." }),
+      spreads: S("The Fever Spreads", 1, "Deal 4 damage to an enemy, then 1 damage to every enemy unit.", [["hitTarget", 4], ["hitFoes", 1]], { target: "enemy", damaging: true, lore: "One kiss. Then the whole camp is coughing." }),
+    },
+    ts_kit_forsaken: {
+      thirty: S("Thirty Years", 1, "Deal 6 damage to an enemy. If it dies, draw a card.", [["hitTarget", 6], ["custom", "ifKilledDraw", 1]], { target: "enemy", damaging: true, lore: "Thirty years of practice goes into one swing." }),
+      spare: S("Spare Nothing", 0, "Deal 4 damage to an enemy. If it dies, draw a card.", [["hitTarget", 4], ["custom", "ifKilledDraw", 1]], { target: "enemy", damaging: true, lore: "No wasted motion. No wasted breath." }),
+    },
+    ts_kit_beasts: {
+      answers: S("The Pack Answers", 1, "Deal 4 damage to an enemy. Ready your beasts. They gain +1 Attack this turn.", [["hitTarget", 4], ["readyAllies", "beast"], ["tempAllies", 1, "beast"]], { target: "enemy", damaging: true, lore: "One howl, and every throat in the forest answers." }),
+      first: S("First Blood", 0, "Deal 3 damage to an enemy. Ready your beasts.", [["hitTarget", 3], ["readyAllies", "beast"]], { target: "enemy", damaging: true, lore: "The pack only needs the first drop." }),
+    },
+  };
+  const PATH_ART = {
+    ts_boar_orders: ["9ff59c768df7", "ab00b2db6aa1"], ts_boar_tankard: ["d90a0bdb7edd", "8b1fa44724d8"], ts_boar_bard: ["e328c3cd2510", "e96000fb7fe3"],
+    ts_boar_dog: ["f631e6b85d4a", "3fea66c0eab7"], ts_boar_brawler: ["24fdaa0c3455", "1edf58fb2a9c"], ts_boar_cobbler: ["5b60295770f0", "32331a5abbd4"],
+    ts_pat_book: ["031d7747133d", "4bf0d668629c"], ts_pat_deserters: ["5daa58cecc1f", "9e0a4079105c"], ts_pat_wagonguard: ["aea66d69d253", "6f2cc14dd194"],
+    ts_pat_seal: ["7647d839d33a", "101bb6982f9d"], ts_pat_warrant: ["93699d4d1828", "381812452613"], ts_pat_crossbow: ["a1af7b1dc0c0", "aa65c3920198"],
+    ts_pat_knife: ["a3c029f9270d", "c3b92de594f3"], ts_pat_ledger: ["2b346b5819af", "aa95b3070d9c"], ts_pat_toll: ["c2f6fb14c708", "491230e7fdea"],
+    ts_pat_ringer: ["290be55f325c", "7d358a25edcd"], ts_kit_wings: ["3d58e2e0fe48", "4e0416161ea6"], ts_kit_plague: ["78a9b7f773de", "c0637750e09b"],
+    ts_kit_forsaken: ["f33f7054efd8", "ea4258d830f7"], ts_kit_beasts: ["a3bdfaa9e32c", "bf8a7cee5c8a"],
+  };
+  for (const [base, paths] of Object.entries(TAB_PATHS)) {
+    const b = C[base];
+    if (!b) continue;
+    Object.entries(paths).forEach(([key, p], i) => {
+      if (b.type === "unit") p.rw = p.rwReplace ? { ...(p.rw || {}) } : { ...(b.rw || {}), ...(p.rw || {}) };
+      if (p.effect === "rwSpell") p.target = p.target || b.target || "none";
+      p.art = PATH_ART[base]?.[i] ? `assets/${PATH_ART[base][i]}.webp` : CARD_ART[base];
+      p.lore = p.lore || CARD_LORE[base] || "";
+      (cardUpgradePaths[base] ??= {})[key] = p;
+      registerTrainedCard(base, key);
+    });
+  }
+
   /* achievements */
   const ACH = window.tsAchievements;
   if (Array.isArray(ACH)) ACH.push(
