@@ -307,3 +307,4 @@ html body #app .tsb-card.tsb-tab { margin-top: 18px; }
   .tsk-item.tsk-set { grid-template-columns: 1fr; }
   .tsk-item.tsk-set > .tsk-card { grid-row: auto; }
 }
+.tsk-item button.tsk-on { border-color: #b8862e; color: #e0b862; }

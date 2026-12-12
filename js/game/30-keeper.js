@@ -233,6 +233,7 @@
   /* ════════ the tab, at the bar ════════ */
   const SHELF_INTRO = (window.tsKeeperShelfIntro ??= {});
   SHELF_INTRO["Patrons' cards"] = "Two cards from each patron's work. See a patron's work through once, finished or ended your own way, and their set goes on sale. Once bought, the cards can turn up on the road like the Regulars.";
+  SHELF_INTRO["The company chest"] = "The Keeper keeps a chest for each company. Put a company's old kit on your tab and it rides out in that company's starting deck, in place of one Measured Strike.";
   SHELF_INTRO["The Regulars"] = "Cards from the Boar's own regulars. Once one is on your tab, it can turn up in card rewards and with merchants, for any company.";
   window.tsKeeperTab = function (focus) {
     const t = tales(), st = ST();
@@ -240,7 +241,7 @@
     const item = (it) => {
       const have = owned(it.id), open = !it.ok || it.ok(), can = t.have >= it.cost && open, cs = cardsOf(it);
       return `<div class="tsk-item ${have ? "owned" : ""} ${cs.length ? "tsk-carditem" : ""} ${cs.length > 1 ? "tsk-set" : ""} ${open ? "" : "locked"}">${cs.length ? `<div class="tsk-card">${cs.map((id) => card(id)).join("")}</div>` : it.art ? `<img src="${esc(it.art)}" alt="">` : ""}<div><b>${esc(it.name)}</b><p>${esc(it.text)}</p></div>` +
-        (have ? `<span class="tsk-owned">On your tab ✓</span>` : open ? `<button ${can ? "" : "disabled"} onclick="tsKeeperBuy('${it.id}')">${it.cost} tales</button>` : `<span class="tsk-owned tsk-lock">🔒 ${esc(it.lock || "Not yet")}</span>`) + `</div>`;
+        (have ? (it.toggle ? it.toggle() : `<span class="tsk-owned">On your tab ✓</span>`) : open ? `<button ${can ? "" : "disabled"} onclick="tsKeeperBuy('${it.id}')">${it.cost} tales</button>` : `<span class="tsk-owned tsk-lock">🔒 ${esc(it.lock || "Not yet")}</span>`) + `</div>`;
     };
     let guests = "";
     if (owned("bed")) {
@@ -375,7 +376,7 @@
     ITEMS.push({
       id: "pat:" + pid, shelf: "Patrons' cards", cost: 5, name, cards,
       get text() { return `${window.tsPatrons?.[pid]?.name || pid}. Two cards from their work.`; },
-      get lock() { return `See ${window.tsPatrons?.[pid]?.name || "their"} work through once`; },
+      get lock() { const n = window.tsPatrons?.[pid]?.name; return n ? `See ${n}'s work through once` : "See their work through once"; },
       ok: () => seenThrough(pid),
       bought() { if (typeof discover === "function") cards.forEach((id) => discover(id)); },
     });
@@ -383,7 +384,7 @@
   window.tsBoarRegulars = regs;
   // every card on your tab (the Regulars, patron sets) can turn up on the road
   const cardsOf = (it) => it.cards || (it.card ? [it.card] : []);
-  const roadCards = () => ITEMS.filter((it) => owned(it.id)).flatMap(cardsOf).filter((id) => C[id]);
+  const roadCards = () => ITEMS.filter((it) => owned(it.id) && it.road !== false).flatMap(cardsOf).filter((id) => C[id]);
   window.tsTabCards = roadCards;
   const priorChoices = cardChoices;
   window.cardChoices = cardChoices = function (rare) {
@@ -410,12 +411,46 @@
     return r;
   };
 
+  /* ════════ the company chest: one starting card swap per company ════════
+     Each company's old kit replaces one Measured Strike in that company's starting deck
+     (every captain). Same 4 damage, plus something in the company's own style. It can be
+     left at home from the tab (story.kitOff[company]). */
+  spell("ts_kit_wings", "Murrow's Standard", 1, "Deal 4 damage to an enemy. Your units gain 1 Armor.", "rwSpell", "vow", { target: "enemy", rw: { ops: [["hitTarget", 4], ["armorAllies", 1]] }, company: 0, tsKit: true, damaging: true });
+  spell("ts_kit_plague", "The Fever's Kiss", 1, "Deal 4 damage to an enemy. Heal your captain for 2.", "rwSpell", "rites", { target: "enemy", rw: { ops: [["hitTarget", 4], ["healCaptain", 2]] }, company: 1, tsKit: true, damaging: true });
+  spell("ts_kit_forsaken", "An Old Soldier's Blow", 1, "Deal 4 damage to an enemy. If it dies, draw a card.", "rwSpell", "supplies", { target: "enemy", rw: { ops: [["hitTarget", 4], ["custom", "ifKilledDraw", 1]] }, company: 2, tsKit: true, damaging: true });
+  spell("ts_kit_beasts", "Blood on the Wind", 1, "Deal 4 damage to an enemy. Ready your beasts.", "rwSpell", "supplies", { target: "enemy", rw: { ops: [["hitTarget", 4], ["readyAllies", "beast"]] }, company: 3, tsKit: true, damaging: true });
+  const KITS = ["ts_kit_wings", "ts_kit_plague", "ts_kit_forsaken", "ts_kit_beasts"];
+  Object.assign(CARD_ART, { ts_kit_wings: "assets/e988bb4db178.webp", ts_kit_plague: "assets/60f119b7cf2f.webp", ts_kit_forsaken: "assets/6e230e14ac1f.webp", ts_kit_beasts: "assets/56702d47b2e0.webp" });
+  Object.assign(CARD_LORE, {
+    ts_kit_wings: "The banner Murrow carried at the river. The company keeps it in a chest at the Boar, and takes it out when it matters.",
+    ts_kit_plague: "The first fever any of them caught. They speak of it the way other people speak of first love.",
+    ts_kit_forsaken: "No style, no flourish. Thirty years of hitting people who needed it.",
+    ts_kit_beasts: "The pack smells it before you do. By the time you've struck, they're already running.",
+  });
+  const kitOn = (c) => owned("kit:" + c) && !story().kitOff?.[c];
+  window.tsKitOn = kitOn;
+  CO.forEach((co, c) =>
+    ITEMS.push({
+      id: "kit:" + c, shelf: "The company chest", cost: 6, name: C[KITS[c]].name, cards: [KITS[c]], road: false,
+      text: `${co.name}. Replaces one Measured Strike in the starting deck, for every captain.`,
+      toggle: () => (kitOn(c) ? `<button class="tsk-on" title="Click to leave it at home" onclick="tsKitToggle(${c})">In the deck ✓</button>` : `<button title="Click to take it along" onclick="tsKitToggle(${c})">Left at home</button>`),
+      bought() { if (typeof discover === "function") discover(KITS[c]); },
+    }));
+  window.tsKitToggle = (c) => { setStory((s) => { s.kitOff = { ...(s.kitOff || {}), [c]: !s.kitOff?.[c] }; }); window.tsKeeperTab(); };
+  const priorStart = startingDeck;
+  window.startingDeck = startingDeck = function (c, k) {
+    const d = priorStart.apply(this, arguments);
+    if (!dev() && kitOn(c)) { const i = d.indexOf("strike"); if (i >= 0) d[i] = KITS[c]; }
+    return d;
+  };
+
   /* achievements */
   const ACH = window.tsAchievements;
   if (Array.isArray(ACH)) ACH.push(
     ["tab_first", "The Loop", "On the Slate", "Buy something on the Keeper's tab.", () => Object.keys(story().tab || {}).length > 0, "✎"],
     ["tab_guest", "The Loop", "Good Company", "Win a run with a guest from the Horned Boar riding with you.", () => (story().guestWins || 0) > 0, "⌂"],
     ["tab_patrons", "The Loop", "Friends in Every Ledger", "Put all five patrons' cards on your tab.", () => Object.keys(PATRON_SETS).every((pid) => owned("pat:" + pid)), "✒", () => [Object.keys(PATRON_SETS).filter((pid) => owned("pat:" + pid)).length, 5]],
+    ["tab_kits", "The Loop", "Old Kit", "Put every company's old kit on your tab.", () => KITS.every((k, c) => owned("kit:" + c)), "⚑", () => [KITS.filter((k, c) => owned("kit:" + c)).length, 4]],
     ["tab_regulars", "The Loop", "Everybody Knows Your Name", "Put all six of the Regulars on your tab.", () => regs().length >= 6, "🍺", () => [regs().length, 6]],
   );
 })();
