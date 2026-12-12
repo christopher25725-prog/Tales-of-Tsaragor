@@ -1417,7 +1417,7 @@
     if (opt === "yes") {
       R.deck.push("ts_helion");
       if (typeof discover === "function") discover("ts_helion");
-      R.tsCorruption = (R.tsCorruption || 0) + 2;
+      if (window.tsCorrupt) window.tsCorrupt(2); else R.tsCorruption = (R.tsCorruption || 0) + 2;
       R.tsHelionJoined = true;
       setH({ joined: (H().joined || 0) + 1 });
       a.tsDone = "His hand is warm. His grip is perfect. Somewhere very far away, something in a bar-room puts its cup down.";

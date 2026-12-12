@@ -845,9 +845,11 @@
   CARD_LORE.ts_draghul_iron = "It doesn't hurt when the iron goes in. It hurts when you try to take it out.";
   const corr = () => R?.tsCorruption || 0;
   window.tsCorruption = corr;
-  function corrupt(n) {
+  // every source of Corruption goes through here, so the thresholds (3: Iron-blooded, 5:
+  // Draghul's own) fire whatever raised it; only Draghul's own pacts count towards his limit of 4
+  function corrupt(n, pact = true) {
     R.tsCorruption = corr() + n;
-    R.tsPacts = (R.tsPacts || 0) + 1;
+    if (pact) R.tsPacts = (R.tsPacts || 0) + 1;
     if (corr() >= 3 && !R.tsIronBlooded) {
       R.tsIronBlooded = true;
       R.max = Math.max(10, R.max - 5);
@@ -865,6 +867,7 @@
     save();
     try { header(); } catch (e) {}
   }
+  window.tsCorrupt = (n) => { if (R && n > 0) corrupt(n, false); };
   const priorEff = effectiveAttack;
   window.effectiveAttack = effectiveAttack = function (u) {
     const a = priorEff.apply(this, arguments);
@@ -918,7 +921,7 @@
   window.header = header = function () {
     const r = priorHeader.apply(this, arguments);
     const st = document.getElementById("stats");
-    if (st && R && corr() > 0 && !st.querySelector(".tsd-corr")) st.insertAdjacentHTML("beforeend", ` · <span class="tsd-corr" title="Corruption: Draghul's pacts">✠ ${corr()}</span>`);
+    if (st && R && corr() > 0 && !st.querySelector(".tsd-corr")) st.insertAdjacentHTML("beforeend", ` · <span class="tsd-corr" title="Corruption: Draghul's pacts, and the deals you take on the road">✠ ${corr()}</span>`);
     return r;
   };
 

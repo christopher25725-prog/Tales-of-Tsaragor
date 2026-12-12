@@ -278,7 +278,7 @@
       R.journal.push("Gave the sealed account book to Stravos. You kept the missing pages: evidence.");
     } else if (k === "wren") {
       R.gold += 250;
-      R.tsCorruption = (R.tsCorruption || 0) + 2;
+      corrupt(2);
       setMem("stravos", { last: "wren", lastFailed: false });
       a.tsJobText = "Wren's man is waiting outside the chapel, as if he knew. He counts out two hundred and fifty in good coin and takes the book without a word. Stravos doesn't say anything at all.";
       R.journal.push("Sold the sealed account book to Wren for 250 gold.");
@@ -310,7 +310,7 @@
   PATRONS.wren = { name: "Factor Silas Wren", chain: "The Sealed Wagons" };
   const WM = () => mem("wren");
   const W = () => (R.tsWren ||= {});
-  const corrupt = (n) => { R.tsCorruption = (R.tsCorruption || 0) + n; };
+  const corrupt = (n) => (window.tsCorrupt ? window.tsCorrupt(n) : (R.tsCorruption = (R.tsCorruption || 0) + n));
   const evidence = (n) => { R.tsEvidence = (R.tsEvidence || 0) + n; };
   const wrenQuote = (n) => {
     const m = WM();
