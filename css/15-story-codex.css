@@ -1437,3 +1437,59 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
 }
 /* ── end ts-deck ── */
 #modal .tsdk small { text-transform: none !important; letter-spacing: 0 !important; }
+
+/* ── ts-journal: the journal as a chapter book (js/game/47-journal.js) ── */
+#modal .dialog.tsj-wide { width: min(1340px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px) !important; height: min(90vh, 920px); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden !important; }
+#modal .tsj { flex: 1; min-height: 0; display: flex; gap: 22px; margin-top: 10px; font-family: Inter, system-ui, sans-serif; color: #f0e6d0; }
+#modal .tsj small { text-transform: none; letter-spacing: 0; }
+#modal .tsj-acts { width: 240px; flex: none; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+#modal button.tsj-act { display: block; width: 100%; text-align: left; padding: 12px 14px; border-radius: 6px; border: 1px solid rgba(184,134,46,.25); background: rgba(14,11,8,.6); color: inherit; cursor: pointer; }
+#modal button.tsj-act:hover:not(:disabled) { border-color: #e0b862; }
+#modal button.tsj-act.on { border-color: #e0b862; background: rgba(224,184,98,.1); }
+#modal button.tsj-act:disabled { opacity: .55; cursor: default; }
+#modal .tsj-act small, #modal .tsj-run small, #modal .tsj-k { display: block; font: 600 10px Inter, sans-serif !important; letter-spacing: .18em !important; text-transform: uppercase !important; color: #d9a85a; }
+#modal .tsj-act b { display: block; font: 400 18px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+#modal .tsj-act span { display: block; font: 12px Inter, sans-serif; color: #b3a58a; }
+#modal .tsj-run { margin-top: 6px; padding: 12px 14px; border: 1px solid rgba(184,134,46,.25); border-radius: 6px; font: 13px/1.6 Inter, sans-serif; color: #e6dac2; }
+#modal .tsj-run small { margin-bottom: 4px; }
+#modal .tsj-page { flex: 1; min-width: 0; overflow-y: auto; padding: 24px 32px; border-radius: 4px; background: #ecdfc0; box-shadow: 0 20px 50px rgba(0,0,0,.6), inset 0 0 60px rgba(120,80,30,.25); color: #2a1d10; }
+#modal .tsj-ph { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; border-bottom: 2px solid #6b4a26; padding-bottom: 8px; margin-bottom: 4px; }
+#modal .tsj-ph small { font: 600 10px Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a6a3a; }
+#modal .tsj-ph h3 { margin: 0; font: 400 28px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #2a1d10; }
+#modal .tsj-ph em { font: italic 15px "TS Crimson", Georgia, serif; color: #6b4a26; white-space: nowrap; }
+#modal .tsj-e { display: flex; gap: 14px; padding: 9px 0; border-bottom: 1px solid rgba(90,60,30,.18); }
+#modal .tsj-w { width: 66px; flex: none; padding-top: 6px; font: 600 9.5px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8a6a3a; }
+#modal .tsj-i { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1.5px solid var(--k); color: var(--k); background: #f3e8cc; display: grid; place-items: center; font: 14px "TS Cardo", Georgia, serif; }
+#modal .tsj-t { flex: 1; min-width: 0; }
+#modal .tsj-t b { display: block; font: 400 17px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #2a1d10; }
+#modal .tsj-t p { margin: 1px 0 0; font: 15px/1.3 "TS Crimson", Georgia, serif; color: #4a3622; }
+#modal .tsj-m { width: 96px; flex: none; text-align: right; padding-top: 4px; font: 600 12px Inter, sans-serif; display: flex; flex-direction: column; gap: 2px; align-items: flex-end; }
+#modal .tsj-m .up { color: #8a5a10; } #modal .tsj-m .down { color: #9a3a2a; }
+#modal .tsj-m .heal { color: #3f6a2a; } #modal .tsj-m .hurt { color: #9a3a2a; }
+#modal .tsj-page .tsj-none { color: #6b4a26; }
+#modal .tsj-none { margin: 4px 0 6px; font: italic 14px "TS Crimson", Georgia, serif; color: #a89a80; }
+#modal .tsj-side { width: 320px; flex: none; overflow-y: auto; padding: 18px 20px; box-sizing: border-box; border: 1px solid rgba(184,134,46,.35); border-radius: 8px; background: rgba(14,11,8,.85); display: flex; flex-direction: column; gap: 10px; }
+#modal .tsj-k { margin-top: 4px; }
+#modal .tsj-box { padding: 10px 12px; border: 1px solid rgba(184,134,46,.3); border-radius: 5px; display: flex; flex-direction: column; gap: 3px; }
+#modal .tsj-box b { font: 400 17px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+#modal .tsj-box span { font: 12.5px/1.35 Inter, sans-serif; color: #cdbd9c; }
+#modal .tsj-box small { font: 600 11.5px Inter, sans-serif; color: #e0b862; }
+#modal .tsj-comp { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+#modal .tsj-comp > span { display: flex; align-items: center; gap: 8px; }
+#modal .tsj-comp img, #modal .tsj-comp i { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #b8c4cf; display: block; background: #1a140c; }
+#modal .tsj-comp b { font: 400 15px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+#modal .tsj-tr { display: flex; flex-direction: column; gap: 12px; }
+#modal .tsj-trow { display: flex; gap: 12px; align-items: center; }
+#modal .tsj-disc { width: 50px; height: 50px; flex: none; border-radius: 50%; overflow: hidden; border: 3px solid #b8c4cf; box-shadow: 0 6px 14px rgba(0,0,0,.5); display: grid; place-items: center; background: #1a140c; cursor: help; }
+#modal .tsj-trow.rare .tsj-disc { border-color: #e0b862; }
+#modal .tsj-disc img { width: 100%; height: 100%; object-fit: cover; }
+#modal .tsj-disc i { font: normal 20px "TS Cardo", Georgia, serif; color: #e0b862; }
+#modal .tsj-trow b { display: block; font: 400 15px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+#modal .tsj-trow span { display: block; font: 11.5px/1.3 Inter, sans-serif; color: #b8aa8c; }
+#modal .tsj-trow small { display: block; font: 600 11px Inter, sans-serif; color: #98c873; margin-top: 2px; }
+@media (max-width: 1050px) {
+  #modal .dialog.tsj-wide { height: auto; display: block; overflow-y: auto !important; }
+  #modal .tsj { flex-direction: column; }
+  #modal .tsj-acts, #modal .tsj-side { width: auto; }
+}
+/* ── end ts-journal ── */

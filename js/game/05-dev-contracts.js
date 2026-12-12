@@ -887,6 +887,13 @@
       host.after(el);
     }
   };
+  // for the journal (47-journal.js): the active commission in plain values
+  window.tsContractSummary = function () {
+    const c = R?.tsContract?.id && cdef();
+    if (!c) return null;
+    const s = state();
+    return { name: c[1], text: c[2], progress: Math.min(c[5], value(c)), need: c[5], pay: payLabel(c), status: s.done ? (s.tsEnded ? "ended" : "fulfilled") : s.failed ? "expired" : "open" };
+  };
   window.tsContractInfo = function () {
     const c = cdef();
     if (!c) return;

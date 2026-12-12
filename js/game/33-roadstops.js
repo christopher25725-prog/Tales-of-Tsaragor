@@ -183,6 +183,8 @@
       },
     },
   };
+  // for the journal (47-journal.js): what a road stop is called
+  window.tsStopInfo = (k) => (STOPS[k] ? { title: STOPS[k].title, icon: STOPS[k].icon, label: STOPS[k].label } : null);
   const ART = {
     cards: "assets/63cd65330861.webp", hanged: "assets/c3922f233b93.webp", surgeon: "assets/9511e8bb49b2.webp",
     rivals: "assets/46301849aa01.webp", fortune: "assets/f4a683f0fba6.webp", sergeant: "assets/a2616da23d3c.webp",
