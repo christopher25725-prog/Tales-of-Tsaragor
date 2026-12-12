@@ -1154,3 +1154,328 @@
   window.tsTigressArt = ART;
 })();
 /* ── end ts-happening-tigress ── */
+
+/* ── ts-happening-helion: Helion and the Golden Guard ──
+   Helion remembers the loops too: every loop takes away the godhood he has bought, and he
+   plays a step ahead of you. In Act I he has bought an elite you recruited last run: their
+   fight is gold, in his colours, with Golden Guard beside them. Golden banners wait on the
+   kinds of road you took last run, and the Golden Guard there is built against your company.
+   Each gold fight pays 25 gold and a gold card. Win every gold fight and in Act III he offers
+   you a place at his side: Helion himself joins (with 2 Corruption). His card is the best in
+   the game and it is bait: finish a run with Helion in your deck and he sells you again, the
+   camp all over, until Orsound tears the night back at a cost to himself. */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const story = () => TS_STORE.get("story");
+  const H = () => story().helionLoop || {};
+  const setH = (o) => TS_STORE.update("story", (s) => { s.helionLoop = { ...(s.helionLoop || {}), ...o }; });
+  const live = (a) => (a || []).filter((u) => u.hp > 0);
+  const abs = (p) => new URL(p, location.href).href;
+  const nm = (u) => C[u?.cardId || u?.id]?.name || "a unit";
+
+  window.TS_HAPPENINGS.helion = { name: "Helion and the Golden Guard" };
+
+  const ART = {
+    offer: "assets/cfbe0861e655.webp",
+    fire: "assets/c921e878f207.webp", // the prologue's burning camp
+    helion: "assets/3b416325a061.webp",
+    lancer: "assets/a44024706201.webp",
+    keeper: "assets/3b1f98a995e9.webp",
+    exec: "assets/40d61bc27e8b.webp",
+  };
+
+  /* ── the Golden Guard, and the counters he builds for your company ── */
+  enemy("ts_gold_lancer", "Golden Lancer", 4, 3, "soldier", { tsHunt: true, text: "Hunt. Built for wide companies: it rides down the weakest." });
+  enemy("ts_gold_keeper", "Golden Ledger-Keeper", 3, 5, "soldier", { text: "Each of your units that dies heals the enemy commander 2." });
+  enemy("ts_gold_exec", "Golden Executioner", 5, 4, "soldier", { tsHunt: true, text: "Hunt. Built for companies that won't stay dead." });
+  CARD_ART.ts_gold_lancer = ART.lancer;
+  CARD_ART.ts_gold_keeper = ART.keeper;
+  CARD_ART.ts_gold_exec = ART.exec;
+  CARD_LORE.ts_gold_lancer = "Helion studies every company he means to buy.";
+  CARD_LORE.ts_gold_keeper = "Every soldier you lose is entered in his book, at a profit.";
+  CARD_LORE.ts_gold_exec = "For the ones who keep getting up.";
+  const COUNTER = [["ts_gold_lancer"], ["ts_gold_keeper"], ["ts_gold_exec"], ["ts_pro_shield"]];
+  TS_EVENTS.on("unit:died", ({ unit: u, side }) => {
+    if (!B || side !== "ally") return;
+    if (live(B.foes).some((f) => f.id === "ts_gold_keeper")) B.enemy = Math.min(B.enemyMax || B.enemy + 2, B.enemy + 2);
+  });
+
+  /* ── gold cards (your reward) and Helion himself ── */
+  troop("ts_gold_card_blade", "Golden Blade", 2, 3, 4, "soldier", "infantry", { rarity: "rare", rare: true, eventOnly: true, text: "Helion's own steel, taken from his own guard." });
+  troop("ts_gold_card_shield", "Golden Shield", 2, 2, 6, "soldier", "infantry", { rarity: "rare", rare: true, eventOnly: true, guard: true, text: "Guard." });
+  CARD_ART.ts_gold_card_blade = CARD_ART.ts_pro_blade;
+  CARD_ART.ts_gold_card_shield = CARD_ART.ts_pro_shield;
+  CARD_LORE.ts_gold_card_blade = "The Golden Guard never break formation. This one did, once.";
+  CARD_LORE.ts_gold_card_shield = "Gold on the rim, iron underneath. Like everything of his.";
+  troop("ts_helion", "Helion, the Golden Captain", 5, 6, 8, "soldier", "commander", {
+    rarity: "legendary", eventOnly: true, tsElite: true, guard: true,
+    text: "Guard. Buy: at the start of your turn he buys the strongest enemy unit you can afford (8 gold per Attack) to your side. Unbeaten: while you have 20 gold, a killing blow costs you 20 gold instead. After each battle he sells one of your other units.",
+  });
+  CARD_ART.ts_helion = ART.helion;
+  CARD_LORE.ts_helion = "He has never lost a fight. He has only ever lost the loop. Now he's in your deck, and he is patient.";
+  const priorCanTrain = canTrainCard;
+  window.canTrainCard = canTrainCard = (id) => (baseCardId(id) === "ts_helion" ? false : priorCanTrain(id));
+  const helionHere = () => live(B?.allies).find((u) => (u.cardId || u.id) === "ts_helion");
+  // Buy
+  TS_EVENTS.on("turn:start", () => {
+    const h = helionHere();
+    if (!h || !R) return;
+    const free = [0, 1, 2, 3, 4, 5].find((s) => !B.allies.some((u) => u.hp > 0 && u.slot === s));
+    if (free === undefined) return;
+    const f = live(B.foes).filter((x) => !C[x.id]?.boss && C[x.id]?.role !== "monster" && x.atk * 8 <= R.gold).sort((a, b) => b.atk - a.atk || b.hp - a.hp)[0];
+    if (!f) return;
+    R.gold -= f.atk * 8;
+    B.foes.splice(B.foes.indexOf(f), 1);
+    f.slot = free;
+    f.ready = false;
+    B.allies.push(f);
+    addLog(`HELION BUYS ${nm(f).toUpperCase()} for ${f.atk * 8} gold. It fights for you now.`);
+    try { header(); renderBattle(); } catch (e) {}
+  });
+  // Unbeaten
+  const priorCleanup = cleanup;
+  window.cleanup = cleanup = function () {
+    const h = B && B.allies.find((u) => (u.cardId || u.id) === "ts_helion" && u.hp <= 0 && !u.__tsDead);
+    if (h && R?.gold >= 20) {
+      R.gold -= 20;
+      h.hp = 1;
+      addLog("UNBEATEN: Helion pays 20 gold and stays standing.");
+    }
+    return priorCleanup.apply(this, arguments);
+  };
+  // The price
+  TS_EVENTS.on("battle:won", () => {
+    if (!R || !R.deck.includes("ts_helion")) return;
+    const pool = R.deck.map((id, i) => [id, i]).filter(([id]) => id !== "ts_helion" && C[id]?.type === "unit" && !/legendary/.test(C[id]?.rarity || ""));
+    const p = rnd(pool);
+    if (!p) return;
+    R.deck.splice(p[1], 1);
+    R.gold += 15;
+    R.journal.push(`Helion sold ${C[p[0]].name} after the battle, for 15 gold.`);
+    setTimeout(() => window.toast?.(`Helion sold ${C[p[0]].name} · +15 gold`), 400);
+  });
+
+  /* ── which roads you took (Helion remembers) ── */
+  TS_EVENTS.on("stop:shown", ({ node }) => {
+    if (!R || !node?.road) return;
+    (R.tsRoadsTaken ||= {})[node.road] = (R.tsRoadsTaken[node.road] || 0) + 1;
+  });
+  TS_EVENTS.on("run:end", () => {
+    const t = R?.tsRoadsTaken;
+    if (t) setH({ roads: Object.keys(t).sort((a, b) => t[b] - t[a]) });
+  });
+
+  /* ── the map ── */
+  const HL = () => R?.tsHelion;
+  function goldBanner(rows, from, to, n) {
+    const fav = H().roads || [];
+    for (let i = 0; i < n; i++) {
+      const pool = rows.slice(from, to).flat().filter((x) => x.type === "battle" && !x.dstop && !x.monster && !x.tsRed && !x.tsGreyCloaks && !x.tsCrimsonLair && !x.tsGold);
+      const pref = pool.filter((x) => fav.slice(0, 2).includes(x.road));
+      const x = rnd(pref.length ? pref : pool);
+      if (!x) return;
+      x.tsGold = "banner";
+      HL().placed++;
+    }
+  }
+  const priorRoute = makeRoute;
+  window.makeRoute = makeRoute = function (act) {
+    const rows = priorRoute.apply(this, arguments);
+    if (act === 0 && window.tsHappening("helion")) {
+      // R doesn't exist yet when the first map is built: run:start moves this onto the run
+      pendingHelion = { placed: 0, won: 0 };
+      const el = rnd(rows.slice(2, 7).flat().filter((x) => x.type === "elite"));
+      const tmp = R; R = { tsHelion: pendingHelion }; // goldBanner counts on HL()
+      try {
+        if (el) { el.tsGold = "elite"; pendingHelion.placed++; }
+        goldBanner(rows, 3, 9, 1);
+      } finally { R = tmp; }
+    }
+    if (act > 0 && HL()) {
+      goldBanner(rows, 2, 8, act === 1 ? 2 : 1);
+      if (act === 2) {
+        const x = rnd(rows.slice(6, 9).flat().filter((y) => y.type === "event" && !y.dstop)) || rnd(rows.slice(6, 9).flat().filter((y) => y.type === "battle" && !y.tsGold && !y.dstop));
+        if (x) { x.type = "event"; x.tsGoldOffer = true; }
+      }
+    }
+    return rows;
+  };
+  let pendingHelion = null;
+  TS_EVENTS.on("run:start", () => {
+    if (R && pendingHelion) R.tsHelion = pendingHelion;
+    pendingHelion = null;
+  });
+  const priorMap = window.map;
+  window.map = map = function () {
+    const r = priorMap.apply(this, arguments);
+    for (const n of (R?.route || []).flat()) {
+      if (n.done || n.fog || !(n.tsGold || n.tsGoldOffer)) continue;
+      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
+      if (!btn) continue;
+      btn.classList.add("tsh-gold");
+      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
+      if (m) m.textContent = "☀";
+      if (name) name.textContent = n.tsGoldOffer ? "Helion's Banner" : n.tsGold === "elite" ? "Bought by Helion" : "A Golden Banner";
+      btn.title = n.tsGoldOffer ? "Helion waits under his own banner" : n.tsGold === "elite" ? "Helion has bought this elite. They fight in his colours" : "The Golden Guard waits on this road. They know you were coming";
+    }
+    return r;
+  };
+
+  /* ── gold fights ── */
+  // the elite Helion bought: one you recruited last run, if one belongs to this act
+  const priorChoose = chooseEncounter;
+  window.chooseEncounter = chooseEncounter = function () {
+    const a = R?.active;
+    if (a?.tsGold === "elite" && a.type === "elite" && !a.encounter) {
+      const pool = (window.tsEliteRoster || []).filter((e) => e.act === R.act);
+      const mine = pool.filter((e) => M?.tsHeroes?.[e.id] === "recruited");
+      const e = rnd(mine.length ? mine : pool);
+      if (e) {
+        (R.tsEliteSeen ||= []).push(e.id);
+        a.encounter = { name: e.name, hp: e.hp, plan: e.plan, rule: e.rule, kind: e.kind, champion: e.id, tsEliteFate: true };
+        a.tsGoldBought = mine.includes(e);
+      }
+    }
+    return priorChoose.apply(this, arguments);
+  };
+  const LOOP_LINES = [
+    "You again. How many times is this? I've stopped counting. You never start.",
+    "I was nearly a god last time. Then the night came back and took it. Did you do that, or was it him?",
+    "I know which road you'll take. You took it last time.",
+    "Every loop I buy a little more of heaven, and every loop the bar-room drunk takes it back. We should talk about him, you and I.",
+  ];
+  TS_EVENTS.on("battle:start", () => {
+    const a = R?.active;
+    if (!B || !a?.tsGold) return;
+    B.tsGoldFight = true;
+    const ids = ["ts_pro_shield", "ts_pro_blade", ...(COUNTER[R.company] || [])];
+    for (const id of ids) {
+      const slot = [2, 3, 1, 4, 0, 5].find((i) => !B.foes.some((f) => f.hp > 0 && f.slot === i));
+      if (slot === undefined) break;
+      const u = unit(id);
+      u.slot = slot;
+      u.tsArrived = B.turn;
+      B.foes.push(u);
+    }
+    addLog("THE GOLDEN GUARD: they knew you were coming.");
+    renderBattle();
+    setH({ seen: (H().seen || 0) + 1 });
+    const lines = a.tsGold === "elite"
+      ? [["helion", a.tsGoldBought ? "This one rode with you last time. I paid more for them than you ever did." : "I bought this one before you could. I always get there first."], ["helion", rnd(LOOP_LINES)]]
+      : [["helion", rnd(LOOP_LINES)]];
+    setTimeout(() => say(lines), 400);
+  });
+  TS_EVENTS.on("battle:won", ({ node }) => {
+    if (!R || !node?.tsGold || !HL()) return;
+    HL().won++;
+    R.gold += 25;
+    const card = rnd(["ts_gold_card_blade", "ts_gold_card_shield"]);
+    R.deck.push(card);
+    if (typeof discover === "function") discover(card);
+    R.journal.push(`Beat the Golden Guard: 25 gold and ${C[card].name}.`);
+    setTimeout(() => window.toast?.(`Golden Guard beaten · +25 gold · ${C[card].name}`), 300);
+    save();
+  });
+
+  /* ── Helion's banner: the offer ── */
+  function scene(art, label, title, paras, actions) {
+    screen = "stop";
+    header();
+    $("#app").innerHTML =
+      `<section class="journey-stop road-stop-scene tsh-scene" style="--road-stop-art:url('${abs(art)}')"><article>` +
+      `<small>${esc(label)}</small><h1>${esc(title)}</h1>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}` +
+      `<div class="actions">${actions}</div></article></section>`;
+  }
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a?.tsGoldOffer && a.type === "event" && !a.tsRite) return offerStop();
+    return priorShow.apply(this, arguments);
+  };
+  // banners sit on different roads, so one missed banner is forgiven
+  const allWon = () => HL() && HL().won >= 1 && HL().won >= HL().placed - 1;
+  function offerStop() {
+    const a = R.active;
+    if (a.tsDone) return scene(ART.offer, "UNDER THE GOLDEN BANNER", "Helion's Banner", [a.tsDone], `<button class="primary" onclick="completeStop()">Continue →</button>`);
+    if (!allWon()) {
+      a.tsDone = "His banner stands alone on the hill. He isn't here. Pinned to the pole: a gold coin, and a note in a fine hand. \"Not this time. You didn't follow.\"";
+      R.gold += 30;
+      save();
+      return offerStop();
+    }
+    scene(ART.offer, "UNDER THE GOLDEN BANNER", "Helion's Banner", [
+      "He's waiting under his own banner at the top of the hill, alone, as if he has stood here many times before. Maybe he has.",
+      "\"You followed every one of my banners,\" Helion says. \"Nobody does that. Nobody but you, and you've done it before. Do you remember? I do.\"",
+      "\"We're the only two who remember, captain. Ride with me. Let's finish this together, and then let's never do it again.\"",
+    ], `<button class="primary" onclick="tsHelionOffer('yes')">Take his hand · Helion joins your deck, +2 Corruption</button><button onclick="tsHelionOffer('no')">Refuse him</button>`);
+  }
+  window.tsHelionOffer = function (opt) {
+    const a = R?.active;
+    if (!a?.tsGoldOffer || a.tsDone) return;
+    if (opt === "yes") {
+      R.deck.push("ts_helion");
+      if (typeof discover === "function") discover("ts_helion");
+      R.tsCorruption = (R.tsCorruption || 0) + 2;
+      R.tsHelionJoined = true;
+      setH({ joined: (H().joined || 0) + 1 });
+      a.tsDone = "His hand is warm. His grip is perfect. Somewhere very far away, something in a bar-room puts its cup down.";
+      R.journal.push("Took Helion's hand. The Golden Captain rides with the company.");
+      say([["helion", "Good. There's a great deal I want to buy before the end."]]);
+    } else {
+      R.deck.push("ts_gold_card_blade", "ts_gold_card_shield");
+      a.tsDone = "He shrugs, as if he expected it. He leaves two of his guard behind, in your colours now. \"A gift,\" he says. \"You'll be back. We always are.\"";
+      R.journal.push("Refused Helion. Two of his guard stayed with you.");
+      say([["helion", "Then next time. There's always a next time, until there isn't."]]);
+    }
+    save();
+    offerStop();
+  };
+
+  /* ── the bait: finish a run with Helion in your deck ── */
+  const priorFinish = finishRun;
+  window.finishRun = finishRun = function (win, ending) {
+    if (win && R && !R.tsPrologue && R.deck.includes("ts_helion") && !R.tsHelionSold) {
+      R.tsHelionSold = true;
+      save();
+      closeModal?.();
+      scene(ART.fire, "THE END OF THE ROAD", "Sold.", [
+        "You've won. The company is cheering. Helion puts his hand on your shoulder, the way he did the night of the camp.",
+        "And then the grey cloaks are there, the way they were that night: no lanterns, no faces. They're not looking at the company. They're looking at you.",
+        "\"I'm sorry,\" Helion says, and he almost means it. \"You're the only other one who remembers. The buyers pay a god's ransom for that. Enough, this time, to break the loop.\"",
+      ], `<button class="primary" onclick="tsHelionSold()">…</button>`);
+      return;
+    }
+    return priorFinish.apply(this, arguments);
+  };
+  window.tsHelionSold = function () {
+    if (!R?.tsHelionSold) return;
+    say([
+      ["narrator", "The cloaks close in. Someone puts the cage over you. It's the same cage."],
+      ["narrator", "And then the whole night tears, top to bottom, like a curtain. Through the tear comes a sound you've never heard: a bell, enormous and furious and very old."],
+      ["helion", "No. NO. Not again. Not you."],
+      ["narrator", "Everything goes dark."],
+    ], () => {
+      setH({ sold: (H().sold || 0) + 1, reinerHurt: true });
+      R.journal.push("Helion sold you again. Something tore the night back before the buyers could take you.");
+      priorFinish.call(window, false, "sold");
+    });
+  };
+  // the next visit to the Boar: Reiner, worse than you've ever seen him
+  const priorBoar = window.tsBoar;
+  window.tsBoar = function () {
+    const r = priorBoar.apply(this, arguments);
+    if (H().reinerHurt) {
+      setH({ reinerHurt: false });
+      window.tsWhenDialogueIdle?.(() => say([
+        ["narrator", "Reiner is on his stool, but he's grey. His hands shake around the cup. He looks a hundred years older than he did last night."],
+        ["keeper", "He came in like that. Fell through the door around midnight and hasn't said a word. Not one joke."],
+        ["reiner", "…Don't take his hand again. Please. I can't do that twice."],
+      ]));
+    }
+    return r;
+  };
+  window.tsHelionArt = ART;
+})();
+/* ── end ts-happening-helion ── */

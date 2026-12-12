@@ -216,3 +216,4 @@ html body.tspro-field-helion { --tspro-field: url("../assets/344ee31e06e4.webp")
 .campaign-node.tsh-red .campaign-marker { color: #c0322b; text-shadow: 0 0 8px rgba(192, 50, 43, 0.7); }
 .campaign-node.tsh-red { filter: drop-shadow(0 0 4px rgba(160, 20, 20, 0.55)); }
 .campaign-node.tsh-claw .campaign-marker { color: #e08a2a; text-shadow: 0 0 8px rgba(224, 138, 42, 0.6); }
+.campaign-node.tsh-gold .campaign-marker { color: #e3b74a; text-shadow: 0 0 9px rgba(227, 183, 74, 0.75); }
