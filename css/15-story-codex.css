@@ -1493,3 +1493,49 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
   #modal .tsj-acts, #modal .tsj-side { width: auto; }
 }
 /* ── end ts-journal ── */
+
+/* ── ts-ending: the final choice as paintings that open up (js/game/48-ending.js) ── */
+#app > .journey-stop.tsen-src { display: none; }
+#app > .tsen { position: relative; max-width: 1400px; margin: 0 auto; padding: 22px 48px 20px; box-sizing: border-box; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; min-height: calc(100vh - 61px); }
+#app > .tsen::before { content: ""; position: fixed; inset: 61px 0 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 50% 30%, rgba(10,8,6,.55), rgba(10,8,6,.96) 75%), url("../assets/75eb0a304870.webp") center 30% / cover no-repeat #0b0908; }
+.tsen .tsen-head { text-align: center; }
+.tsen .tsen-k { font: 600 11px/1.2 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
+.tsen .tsen-head h1 { margin: 6px 0 0; font: 400 40px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+.tsen .tsen-head p { margin: 8px auto 0; max-width: 760px; font: 18px/1.4 "TS Crimson", Georgia, serif; color: #cdbd9c; }
+.tsen .tsen-strips { display: flex; gap: 10px; margin-top: 26px; height: clamp(440px, calc(100vh - 330px), 640px); min-height: 440px; max-height: 640px; }
+.tsen .tsen-strip { position: relative; flex: 1 1 0; min-width: 0; border-radius: 8px; overflow: hidden; cursor: pointer; border: 1px solid rgba(184,134,46,.45); box-shadow: 0 20px 40px rgba(0,0,0,.6); transition: flex-grow .45s ease, border-color .3s, box-shadow .3s; outline: none; }
+.tsen .tsen-strip.open { flex-grow: 5; cursor: default; border-color: #e0b862; box-shadow: 0 0 40px rgba(224,184,98,.28), 0 20px 40px rgba(0,0,0,.6); }
+.tsen .tsen-strip:focus-visible { box-shadow: 0 0 0 3px #e5bb67, 0 20px 40px rgba(0,0,0,.6); }
+.tsen .tsen-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter .45s, transform .6s; }
+.tsen .tsen-strip:not(.open):hover .tsen-art { transform: scale(1.03); }
+.tsen .tsen-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,.12) 30%, rgba(10,8,6,.94) 80%); }
+.tsen .tsen-tag { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: opacity .25s; }
+.tsen .tsen-num { font: 18px "TS Cardo", Georgia, serif; color: #a89a80; }
+.tsen .tsen-vt { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font: 22px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; max-height: 440px; overflow: hidden; text-overflow: ellipsis; }
+.tsen .tsen-more { position: absolute; left: 26px; right: 26px; bottom: 26px; display: flex; flex-direction: column; gap: 8px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; min-width: 300px; }
+.tsen .tsen-strip.open .tsen-more { opacity: 1; visibility: visible; transition: opacity .3s .18s, visibility 0s; }
+.tsen .tsen-strip.open .tsen-tag { opacity: 0; }
+.tsen .tsen-more h2 { margin: 0; font: 400 34px/1.05 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+.tsen .tsen-more p { margin: 0; max-width: 560px; font: 19px/1.35 "TS Crimson", Georgia, serif; color: #e6dac2; }
+.tsen .tsen-more small { font: 13px Inter, sans-serif; color: #8f826a; text-transform: none; letter-spacing: 0; }
+#app .tsen button.tsen-go { align-self: flex-start; margin-top: 6px; padding: 10px 22px; border: 1px solid #f3d18a; background: #a3322a; color: #fff4e0; border-radius: 3px; font: 18px "TS Cardo", Georgia, serif; cursor: pointer; box-shadow: none; text-transform: none; letter-spacing: 0; width: auto; min-height: 0; }
+#app .tsen button.tsen-go:hover { background: #b93a30; }
+#app .tsen button.tsen-go:focus-visible { outline: 3px solid #e5bb67; outline-offset: 3px; }
+.tsen .tsen-strip.locked { border-style: dashed; border-color: rgba(184,134,46,.35); box-shadow: none; }
+.tsen .tsen-strip.locked .tsen-art { filter: grayscale(1) brightness(.3) blur(2px); }
+.tsen .tsen-strip.locked.open .tsen-art { filter: grayscale(.6) brightness(.42) blur(1px); }
+.tsen .tsen-strip.locked .tsen-vt, .tsen .tsen-strip.locked .tsen-num { color: #8f826a; font-size: 20px; }
+.tsen .tsen-strip.locked .tsen-k { color: #9ec1e8; }
+.tsen .tsen-strip.locked h2 { color: #cdbd9c; font-size: 32px; }
+.tsen .tsen-strip.locked p { color: #a89a80; font-size: 18px; }
+.tsen .tsen-foot { margin-top: 16px; text-align: center; font: 12px Inter, sans-serif; color: #8f826a; }
+@media (max-width: 760px) {
+  #app > .tsen { padding: 16px 12px; }
+  .tsen .tsen-strips { flex-direction: column; height: auto; max-height: none; }
+  .tsen .tsen-strip { flex: none; height: 64px; transition: height .45s; }
+  .tsen .tsen-strip.open { height: 420px; }
+  .tsen .tsen-tag { flex-direction: row; bottom: 20px; left: 18px; right: auto; }
+  .tsen .tsen-vt { writing-mode: horizontal-tb; transform: none; }
+  .tsen .tsen-more { left: 16px; right: 16px; bottom: 16px; min-width: 0; }
+}
+/* ── end ts-ending ── */
