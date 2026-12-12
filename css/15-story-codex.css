@@ -1179,3 +1179,130 @@ html body #app .tscs-back:hover { color: #f3d18a; }
   #modal .chr-nums.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 /* ── end ts-chronicles ── */
+
+/* ── ts-spoils: the spoils after a battle (js/game/44-spoils.js) ── */
+#app > .tssp { position: relative; max-width: 1340px; margin: 0 auto; padding: 22px 36px 40px; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; box-sizing: border-box; }
+#app > .tssp::before { content: ""; position: fixed; inset: 61px 0 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(12,11,9,.8), rgba(12,11,9,.7) 40%, rgba(12,11,9,.94)), url("../assets/d9cb21fcdd72.webp") center / cover no-repeat; }
+.tssp h1, .tssp h2 { font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; font-weight: 400; color: #fbf2dc; margin: 0; letter-spacing: .01em; }
+.tssp .tssp-k { font: 600 11px/1.2 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
+.tssp .tssp-k.small { font-size: 10px; }
+.tssp .tssp-gap { flex: 1; }
+.tssp .tssp-sub { margin: 4px 0 0; font: italic 17px "TS Crimson", Georgia, serif; color: #cdbd9c; }
+.tssp .tssp-none { margin: 0; font: italic 15px "TS Crimson", Georgia, serif; color: #a89a80; }
+.tssp .tssp-more { font: 600 12px Inter, sans-serif; color: #b3a58a; align-self: center; }
+
+/* the bar with what the fight paid */
+.tssp .tssp-top { display: flex; align-items: center; gap: 18px; padding: 14px 20px; border: 1px solid rgba(184,134,46,.35); border-radius: 6px; background: rgba(14,11,8,.86); }
+.tssp .tssp-top.bare { border: 0; background: none; padding: 0 0 6px; }
+.tssp .tssp-face { width: 58px; height: 58px; flex: none; border-radius: 50%; object-fit: cover; border: 2px solid #8a6a3a; filter: grayscale(.5) brightness(.85); }
+.tssp .tssp-top.bare .tssp-face { border-color: #e0b862; filter: none; }
+.tssp .tssp-face.none { background: radial-gradient(circle, #3a2c1c, #15100a); }
+.tssp .tssp-tt h1 { font-size: 27px; line-height: 1.12; }
+.tssp .tssp-top.bare .tssp-tt h1 { font-size: 30px; }
+.tssp .tssp-stat { padding: 0 18px; border-left: 1px solid rgba(184,134,46,.3); text-align: center; min-width: 70px; }
+.tssp .tssp-stat b { display: block; font: 400 26px/1 "TS Cardo", Georgia, serif; color: #f6ecd4; }
+.tssp .tssp-stat.gold b { color: #f3d18a; }
+.tssp .tssp-stat.hp b { color: #e8a08a; }
+.tssp .tssp-stat small { font: 600 9.5px Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #b8aa8c; }
+.tssp .tssp-goldbig { font: 400 26px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #f3d18a; }
+
+/* the cards */
+.tssp .tssp-cards { display: flex; justify-content: center; align-items: flex-end; gap: 26px; }
+#app .tssp button.tssp-pick { all: unset; display: block; position: relative; cursor: pointer; border-radius: 10px; transition: transform .18s, box-shadow .18s; box-shadow: 0 14px 30px rgba(0,0,0,.55); touch-action: manipulation; }
+#app .tssp button.tssp-pick > * { pointer-events: none; }
+#app .tssp button.tssp-pick:hover { transform: translateY(-6px); }
+#app .tssp button.tssp-pick.on { transform: translateY(-14px); box-shadow: 0 0 0 3px #e0b862, 0 26px 50px rgba(0,0,0,.7); }
+#app .tssp button.tssp-pick:focus-visible { outline: 3px solid #e5bb67; outline-offset: 4px; }
+html body #app .tssp-card .tssp-cards .card { width: 214px !important; min-height: 326px !important; }
+html body #app .tssp-both .tssp-cards .card { width: 196px !important; min-height: 300px !important; }
+
+/* normal fight (A) */
+.tssp-card .tssp-body { display: flex; gap: 32px; margin-top: 22px; align-items: stretch; }
+.tssp-card .tssp-main { flex: 1; min-width: 0; text-align: center; }
+.tssp-card .tssp-main h2 { font-size: 34px; }
+.tssp-card .tssp-cards { margin-top: 34px; }
+.tssp .tssp-acts { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 34px; }
+#app .tssp button.tssp-take { padding: 12px 26px; border: 1px solid #f3d18a; background: #a3322a; color: #fff4e0; border-radius: 3px; font: 19px "TS Cardo", Georgia, serif; transform: none; }
+#app .tssp button.tssp-take:hover:not(:disabled) { background: #b83c32; border-color: #fff0c0; transform: none; }
+#app .tssp button.tssp-take:disabled { background: rgba(14,11,8,.6); border-color: rgba(240,230,208,.25); color: #b3a58a; opacity: 1; }
+#app .tssp button.tssp-skip { padding: 11px 18px; border: 1px solid rgba(240,230,208,.3); background: rgba(14,11,8,.55); color: #e6dac2; border-radius: 3px; font: 14px Inter, sans-serif; transform: none; }
+#app .tssp button.tssp-skip:hover { border-color: #e0b862; background: rgba(40,30,16,.8); transform: none; }
+.tssp .tssp-deck { width: 300px; flex: none; padding: 20px 22px; border: 1px solid rgba(184,134,46,.35); border-radius: 6px; background: rgba(14,11,8,.88); display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; }
+.tssp .tssp-dh { display: flex; justify-content: space-between; align-items: baseline; font: 13px Inter, sans-serif; color: #b3a58a; }
+.tssp .tssp-hint { margin: 0; font: 12px/1.35 Inter, sans-serif; color: #b3a58a; }
+.tssp .tssp-curve { display: flex; align-items: flex-end; gap: 8px; height: 132px; }
+.tssp .tssp-bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tssp .tssp-bar .n { font: 11px Inter, sans-serif; color: #cdbd9c; white-space: nowrap; }
+.tssp .tssp-bar .n i { font-style: normal; color: #f3d18a; margin-left: 2px; }
+.tssp .tssp-bar .col { display: flex; align-items: flex-end; width: 100%; height: 96px; }
+.tssp .tssp-bar .col span { display: block; width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: rgba(224,184,98,.42); transition: height .2s; }
+.tssp .tssp-bar.hi .col span { background: #e0b862; }
+.tssp .tssp-bar .c { font: 600 11px Inter, sans-serif; color: #b8aa8c; }
+.tssp .tssp-split { display: flex; gap: 18px; font: 13px Inter, sans-serif; color: #e6dac2; }
+.tssp .tssp-split b { font: 400 22px "TS Cardo", Georgia, serif; color: #f6ecd4; margin-right: 2px; }
+.tssp .tssp-thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tssp .tssp-thumb { width: 44px; height: 56px; border-radius: 4px; overflow: hidden; border: 1px solid #3a2c1c; background: #1a140c; display: grid; place-items: center; }
+.tssp .tssp-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.tssp .tssp-thumb i, .tssp .tssp-mini i, .tssp .tssp-disc i { font: normal 18px "TS Cardo", Georgia, serif; color: #e0b862; }
+#app .tssp button.tssp-link { all: unset; margin-top: auto; font: 13px Inter, sans-serif; color: #e0b862; cursor: pointer; }
+#app .tssp button.tssp-link:hover { color: #f3d18a; }
+
+/* trinket medallions (C, and the list in D) */
+.tssp-trinket { text-align: center; }
+.tssp-trinket .tssp-thead { margin-top: 6px; }
+.tssp-trinket .tssp-tr { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 8px; }
+.tssp .tssp-took { padding: 4px 12px; border-radius: 12px; border: 1px solid rgba(152,200,115,.5); color: #b8dca0; font: 12px Inter, sans-serif; }
+.tssp-trinket h1 { font-size: 36px; }
+.tssp .tssp-medals { display: flex; justify-content: center; align-items: flex-start; gap: 34px; margin-top: 34px; }
+#app .tssp button.tssp-medal { all: unset; box-sizing: border-box; cursor: pointer; width: 260px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 20px 16px 18px; border-radius: 8px; background: rgba(14,11,8,.7); border: 1px solid rgba(184,134,46,.3); transition: transform .18s, background .18s, border-color .18s; }
+#app .tssp button.tssp-medal:hover { transform: translateY(-4px); border-color: rgba(224,184,98,.6); }
+#app .tssp button.tssp-medal.on { transform: translateY(-8px); background: rgba(224,184,98,.1); border-color: #e0b862; }
+#app .tssp button.tssp-medal:focus-visible { outline: 3px solid #e5bb67; outline-offset: 3px; }
+.tssp .tssp-disc { width: 172px; height: 172px; flex: none; border-radius: 50%; overflow: hidden; border: 3px solid #b8c4cf; box-shadow: 0 16px 32px rgba(0,0,0,.6); background: #1a140c; display: grid; place-items: center; }
+.tssp .tssp-medal.rare .tssp-disc { border-color: #e0b862; box-shadow: 0 0 40px rgba(224,184,98,.35), 0 16px 32px rgba(0,0,0,.6); }
+.tssp .tssp-medal.on .tssp-disc { width: 190px; height: 190px; }
+.tssp .tssp-disc img { width: 100%; height: 100%; object-fit: cover; }
+.tssp .tssp-mtext { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.tssp .tssp-mtext small { font: 600 10px Inter, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #b8c4cf; }
+.tssp .tssp-medal.rare .tssp-mtext small { color: #e0b862; }
+.tssp .tssp-mtext b { font: 400 21px/1.08 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+.tssp .tssp-mtext > span { font: 16px/1.35 "TS Crimson", Georgia, serif; color: #f0e6d0; }
+.tssp .tssp-mtext em { font: italic 13.5px/1.3 "TS Crimson", Georgia, serif; color: #a89a80; }
+.tssp-trinket .tssp-acts { margin-top: 38px; }
+.tssp .tssp-carry { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 9px 18px; border: 1px solid rgba(184,134,46,.3); border-radius: 30px; background: rgba(14,11,8,.85); max-width: 100%; box-sizing: border-box; flex-wrap: wrap; justify-content: center; }
+.tssp .tssp-carry .tssp-k { margin-right: 4px; }
+.tssp .tssp-mini { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; border: 2px solid #b8c4cf; display: grid; place-items: center; background: #1a140c; }
+.tssp .tssp-mini.rare { border-color: #e0b862; }
+.tssp .tssp-mini img { width: 100%; height: 100%; object-fit: cover; }
+.tssp .tssp-one { font: 14px "TS Crimson", Georgia, serif; color: #cdbd9c; }
+.tssp .tssp-one b { font-weight: 400; color: #f0e6d0; }
+
+/* elite or finale (D) */
+.tssp-both .tssp-both { display: flex; gap: 40px; margin-top: 18px; align-items: flex-start; }
+.tssp-both .tssp-col.grow { flex: 1; min-width: 0; }
+.tssp-both .tssp-ch { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+.tssp-both .tssp-ch small { font: 12px Inter, sans-serif; color: #8f826a; }
+.tssp-both .tssp-cards { justify-content: flex-start; gap: 18px; padding-top: 14px; }
+.tssp-both .tssp-list { display: flex; flex-direction: column; gap: 10px; }
+#app .tssp-both button.tssp-medal.row { width: 100%; flex-direction: row; text-align: left; gap: 16px; padding: 12px 16px; align-items: center; }
+#app .tssp-both button.tssp-medal.row.on { transform: none; }
+.tssp-both .tssp-medal.row .tssp-disc, .tssp-both .tssp-medal.row.on .tssp-disc { width: 86px; height: 86px; border-width: 3px; box-shadow: 0 8px 18px rgba(0,0,0,.6); }
+.tssp-both .tssp-medal.row .tssp-mtext { align-items: flex-start; gap: 3px; }
+.tssp-both .tssp-medal.row .tssp-mtext b { font-size: 18px; }
+.tssp-both .tssp-medal.row .tssp-mtext > span { font-size: 15px; }
+.tssp-both .tssp-you { display: flex; align-items: center; gap: 16px; margin-top: 30px; padding: 14px 20px; border: 1px solid rgba(184,134,46,.35); border-radius: 6px; background: rgba(14,11,8,.9); }
+.tssp-both .tssp-you-i { display: flex; align-items: center; gap: 10px; }
+.tssp-both .tssp-you-i b { font: 400 17px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+.tssp-both .tssp-you-i img.c { width: 34px; height: 44px; object-fit: cover; border-radius: 3px; border: 1px solid #d9a85a; }
+.tssp-both .tssp-you-i img.t { width: 36px; height: 36px; object-fit: cover; border-radius: 50%; border: 2px solid #b8c4cf; }
+.tssp-both .tssp-you-i img.t.rare { border-color: #e0b862; }
+.tssp-both .tssp-plus { color: #8f826a; }
+
+@media (max-width: 1100px) {
+  .tssp-card .tssp-body, .tssp-both .tssp-both { flex-direction: column; }
+  .tssp .tssp-deck { width: 100%; }
+  .tssp .tssp-cards, .tssp .tssp-medals { flex-wrap: wrap; }
+  .tssp .tssp-top { flex-wrap: wrap; }
+}
+/* ── end ts-spoils ── */
+html body #app .tssp button.tssp-pick.on .card { box-shadow: 0 0 0 1px #000, 0 0 0 3px #e0b862, 0 0 26px rgba(232,190,100,.4), 0 18px 30px rgba(0,0,0,.8) !important; }

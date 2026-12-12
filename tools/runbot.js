@@ -63,6 +63,18 @@ const NAV = () => {
     },
     reward() {
       const app = document.getElementById('app');
+      const sp = app.querySelector('.tssp');
+      if (sp) {
+        // the spoils screen (44-spoils.js): choose, then take
+        const sc = [...sp.querySelectorAll('[data-sp-card]')], st = [...sp.querySelectorAll('[data-sp-trinket]')];
+        if (sc.length && (R.deck.length > 22 && Math.random() < 0.5 || Math.random() < 0.12)) { sp.querySelector('.tssp-skip').click(); return 'skip'; }
+        if (sc.length) sc[Math.floor(Math.random() * sc.length)].click();
+        const st2 = [...app.querySelectorAll('.tssp [data-sp-trinket]')];
+        if (st2.length) { const b = st2[Math.floor(Math.random() * st2.length)]; this.note('trinket:' + b.dataset.spTrinket); b.click(); }
+        const take = app.querySelector('.tssp .tssp-take:not(:disabled)');
+        if (take) { take.click(); return st.length ? 'trinket' : 'card'; }
+        sp.querySelector('.tssp-skip')?.click(); return 'skip';
+      }
       const cards = btns(app).filter((b) => /chooseReward\('/.test(oc(b)) || /tsRewardClick/.test(oc(b)));
       const tr = btns(app).filter((b) => /chooseTrinket\('/.test(oc(b)));
       if (tr.length) { const b = rnd(tr); this.note('trinket:' + oc(b).match(/'([^']+)'/)?.[1]); b.click(); return 'trinket'; }
