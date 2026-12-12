@@ -206,3 +206,10 @@ html body.tspro-field-helion .battle.act-battle {
 }
 html body.tspro-field-raid { --tspro-field: url("../assets/c921e878f207.webp"); }
 html body.tspro-field-helion { --tspro-field: url("../assets/344ee31e06e4.webp"); }
+
+/* ── the happenings (25-happenings.js) ── */
+.tsh-guests .tsh-guest-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.tsh-guest { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 74px; padding: 6px 4px; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(196, 160, 102, 0.35); border-radius: 6px; cursor: pointer; }
+.tsh-guest img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(196, 160, 102, 0.6); }
+.tsh-guest span { font-size: 11px; line-height: 1.15; text-align: center; }
+.tsh-guest:hover { border-color: rgba(214, 178, 112, 0.9); }

@@ -361,7 +361,7 @@
       `<div class="tsb-head"><small>FARADAY · AT THE HEAD OF THE TRADE ROAD</small><h1>The Horned Boar</h1><p>Rundown enough that nobody asks questions; not so rundown that somebody shanks you for your face.</p></div>` +
       `<div class="tsb-grid"><div class="tsb-col">` +
       `<article class="tsb-card tsb-story"><small>${story ? "THE KEEPER'S STORY · FIVE SILVER" : "THE KEEPER"}</small><p>${esc(story || "\"What can I do for you, weary traveller? A room, an ale, or some talk.\"")}</p></article>` +
-      `<article class="tsb-card tsb-chapter"><small>WHAT THE COMPANY KNOWS · CHAPTER ${last.n} OF 8</small><h3>${esc(last.title)}</h3><p>${esc(last.text)}</p><button onclick="tsBoarKnows()">Everything so far →</button></article>` +
+      `<article class="tsb-card tsb-chapter"><small>WHAT THE COMPANY KNOWS · CHAPTER ${last.n} OF ${CHAPTERS.length}</small><h3>${esc(last.title)}</h3><p>${esc(last.text)}</p><button onclick="tsBoarKnows()">Everything so far →</button></article>` +
       `</div><div class="tsb-col"><h2>At the tables</h2><div class="tsb-seats">${people.map((p) => seat(p, DOING[p])).join("")}${regulars.map((p) => seat(p, DOING_EL(p.slice(6)))).join("")}</div>` +
       `<article class="tsb-card tsb-wren"><div class="tsb-wrenrow">${portrait(wrenGone ? "keeper" : "wren")}<div><small>${wrenGone ? "THE CORNER TABLE · EMPTY" : "THE CORNER TABLE"}</small><p>${wrenGone ? "Wren's chair is empty since you exposed the council. Somebody else has left a contract on the table, in the same handwriting." : "Factor Silas Wren is waiting, with a contract and a pen."}</p></div></div>` +
       `<div class="actions"><button class="primary" onclick="tsBoarContract()">Take the contract →</button>${wrenGone ? "" : `<button onclick="tsBoarTalk('wren')">Talk to Wren</button>`}<button onclick="menu()">Leave</button></div></article>` +
@@ -733,7 +733,7 @@
   const priorRoute = makeRoute;
   window.makeRoute = makeRoute = function (act) {
     const rows = priorRoute.apply(this, arguments);
-    if (act === 0 && !(R?.deck || []).some((id) => baseCardId(id) === "ts_brakkus")) {
+    if (act === 0 && (!window.tsHappening || window.tsHappening("brakkus")) && !(R?.deck || []).some((id) => baseCardId(id) === "ts_brakkus")) {
       const plain = rows.slice(2, 8).flat().filter((n) => n.type === "event" && !n.dstop && !n.mercenary);
       const pref = plain.filter((n) => n.road === "wild");
       const n = rnd(pref.length ? pref : plain);

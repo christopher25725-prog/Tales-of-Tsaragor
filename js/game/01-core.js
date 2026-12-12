@@ -2401,12 +2401,14 @@ function enemyTarget(i) {
         : c.effect === "duel"
           ? 2 * Math.max(...B.allies.map((u) => effectiveAttack(u)))
           : 4) + (Number.isFinite(Number(B.ritualBonus)) ? Number(B.ritualBonus) : 0);
+    // hold on to the target: casting can trigger effects that kill it or reorder the foes
+    const tgt = i < 0 ? null : B.foes[i];
     spend(targeting.i);
     targeting = null;
     B.ritualBonus = 0;
-    const dealt = Math.min(dmg, i < 0 ? B.enemy : B.foes[i].hp);
+    const dealt = i < 0 ? Math.min(dmg, B.enemy) : tgt && tgt.hp > 0 ? Math.min(dmg, tgt.hp) : 0;
     if (i < 0) B.enemy -= dmg;
-    else tsDamageUnit(B.foes[i], dmg);
+    else if (tgt && tgt.hp > 0) tsDamageUnit(tgt, dmg);
     if (c.effect === "drain") B.hp = Math.min(R.max, B.hp + dealt);
     afterRitual();
     cleanup();
