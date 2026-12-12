@@ -386,11 +386,11 @@ html body #modal .dialog {
 }
 html body #modal .dialog > h2, html body #modal .dialog h2:first-of-type { font: 400 32px/1.05 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .5px !important; color: var(--tsu-ivory) !important; text-transform: none !important; }
 html body #modal .dialog > p, html body #modal .dialog .hint { font-family: var(--tsu-body) !important; }
-html body #modal .dialog button:not(.unit-button):not([data-inspect]):not(.card) {
+html body #modal .dialog button:not(.unit-button):not([data-inspect]):not(.card):not(.cxt-b) {
   font-family: var(--tsu-display) !important; font-variant-caps: small-caps; letter-spacing: .4px; text-transform: none !important;
   background: transparent !important; border: 1px solid rgba(201, 180, 138, .35) !important; border-radius: 0 !important; color: var(--tsu-parch) !important; box-shadow: none !important;
 }
-html body #modal .dialog button:not(.unit-button):not([data-inspect]):not(.card):hover { border-color: var(--tsu-gold) !important; color: var(--tsu-ivory) !important; }
+html body #modal .dialog button:not(.unit-button):not([data-inspect]):not(.card):not(.cxt-b):hover { border-color: var(--tsu-gold) !important; color: var(--tsu-ivory) !important; }
 html body #modal .dialog button.primary:not(.unit-button) { background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 80%) !important; border-color: #5c120c !important; color: #f3dfc6 !important; }
 
 /* ── phones and narrow windows ─────────────────────────────────────── */
