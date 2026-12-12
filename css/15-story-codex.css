@@ -353,3 +353,11 @@ html body #modal .tsk-fr-demo-bronze .card.tsf.tsf.tsf.tsf {
   --vel-a: #cbd2ba; --vel-b: #b7c1a4;
   box-shadow: 0 0 0 1px #000, 0 0 0 2.5px #5e7c58, 0 0 12px rgba(94, 124, 88, .4), 0 8px 18px rgba(0, 0, 0, .7) !important;
 }
+/* New road stops (33-roadstops.js) */
+html body #app .tsr-ds-cards { --road-stop-art: url("../assets/63cd65330861.webp"); }
+html body #app .tsr-ds-hanged { --road-stop-art: url("../assets/c3922f233b93.webp"); }
+html body #app .tsr-ds-surgeon { --road-stop-art: url("../assets/9511e8bb49b2.webp"); }
+html body #app .tsr-ds-rivals { --road-stop-art: url("../assets/46301849aa01.webp"); }
+html body #app .tsr-ds-fortune { --road-stop-art: url("../assets/f4a683f0fba6.webp"); }
+html body #app .tsr-ds-sergeant { --road-stop-art: url("../assets/a2616da23d3c.webp"); }
+.tsk-item[data-id^="stop:"] img { width: 96px; height: 64px; }
