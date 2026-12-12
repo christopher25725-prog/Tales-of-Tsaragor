@@ -477,3 +477,364 @@
   });
 })();
 /* ── end ts-happening-anders ── */
+
+/* ── ts-happening-crimson: the Crimson One, the plague god ──
+   Act I: a plague cart with a red-robed physician tending the sick. Help him, and red roads
+   appear ahead; drive him off, and they appear anyway, harder. Red battles bring his fevered
+   minions and pay a rare card and gold. Clear two red battles before Act III and the Crimson
+   One waits in Act III himself. Beat him, and your captain comes out of it infected, with a
+   crimson card of their own: one per captain. An infected captain stays infected in later
+   loops (the card starts in their deck), coughs at the Horned Boar, and gets two extra
+   choices at the end of their own story: give in to the fever, or burn it out. */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const story = () => TS_STORE.get("story");
+  const live = (a) => (a || []).filter((u) => u.hp > 0);
+  const abs = (p) => new URL(p, location.href).href;
+  const capKey = (co, k) => co + ":" + k;
+  const infected = (co, k) => story().fever?.[capKey(co, k)] || null; // "infected" | "champion" | "cured"
+  const setFever = (co, k, v) => TS_STORE.update("story", (s) => { s.fever = { ...(s.fever || {}), [capKey(co, k)]: v }; });
+  const capName = (co, k) => (window.tsCaptainName ? window.tsCaptainName(co, k) : "your captain");
+  const capImg = (co, k) => (typeof PORTRAIT_ART !== "undefined" && typeof CAPTAIN_KEYS !== "undefined" ? PORTRAIT_ART["cap_" + CAPTAIN_KEYS[co]?.[k]] : null);
+
+  window.TS_HAPPENINGS.crimson = { name: "The Crimson One" };
+
+  const ART = {
+    cart: "assets/95dc289cd763.webp",
+    one: "assets/d04872e16b5c.webp",
+    afflicted: "assets/7a1d31bede9d.webp",
+    fever: "assets/e3b905ac71bd.webp",
+  };
+  // the twelve crimson cards' pictures, by company and captain
+  const CARD_IMG = [
+    ["assets/4a6717b3f150.webp", "assets/adcee307d826.webp", "assets/f1012b1c47c4.webp"],
+    ["assets/d007c5f8f6aa.webp", "assets/e207d6fde9a2.webp", "assets/e52c08f97353.webp"],
+    ["assets/c84d4fbc54b5.webp", "assets/5433f0dbbff6.webp", "assets/5f9e6298b151.webp"],
+    ["assets/57eb8cf07dfc.webp", "assets/42096794e840.webp", "assets/2a52a80150b8.webp"],
+  ];
+  const SPK = (window.tsStorySpeakers ??= {});
+  SPK.crimson = { name: "The Red Physician", img: ART.one };
+
+  /* ── his minions and himself ── */
+  enemy("ts_crim_afflicted", "Crimson Afflicted", 2, 5, "soldier", { text: "Fevered. It doesn't feel the blows." });
+  enemy("ts_crim_fever", "Fever-Bearer", 3, 4, "soldier", { tsHunt: true, text: "Hunt." });
+  enemy("ts_crim_one", "The Crimson One", 4, 12, "soldier", { guard: true, text: "Guard. The plague that Faraday pays to keep away." });
+  CARD_ART.ts_crim_afflicted = ART.afflicted;
+  CARD_ART.ts_crim_fever = ART.fever;
+  CARD_ART.ts_crim_one = ART.one;
+  CARD_LORE.ts_crim_afflicted = "They were travellers once. Now they are a symptom.";
+  CARD_LORE.ts_crim_fever = "It carries the fever ahead of the cart, so the road is ready when he comes.";
+  CARD_LORE.ts_crim_one = "A gentle physician with red hands. Faraday pays the silent goddess so that he never reaches its gates.";
+  ENEMY_PORTRAIT_CARDS.ts_crimson = "ts_crim_one";
+
+  /* ── the twelve crimson cards, one per captain ── */
+  const custom = (window.TS_RW_CUSTOM ??= {});
+  const allies = () => live(B?.allies);
+  custom.crimTempAll = (ctx, n) => allies().forEach((u) => { u.atk += n; (B.tsCrimTemp ||= []).push([u, n]); });
+  custom.crimGrowAll = (ctx, n) => allies().forEach((u) => (u.atk += n));
+  custom.crimHurtAllies = (ctx, n) => allies().forEach((u) => tsDamageUnit(u, n));
+  custom.crimReadyAll = () => allies().forEach((u) => (u.ready = true));
+  custom.crimHealAllies = (ctx, n) => allies().forEach((u) => (u.hp = Math.min(u.max || u.hp + n, u.hp + n)));
+  custom.crimFoesWeaken = (ctx, d) => live(B?.foes).forEach((f) => { f.atk = Math.max(0, f.atk - d.atk); tsDamageUnit(f, d.dmg); });
+  custom.crimFoesGrow = (ctx, n) => live(B?.foes).forEach((f) => (f.atk += n));
+  custom.crimBlade = (ctx, d) => { const t = ctx.target; if (t && t !== "commander") { t.atk += d.atk; tsDamageUnit(t, d.dmg); } };
+  custom.crimRedWater = (ctx, d) => {
+    const before = live(B?.foes);
+    before.forEach((f) => tsDamageUnit(f, d.dmg));
+    const died = before.filter((f) => f.hp <= 0).length;
+    if (died && B) B.hp = Math.min(R.max, B.hp + d.heal * died);
+  };
+  custom.crimSac = (ctx) => { if (ctx.target && ctx.target !== "commander") sacrifice(ctx.target); };
+  // temporary attack from the Red Banner wears off at the end of the turn
+  TS_EVENTS.on("turn:start", () => {
+    if (!B?.tsCrimTemp) return;
+    for (const [u, n] of B.tsCrimTemp) u.atk = Math.max(0, u.atk - n);
+    B.tsCrimTemp = null;
+  });
+  const S = (name, cost, text, ops, more = {}) => ({ name, cost, text, ops, ...more });
+  const CARDS = [
+    [
+      S("Murrow's Red Banner", 1, "Your units gain +2 Attack this turn. Your captain loses 2 health.", [["custom", "crimTempAll", 2], ["loseHp", 2]]),
+      S("The Fever Levy", 1, "Summon two Recruits with +1/+1. Your captain loses 1 health.", [["summonBuffed", "recruit", { n: 2, atk: 1, hp: 1 }], ["loseHp", 1]]),
+      S("Fever Drill", 0, "Ready all your units. Each of them takes 1 damage.", [["custom", "crimReadyAll"], ["custom", "crimHurtAllies", 1]]),
+    ],
+    [
+      S("Crimson Psalm", 2, "Deal 3 damage to all enemies. Your units take 1 damage.", [["hitAll", 3], ["custom", "crimHurtAllies", 1]], { damaging: true }),
+      S("The Red Last Rite", 1, "Sacrifice an ally. Heal your captain 8.", [["custom", "crimSac"], ["healCaptain", 8]], { target: "ally" }),
+      S("Sermon of Rot", 2, "Enemy units lose 1 Attack and take 2 damage.", [["custom", "crimFoesWeaken", { atk: 1, dmg: 2 }]], { damaging: true }),
+    ],
+    [
+      S("The Paybook in Red", 1, "Gain 2 energy. Your captain loses 3 health.", [["energy", 2], ["loseHp", 3]]),
+      S("The Fevered Blade", 1, "Give an ally +4 Attack for this battle. It takes 2 damage.", [["custom", "crimBlade", { atk: 4, dmg: 2 }]], { target: "ally" }),
+      S("The Fever That Won't Kill", 1, "Heal your captain 6. Your units take 1 damage.", [["healCaptain", 6], ["custom", "crimHurtAllies", 1]]),
+    ],
+    [
+      S("Red-Maw Fever", 1, "Your units gain +1 Attack for this battle. Your captain loses 2 health.", [["custom", "crimGrowAll", 1], ["loseHp", 2]]),
+      S("The Fever Poultice", 1, "Heal your units 3. Enemy units gain +1 Attack.", [["custom", "crimHealAllies", 3], ["custom", "crimFoesGrow", 1]]),
+      S("Red Water", 2, "Deal 2 damage to all enemies. Heal your captain 2 for each enemy unit that dies.", [["custom", "crimRedWater", { dmg: 2, heal: 2 }]], { damaging: true }),
+    ],
+  ];
+  const cardId = (co, k) => `ts_crim_${co}_${k}`;
+  CARDS.forEach((row, co) =>
+    row.forEach((d, k) => {
+      const id = cardId(co, k);
+      spell(id, d.name, d.cost, d.text, "rwSpell", "rites", {
+        rarity: "legendary", eventOnly: true, tsCrimson: true, target: d.target, damaging: !!d.damaging, rw: { ops: d.ops },
+      });
+      CARD_ART[id] = CARD_IMG[co]?.[k] || capImg(co, k) || ART.one;
+      CARD_LORE[id] = `${capName(co, k)} came out of the Crimson One's fever with this. It hasn't left since.`;
+    }),
+  );
+  window.tsCrimsonCards = { cardId, ART };
+
+  /* ── the map ── */
+  const RED = () => R?.tsCrimson;
+  function markRed(rows, from, n) {
+    const pool = rows.slice(Math.max(1, from)).flat().filter((x) => x.type === "battle" && !x.dstop && !x.tsGreyCloaks && !x.tsRed && !x.done);
+    for (let i = 0; i < n && pool.length; i++) pool.splice(Math.floor(Math.random() * pool.length), 1)[0].tsRed = true;
+  }
+  const priorRoute = makeRoute;
+  window.makeRoute = makeRoute = function (act) {
+    const rows = priorRoute.apply(this, arguments);
+    if (act === 0 && window.tsHappening("crimson")) {
+      const n = rnd(rows.slice(1, 5).flat().filter((x) => x.type === "event" && !x.dstop && !x.mercenary && !x.tsBrakkus && !x.tsAnders && !x.tsCellar))
+        || rnd(rows.slice(1, 5).flat().filter((x) => x.type === "battle" && !x.dstop && !x.mercenary));
+      if (n) { n.type = "event"; n.tsCrimsonCart = true; }
+    }
+    if (act > 0 && RED()) {
+      markRed(rows, 2, 2);
+      if (act === 2 && RED().cleared >= 2 && !RED().lair) {
+        const n = rnd(rows.slice(4, 8).flat().filter((x) => x.type === "battle" && !x.dstop && !x.tsRed));
+        if (n) { n.tsCrimsonLair = true; n.tsRed = false; RED().lair = true; }
+      }
+    }
+    return rows;
+  };
+  const LABEL = {
+    tsCrimsonCart: ["✚", "A Plague Cart", "A red-robed physician tends the sick by the road"],
+    tsCrimsonLair: ["✹", "The Crimson One", "The plague god waits here"],
+    tsRed: ["✚", null, "A red road: the fever got here first. Harder, and it pays"],
+  };
+  const priorMap = window.map;
+  window.map = map = function () {
+    const r = priorMap.apply(this, arguments);
+    for (const n of (R?.route || []).flat()) {
+      if (n.done || n.fog) continue;
+      const k = Object.keys(LABEL).find((k) => n[k]);
+      if (!k) continue;
+      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
+      if (!btn) continue;
+      btn.classList.add("tsh-red");
+      const m = btn.querySelector(".campaign-marker"), nm = btn.querySelector(".campaign-node-name");
+      if (m) m.textContent = LABEL[k][0];
+      if (nm && LABEL[k][1]) nm.textContent = LABEL[k][1];
+      else if (nm && k === "tsRed" && !/^Red /.test(nm.textContent)) nm.textContent = "Red " + nm.textContent;
+      btn.title = LABEL[k][2];
+    }
+    return r;
+  };
+
+  /* ── the plague cart ── */
+  function scene(art, label, title, paras, actions) {
+    screen = "stop";
+    header();
+    $("#app").innerHTML =
+      `<section class="journey-stop road-stop-scene tsh-scene" style="--road-stop-art:url('${abs(art)}')"><article>` +
+      `<small>${esc(label)}</small><h1>${esc(title)}</h1>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}` +
+      `<div class="actions">${actions}</div></article></section>`;
+  }
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a?.tsCrimsonCart && a.type === "event" && !a.tsRite) return cartStop();
+    return priorShow.apply(this, arguments);
+  };
+  function cartStop() {
+    const a = R.active;
+    if (a.tsDone)
+      return scene(ART.cart, "ROADSIDE ENCOUNTER", "A plague cart", [a.tsDone], `<button class="primary" onclick="completeStop()">Continue →</button>`);
+    const met = story().crimsonMet || 0;
+    scene(ART.cart, "ROADSIDE ENCOUNTER", "A plague cart", [
+      "A covered cart stands in the mud with its horses unhitched. Sick travellers lie on straw around it under grey blankets, and a tall physician in a deep red robe moves between them, kneeling, touching foreheads, murmuring. His hands are red to the wrist.",
+      "\"Don't be afraid,\" he says, without looking up. \"Nothing here is catching. Not yet.\"",
+      ...(met ? ["He looks up at you as if he's been expecting you for a long time. \"You again,\" he says, pleased."] : []),
+    ],
+      `<button onclick="tsCrimsonCart('help')">Help him tend the sick</button><button onclick="tsCrimsonCart('drive')">Drive him off the road</button>`);
+  }
+  window.tsCrimsonCart = function (opt) {
+    const a = R?.active;
+    if (!a?.tsCrimsonCart || a.tsDone) return;
+    TS_STORE.update("story", (s) => { s.crimsonMet = (s.crimsonMet || 0) + 1; });
+    const spite = opt === "drive";
+    R.tsCrimson = { spite, cleared: 0 };
+    markRed(R.route, (a.row || 0) + 1, 1);
+    if (spite) {
+      a.tsDone = "He goes without a word. Where his cart stood, the grass is already turning red. Further down the road, so is everything else.";
+      R.journal.push("Drove the red physician off the road. The fever went ahead of you anyway.");
+      say([["crimson", "Of course. Go on, then. I'll make the road ready for you."], ["narrator", "Ahead of you, some of the roads have gone red. They'll be harder now."]]);
+    } else {
+      a.tsDone = "You help him until dark. When you leave, the sick are sleeping, and the physician waves you off like an old friend. Some of the roads ahead have gone red.";
+      R.journal.push("Helped the red physician tend the sick. Red roads appeared ahead.");
+      say([["crimson", "Thank you. Most people run. I'll remember you. I remember everyone who stays."], ["crimson", `And ${capName(R.company, R.captain)}. Such a strong heart. It would carry a fever a long way.`], ["narrator", "Ahead of you, some of the roads have gone red."]]);
+    }
+    save();
+    cartStop();
+  };
+
+  /* ── red battles and the lair ── */
+  const LAIR = () => ({
+    name: "The Crimson One",
+    hp: 40,
+    plan: [["ts_crim_afflicted", "ts_crim_fever"], ["ts_crim_afflicted"], ["ts_crim_one", "ts_crim_fever"], ["ts_crim_afflicted", "ts_crim_afflicted"], ["ts_crim_fever"]],
+    rule: "Fever: at the start of your turn, each of your units loses 1 health (not below 1).",
+    kind: "ts_crimson",
+  });
+  const priorChoose = chooseEncounter;
+  window.chooseEncounter = chooseEncounter = function () {
+    if (R?.active?.tsCrimsonLair && !R.active.encounter) R.active.encounter = LAIR();
+    return priorChoose.apply(this, arguments);
+  };
+  const TAUNT = [
+    (n) => `Can you hear it yet, ${n}? In your chest. Like a second heart.`,
+    (n) => `He's coming for ${n}. He likes the strong ones. They last.`,
+    (n) => `${n} is warm. So warm. The fever likes ${n}.`,
+  ];
+  TS_EVENTS.on("battle:start", ({ kind }) => {
+    if (!B || !R || kind === "boss") return;
+    const a = R.active;
+    if (a?.tsCrimsonLair) {
+      B.tsCrimsonLair = true;
+      setTimeout(() => say([["crimson", "Here you are. I made the road ready, and you walked all of it."], ["crimson", `Let me see ${capName(R.company, R.captain)}. Hold still. This won't hurt for long.`]]), 400);
+      return;
+    }
+    if (!a?.tsRed) return;
+    B.tsRedFight = true;
+    const boost = RED()?.spite ? 1 : 0;
+    for (const id of ["ts_crim_afflicted", "ts_crim_fever"]) {
+      const slot = [2, 3, 1, 4, 0, 5].find((i) => !B.foes.some((f) => f.hp > 0 && f.slot === i));
+      if (slot === undefined) break;
+      const u = unit(id);
+      u.slot = slot;
+      u.tsArrived = B.turn;
+      if (boost) { u.atk += boost; u.hp += boost; u.max = (u.max || u.hp) + boost; }
+      B.foes.push(u);
+    }
+    addLog("RED ROAD: the Crimson One's fevered join the fight.");
+    renderBattle();
+    setTimeout(() => say([["narrator", "One of the fevered lifts its head and speaks in a voice that isn't its own."], ["crimson", rnd(TAUNT)(capName(R.company, R.captain))]]), 400);
+  });
+  // the fever in his lair
+  TS_EVENTS.on("turn:start", () => {
+    if (!B?.tsCrimsonLair || B.turn < 2) return;
+    allies().forEach((u) => { if (u.hp > 1) u.hp -= 1; });
+    addLog("FEVER: your units lose 1 health.");
+  });
+  TS_EVENTS.on("battle:won", ({ node }) => {
+    if (!R || !node) return;
+    if (node.tsRed && RED()) {
+      RED().cleared = (RED().cleared || 0) + 1;
+      const card = (typeof cardChoices === "function" ? cardChoices(true) : [])[0];
+      R.gold += 30;
+      if (card) { R.deck.push(card); if (typeof discover === "function") discover(card); }
+      R.journal.push("Cleared a red road: 30 gold" + (card ? " and " + C[card].name : "") + ".");
+      setTimeout(() => window.toast?.(`Red road cleared · +30 gold${card ? " · " + C[card].name : ""}`), 300);
+      save();
+    }
+    if (node.tsCrimsonLair) {
+      R.tsCrimsonPending = true;
+      save();
+      setTimeout(infect, 600);
+    }
+  });
+  function infect() {
+    if (!R?.tsCrimsonPending) return;
+    R.tsCrimsonPending = false;
+    const co = R.company, k = R.captain, id = cardId(co, k);
+    R.deck.push(id);
+    if (typeof discover === "function") discover(id);
+    setFever(co, k, "infected");
+    R.journal.push(`${capName(co, k)} beat the Crimson One, and came out of it fevered. ${C[id].name} joins the deck.`);
+    save();
+    say([
+      ["crimson", "Well done. Truly. Nobody has ever made me bleed before."],
+      ["narrator", `He touches ${capName(co, k)}'s cheek as he falls, very gently, with a red hand.`],
+      ["crimson", "There. Now I'm in you. I'll be in you next time, too. And the time after that."],
+      ["narrator", `${capName(co, k)} is fevered. ${C[id].name} joins your deck.`],
+    ]);
+  }
+  const priorRewards = rewards;
+  window.rewards = rewards = function () {
+    const r = priorRewards.apply(this, arguments);
+    if (R?.tsCrimsonPending) setTimeout(infect, 300);
+    return r;
+  };
+
+  /* ── an infected captain stays infected across the loops ── */
+  const FEVER_LINE = [
+    ["Edric hides the cough behind his hand and keeps giving orders.", "Hettie laughs about the fever. Then she coughs until she can't.", "Kael won't let the troops see him sweat. He sweats anyway."],
+    ["Vessa calls the fever a hymn and hums along with it.", "Brother Holloway thanks the fever every morning, like a gift.", "Ilse preaches through the coughing fits. The words come out red."],
+    ["Greta writes the fever into the paybook as a debt she'll collect.", "Tariq keeps his sword hand still. The other one shakes.", "Old Mercy laughs. \"It won't kill me either. Nothing does.\""],
+    ["Tova's wolves won't sleep near her any more.", "Abram doses himself from his own satchel and pretends it works.", "Sef says the water tastes red now."],
+  ];
+  TS_EVENTS.on("run:start", () => {
+    if (!R || R.tsPrologue || infected(R.company, R.captain) !== "infected" && infected(R.company, R.captain) !== "champion") return;
+    const id = cardId(R.company, R.captain);
+    if (!R.deck.includes(id)) R.deck.push(id);
+    R.journal.push(`${capName(R.company, R.captain)} is still fevered. ${C[id].name} is in the deck.`);
+    save();
+    setTimeout(() => window.tsWhenDialogueIdle?.(() => say([["narrator", FEVER_LINE[R.company]?.[R.captain] || "Your captain coughs. The fever never left."]])), 1200);
+  });
+
+  /* ── at the end of their own story: give in, or burn it out ── */
+  const THREADS = TS_DATA.captainThreads || [];
+  TS_EVENTS.on("run:start", () => {
+    // the extra choices exist only while this captain is fevered
+    THREADS.forEach((row, co) => (row || []).forEach((t, k) => {
+      if (!t?.end?.choices) return;
+      t.end.choices = t.end.choices.filter((c) => !c.tsFever);
+      if (infected(co, k) !== "infected") return;
+      t.end.choices.push(
+        { tsFever: "champion", label: "Give in to the fever", lines: [["captain", "It's warm. It's been warm for so long. Let it have me."], ["narrator", "The fever settles in for good. The Crimson One has a champion."]], summary: "gave in to the fever and became the Crimson One's champion." },
+        { tsFever: "cured", label: "Burn the fever out, whatever it costs", lines: [["captain", "Hold me down. Use the iron. Don't stop when I scream."], ["narrator", "It takes all night. In the morning the fever is gone, and so is something else."]], summary: "burned the fever out, at a cost." },
+      );
+    }));
+  });
+  const priorChooseThread = window.tsCaptainThreadChoose;
+  if (priorChooseThread)
+    window.tsCaptainThreadChoose = function (i) {
+      const co = R?.company, k = R?.captain;
+      const c = THREADS[co]?.[k]?.end?.choices?.[i];
+      const r = priorChooseThread.apply(this, arguments);
+      if (c?.tsFever && R) {
+        setFever(co, k, c.tsFever);
+        if (c.tsFever === "cured") {
+          R.deck = R.deck.filter((id) => id !== cardId(co, k));
+          R.max = Math.max(10, R.max - 6);
+          R.hp = Math.min(R.hp, R.max);
+          R.journal.push(`${capName(co, k)} burned the fever out and lost 6 maximum health for it.`);
+        }
+        say(c.lines || []);
+        try { save(); header(); } catch (e) {}
+      }
+      return r;
+    };
+
+  /* ── at the Horned Boar: fevered captains sit apart and cough ── */
+  window.tsBoarGuestList.push(() => {
+    const f = story().fever || {};
+    const sick = Object.keys(f).filter((key) => f[key] === "infected" || f[key] === "champion");
+    if (!sick.length) return null;
+    const [co, k] = sick[sick.length - 1].split(":").map(Number);
+    return {
+      key: "fever-" + co + "-" + k,
+      name: capName(co, k),
+      img: capImg(co, k),
+      line: f[sick[sick.length - 1]] === "champion"
+        ? "It doesn't hurt any more. It sings. You'd like the song, I think. Sit closer."
+        : rnd([FEVER_LINE[co]?.[k] || "A cough, and then another.", "Don't sit too close. I'm fine. I'm fine.", "The keeper gave me my own table. Nobody else will use the cup."]),
+    };
+  });
+})();
+/* ── end ts-happening-crimson ── */

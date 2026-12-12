@@ -213,3 +213,5 @@ html body.tspro-field-helion { --tspro-field: url("../assets/344ee31e06e4.webp")
 .tsh-guest img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(196, 160, 102, 0.6); }
 .tsh-guest span { font-size: 11px; line-height: 1.15; text-align: center; }
 .tsh-guest:hover { border-color: rgba(214, 178, 112, 0.9); }
+.campaign-node.tsh-red .campaign-marker { color: #c0322b; text-shadow: 0 0 8px rgba(192, 50, 43, 0.7); }
+.campaign-node.tsh-red { filter: drop-shadow(0 0 4px rgba(160, 20, 20, 0.55)); }
