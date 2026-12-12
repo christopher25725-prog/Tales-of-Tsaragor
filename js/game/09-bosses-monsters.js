@@ -108,7 +108,7 @@
   bossTactic("ts_sai_toll", "The Last Toll", 2, "All enemy units lose 1 Attack. Deal 2 damage to every enemy, including their captain.", "blight",
     { target: "none", damaging: true, rw: { ops: [["weakenFoes", 1], ["hitAll", 2]] } },
     "After the last toll, nothing in the abbey moved for a year.");
-  bossUnit("ts_saint_unit", "The Saint Beneath the Bells", 5, 22, "assets/679a579b9726.webp",
+  bossUnit("ts_saint_unit", "The Saint Beneath the Bells", 6, 26, "assets/679a579b9726.webp",
     { text: "Hymn of Ending: at the start of each enemy turn, all your units take 1 damage. Unbreakable: while it stands, the boss cannot fall below 1 health." },
     "The bells are broken. What waited beneath them has finished waiting.");
 
@@ -125,7 +125,7 @@
   bossTactic("ts_rel_claim", "Claim the Relics", 1, "Give an ally +2 Attack and +2 Health.", "bastion",
     { target: "ally", rw: { ops: [["growTarget", 2, 2]] } },
     "Holy bones make poor weapons and excellent luck.");
-  bossUnit("ts_warden_unit", "The Reliquary Warden", 5, 20, art("reliquary_keeper"),
+  bossUnit("ts_warden_unit", "The Reliquary Warden", 6, 24, art("reliquary_keeper"),
     { guard: true, text: "Guard. Bone Ward: takes 1 less damage for each Relic on the field. Unbreakable: while he stands, the boss cannot fall below 1 health." },
     "He keeps the dead in order. He has a place in mind for you.");
 
@@ -142,8 +142,8 @@
   bossTactic("ts_abt_vow", "Vow of Silence", 1, "An enemy unit loses 3 Attack.", "ts_cap_17",
     { target: "foeUnit", rw: { ops: [["weakenTarget", 3]] } },
     "Silence is not the absence of sound. It is a weapon held very still.");
-  bossUnit("ts_abbot_unit", "The Silent Abbot", 4, 22, art("confessor"),
-    { text: "Silences two of your units each enemy turn. Unbreakable: while he stands, the boss cannot fall below 1 health." },
+  bossUnit("ts_abbot_unit", "The Silent Abbot", 5, 26, art("confessor"),
+    { text: "Silences two of your units each enemy turn; they lose 1 Attack. Unbreakable: while he stands, the boss cannot fall below 1 health." },
     "His last sermon lasted nine years and contained no words at all.");
 
   /* ── boss definitions ─────────────────────────────────────────────── */
@@ -272,9 +272,9 @@
       lines() { return ["Marked fields glow red on your side. A shot deals 6 to that field and 2 to its neighbours."]; },
     },
     {
-      id: "saint", act: 3, name: "The Saint Beneath the Bells", hp: 56, kind: "ts_boss",
+      id: "saint", act: 3, name: "The Saint Beneath the Bells", hp: 62, kind: "ts_boss",
       subtitle: "The Bells Remember", unitId: "ts_saint_unit", portrait: "assets/679a579b9726.webp",
-      rule: "The bell tolls each enemy turn; every third toll brings Silence (1 less energy next turn) and each Bell-Ringer hits all your units. Choirs heal the Saint.",
+      rule: "The bell tolls each enemy turn and costs your captain 1 health; every third toll brings Silence (1 less energy next turn) and each Bell-Ringer hits all your units. Choirs heal the Saint.",
       cards: ["ts_sai_ringer", "ts_sai_choir", "ts_sai_penitent", "ts_sai_toll"],
       phases: ["The First Toll", "The Bells Remember", "The Hymn of Ending"],
       notes: ["The choir gathers beneath the broken bells.", "The tolling grows heavier.", "The Saint rises from beneath the bells."],
@@ -292,6 +292,8 @@
           if (!B) return;
         }
         s.toll = (s.toll || 0) + 1;
+        B.hp -= 1;
+        addLog("The bell tolls: your captain loses 1 health.");
         if (s.toll % 3 !== 0) return;
         s.silenceTurn = B.turn + 1;
         const ringers = count("ts_sai_ringer");
@@ -306,9 +308,9 @@
       lines() { return ["Bell-Ringers: " + count("ts_sai_ringer") + " · Choirs heal the Saint each enemy turn. Kill them."]; },
     },
     {
-      id: "warden", act: 3, name: "The Reliquary Warden", hp: 54, kind: "ts_boss",
+      id: "warden", act: 3, name: "The Reliquary Warden", hp: 60, kind: "ts_boss",
       subtitle: "The Dead Are Kept in Order", unitId: "ts_warden_unit", portrait: art("reliquary_keeper"),
-      rule: "His fallen soldiers leave Relics. Every third enemy turn he absorbs them: 3 health each, and +1 Attack to his army if two or more. Stand opposite a Relic to claim it (+1/+1).",
+      rule: "His fallen soldiers leave Relics. Every third enemy turn he absorbs them: 3 health each, and +1 Attack to his army. Stand opposite a Relic to claim it (+1/+1).",
       cards: ["ts_rel_acolyte", "ts_rel_guard", "ts_rel_knight", "ts_rel_claim"],
       phases: ["The Ossuary", "The Reliquary Opens", "The Warden Walks"],
       notes: ["The acolytes sort the bones.", "Every death feeds the reliquary.", "The Warden takes the field among his relics."],
@@ -322,8 +324,8 @@
         if (!every(3) || !(s.relics || []).length) return;
         const n = s.relics.length;
         B.enemy = Math.min(B.enemyMax, B.enemy + 3 * n);
-        if (n >= 2) live(B.foes).forEach((u) => u.atk++);
-        addLog("THE RELIQUARY FEEDS: the Warden absorbs " + n + " Relic" + (n > 1 ? "s" : "") + " (+" + 3 * n + " health" + (n >= 2 ? ", his army gains +1 Attack" : "") + ").");
+        live(B.foes).forEach((u) => u.atk++);
+        addLog("THE RELIQUARY FEEDS: the Warden absorbs " + n + " Relic" + (n > 1 ? "s" : "") + " (+" + 3 * n + " health" + ", his army gains +1 Attack" + ").");
         fx(".enemy-commander", "+" + 3 * n);
         s.relics = [];
       },
@@ -343,9 +345,9 @@
       lines() { return ["Relics mark his fields. Put a unit opposite a Relic: it claims it at your turn start."]; },
     },
     {
-      id: "abbot", act: 3, name: "The Silent Abbot", hp: 54, kind: "ts_boss",
+      id: "abbot", act: 3, name: "The Silent Abbot", hp: 62, kind: "ts_boss",
       subtitle: "The Vow of Silence", unitId: "ts_abbot_unit", portrait: art("confessor"),
-      rule: "Every second enemy turn he Silences your strongest unit: it cannot attack and loses Guard on your next turn.",
+      rule: "Every enemy turn he Silences your strongest unit: it cannot attack and loses Guard on your next turn. Once he takes the field he Silences two, and they lose 1 Attack.",
       cards: ["ts_abt_brother", "ts_abt_vowkeeper", "ts_abt_herald", "ts_abt_vow"],
       phases: ["Compline", "The Vow", "The Last Sermon"],
       notes: ["The brothers file into the cloister.", "The vow tightens around your company.", "The Abbot himself descends to keep the silence."],
@@ -356,9 +358,9 @@
       ],
       pre() {
         const final = alive("ts_abbot_unit");
-        if (!final && !every(2)) return;
         const picks = strongest(final ? 2 : 1, (u) => u.tsSilenced === B.turn + 1);
         picks.forEach((u) => (u.tsSilenced = B.turn + 1));
+        if (final) picks.forEach((u) => (u.atk = Math.max(0, u.atk - 1)));
         if (picks.length) addLog("VOW OF SILENCE: " + picks.map(name).join(" and ") + (picks.length > 1 ? " are" : " is") + " Silenced next turn.");
         picks.forEach((u) => fx(slotSel(true, u.slot), "Silenced"));
       },
@@ -368,7 +370,7 @@
           if (u.tsSilencedNow) u.ready = false;
         }
       },
-      danger() { return alive("ts_abbot_unit") ? "Silences two units this enemy turn" : "Silence " + inTurns(2); },
+      danger() { return alive("ts_abbot_unit") ? "Silences two units this enemy turn (−1 Attack)" : "Silences your strongest unit this enemy turn"; },
       lines() { return ["Silenced units cannot attack and lose Guard on your next turn."]; },
     },
   ];

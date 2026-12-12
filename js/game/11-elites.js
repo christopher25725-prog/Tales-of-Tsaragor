@@ -3406,3 +3406,184 @@
   });
 })();
 /* ── end ts-elite-traits ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-plague-sacrifice-v2 (2026-12-12) — the Scarlet Plague stops making
+   energy out of its dead. Sacrifices now destroy, deal damage, power up
+   the next ritual or the allies beside the fallen, and feed the Horror.
+   Only one card still turns a sacrifice into energy: the Abbess's
+   Final Offering (a boss reward). Must come after ts-boss-cards-v2,
+   ts-faction-card-paths and ts-boss-card-upgrade-art.
+   ════════════════════════════════════════════════════════════════════ */
+(function () {
+  if (typeof cardUpgradePaths === "undefined" || !C.offering) return;
+  const custom = (window.TS_RW_CUSTOM ??= {});
+  const live = () => (B?.allies || []).filter((u) => u.hp > 0);
+  const nm = (u) => C[u.cardId || u.id]?.name || "ally";
+
+  /* ── effects ── */
+  // sacrifice the chosen ally, no energy; remember what it was and where it stood
+  custom.sac = (ctx) => {
+    const t = ctx.target;
+    if (!t || t === "commander") return;
+    ctx.sacSlot = t.slot;
+    ctx.sacAtk = Math.max(0, typeof effectiveAttack === "function" ? effectiveAttack(t) : t.atk);
+    ctx.sacCost = C[t.cardId || t.id]?.cost || 0;
+    sacrifice(t);
+  };
+  // "your next damaging ritual this turn deals +n" (n = "atk" uses the sacrificed unit's Attack)
+  const ritualPlus = (n) => {
+    if (!B || !(n > 0)) return;
+    B.ritualBonus = (Number(B.ritualBonus) || 0) + n;
+    B.tsSacBonus = (B.tsSacBonus || 0) + n;
+    addLog("Your next damaging ritual this turn deals +" + B.ritualBonus + " damage.");
+  };
+  custom.ritualPlus = (ctx, n) => ritualPlus(n);
+  custom.ritualFromSac = (ctx, plus) => ritualPlus((ctx.sacAtk || 0) + (plus || 0));
+  // allies that stood next to the sacrificed unit
+  const besideSac = (ctx) => live().filter((u) => ctx.sacSlot != null && Math.abs(u.slot - ctx.sacSlot) === 1);
+  custom.besideAtk = (ctx, n) => besideSac(ctx).forEach((u) => (u.atk += n === "atk" ? ctx.sacAtk || 0 : n));
+  custom.besideArmor = (ctx, n) => besideSac(ctx).forEach((u) => (typeof tsGrantArmor === "function" ? tsGrantArmor(n, u) : (u.armor = (u.armor || 0) + n)));
+  // destroy the strongest enemy unit with at most n Health
+  custom.destroyFoe = (ctx, n) => {
+    const f = (B?.foes || [])
+      .filter((x) => x.hp > 0 && x.hp <= n)
+      .sort((a, b) => b.atk - a.atk || b.hp - a.hp)[0];
+    if (!f) return;
+    f.hp = 0;
+    addLog((ctx.self ? nm(ctx.self) : "The offering") + " destroys " + nm(f) + ".");
+  };
+  // Horror: sacrifice up to n other allies, weakest first, and grow for each
+  custom.feedHorror = (ctx, d) => {
+    const self = ctx.self;
+    if (!self) return;
+    let fed = 0;
+    for (let k = 0; k < d.n; k++) {
+      const u = live().filter((x) => x !== self).sort((a, b) => a.hp - b.hp || a.atk - b.atk)[0];
+      if (!u) break;
+      sacrifice(u);
+      fed++;
+    }
+    if (!fed) return;
+    self.atk += d.atk * fed;
+    self.hp += d.hp * fed;
+    self.max += d.hp * fed;
+    addLog(nm(self) + " devours " + fed + (fed === 1 ? " ally" : " allies") + " (+" + d.atk * fed + "/+" + d.hp * fed + ").");
+  };
+  custom.energyFromSac = (ctx, plus) => B && (B.energy += (ctx.sacCost || 0) + (plus || 0));
+
+  // the ritual bonus from sacrifices lasts until the end of your turn
+  const priorNewTurn = newTurn;
+  newTurn = window.newTurn = function () {
+    if (B?.tsSacBonus) {
+      B.ritualBonus = Math.max(0, (Number(B.ritualBonus) || 0) - B.tsSacBonus);
+      B.tsSacBonus = 0;
+    }
+    return priorNewTurn.apply(this, arguments);
+  };
+
+  /* ── cards ── */
+  const SAC = ["custom", "sac"];
+  const spell = (text, ops, more = {}) => ({ text, effect: "rwSpell", target: "ally", damaging: false, rw: { ops }, ...more });
+  const CARDS = {
+    // 0-cost starter: power up the next ritual
+    offering: {
+      base: spell("Sacrifice an ally. Your next damaging ritual this turn deals +3 damage.", [SAC, ["custom", "ritualPlus", 3]], { cost: 0 }),
+      paths: {
+        willing: spell("Sacrifice an ally. Draw a card. Your next damaging ritual this turn deals +3 damage.", [SAC, ["draw", 1], ["custom", "ritualPlus", 3]], { cost: 0 }),
+        tithe: spell("Sacrifice an ally. Your next damaging ritual this turn deals extra damage equal to its Attack, plus 2.", [SAC, ["custom", "ritualFromSac", 2]], { cost: 0 }),
+      },
+    },
+    // power up the allies who stood beside the fallen
+    ts_cap_14: {
+      base: spell("Sacrifice an ally. Allies next to it gain +2 Attack for this battle. Draw a card.", [SAC, ["custom", "besideAtk", 2], ["draw", 1]], { cost: 1 }),
+      paths: {
+        gift: spell("Sacrifice an ally. Allies next to it gain its Attack for this battle. Draw a card.", [SAC, ["custom", "besideAtk", "atk"], ["draw", 1]], { cost: 1 }),
+        price: spell("Sacrifice an ally. Allies next to it gain +2 Attack for this battle and 2 Armor. Draw a card.", [SAC, ["custom", "besideAtk", 2], ["custom", "besideArmor", 2], ["draw", 1]], { cost: 1 }),
+      },
+    },
+    // sacrifice to deal damage (the base card already gives no energy)
+    nova: {
+      paths: {
+        cataclysm: { text: "Sacrifice an ally. Deal 6 damage to all enemies.", rw: { ops: [SAC, ["hitAll", 6]] } },
+        controlled: { text: "Sacrifice an ally. Deal 3 damage to all enemies.", rw: { ops: [SAC, ["hitAll", 3]] } },
+      },
+    },
+    // sacrifice to destroy
+    heretic: {
+      base: { text: "Death or sacrifice: destroy the strongest enemy unit with 4 or less Health.", death: null, rw: { death: [["custom", "destroyFoe", 4]] } },
+      paths: {
+        burning: { text: "Death or sacrifice: destroy the strongest enemy unit with 5 or less Health, then deal 1 damage to all enemy units.", death: null, rw: { death: [["custom", "destroyFoe", 5], ["hitFoes", 1]] } },
+        unrepentant: { text: "Death or sacrifice: destroy the strongest enemy unit with 3 or less Health.", death: null, rw: { death: [["custom", "destroyFoe", 3]] } },
+      },
+    },
+    follower: {
+      paths: {
+        devout: { text: "Death or sacrifice: your next damaging ritual this turn deals +2 damage.", death: null, rw: { death: [["custom", "ritualPlus", 2]] } },
+      },
+    },
+    // sacrifice several to make one terrible thing
+    horror: {
+      base: { cost: 4, atk: 4, hp: 5, guard: true, text: "Guard. Deploy: sacrifice up to two other allies, weakest first. Gain +3 Attack and +3 Health for each.", rw: { deploy: [["custom", "feedHorror", { n: 2, atk: 3, hp: 3 }]] } },
+      paths: {
+        hungering: { cost: 4, atk: 4, hp: 5, text: "Guard. Deploy: sacrifice up to three other allies, weakest first. Gain +3 Attack and +3 Health for each.", rw: { deploy: [["custom", "feedHorror", { n: 3, atk: 3, hp: 3 }]] } },
+        endless: { rw: { turn: [["healSelf", 3]] } },
+      },
+    },
+    // ── boss rewards. The Abbess's Final Offering is now the one card that turns a sacrifice into energy.
+    ts_abb_offering: {
+      base: spell("Sacrifice an ally. Gain 2 energy and draw 2 cards.", [SAC, ["energy", 2], ["draw", 2]], { cost: 0 }),
+      paths: {
+        searing: spell("Sacrifice an ally. Gain 3 energy and draw a card.", [SAC, ["energy", 3], ["draw", 1]], { cost: 0 }),
+        tithe: spell("Sacrifice an ally. Gain energy equal to its cost, plus 1. Draw 2 cards.", [SAC, ["custom", "energyFromSac", 1], ["draw", 2]], { cost: 0 }),
+      },
+    },
+    ts_abb_martyr: {
+      base: { text: "Death: deal 3 damage to every enemy, including their captain.", death: null, rw: { death: [["hitAll", 3]] } },
+      paths: {
+        saint: { text: "Death: deal 4 damage to every enemy, including their captain.", death: null, rw: { death: [["hitAll", 4]] } },
+        kindled: { text: "Death: deal 3 damage to every enemy, including their captain.", death: null, rw: { death: [["hitAll", 3]] } },
+      },
+    },
+    ts_col_scribe: {
+      base: { text: "Deploy: draw a card. Death or sacrifice: draw 2 cards.", rw: { deploy: [["draw", 1]], death: [["draw", 2]] } },
+      paths: {
+        keeper: { text: "Deploy: draw a card. Death or sacrifice: draw 2 cards.", rw: { deploy: [["draw", 1]], death: [["draw", 2]] } },
+        auditor: { text: "Deploy: draw a card. Death or sacrifice: draw 2 cards.", rw: { deploy: [["draw", 1]], death: [["draw", 2]] } },
+      },
+    },
+  };
+
+  // enemy Horrors in the elite decks keep their old body
+  const OLD = window.TS_BOSS_CARDS_V2?.OLD;
+  if (OLD && !OLD.horror) OLD.horror = { atk: C.horror.atk, hp: C.horror.hp, text: C.horror.text };
+
+  for (const [id, d] of Object.entries(CARDS)) {
+    const c = C[id];
+    if (!c) continue;
+    if (d.base) {
+      const { rw, ...rest } = d.base;
+      Object.assign(c, rest);
+      if (rw) c.rw = c.type === "unit" ? { ...rw } : rw;
+    }
+    for (const [key, change] of Object.entries(d.paths || {})) {
+      const p = cardUpgradePaths[id]?.[key];
+      if (!p) continue;
+      const { rw, ...rest } = change;
+      Object.assign(p, rest);
+      if (rw) p.rw = rw;
+      if (c.type === "unit" && !rw) p.rw = { ...(c.rw || {}) };
+      const tk = "trained:" + id + ":" + key;
+      const keep = C[tk] ? { rarity: C[tk].rarity, rare: C[tk].rare, uncommon: C[tk].uncommon } : null;
+      delete C[tk];
+      const t = C[registerTrainedCard(id, key)];
+      if (t && keep) Object.assign(t, keep);
+      if (t && p.art) CARD_ART[tk] = p.art;
+    }
+    if (C["trained:" + id]) {
+      delete C["trained:" + id];
+      registerTrainedCard(id);
+    }
+  }
+})();
+/* ── end ts-plague-sacrifice-v2 ── */
