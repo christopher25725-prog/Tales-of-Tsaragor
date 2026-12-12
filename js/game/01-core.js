@@ -105,7 +105,7 @@ const CO = [
   {
     name: "The Forsaken",
     icon: "♜",
-    color: "#adabbf",
+    color: "#76a5e8",
     pitch: "Few remain. None will yield.",
     desc: "Veteran fighters, lasting equipment, and strength earned under pressure.",
     caps: [

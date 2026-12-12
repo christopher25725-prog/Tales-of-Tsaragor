@@ -28,9 +28,9 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf.ts-frame-uncommon { --ink: #9a9a94; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf.ts-frame-rare { --ink: #c39a45; --ink-glow: rgba(195, 154, 69, .18); }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf.ts-frame-legendary { --ink: #d0703a; --ink-glow: rgba(220, 110, 50, .35); }
 /* faction tint for the small sigil only */
-html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-f0 { --sig: #1f3354; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-f0 { --sig: #6b4b12; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-f1 { --sig: #6b1a12; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-f2 { --sig: #2e2c38; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-f2 { --sig: #1f3354; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-f3 { --sig: #2c4220; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf:is(.tsf-enemy, .tsf-fenemy) {
   --ink: #6e1d15; --sig: #5a1209;
