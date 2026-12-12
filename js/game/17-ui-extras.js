@@ -83,8 +83,11 @@
     const hist = (m.history || []).filter((h) => h && typeof h.company === "number");
     const caps = (m.unlocks || [1, 1, 1, 1]).reduce((n, u) => n + Math.min(3, u || 1), 0);
     const chapter = Math.max(1, ...Object.keys(st.seen || {}).map(Number).filter((n) => n > 0 && n < 10));
-    if (!hist.length && !run) return "A fresh start: no runs yet.";
+    const ORIGIN = { cult: "Ca'lestra's follower", merc: "Helion's mercenary", prisoner: "Helion's prisoner" };
+    const origin = ORIGIN[st.origin?.who];
+    if (!hist.length && !run) return origin ? `${origin} · no runs yet.` : "A fresh start: no runs yet.";
     return [
+      ...(origin ? [origin] : []),
       `${hist.length} run${hist.length === 1 ? "" : "s"} recorded`,
       `${hist.filter((h) => h.win).length} victor${hist.filter((h) => h.win).length === 1 ? "y" : "ies"}`,
       `${caps} of 12 captains`,

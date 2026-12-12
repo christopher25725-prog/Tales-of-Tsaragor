@@ -67,7 +67,7 @@
   ];
   // Chapter 9 (2026-12-12): time loops, and Reiner is the one looping it.
   CHAPTERS.push({ n: 9, title: "The Voice at the Bar", test: () => !!load()?.found?.bells,
-    text: "Before the abbey turned to Ca'lestra, it rang for someone else. When the bells came down, his voice went with them, and what was left of him sat down at the bar of the Horned Boar. Reiner. All the power he had left was enough to turn time back, to the night you stumbled in, again and again. His list is every company he sent down the road to ring the bells for him. Yours was the one that did." });
+    text: "Before the abbey turned to Ca'lestra, it rang for Orsound of the Tolling. When the bells came down, his voice was buried with them. Then Helion sold his camp to the goddess: three hundred voices poured into the ground in one night, the ground cracked, and a sliver of Orsound slipped out. It sat down at the bar of the Horned Boar and called itself Reiner. All the power he had was enough to turn time back to the night you stumbled in, again and again. His list is every company he sent down the road to ring the bells for him. Yours was the one that did." });
   const unlocked = () => CHAPTERS.filter((c) => c.test());
   window.tsStoryChapter = () => unlocked().length;
   // has a particular chapter been unlocked (and, with told, also told at the Boar)?
@@ -179,7 +179,7 @@
         ...(runs >= 5 ? [["reiner", "I keep a list, you know. Of the companies. Somebody ought to remember them for free."]] : []),
         ...(seen7() ? [["reiner", rnd(["I knew. Everyone at the bar knew. We drink to forget the part where we knew.", "The keeper's book starts the day he opened this inn. My list starts earlier. Much earlier."])]] : []),
         ...(ST?.seen?.[8] && !load()?.found?.bells ? [["reiner", "Ring them. Please. I'd tell you more, but my throat won't let me. It never has."]] : []),
-        ...(ST?.seen?.[9] ? [["reiner", rnd(["Hear that? From the north window. That's me. Strange, listening to yourself from across town.", "I'm still keeping the list. It's shorter now. I like it shorter.", "You can call me Reiner. It's the name the keeper gave me when I couldn't say my own."])]] : []),
+        ...(ST?.seen?.[9] ? [["reiner", rnd(["Hear that? From the north window. That's me. Strange, listening to yourself from across town.", "I'm still keeping the list. It's shorter now. I like it shorter.", "Orsound. Say it once, so I know someone has. Then go back to calling me Reiner. I've grown fond of it."])]] : []),
       ],
       stravos: [
         ["stravos", rnd(["You! Did you find my goods? A carpet, Thorian silk, worth more than everything you own. If you find it, it is mine.", "I go out with every company now. Someone has to sell you bandages at a fair price.", "Do not look at me like that. I am a merchant, not a coward. The two are often confused."])],
@@ -261,13 +261,15 @@
     ["keeper", "His stool's empty. First time since I opened. Go on, he's waiting outside. He asked for you."],
     ["narrator", "Reiner is standing in the yard, looking north. You've heard his voice a hundred times. You've never heard it like this: clear, low, and very old."],
     ["reiner", "Listen. That's them. That's me."],
-    ["reiner", "The abbey rang for me once. When they turned to her, they took my bells down and buried them, and my voice went into the ground with them."],
-    ["reiner", "What was left of me sat down at a bar and drank. I had enough strength for one thing. I could turn the night back. Back to the night you stumbled through that door."],
+    ["reiner", "My name is Orsound. Orsound of the Tolling. The abbey rang for me once. When they turned to her, they took my bells down and buried them, and my voice went into the ground with them."],
+    ["reiner", "Then your Golden Captain sold his camp to her. Three hundred voices, poured into the ground in a single night. She'd never swallowed so much at once. The ground cracked, and a sliver of me slipped out through the crack."],
+    ["reiner", "That sliver sat down at a bar and drank. It had enough strength for one thing. It could turn the night back. Back to the night you stumbled through that door."],
     ["reiner", "So I did. Every time your company fell, I turned it back and laughed at you, and sent you down the road again. That's my list. Every one of them was you, trying."],
     ["narrator", "You ask him the only thing that matters. Why you."],
     ["reiner", "I caught you in Helion's camp, the night the gate opened. Everyone else in that camp was screaming. You were listening. I needed someone who'd listen."],
     ["reiner", "I'm sorry about the well jokes. They were the only true things I was allowed to say."],
-    ["keeper", "He came back in afterwards and bought a round. For everyone. First time in all these years. Reiner, or whatever his name is. I'm keeping Reiner."],
+    ["reiner", "Ask Helion what he opened that night, if you ever see him again. I don't think he's ever asked himself."],
+    ["keeper", "He came back in afterwards and bought a round. For everyone. First time in all these years. Orsound, he says. I'm keeping Reiner."],
   ];
 
   // Chapter 8 brings the three who know about the bells to one table.
@@ -397,15 +399,30 @@
         ["keeper", "Nobody else would take Wren's contract after that story. So he's paying double. He's in the corner, when you're ready."],
       ]);
     }
+    // the loop, made visible: after Expose or Sell, you wake on the same stool (Reiner turned the night back)
+    const lastH = hist()[0];
+    const wake = lastH?.win && ["expose", "sell"].includes(lastH.ending) && ST.seen.wakeAt !== hist().length
+      ? (ST.seen.wakeAt = hist().length, ST.seen.woke = (ST.seen.woke || 0) + 1, ST.seen.woke === 1
+          ? [
+              ["narrator", "You finished it. You remember finishing it: the pages, the choice, the road home."],
+              ["narrator", "And you're sitting on the same stool at the Horned Boar. The same mud on your boots. The keeper is polishing the same glass."],
+              ["reiner", "Back already? You only just left."],
+              ["narrator", "Nobody else seems to notice. Wren is at the corner table with the same contract, as if you'd never signed it."],
+              ["keeper", "You look like you've seen a ghost. Sit. Drink. Whatever it was, the road will still be there tomorrow."],
+            ]
+          : [["narrator", rnd(["Same stool. Same mud. Same glass. You finished it, and the night has turned back again.", "You blink, and the Horned Boar is all around you again. Reiner raises his cup to you before you've said a word."])]])
+      : [];
+    if (wake.length) store();
     if (todo.length) {
       const n = todo[0];
       window.__tsBoarChapterTold = n; // one big scene per visit: elite beats wait for the next one
       ST.seen[n] = true;
       store();
       const scene = typeof REVEAL[n] === "function" ? REVEAL[n]() : REVEAL[n];
-      return say([["keeper", `Chapter ${n}: ${CHAPTERS[n - 1].title}.`], ...scene, ...(window.tsEliteChapterLines?.(n) || [])]);
+      return say([...wake, ["keeper", `Chapter ${n}: ${CHAPTERS[n - 1].title}.`], ...scene, ...(window.tsEliteChapterLines?.(n) || [])]);
     }
     store();
+    if (wake.length) return say(wake);
   };
   window.tsBoarKnows = function () {
     modal(
