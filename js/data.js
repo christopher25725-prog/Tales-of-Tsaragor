@@ -794,3 +794,159 @@ TS_DATA.eliteInStory = {
     },
   },
 };
+
+/* Echoes of earlier loops (2026-12-12). Time loops; the elites don't know it,
+   but some of it sticks. Each elite has:
+   - memory: said at the first inn of a run when they have a remembered
+     upgrade path ({path} is that path's title). At the next inn they can take it.
+   - recruit / spare / kill: said when you face them again in an elite fight,
+     by how your last meeting ended.
+   "me" is the elite; "narrator" speaks for those who can't. */
+TS_DATA.eliteEchoes = {
+  garran: {
+    memory: [["me", "Funny. Last night I dreamt they called me “{path}”. Woke up with my hand on my purse."]],
+    recruit: [["me", "I've walked under your banner, captain. I'd swear to it. I just can't tell you which road."]],
+    spare: [["me", "You let me keep my toll once. I dream it most nights. You walk past and don't look back."]],
+    kill: [["me", "I've seen this before. You, me, the toll gate. It ends with me in the mud. Let's see if it ends that way twice."]],
+  },
+  maela: {
+    memory: [["me", "“{path}.” Somebody called me that once. Somebody I liked. Was it you?"]],
+    recruit: [["narrator", "You hear her laugh before you see her."], ["me", "Captain! I've ridden with you before. Funny, I'd remember a face that ugly."]],
+    spare: [["me", "You let me walk once. I don't remember when. I remember owing you, and I hate owing."]],
+    kill: [["me", "I dreamt you cut my wire, and then my throat. In that order. Let's not do it in that order again."]],
+  },
+  orric: {
+    memory: [["me", "Braz showed me a gate tonight. The man standing in it was me. They called him “{path}”."]],
+    recruit: [["me", "Braz says every gate opens twice. I held one for you once. My iron hand remembers the weight."]],
+    spare: [["me", "You left me standing at a gate I'd already opened. I've been standing there ever since."]],
+    kill: [["me", "I've fallen to you. Braz showed me. He shows me every gate I've ever lost."]],
+  },
+  rusk: {
+    memory: [["me", "I dreamt somebody called me “{path}”. Somebody who could read."]],
+    recruit: [["me", "Did you ever pay me? I keep thinking you owe me wages. Can't read the ledger. Never could."]],
+    spare: [["me", "You let me go once. My men didn't get the same. I remember that part clearly."]],
+    kill: [["me", "Funny thing. I dream about this knife. And about yours, in me. You're the one from the dream."]],
+  },
+  hessa: {
+    memory: [["me", "The crows keep calling me “{path}”. They only name things that already happened."]],
+    recruit: [["narrator", "Her crows land on your shoulders as if they knew you."], ["me", "They say they've flown with you before. They say I have too."]],
+    spare: [["me", "The crows say you let me go once. They remember things I don't."]],
+    kill: [["me", "My crows won't come near you. They saw what you did. I didn't. Not yet."]],
+  },
+  bram: {
+    memory: [["me", "I dreamt I stopped running. They called me “{path}”. Terrifying."]],
+    recruit: [["me", "Captain! We've met. I'm sure of it. You're the one I never ran from. Don't make me regret it twice."]],
+    spare: [["me", "You let me walk once. I've been looking for the door ever since, and somehow every door leads back to you."]],
+    kill: [["me", "I keep dreaming I didn't reach the door in time. I'm sitting closer to it tonight."]],
+  },
+  ysolda: {
+    memory: [["me", "There's an entry in my book I never wrote: “{path}”. My hand. My ink."]],
+    recruit: [["me", "I've counted your company's rations before. Down to the crumb. I'd know your stores anywhere."]],
+    spare: [["me", "I owe you something. I write every debt down. This one isn't in any book, and it's in my head anyway."]],
+    kill: [["me", "I keep a tally of the times I've died. It's one. It's you. Don't ask me how I know."]],
+  },
+  corven: {
+    memory: [["me", "I dreamt my men called me “{path}”. I slept well."]],
+    recruit: [["me", "I've hanged men for you, captain. I don't remember their names. I remember the rope."]],
+    spare: [["me", "You spared me once. I've never spared anyone. It keeps me awake, and I always sleep well."]],
+    kill: [["me", "I dreamt of my own hanging last night. You held the rope. I slept well anyway."]],
+  },
+  sereth: {
+    memory: [["me", "I confessed in my sleep. The name I confessed under was “{path}”."]],
+    recruit: [["me", "I've burned beside you, captain. I can still smell it on your coat."]],
+    spare: [["me", "You spared me once. I've confessed it a hundred times. Nobody believes me."]],
+    kill: [["me", "I remember a fire I didn't light. I was inside it. You were standing outside."]],
+  },
+  dorran: {
+    memory: [["me", "I keep standing like a man they called “{path}”. I don't know who taught me."]],
+    recruit: [["me", "I've held a line for you. Nine days? Ten? I lose count. Not of the dead."]],
+    spare: [["me", "You walked past my shield once and let me keep standing. I'm still standing."]],
+    kill: [["me", "I've fallen to you before. I remember the tenth day. Let's see if there's an eleventh."]],
+  },
+  kestrel: {
+    memory: [["me", "My fingers keep drawing the same plan. Across the top it says “{path}”."]],
+    recruit: [["me", "Ha. Captain. I've dug tunnels for you before. Under your feet, I mean. For you. I think for you."]],
+    spare: [["me", "You let me go once. I don't know when. My hands still shake when I think about it."]],
+    kill: [["me", "I know how this ends. Big noise, me in the middle. Let me check the fuse this time."]],
+  },
+  mirelle: {
+    memory: [["me", "I keep dreaming of a banner. Under it, they called me “{path}”."]],
+    recruit: [["me", "I've carried your banner. My pole remembers the weight, even if I don't."]],
+    spare: [["me", "You let me keep my pole once. Empty. I still don't know what to fly from it."]],
+    kill: [["me", "I've fallen under your banner before. Not carrying it. Under it."]],
+  },
+  varric: {
+    memory: [["narrator", "Rimefang howls at the inn's fire, low and long. Something in him remembers being “{path}”."]],
+    recruit: [["narrator", "Rimefang stops at the edge of the field and sniffs the air. Then he lowers his head, the way a wolf greets his own pack."]],
+    spare: [["narrator", "Rimefang circles once and doesn't charge. He has smelled you before, and you let him run."]],
+    kill: [["narrator", "The Red-Maw pack falls silent. Rimefang bares his split muzzle at you, and only at you. Wolves don't forget."]],
+  },
+  tamsin: {
+    memory: [["me", "My ledger has a page headed “{path}”. It balances. I've never balanced anything."]],
+    recruit: [["me", "Your name's in my ledger, in my own hand. Wages paid. I've never paid anyone."]],
+    spare: [["me", "There's a debt in my ledger I can't account for. It's yours. You let me go."]],
+    kill: [["me", "My ledger has a line I never wrote: Tamsin, settled in full. The ink is still wet."]],
+  },
+  halvek: {
+    memory: [["narrator", "Grond sleeps by the fire and dreams loudly. In the dream he is “{path}”."]],
+    recruit: [["narrator", "Grond rises on his hind legs, sniffs, and drops back down. He shuffles towards you like an old friend."]],
+    spare: [["narrator", "Grond growls once, then stops. He remembers you walking away."]],
+    kill: [["narrator", "Grond roars before the first blow is struck. The spearheads in his hide aren't the only wounds he remembers."]],
+  },
+  edris: {
+    memory: [["me", "There's a doctrine I never wrote, and I can recite it. It's called “{path}”."]],
+    recruit: [["me", "We've argued doctrine before, captain. I won, as I recall. I recall it far too well."]],
+    spare: [["me", "You let me keep my pass once. That isn't in any doctrine. I've been reading for it ever since."]],
+    kill: [["me", "I've seen this. You break my line, I fall at the pass. The papers were in order then, too."]],
+  },
+  veska: {
+    memory: [["me", "My bell rang in my sleep. Once. It said “{path}”."]],
+    recruit: [["me", "My bell rang once. When I hunted with you. It hasn't rung since."]],
+    spare: [["me", "You had me and you let me go. I don't forget a hunt. Even the ones I haven't had yet."]],
+    kill: [["me", "The bell on my belt rang last night. It only rings for the dead. It rang for me."]],
+  },
+  motherwax: {
+    memory: [["me", "There's a candle here with a name on it: “{path}”. The hand is mine."]],
+    recruit: [["narrator", "Mother Wax lights a candle and sets it down in front of you."], ["me", "Yours. I've lit it before, when you marched with me. It's still burning."]],
+    spare: [["me", "You left me with my candles once. I lit one for you. It never goes out."]],
+    kill: [["me", "There's a candle for me now. I don't remember lighting it. I think you did."]],
+  },
+  othren: {
+    memory: [["me", "My hands keep making the same stitch. It belongs to somebody called “{path}”."]],
+    recruit: [["me", "I've stitched your wounds before, captain. My hands know the shape of them."]],
+    spare: [["me", "You let me keep my hands once. I've been trying to deserve them ever since."]],
+    kill: [["me", "I remember lying on the table instead of standing beside it. Your knife. My stitches. Strange."]],
+  },
+  sistervale: {
+    memory: [["narrator", "Sister Vale writes on her slate and won't explain it: “{path}”."]],
+    recruit: [["narrator", "Sister Vale writes on her slate and turns it towards you: WE SANG TOGETHER."]],
+    spare: [["narrator", "Sister Vale writes on her slate and turns it towards you: YOU LET ME GO. WHY."]],
+    kill: [["narrator", "Sister Vale writes on her slate and turns it towards you: I REMEMBER THE SILENCE AFTER."]],
+  },
+  pale: {
+    memory: [["me", "I've confessed to being “{path}”. I don't recall the sin."]],
+    recruit: [["me", "We've confessed together, you and I. I took yours. I don't recall what it was, only that it was heavy."]],
+    spare: [["me", "You spared me once. I've confessed it a hundred times. It never feels absolved."]],
+    kill: [["me", "I've died at your hands before. I even remember forgiving you. Courtesy, captain."]],
+  },
+  rhett: {
+    memory: [["me", "I dreamt I was “{path}”. Dead men don't dream, so that's new."]],
+    recruit: [["me", "Captain! We've marched together, haven't we? Hard to tell when you're dead. Everything happens twice."]],
+    spare: [["me", "You let me walk back to my grave once. Very kind. I walked back out again, obviously."]],
+    kill: [["me", "You killed me! Well. Again. The second time's not as bad, honestly."]],
+  },
+  alwen: {
+    memory: [["me", "There's a relic on my shelf labelled “{path}”. In my handwriting."]],
+    recruit: [["me", "I've sold relics with you, captain. Good margins. I'd know your hands anywhere."]],
+    spare: [["me", "You let me keep my reliquary once. I've set a bone aside for you, for luck."]],
+    kill: [["me", "There's a relic in my shop I can't place. A finger bone. It's mine. You took it."]],
+  },
+  penitent: {
+    memory: [["me", "Somebody called me “{path}”. Is that my name? It might be."]],
+    recruit: [["me", "You know me. You called me by a name I didn't know. Will you say it again?"]],
+    spare: [["me", "You let me go once. I don't know my name, but I know yours."]],
+    kill: [["me", "I remember dying. It's the only thing about me I'm certain of."]],
+  },
+};
+// for the named mercenaries and anyone without lines of their own
+TS_DATA.eliteEchoDefault = { memory: [["me", "“{path}.” I know that name. I've worn it before, I think."]] };

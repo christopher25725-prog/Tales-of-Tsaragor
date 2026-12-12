@@ -870,3 +870,25 @@
     },
   });
 })();
+
+/* ── ts-elite-echoes: an elite you've met in an earlier loop remembers how it ended ──
+   When an elite fight starts, the elite says one line about your last meeting
+   (recruited, spared or killed, from M.tsHeroes, which keeps the latest fate per
+   profile). Once per elite per run. Lines: TS_DATA.eliteEchoes (data.js). */
+(function () {
+  const KIND = { recruited: "recruit", spared: "spare", "relic claimed": "kill" };
+  TS_EVENTS.on("battle:start", () => {
+    if (window.__tsNoEchoes || !B || R?.active?.type !== "elite") return;
+    const eid = B.encounter?.champion;
+    const kind = KIND[M?.tsHeroes?.[eid]];
+    const q = kind && TS_DATA.eliteEchoes?.[eid]?.[kind];
+    if (!q || (R.tsEchoes ||= {})[eid]) return;
+    R.tsEchoes[eid] = kind;
+    const key = "elite:" + eid;
+    const card = TS_DATA.elites?.[eid]?.card;
+    const SPK = (window.tsStorySpeakers ??= {});
+    SPK[key] ??= { name: window.TS_ELITE_STORY?.[eid]?.short || C[card]?.name || eid, img: CARD_ART[card] };
+    setTimeout(() => window.tsStorySay?.(q.map(([w, t]) => [w === "me" ? key : w, t])), 400);
+  });
+})();
+/* ── end ts-elite-echoes ── */

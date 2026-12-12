@@ -1745,9 +1745,62 @@
     if (btn.length) box.insertAdjacentHTML("afterbegin", `<div class="tsr-inn"><small>YOUR ELITES</small>${btn.join("")}</div>`);
     // Maela's run fails at any Inn
     riteEvent("camp");
-    // reckonings, one per visit
-    setTimeout(innScene, 60);
+    // remembered paths first (an elite who remembers, or the free upgrade), then reckonings, one per visit
+    setTimeout(() => innMemory() || innScene(), 60);
   }
+  /* ── remembered paths (time loop, 2026-12-12) ──
+     An elite in your deck who took an upgrade path in an earlier run remembers it:
+     at the first inn of this run they say so; at a later inn the path is offered,
+     free, without its rite. Lines: TS_DATA.eliteEchoes (data.js). */
+  const NAMED_EID = { mara_vesk: "mara", isel_ash: "isel", torren_grey: "torren", nara_fen: "nara", ts_brakkus: "brakkus" };
+  function eliteEid(b) {
+    const hit = Object.entries(TS_DATA.elites || {}).find(([, x]) => x.card === b);
+    return hit ? hit[0] : NAMED_EID[b] || null;
+  }
+  function rememberedPath(b) {
+    const eid = eliteEid(b);
+    const p = eid && TS_STORE.get("story")?.el?.[eid]?.path;
+    return p && cardUpgradePaths[b]?.[p] && C[tk(b, p)] ? { eid, p } : null;
+  }
+  const pathTitle = (b, p) => {
+    const n = C[tk(b, p)]?.name || p;
+    return n.includes(", ") ? n.slice(n.indexOf(", ") + 2) : n;
+  };
+  function memoryLines(b, m) {
+    const key = "elite:" + m.eid;
+    const SPK = (window.tsStorySpeakers ??= {});
+    SPK[key] ??= { name: window.TS_ELITE_STORY?.[m.eid]?.short || E[b]?.short || C[b].name, img: CARD_ART[b] };
+    const q = (TS_DATA.eliteEchoes?.[m.eid] || TS_DATA.eliteEchoDefault).memory;
+    return q.map(([w, t]) => [w === "me" ? key : w, t.replace("{path}", pathTitle(b, m.p))]);
+  }
+  function innMemory() {
+    if (R?.active?.type !== "camp" || R.active.tsMemoryDone) return false;
+    R.active.tsMemoryDone = true;
+    const nid = R.active.id;
+    const lines = [];
+    let offered = false;
+    for (const b of new Set(R.deck)) {
+      if (!E[b] || rs(b).done || rs(b).gone) continue;
+      const m = rememberedPath(b);
+      if (!m) continue;
+      const s = rs(b);
+      if (!s.memo) {
+        s.memo = nid;
+        lines.push(...memoryLines(b, m));
+      } else if (s.memo !== nid && !s.memoOffered) {
+        s.memoOffered = true;
+        offer(b, m.p, (E[b]?.short || C[b].name) + " remembers who they were. No rite is needed tonight.");
+        offered = R.tsRiteQueue?.some((q) => q.b === b);
+      }
+    }
+    save();
+    if (!lines.length && !offered) return false;
+    const next = () => showOffer() || innScene();
+    if (lines.length && window.tsStorySay) window.tsStorySay(lines, next);
+    else next();
+    return true;
+  }
+  window.tsEliteRemembers = (b) => rememberedPath(b);
   function innScene() {
     if (R.active?.type !== "camp" || R.active.tsSceneShown) return;
     const reck = [
