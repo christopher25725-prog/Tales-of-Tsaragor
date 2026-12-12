@@ -240,7 +240,7 @@
     const shelves = [...new Set(ITEMS.map((x) => x.shelf))];
     const item = (it) => {
       const have = owned(it.id), open = !it.ok || it.ok(), can = t.have >= it.cost && open, cs = cardsOf(it);
-      return `<div class="tsk-item ${have ? "owned" : ""} ${cs.length ? "tsk-carditem" : ""} ${cs.length > 1 ? "tsk-set" : ""} ${open ? "" : "locked"}">${cs.length ? `<div class="tsk-card">${cs.map((id) => card(id)).join("")}</div>` : it.art ? `<img src="${esc(it.art)}" alt="">` : ""}<div><b>${esc(it.name)}</b><p>${esc(it.text)}</p></div>` +
+      return `<div data-id="${esc(it.id)}" class="tsk-item ${have ? "owned" : ""} ${cs.length ? "tsk-carditem" : ""} ${cs.length > 1 ? "tsk-set" : ""} ${open ? "" : "locked"}">${cs.length ? `<div class="tsk-card">${cs.map((id) => card(id)).join("")}</div>` : it.art ? `<img src="${esc(it.art)}" alt="">` : ""}<div><b>${esc(it.name)}</b><p>${esc(it.text)}</p></div>` +
         (have ? (it.toggle ? it.toggle() : `<span class="tsk-owned">On your tab ✓</span>`) : open ? `<button ${can ? "" : "disabled"} onclick="tsKeeperBuy('${it.id}')">${it.cost} tales</button>` : `<span class="tsk-owned tsk-lock">🔒 ${esc(it.lock || "Not yet")}</span>`) + `</div>`;
     };
     let guests = "";
