@@ -838,3 +838,319 @@
   });
 })();
 /* ── end ts-happening-crimson ── */
+
+/* ── ts-happening-tigress: the Beastmasters' lost captain ──
+   Act I: a weretiger watching the road. After the meeting her claw marks lead to the first
+   beast she made (Ashjaw, Act I), then the second (the Striped Matron, Act II). Leave a beast
+   unhunted and she hunts you instead: at every inn she takes a card in the night. At the start
+   of Act III you face her and her pack (her cubs guard her). Win, and she can ride with you
+   for the last act: every enemy that dies around her feeds the beast, and at six she becomes
+   it, stronger, and she stops taking orders. Afterwards she sits by the Boar's fire. The beast
+   doesn't forget: in later loops she knows you by smell. */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const story = () => TS_STORE.get("story");
+  const T = () => story().tigress || {};
+  const setT = (o) => TS_STORE.update("story", (s) => { s.tigress = { ...(s.tigress || {}), ...o }; });
+  const live = (a) => (a || []).filter((u) => u.hp > 0);
+  const abs = (p) => new URL(p, location.href).href;
+  const nm = (u) => C[u?.cardId || u?.id]?.name || "a unit";
+
+  window.TS_HAPPENINGS.tigress = { name: "Tigress, the lost captain" };
+
+  const ART = {
+    road: "assets/2f33e4b11ca3.webp",
+    tigress: "assets/d30452fed3a6.webp",
+    beast: "assets/ea2bf78330f2.webp",
+    ashjaw: "assets/2734b1e5edc3.webp",
+    matron: "assets/1bd858cd1b32.webp",
+    cub: "assets/1bd858cd1b32.webp", // the Matron's den shows her cubs
+  };
+  (window.tsStorySpeakers ??= {}).tigress = { name: "Tigress", img: ART.tigress };
+
+  /* ── her beasts and herself, as monsters (09-bosses-monsters.js runs node.monster fights) ── */
+  function monster(id, name, atk, hp, extra, lore, art) {
+    troop(id, name, 0, atk, hp, "soldier", "monster", { enemy: true, eventOnly: true, beast: true, ...extra });
+    Object.assign(C[id], { rarity: "legendary", rare: true });
+    CARD_ART[id] = art;
+    CARD_LORE[id] = lore;
+  }
+  monster("ts_tig_ashjaw", "Ashjaw, Her First Hound", 5, 20, { text: "Every second enemy turn it bites twice." },
+    "He led her pack for six years. She sold him with the rest, and what came back had her stripes.", ART.ashjaw);
+  monster("ts_tig_matron", "The Striped Matron", 5, 26, { text: "Each enemy turn her cubs grow: enemy beasts gain +1 Attack." },
+    "The pack's old she-wolf. The bargain made her a mother of things that should never have been born.", ART.matron);
+  monster("ts_tig_foe", "Tigress, the Lost Captain", 6, 30, { text: "Her cubs guard her. Every second enemy turn she pounces on your weakest unit for 6." },
+    "She sold her own pack alongside Helion. Her price was to become the beast, so that no one could ever cage her again.", ART.tigress);
+  enemy("ts_tig_cub", "Striped Cub", 3, 4, "soldier", { guard: true, beast: true, text: "Guard." });
+  CARD_ART.ts_tig_cub = ART.cub;
+  CARD_LORE.ts_tig_cub = "Half wolf, half something worse. They keep close to her.";
+  const bite = (m, times) => {
+    for (let n = 0; n < times; n++) {
+      const t = typeof window.tsEnemyCombatTargetFor === "function" ? window.tsEnemyCombatTargetFor(m) : null;
+      if (t) { const back = effectiveAttack(t); hitAllyFromEnemy(m, t, enemyAttack(m)); hitEnemyWithDevour(t, m, back); }
+      else B.hp -= enemyAttack(m);
+    }
+  };
+  Object.assign(window.tsMonsters, {
+    ts_ashjaw: {
+      name: "Ashjaw, Her First Hound", unit: "ts_tig_ashjaw", lair: "Clawmark Hollow",
+      rule: "Slay Ashjaw to win. Every second turn it bites twice.",
+      waves: [["warhound"], [], ["warhound"]],
+      pre(m) { if (B.turn % 2 === 0) { bite(m, 1); addLog("Ashjaw bites twice."); } },
+      danger: () => (B.turn % 2 === 0 ? "Bites twice this enemy turn" : "Bites twice next enemy turn"),
+    },
+    ts_matron: {
+      name: "The Striped Matron", unit: "ts_tig_matron", lair: "The Rendering Den",
+      rule: "Slay the Matron to win. Each turn her cubs grow stronger.",
+      waves: [["ts_tig_cub"], ["ts_tig_cub"], []],
+      pre() { live(B.foes).filter((f) => C[f.id]?.beast && f.id !== "ts_tig_matron").forEach((f) => f.atk++); addLog("The Matron's cubs grow."); },
+      danger: () => "Her cubs gain +1 Attack this enemy turn",
+    },
+    ts_tigress: {
+      name: "Tigress, the Lost Captain", unit: "ts_tig_foe", lair: "The Tiger's Road",
+      rule: "Slay Tigress to win. Her cubs guard her; every second turn she pounces on your weakest unit.",
+      waves: [["ts_tig_cub", "warhound"], ["ts_tig_cub"], ["warhound", "ts_tig_cub"]],
+      pre(m) {
+        if (B.turn % 2 !== 0) return;
+        const t = live(B.allies).sort((a, b) => a.hp - b.hp)[0];
+        if (t) { tsDamageUnit(t, 6); addLog("Tigress pounces on " + nm(t) + "."); }
+      },
+      danger: () => (B.turn % 2 === 0 ? "Pounces this enemy turn (weakest unit, 6)" : "Pounces next enemy turn"),
+    },
+  });
+
+  /* ── her card: the beast grows with every death around her ── */
+  troop("ts_tigress", "Tigress, Half the Beast", 3, 3, 5, "hound", "monster", {
+    rarity: "legendary", eventOnly: true, tsElite: true, hunt: true, beast: true,
+    text: "Hunt. Every enemy unit that dies while she's on the field feeds the beast (+1 Attack, for the rest of the run). At six, she becomes it.",
+  });
+  CARD_ART.ts_tigress = ART.tigress;
+  CARD_LORE.ts_tigress = "She rides with you because the beast is hungry and you go where the food is. Don't mistake it for anything else.";
+  cardUpgradePaths.ts_tigress = {
+    beast: { name: "Tigress, the Beast", cost: 3, atk: 9, hp: 9, entry: "ready", hunt: true, beast: true, art: ART.beast,
+      text: "Charge. Hunt. She takes no orders: at the start of your turn she attacks a random enemy unit on her own.",
+      lore: "There's nothing of the captain left. There's barely anything of the woman." },
+  };
+  registerTrainedCard("ts_tigress", "beast");
+  const priorCanTrain = canTrainCard;
+  window.canTrainCard = canTrainCard = (id) => (baseCardId(id) === "ts_tigress" ? false : priorCanTrain(id));
+  const isTig = (u, beast) => { const id = u?.cardId || u?.id || ""; return baseCardId(id) === "ts_tigress" && (beast === undefined || (id.split(":")[2] === "beast") === beast); };
+  TS_EVENTS.on("unit:deployed", ({ unit: u }) => {
+    if (isTig(u, false)) u.atk += Math.min(5, R?.tsTigress?.feral || 0);
+  });
+  TS_EVENTS.on("cleanup:done", ({ died }) => {
+    if (!B || !R?.tsTigress) return;
+    const deaths = died.filter((d) => d.side === "foe").length;
+    const her = live(B.allies).find((u) => isTig(u, false));
+    if (!deaths || !her) return;
+    const before = R.tsTigress.feral || 0;
+    R.tsTigress.feral = before + deaths;
+    her.atk += Math.max(0, Math.min(5, R.tsTigress.feral) - Math.min(5, before));
+    if (R.tsTigress.feral >= 6 && !R.tsTigress.beast) {
+      R.tsTigress.beast = true;
+      const k = registerTrainedCard("ts_tigress", "beast");
+      const i = R.deck.findIndex((id) => baseCardId(id) === "ts_tigress");
+      if (i >= 0) R.deck[i] = k;
+      // she changes on the field, too
+      her.cardId = k;
+      her.atk = Math.max(her.atk, C[k].atk);
+      her.max = Math.max(her.max || her.hp, C[k].hp);
+      her.hp = Math.max(her.hp, C[k].hp);
+      R.journal.push("Tigress became the beast. She no longer takes orders.");
+      setTimeout(() => say([["narrator", "Something tears in her, and the last of the woman goes with it."], ["narrator", "Tigress is the beast now. She fights for you. She doesn't listen to you."]]), 300);
+    }
+  });
+  TS_EVENTS.on("turn:start", () => {
+    if (!B) return;
+    for (const u of live(B.allies)) {
+      if (!isTig(u, true)) continue;
+      const f = rnd(live(B.foes));
+      if (f) { tsDamageUnit(f, u.atk); addLog("THE BEAST attacks " + nm(f) + " on her own."); }
+      u.ready = false;
+    }
+  });
+
+  /* ── the map ── */
+  const TG = () => R?.tsTigress;
+  function place(rows, from, to, flag, monsterId) {
+    const n = rnd(rows.slice(from, to).flat().filter((x) => x.type === "battle" && !x.dstop && !x.tsRed && !x.tsGreyCloaks && !x.tsCrimsonLair));
+    if (n) { n[flag] = monsterId; n.monster = monsterId; n.encounter = null; }
+    return n;
+  }
+  const priorRoute = makeRoute;
+  window.makeRoute = makeRoute = function (act) {
+    const rows = priorRoute.apply(this, arguments);
+    if (act === 0 && window.tsHappening("tigress")) {
+      const n = rnd(rows.slice(1, 4).flat().filter((x) => x.type === "event" && !x.dstop && !x.mercenary && !x.tsBrakkus && !x.tsAnders && !x.tsCrimsonCart && !x.tsCellar))
+        || rnd(rows.slice(1, 4).flat().filter((x) => x.type === "battle" && !x.dstop && !x.mercenary));
+      if (n) { n.type = "event"; n.tsTigressMeet = true; }
+    }
+    if (act > 0 && TG()) {
+      // a beast left unhunted in the last act: she hunts you instead
+      if (!TG().hunted?.[act - 1]) TG().stalk = (TG().stalk || 0) + 1;
+      if (act === 1) place(rows, 3, 8, "tsBeast", "ts_matron");
+      if (act === 2) place(rows, 1, 3, "tsTigLair", "ts_tigress");
+    }
+    return rows;
+  };
+  const LABEL = {
+    tsTigressMeet: ["ᚦ", "Claw Marks", "Deep claw marks on the trees. Something is watching the road"],
+    tsBeast: ["ᚦ", null, "Her claw marks lead here: one of the beasts she made"],
+    tsTigLair: ["ᚦ", "The Tiger's Road", "Tigress and her pack"],
+  };
+  const priorMap = window.map;
+  window.map = map = function () {
+    const r = priorMap.apply(this, arguments);
+    for (const n of (R?.route || []).flat()) {
+      if (n.done || n.fog) continue;
+      const k = Object.keys(LABEL).find((k) => n[k]);
+      if (!k) continue;
+      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
+      if (!btn) continue;
+      btn.classList.add("tsh-claw");
+      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
+      if (m) m.textContent = LABEL[k][0];
+      if (name) name.textContent = LABEL[k][1] || window.tsMonsters[n.monster]?.name || name.textContent;
+      btn.title = LABEL[k][2];
+    }
+    return r;
+  };
+
+  /* ── the meeting ── */
+  function scene(art, label, title, paras, actions) {
+    screen = "stop";
+    header();
+    $("#app").innerHTML =
+      `<section class="journey-stop road-stop-scene tsh-scene" style="--road-stop-art:url('${abs(art)}')"><article>` +
+      `<small>${esc(label)}</small><h1>${esc(title)}</h1>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}` +
+      `<div class="actions">${actions}</div></article></section>`;
+  }
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a?.tsTigressMeet && a.type === "event" && !a.tsRite) return meetStop();
+    // inns: if she is hunting you, she takes a card in the night
+    if (a?.type === "camp" && TG()?.stalk && !a.tsStalked && !TG().joined) {
+      a.tsStalked = true;
+      const pool = R.deck.map((id, i) => [id, i]).filter(([id]) => C[id]?.type === "unit" && !/legendary/.test(C[id]?.rarity || "") && !C[id]?.tsElite);
+      const pickd = rnd(pool);
+      if (pickd) {
+        R.deck.splice(pickd[1], 1);
+        R.journal.push(`Tigress took ${C[pickd[0]].name} in the night.`);
+        save();
+        const r = priorShow.apply(this, arguments);
+        setTimeout(() => say([["narrator", `In the night something big moves through the camp without a sound. In the morning ${C[pickd[0]].name} is gone, and there are claw marks on the door.`], ["tigress", "You didn't come hunting. So I did."]]), 300);
+        return r;
+      }
+    }
+    return priorShow.apply(this, arguments);
+  };
+  function meetStop() {
+    const a = R.active;
+    if (a.tsDone) return scene(ART.road, "ROADSIDE ENCOUNTER", "Claw marks", [a.tsDone], `<button class="primary" onclick="completeStop()">Continue →</button>`);
+    const again = (T().met || 0) > 0;
+    const beasts = R.company === 3;
+    scene(ART.road, "ROADSIDE ENCOUNTER", "Claw marks", [
+      "The trees on both sides of the road are scored with claw marks, deep and fresh, at the height of a tall man's head. The company slows without being told.",
+      "She's on a low branch above the road: a woman, mostly, with striped skin and amber eyes and claws as long as knives. She doesn't move. She doesn't need to.",
+      ...(again ? ["She breathes in slowly through her nose. \"You,\" she says. \"I know that smell. We've done this before, you and I.\""] : []),
+      ...(beasts ? ["Your handlers have gone pale. One of them says her name before he can stop himself: Tigress."] : []),
+    ],
+      `<button class="primary" onclick="tsTigress('hunt')">Follow her tracks · two of her beasts, then her</button><button onclick="tsTigress('leave')">Keep to the road</button>`);
+    if (!a.tsTalked) {
+      a.tsTalked = true;
+      say([
+        ["tigress", beasts ? "Beastmasters. My old colours. Do they still sing the hunting songs? I sold the singers." : "Mercenaries. You smell like Helion's road."],
+        ["tigress", "I made things, the night I sold my pack. They're out there. Follow my marks and kill them, if you can. Then come and find me."],
+      ]);
+    }
+  }
+  window.tsTigress = function (opt) {
+    const a = R?.active;
+    if (!a?.tsTigressMeet || a.tsDone) return;
+    setT({ met: (T().met || 0) + 1 });
+    R.tsTigress = { hunted: {}, feral: 0, stalk: 0 };
+    // her first beast waits further along this act
+    const n = place(R.route, (a.row || 0) + 1, 9, "tsBeast", "ts_ashjaw");
+    if (opt === "hunt") {
+      a.tsDone = "She's gone before you see her move. Further down the road, fresh claw marks point the way.";
+      R.journal.push("Met Tigress on the road. Her claw marks lead to the beasts she made.");
+    } else {
+      a.tsDone = "You keep to the road. Behind you, something keeps pace with the company through the trees, all day.";
+      R.journal.push("Met Tigress on the road and kept going. She followed.");
+      say([["tigress", "Suit yourself. I'll follow you, then."]]);
+    }
+    if (!n) R.tsTigress.hunted[0] = true;
+    save();
+    meetStop();
+  };
+
+  /* ── after each beast, and after her ── */
+  const AFTER = {
+    ts_ashjaw: [["narrator", "When Ashjaw falls, a voice from the trees says his name, softly, the way you'd call a dog in for the night."], ["tigress", "He led my pack for six years. I sold him first. Helion said the beasts would fetch the best price."]],
+    ts_matron: [["narrator", "The Matron dies with her cubs around her. Somewhere close, something big lets out a breath."], ["tigress", "She raised every pup I ever had. I sold her with the rest, and the buyers sent her back like this, to guard the road for them."], ["tigress", "Come to the abbey road. I'll be waiting. It's time."]],
+  };
+  TS_EVENTS.on("battle:won", ({ node }) => {
+    if (!R?.tsTigress || !node) return;
+    if (node.tsBeast) {
+      R.tsTigress.hunted[R.act] = true;
+      R.journal.push(`Killed ${window.tsMonsters[node.tsBeast]?.name}, one of the beasts Tigress made.`);
+      save();
+      setTimeout(() => window.tsWhenDialogueIdle?.(() => say(AFTER[node.tsBeast] || [])), 600);
+    }
+    if (node.tsTigLair) {
+      R.tsTigressPending = true;
+      setT({ beaten: (T().beaten || 0) + 1 });
+      save();
+      setTimeout(fate, 600);
+    }
+  });
+  function fate() {
+    if (!R?.tsTigressPending) return;
+    modal(
+      `<small>THE TIGER'S ROAD</small><h2>Tigress lies in the leaves.</h2>` +
+        `<p>Her cubs are dead around her. She's breathing hard, and laughing. "Good," she says. "Good hunt. The beast likes you. I'm not sure I do."</p>` +
+        `<div class="actions"><button class="primary" onclick="tsTigressFate('join')">Let her ride with you to the abbey</button><button onclick="tsTigressFate('go')">Let her go back into the trees</button></div>`,
+    );
+  }
+  window.tsTigressFate = function (f) {
+    if (!R?.tsTigressPending) return;
+    R.tsTigressPending = false;
+    closeModal();
+    if (f === "join") {
+      R.deck.push("ts_tigress");
+      if (typeof discover === "function") discover("ts_tigress");
+      R.tsTigress.joined = true;
+      setT({ joined: (T().joined || 0) + 1 });
+      R.journal.push("Tigress rides with the company for the last road.");
+      say([["tigress", "To the abbey, then. Keep feeding the beast, captain. You won't like it when it's full."]]);
+    } else {
+      R.journal.push("Let Tigress go back into the trees.");
+      say([["tigress", "Next time, then. There's always a next time. You've noticed that too, haven't you?"]]);
+    }
+    save();
+  };
+  const priorRewards = rewards;
+  window.rewards = rewards = function () {
+    const r = priorRewards.apply(this, arguments);
+    if (R?.tsTigressPending && document.getElementById("modal")?.classList.contains("hidden")) setTimeout(fate, 300);
+    return r;
+  };
+
+  /* ── by the Boar's fire ── */
+  window.tsBoarGuestList.push(() => {
+    if (!T().beaten) return null;
+    return {
+      key: "tigress", name: "Tigress", img: ART.tigress,
+      line: rnd([
+        "Don't touch the fire. It's mine. I like the warm side of the room.",
+        "I can smell you've been here before. Many times. So have I. The beast remembers what the woman forgets.",
+        "The keeper keeps a bowl of meat on the hearth for me. Nobody asks what's in it.",
+      ]),
+    };
+  });
+  window.tsTigressArt = ART;
+})();
+/* ── end ts-happening-tigress ── */
