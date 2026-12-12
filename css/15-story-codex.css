@@ -1075,3 +1075,107 @@ html body #app .tscs-back:hover { color: #f3d18a; }
   #modal .cxt-shelf { flex-wrap: wrap; }
 }
 /* ── end ts-codex-tabs ── */
+
+/* ── ts-chronicles: the memorial wall and the Keeper's page (js/game/43-chronicles.js) ── */
+#modal .dialog.tsr-chronicles.chr-wide { width: min(1376px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px) !important; height: min(90vh, 940px); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden !important; }
+#modal .chr-sub { margin: 2px 0 0 !important; max-width: none !important; font: 13px Inter, system-ui, sans-serif !important; color: #b3a58a !important; }
+#modal .chr { flex: 1; min-height: 0; display: flex; flex-direction: column; color: #f0e6d0; }
+#modal .chr small { display: block; font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
+#modal .chr-sp { flex: 1; }
+#modal .chr-band { flex: none; display: flex; align-items: center; flex-wrap: wrap; row-gap: 10px; padding: 12px 0 14px; border-bottom: 1px solid rgba(184, 134, 46, .2); }
+#modal .chr-stat { display: flex; gap: 10px; align-items: center; padding: 0 18px; border-left: 1px solid rgba(184, 134, 46, .25); }
+#modal .chr-stat:first-child { padding-left: 0; border-left: 0; }
+#modal .chr-stat b { display: block; font: 400 26px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #f6ecd4; }
+#modal .chr-stat b.sm { font-size: 18px; line-height: 1.1; }
+#modal .chr-stat small { font-size: 9.5px !important; color: #b8aa8c !important; margin-top: 4px; }
+#modal .chr-sface { width: 38px; height: 38px; flex: none; border-radius: 50%; background: center 15% / cover no-repeat; border: 2px solid #8a6a3a; }
+#modal .chr-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+#modal .chr-chip { all: unset; box-sizing: border-box; cursor: pointer; padding: 6px 12px; border-radius: 14px; border: 1px solid rgba(184, 134, 46, .3); color: #b3a58a; font: 12.5px Inter, system-ui, sans-serif; }
+#modal .chr-chip i { font-style: normal; color: var(--c); }
+#modal .chr-chip.on { border-color: #e0b862; background: rgba(224, 184, 98, .12); color: #fbf2dc; }
+#modal .chr-chip:focus-visible, #modal .chr-plaque:focus-visible, #modal .chr-read:focus-visible, #modal .chr-back:focus-visible, #modal .chr-step:focus-visible { outline: 2px solid #e0b862; outline-offset: 2px; }
+#modal .chr-main { flex: 1; min-height: 0; display: flex; gap: 24px; padding-top: 16px; }
+#modal .chr-wall { flex: 1; min-width: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); grid-auto-rows: 262px; gap: 14px; align-content: start; padding: 2px 8px 10px 2px; }
+#modal .chr-plaque { all: unset; box-sizing: border-box; cursor: pointer; position: relative; height: 262px; border-radius: 5px; overflow: hidden; border: 1px solid rgba(184, 134, 46, .3); box-shadow: 0 10px 22px rgba(0, 0, 0, .5); transition: transform .12s; }
+#modal .chr-plaque:hover { transform: translateY(-3px); }
+#modal .chr-plaque.chr-won { border-color: #e0b862; }
+#modal .chr-plaque.on { box-shadow: 0 0 0 2px #e0b862, 0 12px 26px rgba(0, 0, 0, .6); }
+#modal .chr-pic { position: absolute; inset: 0; background: center 14% / cover no-repeat; filter: grayscale(.8) sepia(.35) brightness(.7); }
+#modal .chr-won .chr-pic { filter: none; }
+#modal .chr-stripe { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c); }
+#modal .chr-tag { position: absolute; right: 8px; top: 12px; padding: 3px 7px; border-radius: 3px; background: #e0b862; color: #1a1208; font: 600 9.5px Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+#modal .chr-plate { position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 12px 12px; text-align: center; background: linear-gradient(transparent, rgba(8, 6, 4, .95)); }
+#modal .chr-plate b { display: block; font: 400 19px/1.05 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #e6dac2; }
+#modal .chr-won .chr-plate b { color: #fbf2dc; }
+#modal .chr-co { display: block; margin-top: 3px; font: 11.5px Inter, system-ui, sans-serif; color: var(--c); }
+#modal .chr-co i { font-style: normal; }
+#modal .chr-plate em { display: block; margin-top: 4px; font: italic 14px/1.25 "TS Crimson", Georgia, serif; color: #e8a08a; }
+#modal .chr-won .chr-plate em { color: #f3d18a; }
+#modal .chr-plaque.chr-turned .chr-plate em { color: #cdbd9c; }
+#modal .chr-date { display: block; margin-top: 3px; font: 11px Inter, system-ui, sans-serif; color: #a89a80; }
+#modal .chr-side { width: 330px; flex: none; border-left: 1px solid rgba(184, 134, 46, .25); padding-left: 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; min-height: 0; }
+#modal .chr-when.chr-fell { color: #e8826a; } #modal .chr-when.chr-won { color: #f3d18a; } #modal .chr-when.chr-turned { color: #cdbd9c; }
+#modal .chr-name { margin: 0 !important; font: 400 28px/1.05 "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps !important; color: #fbf2dc !important; }
+#modal .chr-co2 { font: 13px Inter, system-ui, sans-serif; }
+#modal .chr-where { margin: 0 !important; max-width: none !important; font: 16px/1.4 "TS Crimson", Georgia, serif !important; color: #f0e6d0 !important; }
+#modal .chr-where.big { font-size: 18px !important; font-style: italic; }
+#modal .chr-where b { font-family: "TS Cardo", Georgia, serif; font-weight: 400; font-variant-caps: small-caps; color: #f3d18a; }
+#modal .chr-killer { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid rgba(217, 80, 60, .4); border-radius: 4px; background: rgba(40, 10, 6, .6); }
+#modal .chr-kpic { width: 46px; height: 46px; flex: none; border-radius: 50%; background: center 20% / cover no-repeat; border: 2px solid #d9503c; }
+#modal .chr-killer small { color: #e0855e !important; font-size: 10px !important; }
+#modal .chr-killer b { display: block; font: 400 18px "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #f6ecd4; }
+#modal .chr-killer i { display: block; font: normal 12.5px Inter, system-ui, sans-serif; color: #e6cdb0; }
+#modal .chr-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#modal .chr-nums.wide { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#modal .chr-nums b { display: block; font: 400 24px/1 "TS Cardo", Georgia, serif; color: #f6ecd4; }
+#modal .chr-nums small { font-size: 9.5px !important; color: #b8aa8c !important; margin-top: 4px; }
+#modal .chr-beat { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+#modal .chr-bpic { width: 42px; height: 42px; flex: none; border-radius: 50%; background: center 20% / cover no-repeat; border: 2px solid #e0b862; }
+#modal .chr-beat > span:last-child { font: 14px/1.3 "TS Crimson", Georgia, serif; color: #cdbd9c; }
+#modal .chr-fan { display: flex; align-items: flex-end; padding: 8px 0 4px 6px; }
+#modal .chr-mini { width: 56px; flex: none; margin-left: -12px; border-radius: 4px; overflow: hidden; border: 1px solid #3a2c1c; background: #e6d9bd; box-shadow: 0 4px 10px rgba(0, 0, 0, .5); transform: rotate(var(--r)); }
+#modal .chr-mini:first-child { margin-left: 0; }
+#modal .chr-mini img, #modal .chr-mini > i { display: block; width: 100%; height: 50px; object-fit: cover; background: #3a2c1c; }
+#modal .chr-mini b { display: block; height: 22px; padding: 2px 4px 3px; overflow: hidden; font: 400 10px/1.05 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d12; }
+#modal .chr-read, #modal .chr-back, #modal .chr-step { all: unset; box-sizing: border-box; cursor: pointer; align-self: flex-start; padding: 9px 14px; border: 1px solid rgba(224, 184, 98, .6); border-radius: 4px; color: #f3d18a; font: 13.5px Inter, system-ui, sans-serif; }
+#modal .chr-read { margin-top: auto; }
+#modal .chr-read:hover, #modal .chr-back:hover, #modal .chr-step:hover:not(:disabled) { background: rgba(224, 184, 98, .12); }
+#modal .chr-step { border-color: rgba(184, 134, 46, .35); color: #cdbd9c; }
+#modal .chr-step:disabled { opacity: .35; cursor: default; }
+/* the Keeper's page */
+#modal .chr-entry { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
+#modal .chr-enav { flex: none; display: flex; gap: 8px; align-items: center; }
+#modal .chr-ebody { flex: 1; min-height: 0; display: flex; gap: 28px; overflow-y: auto; padding: 18px 22px; border: 1px solid rgba(184, 134, 46, .3); border-radius: 6px; background: linear-gradient(180deg, rgba(30, 24, 17, .9), rgba(18, 14, 10, .95)); }
+#modal .chr-eleft { width: 46%; flex: none; display: flex; flex-direction: column; gap: 14px; }
+#modal .chr-eright { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding-left: 26px; border-left: 1px solid rgba(184, 134, 46, .25); }
+#modal .chr-ehead { display: flex; gap: 18px; align-items: center; }
+#modal .chr-photo { width: 104px; height: 126px; flex: none; background: center 15% / cover no-repeat; border: 5px solid #2a2016; outline: 1px solid rgba(224, 184, 98, .5); box-shadow: 0 6px 16px rgba(0, 0, 0, .6); transform: rotate(-2.5deg); filter: grayscale(.75) sepia(.35) brightness(.85); }
+#modal .chr-won .chr-photo { filter: none; outline-color: #e0b862; }
+#modal .chr-ehead h3 { margin: 4px 0 2px !important; font: 400 36px/1.05 "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps !important; color: #fbf2dc !important; }
+#modal .chr-ehead em { font: italic 16px "TS Crimson", Georgia, serif; }
+#modal .chr-stamp { margin-left: auto; width: 84px; height: 84px; flex: none; border-radius: 50%; border: 3px double #d9503c; color: #e8826a; display: grid; place-items: center; text-align: center; font: 14px/1.1 "TS Cardo", Georgia, serif; letter-spacing: .1em; text-transform: uppercase; transform: rotate(-14deg); opacity: .9; }
+#modal .chr-won .chr-stamp { border-color: #e0b862; color: #f3d18a; }
+#modal .chr-entry.chr-turned .chr-stamp { border-color: #a89a80; color: #cdbd9c; }
+#modal .chr-keeper { margin: auto 0 0 !important; padding-top: 12px; border-top: 1px solid rgba(184, 134, 46, .25); max-width: none !important; font: italic 17px/1.4 "TS Crimson", Georgia, serif !important; color: #d6c39b !important; }
+#modal .chr-keeper span { font: normal 11px Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8f826a; }
+#modal .chr-eright > small { margin-top: 6px; }
+#modal .chr-deck { display: flex; flex-wrap: wrap; gap: 6px; }
+#modal .chr-chip-card { position: relative; display: flex; gap: 6px; align-items: center; padding: 3px 9px 3px 3px; border-radius: 4px; background: #e9dcbc; color: #2a1d10; border: 1px solid #3a2c1c; }
+#modal .chr-chip-card.r-rare { border-color: #d9a85a; } #modal .chr-chip-card.r-legendary { border-color: #e0703a; box-shadow: 0 0 0 1px #e0703a; }
+#modal .chr-chip-card img, #modal .chr-chip-card > i { width: 28px; height: 28px; border-radius: 3px; object-fit: cover; background: #3a2c1c; }
+#modal .chr-chip-card em { font: normal 600 11px Inter, system-ui, sans-serif; color: #7a5a30; }
+#modal .chr-chip-card b { font: 400 13px "TS Cardo", Georgia, serif; font-variant-caps: small-caps; }
+#modal .chr-chip-card u { text-decoration: none; font: 11px Inter, system-ui, sans-serif; color: #7a5a30; }
+#modal .chr-trks { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+#modal .chr-trk { display: flex; gap: 8px; align-items: center; font: 15px "TS Crimson", Georgia, serif; color: #e6dac2; }
+#modal .chr-trk > span { width: 32px; height: 32px; border-radius: 50%; background: center / cover no-repeat; border: 1px solid rgba(224, 184, 98, .5); }
+#modal .chr-p { margin: 0 !important; max-width: none !important; font: 15px/1.45 "TS Crimson", Georgia, serif !important; color: #e6dac2 !important; }
+#modal .chr-p i { color: #b3a58a; }
+@media (max-width: 1000px) {
+  #modal .dialog.tsr-chronicles.chr-wide { height: auto; display: block; overflow-y: auto !important; }
+  #modal .chr-main, #modal .chr-ebody { flex-direction: column; }
+  #modal .chr-side, #modal .chr-eleft { width: auto; border-left: 0; padding-left: 0; }
+  #modal .chr-eright { padding-left: 0; border-left: 0; }
+  #modal .chr-nums.wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* ── end ts-chronicles ── */
