@@ -883,7 +883,7 @@
     if (host) {
       const el = document.createElement("div");
       el.className = "ts-contract-strip";
-      el.innerHTML = `<span>⚑ <b>${c[1]}</b> · ${s.done ? "FULFILLED" : s.failed ? "EXPIRED" : `${progress}/${c[5]}`} · ${payLabel(c)}</span><button onclick="tsContractInfo()">Contract details</button>`;
+      el.innerHTML = `<span>⚑ <b>${c[1]}</b> · ${s.done ? (s.tsEnded ? "ENDED" : "FULFILLED") : s.failed ? "EXPIRED" : `${progress}/${c[5]}`} · ${payLabel(c)}</span><button onclick="tsContractInfo()">Contract details</button>`;
       host.after(el);
     }
   };
@@ -892,7 +892,7 @@
     if (!c) return;
     const s = state();
     modal(
-      `<small>ACT ${R.act + 1} · ACTIVE COMMISSION</small><h2>${c[1]}</h2><p>${c[2]}</p><p>Progress: ${Math.min(c[5], value(c))}/${c[5]}</p><p>Reward: ${payLabel(c)}</p><p>${s.done ? "Commission fulfilled." : s.failed ? "Commission expired." : "Complete the objective before the act ends."}</p>`,
+      `<small>ACT ${R.act + 1} · ACTIVE COMMISSION</small><h2>${c[1]}</h2><p>${c[2]}</p><p>Progress: ${Math.min(c[5], value(c))}/${c[5]}</p><p>Reward: ${payLabel(c)}</p><p>${s.done ? (s.tsEnded ? "You ended this commission your own way." : "Commission fulfilled.") : s.failed ? "Commission expired." : "Complete the objective before the act ends."}</p>`,
     );
   };
   const oldVictory = victory;

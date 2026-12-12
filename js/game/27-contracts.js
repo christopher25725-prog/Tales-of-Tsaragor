@@ -214,11 +214,17 @@
     },
     fail() { failed("stravos"); },
   };
-  // Hask falls: his deserters run
+  // a bounty's target falls: the fight is won (Hask, Red Hob, Pell; both Ash Sisters)
+  const TARGETS = { ts_deserter_cpt: [1, "HASK FALLS. His deserters throw down their weapons and run. The account book is yours."] };
+  window.tsJobTargets = TARGETS;
   TS_EVENTS.on("unit:died", ({ unit: u, side }) => {
-    if (!B || side !== "foe" || u?.id !== "ts_deserter_cpt" || !R?.active?.tsJobFight) return;
+    const t = u && TARGETS[u.id];
+    if (!B || side !== "foe" || !t || !R?.active?.tsJobFight) return;
+    B.tsTargetKills = { ...(B.tsTargetKills || {}) };
+    B.tsTargetKills[u.id] = (B.tsTargetKills[u.id] || 0) + 1;
+    if (B.tsTargetKills[u.id] < t[0]) return;
     B.enemy = 0;
-    addLog("HASK FALLS. His deserters throw down their weapons and run. The account book is yours.");
+    addLog(t[1]);
     setTimeout(() => { try { if (B && !R.over) checkEnd(); } catch (e) {} }, 300);
   });
 
@@ -374,7 +380,7 @@
       `<button onclick="tsWrenDrop('open')">Break the seal and open it · Wren won't offer you work again this run</button>`);
   }
   // opening a wagon ends Wren's commission: done, but not "fulfilled", and unpaid
-  const endQuietly = () => { const st = cur(); if (st && !st.done) st.done = true; };
+  const endQuietly = () => { const st = cur(); if (st && !st.done) { st.done = true; st.tsEnded = true; } };
   window.tsWrenDrop = function (k) {
     const a = R?.active, n = a?.tsJob === "wren1" ? 1 : a?.tsJob === "wren3" ? 3 : 0;
     if (!n || a.tsJobText || W().wagon !== "riding") return;
@@ -506,6 +512,415 @@
     progress: () => (W().wagon === "done" ? 1 : 0),
     stop(a) { dropStop(a, 3); },
     reward() { if (!W().opened) advance("wren", 3); },
+  };
+
+  /* ── shared helpers for the last three patrons ── */
+  const giveT = (id) => { R.trinkets = R.trinkets || []; if (!R.trinkets.includes(id)) R.trinkets.push(id); M.seenTrinkets = M.seenTrinkets || []; if (!M.seenTrinkets.includes(id)) M.seenTrinkets.push(id); };
+  const quietEnd = () => { const st = cur(); if (st && !st.done) { st.done = true; st.tsEnded = true; } };
+  // a choice after a won fight: shown on the next map (a job's after(k) handles it)
+  function afterChoice(jobId, data) { R.tsJobAfter = { job: jobId, ...data }; save(); }
+  TS_EVENTS.on("map:shown", () => {
+    const a = R?.tsJobAfter;
+    if (!a || document.querySelector("#modal:not(.hidden) .tsj-after")) return;
+    setTimeout(() => {
+      if (!R?.tsJobAfter || screen !== "map") return;
+      modal(`<div class="tsj-after"><small>${esc(a.label || "A COMMISSION")}</small><h2>${esc(a.title)}</h2>${a.art ? `<img class="tsj-after-art" src="${esc(a.art)}" alt="">` : ""}${(a.paras || []).map((x) => `<p>${esc(x)}</p>`).join("")}<div class="actions">${(a.options || []).map(([k, label], i) => `<button class="${i ? "" : "primary"}" onclick="tsJobAfterPick('${k}')">${esc(label)}</button>`).join("")}</div></div>`);
+    }, 350);
+  });
+  window.tsJobAfterPick = function (k) {
+    const a = R?.tsJobAfter;
+    if (!a) return;
+    R.tsJobAfter = null;
+    closeModal();
+    try { JOBS[a.job]?.after?.(k); } catch (e) { console.error("contract choice", e); }
+    tick();
+    try { map(); } catch (e) {}
+  };
+
+  /* ════════ The Faraday Watch: bounties ════════
+     Captain Ilsa Moor wants named targets brought in alive. After each fight you choose:
+     bring them in, or take their purse (and the Watch never offers you work again this run). */
+  const WA = {
+    ilsa: "assets/2021a91a6026.webp", hob: "assets/2b6c80d349bc.webp", sister: "assets/f9e2a8d4b79a.webp", pell: "assets/351eba3a6847.webp",
+    sergeant: "assets/a70360882887.webp", guard: "assets/dacd43de5037.webp", warrant: "assets/07bd36024461.webp",
+  };
+  PATRONS.watch = { name: "The Faraday Watch", chain: "Bounties" };
+  window.tsStorySpeakers.ilsa = { name: "Captain Ilsa Moor", sub: "of the Faraday Watch", img: WA.ilsa, zoom: true };
+  const WT = () => (R.tsWatch ||= {});
+  const ilsaQuote = (n) => {
+    const m = mem("watch");
+    if (n === 1) {
+      if (m.last === "purse") return "“I've got a feeling about you, captain. A bad one. Bring this one in alive, and maybe I'll stop having it.”";
+      if (m.last === "pell") return "“Strange. I trust you, and I don't trust anyone. A bandit chief, Red Hob. Alive, please.”";
+      return "“Red Hob robs every caravan on the Riverside road. Bring him in alive and the Watch will owe you a sword.”";
+    }
+    return n === 2 ? "“Two sisters have been burning waystations. Alive. I want to know who's paying them.”" : "“The sisters talked. Their paymaster keeps Wren's books. Bring me Orrin Pell, and every page he's carrying.”";
+  };
+  const wtcommon = (n) => ({
+    patron: "watch", patronName: "Captain Ilsa Moor of the Faraday Watch", stage: n, art: WA.ilsa,
+    label: `BOUNTY · ${["I", "II", "III"][n - 1]}`,
+    quote: () => ilsaQuote(n),
+    chain: n === 1 ? "A chain of three bounties. After each fight: bring them in alive, or take their purse." : n === 2 ? "Bounty two of three." : "The last bounty.",
+    progress: () => (WT().done?.[n] ? 1 : 0),
+    fail() { failed("watch"); },
+  });
+  enemy("ts_red_hob", "Red Hob", 4, 14, "soldier", { text: "Every turn he's on the field, Hob pockets 5 of your gold. When he falls, his band scatters." });
+  enemy("ts_ash_sister", "Ash Sister", 3, 7, "soldier", { text: "At the start of your turn she sets a fire: one of your units takes 2 damage." });
+  enemy("ts_pell", "Orrin Pell, Wren's Bookkeeper", 1, 10, "soldier", { guard: true, text: "Guard. Every turn he's on the field he burns one of Wren's pages." });
+  enemy("ts_watch_guard", "Watch Guard", 3, 6, "soldier", { guard: true, text: "Guard. The Faraday Watch, doing its job." });
+  troop("ts_watch_sergeant", "Watch Sergeant", 2, 2, 5, "soldier", "infantry", { rarity: "rare", rare: true, eventOnly: true, guard: true, text: "Guard. Lent to you by Captain Ilsa Moor." });
+  Object.assign(CARD_ART, { ts_red_hob: WA.hob, ts_ash_sister: WA.sister, ts_pell: WA.pell, ts_watch_guard: WA.guard, ts_watch_sergeant: WA.sergeant });
+  CARD_LORE.ts_watch_sergeant = "“The captain says I'm to keep you honest.”";
+  CARD_LORE.ts_red_hob = "He's robbed every caravan on the road, and he tips the innkeepers well.";
+  CARD_LORE.ts_pell = "Neat hands, ink-stained cuffs, and a satchel full of other people's names.";
+  TARGETS.ts_red_hob = [1, "RED HOB FALLS. His band scatters into the trees."];
+  TARGETS.ts_ash_sister = [2, "THE ASH SISTERS ARE DOWN. Their fire burns out."];
+  TARGETS.ts_pell = [1, "PELL GOES DOWN, clutching what's left of his pages."];
+  T.ts_watch_warrant = { name: "The Watch's Warrant", rare: true, eventOnly: true, text: "In every battle, the first enemy unit to take the field has −2 Attack." };
+  PORTRAIT_ART.t_ts_watch_warrant = WA.warrant;
+  TS_EVENTS.on("turn:start", () => {
+    if (!B) return;
+    const live = (B.foes || []).filter((f) => f.hp > 0);
+    if (live.some((f) => f.id === "ts_red_hob") && R.gold > 0) { const g = Math.min(5, R.gold); R.gold -= g; addLog(`RED HOB pockets ${g} of your gold.`); try { header(); } catch (e) {} }
+    for (const f of live.filter((x) => x.id === "ts_ash_sister")) {
+      const t = rnd((B.allies || []).filter((u) => u.hp > 0));
+      if (t) { tsDamageUnit(t, 2); addLog("AN ASH SISTER sets a fire: " + (C[t.cardId || t.id]?.name || "a unit") + " takes 2."); }
+    }
+    if (live.some((f) => f.id === "ts_pell") && (WT().pages ?? 5) > 0) { WT().pages = (WT().pages ?? 5) - 1; addLog(`PELL burns one of Wren's pages. ${WT().pages} left.`); }
+  });
+  TS_EVENTS.on("battle:rendered", () => {
+    if (!B || !R?.trinkets?.includes("ts_watch_warrant") || B.tsWarrant) return;
+    const f = (B.foes || []).find((x) => x.hp > 0);
+    if (!f) return;
+    B.tsWarrant = true;
+    f.atk = Math.max(0, f.atk - 2);
+    addLog("THE WATCH'S WARRANT: " + (C[f.id]?.name || "the first enemy") + " has −2 Attack.");
+  });
+  const bounty = (n, name, plan, rule, hp) => ({ name, hp: hp + 10 * R.act, plan, rule, kind: "bounty" });
+  JOBS.watch1 = {
+    ...wtcommon(1), name: "Bounty: Red Hob", goal: 1,
+    text: "Red Hob's band is marked on your map. Beat him; then bring him in alive, or take his purse.",
+    pay: "Alive: a Watch Sergeant joins you · his purse: 90 gold, +1 Corruption",
+    accept() { begin("watch", 1); mark(2, 7, "battle", { tsJob: "watch1", tsJobFight: true, tsJobMark: { icon: "⚖", name: "Bounty: Red Hob", title: "Red Hob and his band" } }); },
+    encounter: () => bounty(1, "Red Hob's Band", [wave(2), ["ts_red_hob"].concat(wave(1)), wave(2), wave(2)], "Hob pockets 5 of your gold every turn he's on the field. When he falls, his band scatters.", 28),
+    won() { afterChoice("watch1", { label: "BOUNTY · I", title: "Red Hob, bound", art: WA.hob, paras: ["Hob sits in the mud with his hands tied, grinning through a split lip. \"There's a purse in my boot,\" he says. \"Ninety in gold. Take it and cut me loose. The Watch never needs to know.\""], options: [["alive", "Bring him in alive · a Watch Sergeant joins you"], ["purse", "Take his purse · 90 gold, +1 Corruption"]] }); },
+    after(k) {
+      (WT().done ||= {})[1] = k;
+      if (k === "alive") { R.deck.push("ts_watch_sergeant"); discover("ts_watch_sergeant"); R.journal.push("Brought Red Hob in alive. A Watch Sergeant joins you."); }
+      else { R.gold += 90; corrupt(1); run("watch").failed = true; setMem("watch", { last: "purse" }); quietEnd(); R.journal.push("Took Red Hob's purse and cut him loose."); }
+    },
+    reward() { if (WT().done?.[1] === "alive") advance("watch", 1); },
+  };
+  JOBS.watch2 = {
+    ...wtcommon(2), name: "Bounty: the Ash Sisters", goal: 1,
+    text: "The Ash Sisters have been burning waystations. Their camp is marked on your map. Beat both; then bring them in, or take what they were paid.",
+    pay: "Alive: the Watch's scouts clear the next act's road (or 100 gold in Act III) · their pay: 130 gold, +1 Corruption",
+    accept() { begin("watch", 2); mark(3, 8, "battle", { tsJob: "watch2", tsJobFight: true, tsJobMark: { icon: "⚖", name: "Bounty: the Ash Sisters", title: "Two sisters who burn waystations" } }); },
+    encounter: () => bounty(2, "The Ash Sisters", [["ts_ash_sister"].concat(wave(1)), wave(2), ["ts_ash_sister"].concat(wave(1)), wave(2)], "Each Ash Sister sets a fire at the start of your turn: one of your units takes 2 damage. Beat both sisters to win.", 30),
+    won() { afterChoice("watch2", { label: "BOUNTY · II", title: "The Ash Sisters", art: WA.sister, paras: ["The sisters sit back to back, soot to the elbows. The older one spits. \"We were paid in gold by a man with ink on his cuffs. You want it? It's yours. Let us walk.\""], options: [["alive", R.act < 2 ? "Bring them in · the Watch's scouts clear the next act's road" : "Bring them in · 100 gold"], ["purse", "Take the gold · 130 gold, +1 Corruption"]] }); },
+    after(k) {
+      (WT().done ||= {})[2] = k;
+      if (k === "alive") {
+        if (R.act < 2) { R.tsBoons = R.tsBoons || {}; (R.tsBoons[R.act + 1] ||= []).push("informant"); } else R.gold += 100;
+        R.journal.push("Brought the Ash Sisters in. They named their paymaster: a man with ink on his cuffs.");
+      } else { R.gold += 130; corrupt(1); run("watch").failed = true; setMem("watch", { last: "purse" }); quietEnd(); R.journal.push("Took the Ash Sisters' gold and let them walk."); }
+    },
+    reward() { if (WT().done?.[2] === "alive") advance("watch", 2); },
+  };
+  JOBS.watch3 = {
+    ...wtcommon(3), name: "Bounty: Wren's Bookkeeper", goal: 1,
+    text: "Orrin Pell keeps Wren's books, and he's on the road with them. He's marked on your map. Every turn he's on the field he burns a page: be quick.",
+    pay: "Alive: evidence for every page left, and the Watch's Warrant · his offer: 250 gold, +2 Corruption",
+    accept() { begin("watch", 3); WT().pages = 5; mark(3, 8, "battle", { tsJob: "watch3", tsJobFight: true, tsJobMark: { icon: "⚖", name: "Bounty: Wren's Bookkeeper", title: "Orrin Pell, and Wren's books" } }); },
+    encounter: () => bounty(3, "Orrin Pell's Escort", [["ts_pell"].concat(wave(2)), wave(2), wave(3), wave(2)], "Pell burns one of Wren's pages every turn he's on the field. When he falls, the fight is won.", 34),
+    won() {
+      const left = Math.max(1, WT().pages ?? 1);
+      afterChoice("watch3", { label: "BOUNTY · III", title: "Orrin Pell", art: WA.pell, paras: [`Pell clutches his satchel. ${left} page${left > 1 ? "s" : ""} left, scorched at the edges. \"The factor will pay you two hundred and fifty to forget my face,\" he says. \"He always pays on time.\"`], options: [["alive", `Bring him in · ${left} evidence and the Watch's Warrant`], ["purse", "Take Wren's money · 250 gold, +2 Corruption"]] });
+    },
+    after(k) {
+      (WT().done ||= {})[3] = k;
+      if (k === "alive") { evidence(Math.max(1, WT().pages ?? 1)); giveT("ts_watch_warrant"); setMem("watch", { last: "pell" }); R.journal.push("Brought Orrin Pell in, with what was left of Wren's pages."); }
+      else { R.gold += 250; corrupt(2); run("watch").failed = true; setMem("watch", { last: "purse" }); quietEnd(); R.journal.push("Took Wren's money and let his bookkeeper go."); }
+    },
+    reward() { if (WT().done?.[3] === "alive") advance("watch", 3); },
+  };
+
+  /* ════════ The buyers: runaways ════════
+     The Grey Factor pays for people who ran. Catch them, or let them go; prisoners recognise
+     their cage-mates. Then a witness, and your own page in the buyers' ledger. */
+  const BA = {
+    factor: CARD_ART.ts_greyfactor, runaways: "assets/5dd62909d67b.webp", ferry: "assets/b39fe96e2f26.webp",
+    ledger: "assets/a2326da0881a.webp", page: "assets/70c2ab591396.webp",
+  };
+  PATRONS.buyers = { name: "The Grey Factor", chain: "Runaways" };
+  const BY = () => (R.tsBuyers ||= { caught: 0, freed: 0 });
+  const prisoner = () => story().origin?.who === "prisoner";
+  const factorQuote = (n) => {
+    const m = mem("buyers");
+    if (n === 1) {
+      if (m.last === "burned") return "“You burned my ledger. I wrote it again. I always write it again. Three runaways, captain. The usual rate.”";
+      if (m.last === "freed") return "“You let them go last time. I know. I know everything that's written down. Three more.”";
+      return prisoner() ? "“You look familiar. Never mind. Three runaways on the Riverside road. Thirty-five a head.”" : "“Three runaways on the Riverside road. Thirty-five a head, no questions. They won't be hard to find.”";
+    }
+    return n === 2 ? "“A ferryman saw the camp burn. He talks too much. Bring him to me.”" : "“You've done good work. Come and see the ledger. There's a page in it you'll want to read.”";
+  };
+  const bcommon = (n) => ({
+    patron: "buyers", patronName: "The Grey Factor, for the buyers", stage: n, art: BA.factor,
+    label: `RUNAWAYS · ${["I", "II", "III"][n - 1]}`,
+    quote: () => factorQuote(n),
+    chain: n === 1 ? "A chain of three. Pays in coin and Corruption. Let them go and the buyers are done with you." : n === 2 ? "Part two of three." : "The last part: the ledger.",
+    fail() { failed("buyers"); },
+  });
+  const RUN_TEXT = [
+    ["A hayloft", "Three of them, hiding under the hay in a barn by the road: a woman, a boy and an old man, wax half picked out of their ears."],
+    ["The drainage ditch", "Two runaways lying flat in a drainage ditch, soaked through, holding hands. One of them is wearing a mercenary's boots."],
+    ["A hollow oak", "A girl curled inside a hollow oak, with a stolen knife she holds the wrong way round."],
+  ];
+  JOBS.buyers1 = {
+    ...bcommon(1), name: "Three Runaways", goal: 2,
+    text: "Three runaways are hiding along the road, at the stops marked on your map. Catch two of them.",
+    pay: "35 gold and +1 Corruption for each one caught, 60 more for two",
+    accept() {
+      begin("buyers", 1);
+      Object.assign(BY(), { caught: 0, freed: 0 });
+      [[2, 4], [4, 7], [6, 9]].forEach(([a, b], i) => mark(a, b, "event", { tsJob: "buyers1", tsRun: i, tsJobMark: { icon: "⛓", name: "Runaways", title: "Someone hiding from the buyers" } }));
+    },
+    progress: () => BY().caught,
+    stop(a) {
+      const t = RUN_TEXT[a.tsRun] || RUN_TEXT[0];
+      if (a.tsJobText) return scene(BA.runaways, "RUNAWAYS", t[0], [a.tsJobText], cont);
+      scene(BA.runaways, "RUNAWAYS", t[0], [t[1], prisoner() ? "You know them. You rode in the same cage. They know you too, and they don't run. They just look at you." : "They see you, and they don't run. There's nowhere left to run to."],
+        `<button class="primary" onclick="tsBuyersRun('catch')">Catch them · 35 gold, +1 Corruption</button><button onclick="tsBuyersRun('free')">Let them go · they share what food they have (heal 8)</button>`);
+    },
+    reward() { R.gold += 60; advance("buyers", 1); },
+  };
+  window.tsBuyersRun = function (k) {
+    const a = R?.active;
+    if (a?.tsJob !== "buyers1" || a.tsJobText) return;
+    if (k === "catch") { BY().caught++; R.gold += 35; corrupt(1); a.tsJobText = "You tie their hands. Nobody fights. The grey cloaks come for them before dark, and leave a purse on the fence post."; R.journal.push("Caught runaways for the buyers."); }
+    else {
+      BY().freed++; R.hp = Math.min(R.max, R.hp + 8);
+      a.tsJobText = "You let them go. Before they leave they press a heel of bread and a strip of dried meat into your hands. It's all they have.";
+      R.journal.push("Let runaways go.");
+      if (BY().freed >= 2) { setMem("buyers", { last: "freed" }); const st = cur(); if (st && !st.done) { st.failed = true; } run("buyers").failed = true; R.journal.push("The buyers' commission is over: too many got away."); }
+    }
+    tick();
+    JOBS.buyers1.stop(a);
+  };
+  JOBS.buyers2 = {
+    ...bcommon(2), name: "The Witness", goal: 1,
+    text: "A ferryman who saw Helion's camp burn waits at the crossing marked on your map, under the Watch's protection. Bring him in, or warn him.",
+    pay: "160 gold, +1 Corruption · or warn him (he tells you what he saw)",
+    accept() { begin("buyers", 2); mark(3, 8, "event", { tsJob: "buyers2", tsJobMark: { icon: "⛓", name: "The Witness", title: "A ferryman who saw the camp burn" } }); },
+    progress: () => (BY().witness ? 1 : 0),
+    stop(a) {
+      if (a.tsJobText) return scene(BA.ferry, "THE FERRY", "The Witness", [a.tsJobText], cont);
+      scene(BA.ferry, "THE FERRY", "The Witness", [
+        "An old ferryman sits on his flat-bottomed boat, mending a net. Two men of the Faraday Watch lean on their halberds nearby, bored.",
+        "\"I saw it burn,\" he tells anyone who'll listen. \"Helion's camp. The grey cloaks went in with cages and came out full. I'll tell the council. I'll tell anyone.\"",
+      ], `<button class="primary" onclick="tsBuyersWitness('take')">Take him · fight the Watch for him</button><button onclick="tsBuyersWitness('warn')">Warn him · the buyers are done with you; +1 evidence</button>`);
+    },
+    encounter: () => ({ name: "The Watch at the Ferry", hp: 30 + 10 * R.act, plan: [["ts_watch_guard", "ts_watch_guard"], wave(2), ["ts_watch_guard"].concat(wave(1)), wave(2)], rule: "The Faraday Watch protects the witness. They won't give him up.", kind: "watch" }),
+    won() { BY().witness = "taken"; },
+    reward() {
+      if (BY().witness !== "taken") return;
+      R.gold += 160; corrupt(1);
+      R.journal.push("Took the ferryman for the buyers.");
+      advance("buyers", 2);
+    },
+  };
+  window.tsBuyersWitness = function (k) {
+    const a = R?.active;
+    if (a?.tsJob !== "buyers2" || a.tsJobText) return;
+    if (k === "take") { a.type = "battle"; a.tsJobFight = true; a.encounter = null; save(); return beginBattle(); }
+    BY().witness = "warned";
+    evidence(1);
+    run("buyers").failed = true;
+    setMem("buyers", { last: "freed" });
+    quietEnd();
+    a.tsJobText = "You tell him who's coming. He pushes off into the current without a word, and from the middle of the river he shouts it back to you: the names of the cloaks, the number of the cages, the price per head. You write it all down.";
+    R.journal.push("Warned the ferryman. He told you what he saw.");
+    tick();
+    JOBS.buyers2.stop(a);
+  };
+  T.ts_own_page = { name: "Your Own Page", rare: true, eventOnly: true, text: "You belong to no one. Gain 1 extra energy on the first turn of each battle." };
+  PORTRAIT_ART.t_ts_own_page = BA.page;
+  JOBS.buyers3 = {
+    ...bcommon(3), name: "The Ledger", goal: 1,
+    text: "The Grey Factor waits with the buyers' ledger at the stop marked on your map. There's a page in it with your name.",
+    pay: "Buy your page (150 gold), sell someone in your place, or burn the ledger",
+    accept() { begin("buyers", 3); mark(3, 8, "event", { tsJob: "buyers3", tsJobMark: { icon: "⛓", name: "The Grey Factor", title: "The buyers' ledger" } }); },
+    progress: () => (BY().ledger ? 1 : 0),
+    stop(a) {
+      if (a.tsJobText) return scene(BA.ledger, "THE LEDGER", "Your Own Page", [a.tsJobText], cont);
+      const sell = R.deck.map((id, i) => [id, i]).filter(([id]) => C[id]?.type === "unit").sort((x, y) => (C[y[0]].cost || 0) - (C[x[0]].cost || 0))[0];
+      a.tsSell = sell ? sell[0] : null;
+      scene(BA.ledger, "THE LEDGER", "Your Own Page", [
+        "The Grey Factor opens the ledger on a barrel head. Names, prices, dates, in a small neat hand. He turns to a page near the back and taps it with one grey finger.",
+        prisoner() ? "Your name. Your price. And beside it, in red: ESCAPED. RECLAIM." : "Your name, and your company's. A price, already agreed. A date, left blank.",
+        "\"Everyone is in the book,\" he says. \"Everyone. But a page can be bought. Or a name can be changed. I'm a reasonable man.\"",
+      ], `<button class="primary" ${R.gold >= 150 ? "" : "disabled"} onclick="tsBuyersLedger('buy')">Buy your page · 150 gold: Your Own Page (rare trinket)</button>` +
+        (a.tsSell ? `<button onclick="tsBuyersLedger('sell')">Write ${esc(C[a.tsSell].name)} in instead · 200 gold, +2 Corruption, and the card is gone</button>` : "") +
+        `<button onclick="tsBuyersLedger('burn')">Burn the ledger · fight the Grey Factor and his cloaks</button>`);
+    },
+    encounter: () => ({ name: "The Grey Factor", hp: 40 + 10 * R.act, plan: [["ts_greycloak", "ts_greyknife"], ["ts_greycloak"].concat(wave(1)), ["ts_greyfactor", "ts_greyknife"], wave(2)], rule: "The buyers' own. They don't speak, and they don't stop.", kind: "greycloaks" }),
+    won() {
+      BY().ledger = "burned";
+      giveT("ts_ledger_ashes");
+      setMem("buyers", { last: "burned", burned: (mem("buyers").burned || 0) + 1 });
+      R.journal.push("Burned the buyers' ledger, and every page in it.");
+    },
+    reward() { advance("buyers", 3); },
+  };
+  window.tsBuyersLedger = function (k) {
+    const a = R?.active;
+    if (a?.tsJob !== "buyers3" || a.tsJobText || BY().ledger) return;
+    if (k === "burn") { a.type = "battle"; a.tsJobFight = true; a.encounter = null; save(); return beginBattle(); }
+    if (k === "buy") {
+      if (R.gold < 150) return;
+      R.gold -= 150; BY().ledger = "bought"; giveT("ts_own_page");
+      setMem("buyers", { last: "bought" });
+      a.tsJobText = "He tears the page out along the binding, very carefully, and hands it to you. \"You belong to no one now,\" he says. \"Until someone writes you in again.\"";
+      R.journal.push("Bought your own page out of the buyers' ledger.");
+    } else {
+      const i = R.deck.indexOf(a.tsSell);
+      if (i < 0) return;
+      const nm = C[a.tsSell].name;
+      R.deck.splice(i, 1); R.gold += 200; corrupt(2); BY().ledger = "sold";
+      setMem("buyers", { last: "sold" });
+      a.tsJobText = `He crosses out your name and writes ${nm} in above it, in the same neat hand. The grey cloaks come for them at dusk. You hear them ask for you, once.`;
+      R.journal.push(`Wrote ${nm} into the buyers' ledger in your place.`);
+    }
+    tick();
+    JOBS.buyers3.stop(a);
+  };
+
+  /* ════════ Reiner: the bell jobs ════════
+     Strange small jobs from the drunk at the bar. Each one moves the Orsound story on. */
+  const RA = {
+    reiner: "assets/2ae7f71706d5.webp", // his Horned Boar portrait (16-story.js)
+    reeds: "assets/8a892751a181.webp", shrine: "assets/6881caf8f82b.webp", crack: "assets/3923c8c2f525.webp",
+    clapper: "assets/d46e88bce45f.webp", toll: "assets/df80d6f82f95.webp", tongue: "assets/ffa6616d38cf.webp",
+  };
+  PATRONS.reiner = { name: "Reiner", chain: "The Bell Jobs" };
+  const RE = () => (R.tsReinerJob ||= {});
+  const reinerQuote = (n) => {
+    const m = mem("reiner");
+    if (n === 1) {
+      if (m.tolled) return `“You rang it for me${m.tolled > 1 ? ", more than once" : ""}. I felt it. Every loop I feel it a little less. There's a clapper in the reeds again.”`;
+      if (m.last === "silent") return "“You left it silent last time. That's all right. Everyone does, at first. There's a clapper in the reeds.”";
+      return "“There's a bell clapper in the reeds past the ford. Bring it to me. Don't ask why a drunk wants a clapper. Buy me a drink after.”";
+    }
+    return n === 2 ? "“There's a shrine on the road with a bell nobody rings. Ring it. Hold it while it rings. You'll see.”" : "“One more. Where the ground cracked, the night Helion sold his camp. Ring it there. Please.”";
+  };
+  const rcommon = (n) => ({
+    patron: "reiner", patronName: "Reiner, at the bar", stage: n, art: RA.reiner,
+    label: `THE BELL JOBS · ${["I", "II", "III"][n - 1]}`,
+    quote: () => reinerQuote(n),
+    chain: n === 1 ? "A chain of three. Strange jobs, small pay, and they matter more than they should." : n === 2 ? "Part two of three." : "The last toll.",
+    fail() { failed("reiner"); },
+  });
+  T.ts_reed_clapper = { name: "The Reed Clapper", rare: true, eventOnly: true, text: "In every battle, the first enemy unit to take the field skips its first attack." };
+  T.ts_orsound_toll = { name: "The Toll of Orsound", rare: true, eventOnly: true, text: "At the start of turn 3 of every battle, the bell tolls: 2 damage to every enemy unit." };
+  T.ts_orsound_tongue = { name: "Orsound's Tongue", rare: true, eventOnly: true, text: "Gain 1 extra energy on the first turn of each battle, and heal 3 after every battle you win." };
+  PORTRAIT_ART.t_ts_reed_clapper = RA.clapper;
+  PORTRAIT_ART.t_ts_orsound_toll = RA.toll;
+  PORTRAIT_ART.t_ts_orsound_tongue = RA.tongue;
+  TS_EVENTS.on("battle:rendered", () => {
+    if (!B || !R?.trinkets?.includes("ts_reed_clapper") || B.tsClapper) return;
+    const f = (B.foes || []).find((x) => x.hp > 0);
+    if (!f) return;
+    B.tsClapper = true;
+    f.tsQuiet = B.turn;
+    addLog("THE REED CLAPPER rings once. " + (C[f.id]?.name || "The first enemy") + " stands still and listens.");
+  });
+  TS_EVENTS.on("turn:start", () => {
+    if (!B) return;
+    const has = (id) => R?.trinkets?.includes(id);
+    if (B.turn === 1 && has("ts_orsound_tongue")) { B.energy++; addLog("ORSOUND'S TONGUE: +1 energy."); }
+    if (B.turn === 1 && has("ts_own_page")) { B.energy++; addLog("YOUR OWN PAGE: +1 energy."); }
+    if (B.turn === 3 && has("ts_orsound_toll")) {
+      const live = (B.foes || []).filter((f) => f.hp > 0);
+      live.forEach((f) => tsDamageUnit(f, 2));
+      if (live.length) addLog("THE TOLL OF ORSOUND: the bell tolls. 2 damage to every enemy unit.");
+    }
+  });
+  TS_EVENTS.on("battle:won", () => { if (R?.trinkets?.includes("ts_orsound_tongue")) R.hp = Math.min(R.max, R.hp + 3); });
+  JOBS.reiner1 = {
+    ...rcommon(1), name: "A Clapper in the Reeds", goal: 1,
+    text: "Find the bell clapper in the reeds, at the stop marked on your map, and bring it back.",
+    pay: "The Reed Clapper (rare trinket)",
+    accept() { begin("reiner", 1); mark(3, 8, "event", { tsJob: "reiner1", tsJobMark: { icon: "🔔", name: "The Reeds", title: "A bell clapper, somewhere in the reeds" } }); },
+    progress: () => (RE().clapper ? 1 : 0),
+    stop(a) {
+      if (a.tsJobText) return scene(RA.reeds, "THE REEDS", "A Clapper in the Reeds", [a.tsJobText], cont);
+      scene(RA.reeds, "THE REEDS", "A Clapper in the Reeds", [
+        "Past the ford the river spreads out into reeds and black water. Half sunk in it, a little shrine without a roof, and in the mud at its door, a bronze clapper as long as your arm.",
+        "When you lift it, it's warm. For a moment you'd swear you hear a bell, very far away, and someone laughing at the bar.",
+      ], `<button class="primary" onclick="tsReinerJob('take')">Take it to Reiner · The Reed Clapper</button><button onclick="tsReinerJob('leave')">Leave it in the mud · Reiner offers no more jobs this run</button>`);
+    },
+    reward() { advance("reiner", 1); },
+  };
+  JOBS.reiner2 = {
+    ...rcommon(2), name: "The Silent Shrine", goal: 1,
+    text: "A shrine on the road has a bell nobody rings. It's marked on your map. Ring it, and hold the shrine while it rings.",
+    pay: "The Toll of Orsound (rare trinket)",
+    accept() { begin("reiner", 2); mark(3, 8, "event", { tsJob: "reiner2", tsJobMark: { icon: "🔔", name: "The Silent Shrine", title: "A bell nobody rings" } }); },
+    progress: () => (RE().shrine ? 1 : 0),
+    stop(a) {
+      if (a.tsJobText) return scene(RA.shrine, "THE SILENT SHRINE", "The Silent Shrine", [a.tsJobText], cont);
+      scene(RA.shrine, "THE SILENT SHRINE", "The Silent Shrine", [
+        "A roadside shrine with a bell in its little tower, and a rope hanging down, untouched for years. Every pilgrim on the road walks past it with their eyes on the ground.",
+        "Somewhere behind the hill, you hear sandals on stone. Ca'lestra's monks don't like bells.",
+      ], `<button class="primary" onclick="tsReinerJob('ring')">Ring the bell · hold the shrine until it stops (turn 5)</button><button onclick="tsReinerJob('leave')">Leave it silent · Reiner offers no more jobs this run</button>`);
+    },
+    encounter: () => ({ name: "Ca'lestra's Monks", hp: 50 + 12 * R.act, plan: [wave(2), wave(2), wave(3), wave(3)], rule: "The bell is ringing: hold the shrine until it stops, at the start of turn 5.", kind: "monks", tsHold: 5 }),
+    won() { RE().shrine = true; giveT("ts_orsound_toll"); R.journal.push("Rang the bell at the silent shrine, and held it while it rang."); },
+    reward() { advance("reiner", 2); },
+  };
+  JOBS.reiner3 = {
+    ...rcommon(3), name: "The Last Toll", goal: 1,
+    text: "Go to the place where the ground cracked, the night Helion sold his camp. It's marked on your map. Ring the last toll there.",
+    pay: "Ring it: Orsound's Tongue (rare trinket) · or let it lie: +8 maximum health",
+    accept() { begin("reiner", 3); mark(4, 9, "event", { tsJob: "reiner3", tsJobMark: { icon: "🔔", name: "The Cracked Ground", title: "Where the ground cracked open" } }); },
+    progress: () => (RE().toll ? 1 : 0),
+    stop(a) {
+      if (a.tsJobText) return scene(RA.crack, "THE CRACKED GROUND", "The Last Toll", [a.tsJobText], cont);
+      scene(RA.crack, "THE CRACKED GROUND", "The Last Toll", [
+        "The ground here is split open, a long black crack across the field where Helion's camp stood. Grass won't grow near it. The air hums.",
+        "You put the clapper to the edge of the crack, and it shivers in your hands, like something below is listening.",
+        "Then you hear him, clearly, as if he were standing next to you, and not in a bar three days' ride away: \"Ring it. Please. I'm so tired of the quiet.\"",
+      ], `<button class="primary" onclick="tsReinerJob('toll')">Ring the last toll · Orsound's Tongue</button><button onclick="tsReinerJob('lie')">Let it lie · the silence settles on you (+8 maximum health)</button>`);
+    },
+    reward() { advance("reiner", 3); },
+  };
+  window.tsReinerJob = function (k) {
+    const a = R?.active, j = a?.tsJob;
+    if (!/^reiner/.test(j || "") || a.tsJobText) return;
+    if (k === "leave") {
+      run("reiner").failed = true;
+      setMem("reiner", { last: "silent" });
+      const st = cur(); if (st && !st.done) st.failed = true;
+      a.tsJobText = "You leave it. On the way back to the road, you can't shake the feeling that someone, somewhere, has put his cup down.";
+      R.journal.push("Left Reiner's job undone.");
+    } else if (k === "take") {
+      RE().clapper = true; giveT("ts_reed_clapper");
+      a.tsJobText = "You wrap the clapper in a cloak. It hums against your back all the way to the road. Reiner will want it. You'll keep it a little longer first.";
+      R.journal.push("Took the bell clapper out of the reeds.");
+    } else if (k === "ring") { a.type = "battle"; a.tsJobFight = true; a.encounter = null; save(); return beginBattle(); }
+    else if (k === "toll") {
+      RE().toll = true; giveT("ts_orsound_tongue");
+      setMem("reiner", { last: "tolled", tolled: (mem("reiner").tolled || 0) + 1 });
+      a.tsJobText = "You ring it. The sound goes down into the crack and keeps going, deeper than the ground should go. Something below answers, very faintly, the way a voice answers in a dream. When you take your hand away, your tongue tastes of bronze.";
+      R.journal.push("Rang the last toll at the cracked ground. Something answered.");
+    } else if (k === "lie") {
+      RE().toll = "silent"; R.max += 8; R.hp += 8;
+      setMem("reiner", { last: "silent" });
+      a.tsJobText = "You put the clapper down beside the crack and walk away. The silence follows you for a while, soft and heavy, like snow. You feel stronger in it. You don't like that you do.";
+      R.journal.push("Let the last toll lie.");
+    }
+    tick();
+    JOBS[j].stop(a);
   };
   window.tsContractsArt = ART;
 })();
