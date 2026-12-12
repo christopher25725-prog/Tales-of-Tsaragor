@@ -308,3 +308,20 @@ html body #app .tsb-card.tsb-tab { margin-top: 18px; }
   .tsk-item.tsk-set > .tsk-card { grid-row: auto; }
 }
 .tsk-item button.tsk-on { border-color: #b8862e; color: #e0b862; }
+/* The trophy wall (31-trophies.js) */
+.tst-intro { font-style: italic; opacity: .85; }
+.tst-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+.tst-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border: 1px solid rgba(184, 134, 46, .35); border-radius: 6px; background: rgba(255, 255, 255, .03); text-align: center; font: inherit; color: inherit; }
+.tst-tile img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.tst-tile b { font-size: .92em; }
+.tst-tile i { font-size: .78em; opacity: .7; }
+.tst-tile.hung { cursor: pointer; border-color: #b8862e; }
+.tst-tile.hung:hover { box-shadow: 0 0 12px rgba(184, 134, 46, .35); }
+.tst-tile.ready img { filter: brightness(.75); }
+.tst-tile.locked { opacity: .55; }
+.tst-q { width: 100%; aspect-ratio: 1; display: grid; place-items: center; font-size: 2.2em; border-radius: 4px; background: rgba(0, 0, 0, .3); border: 1px dashed rgba(184, 134, 46, .35); }
+.tst-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.tst-mini { padding: 0; width: 52px; height: 52px; border-radius: 4px; overflow: hidden; border: 1px solid #b8862e; background: none; cursor: pointer; }
+.tst-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+html body #app .tsb-card.tsb-trophies { margin-top: 18px; }
+.tst-tile b { font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; font-weight: 600; }
