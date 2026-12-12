@@ -381,7 +381,7 @@
       bought() { if (typeof discover === "function") cards.forEach((id) => discover(id)); },
     });
   const regs = () => Object.keys(REG).filter((id) => owned("reg:" + id));
-  window.tsBoarRegulars = regs;
+  window.tsBoarRegCards = regs;
   // every card on your tab (the Regulars, patron sets) can turn up on the road
   const cardsOf = (it) => it.cards || (it.card ? [it.card] : []);
   const roadCards = () => ITEMS.filter((it) => owned(it.id) && it.road !== false).flatMap(cardsOf).filter((id) => C[id]);
