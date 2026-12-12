@@ -586,3 +586,62 @@ html body .tsmd-links button:hover { color: #f3d18a !important; text-decoration:
 }
 body.menu-open .tsn-caption { display: none !important; }
 /* ── end ts-menu-doors ── */
+
+/* ── ts-codex-home: the Codex front page and the portrait gallery (js/game/38-codex-home.js) ── */
+#modal .cxh { color: #f0e6d0; }
+#modal .cxh-head { display: flex; gap: 26px; align-items: center; margin: 18px 0 22px; }
+#modal .cxh-ring { width: 120px; height: 120px; flex: 0 0 120px; }
+#modal .cxh-ring text { fill: #f6ecd4; font: 28px "TS Cardo", Georgia, serif; }
+#modal .cxh-head small, #modal .cxh-low small { display: block; font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; color: #d9a85a; }
+#modal .cxh-head p { margin: 6px 0 0; font: italic 19px "TS Crimson", Georgia, serif; color: #d8cbb0; }
+#modal .cxh-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+#modal .cxh-tile { display: flex; flex-direction: column; padding: 0 !important; margin: 0 !important; border: 1px solid rgba(184,134,46,.45) !important; border-radius: 4px !important; overflow: hidden; background: #17130f !important; color: #f0e6d0 !important; text-align: left; cursor: pointer; box-shadow: 0 10px 24px rgba(0,0,0,.45) !important; transition: transform .15s, border-color .15s; }
+#modal .cxh-tile:hover, #modal .cxh-tile:focus-visible { transform: translateY(-3px); border-color: #f3d18a !important; }
+#modal .cxh-art { display: flex; gap: 2px; height: 104px; }
+#modal .cxh-art span { flex: 1; min-width: 0; background-size: cover; background-position: center 25%; }
+#modal .cxh-body { display: block; padding: 11px 12px 13px; }
+#modal .cxh-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+#modal .cxh-row b { font: 400 18px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps; }
+#modal .cxh-row i { font: normal 12px Inter, system-ui, sans-serif; color: #cdbd9c; white-space: nowrap; }
+#modal .cxh-bar { display: block; height: 4px; margin-top: 9px; border-radius: 2px; background: rgba(201,168,106,.2); }
+#modal .cxh-bar span { display: block; height: 4px; border-radius: 2px; background: #e0b862; }
+#modal .cxh-low { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 34px; margin-top: 26px; }
+#modal .cxh-recent { display: flex; gap: 10px; margin-top: 12px; overflow: hidden; }
+#modal .cxh-recent .card { flex: 0 0 auto; zoom: .62; pointer-events: none; }
+#modal .cxh-near { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(184,134,46,.2); }
+#modal .cxh-near > span { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #e0b862; }
+#modal .cxh-near b { display: block; font: 400 16px "TS Cardo", Georgia, serif; color: #f6ecd4; }
+#modal .cxh-near i { display: block; font: normal 12.5px Inter, system-ui, sans-serif; color: #cdbd9c; }
+#modal .cxh-empty { margin: 10px 0 0; font: italic 15px "TS Crimson", Georgia, serif; color: #a89a80; }
+/* the gallery */
+#modal .cxg { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 26px; align-items: start; }
+#modal .cxg-intro { margin: 0 0 12px; font: italic 16px/1.45 "TS Crimson", Georgia, serif; color: #cdbd9c; }
+#modal .cxg-group { margin-bottom: 14px; }
+#modal .cxg-group h3 { margin: 0 0 4px; padding-bottom: 4px; border-bottom: 1px solid rgba(184,134,46,.3); font: 400 17px "TS Cardo", Georgia, serif; font-variant: small-caps; letter-spacing: .05em; color: #d9b874; }
+#modal .cxg-group h3 i { font: normal 12px Inter, system-ui, sans-serif; color: #a89a80; letter-spacing: 0; }
+#modal .cxg-group > p { margin: 2px 0 6px; font-size: 13px; color: #a89a80; }
+#modal .cxg-wall { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+#modal .cxg-frame { width: 112px; padding: 5px !important; margin: 0 !important; border: 1px solid #5b4428 !important; border-radius: 2px !important; background: #2a1e12 !important; box-shadow: 0 6px 16px rgba(0,0,0,.5) !important; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+#modal .cxg-frame:hover, #modal .cxg-frame:focus-visible { transform: translateY(-3px); }
+#modal .cxg-frame.cxg-on { box-shadow: 0 0 0 2px #f3d18a, 0 0 22px rgba(243,209,138,.35) !important; }
+#modal .cxg-pic { display: block; height: 120px; background-size: cover; background-position: 50% 18%; }
+#modal .cxg-q { display: grid; place-items: center; font: 32px "TS Cardo", Georgia, serif; color: #4a3e2c; background: radial-gradient(circle at 50% 40%, #1e1a14, #0e0c09); }
+#modal .cxg-plate { display: block; padding: 5px 3px; min-height: 18px; background: #d9cbab; color: #2a1d12; font: 13px/1.2 "TS Cardo", Georgia, serif; font-variant: small-caps; text-align: center; }
+#modal .cxg-unmet .cxg-plate { background: #1a1610; color: #8a7a5a; font: italic 11.5px/1.25 "TS Crimson", Georgia, serif; font-variant: normal; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+#modal .cxg-detail { position: sticky; top: 0; padding: 18px; border: 1px solid rgba(184,134,46,.35); border-radius: 4px; background: #14110d; color: #f0e6d0; }
+#modal .cxg-big { display: block; height: 300px; border: 6px solid #2a1e12; outline: 1px solid #5b4428; background-size: cover; background-position: 50% 18%; }
+#modal .cxg-big.cxg-q { font-size: 64px; }
+#modal .cxg-text { margin-top: 14px; }
+#modal .cxg-text small { display: block; font: 600 11px/1.3 Inter, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #d9a85a; }
+#modal .cxg-text h4 { margin: 4px 0 8px; font: 400 26px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #f6ecd4; }
+#modal .cxg-text p { margin: 0 0 8px; font: 16px/1.5 "TS Crimson", Georgia, serif; color: #e6dac2; }
+@media (max-width: 900px) {
+  #modal .cxh-head { gap: 16px; } #modal .cxh-ring { width: 84px; height: 84px; flex-basis: 84px; }
+  #modal .cxh-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #modal .cxh-low { grid-template-columns: 1fr; gap: 18px; }
+  #modal .cxg { grid-template-columns: 1fr; }
+  #modal .cxg-detail { position: static; order: -1; }
+  #modal .cxg-big { height: 220px; }
+  #modal .cxg-frame { width: 96px; } #modal .cxg-pic { height: 100px; }
+}
+/* ── end ts-codex-home ── */
