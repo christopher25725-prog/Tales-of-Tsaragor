@@ -18,7 +18,7 @@
 
   /* ── 1. unlocked upgrade paths ── */
   const PATH_RE = /^trained:([^:]+):([^:]+)$/;
-  const isUpgrade = (base, path) => !/^wax_/.test(path) && path !== "risen";
+  const isUpgrade = (base, path) => !/^wax_/.test(path) && path !== "risen" && path !== "iron";
   const paths = () => story().paths || {};
   function note(ids) {
     if (dev()) return;

@@ -388,9 +388,9 @@
     const who = story().origin?.who;
     if (k === "deliver") {
       corrupt(1);
-      if (n === 1) { R.gold += 120; a.tsJobText = "Wren's man hands you the purse and takes the reins. The wagon rolls away down the north road, towards nothing. You don't look at it either."; }
+      if (n === 1) { R.gold += (window.tsIronPay ? window.tsIronPay(120) : 120); a.tsJobText = "Wren's man hands you the purse and takes the reins. The wagon rolls away down the north road, towards nothing. You don't look at it either."; }
       else {
-        R.gold += 200;
+        R.gold += (window.tsIronPay ? window.tsIronPay(200) : 200);
         R.trinkets = R.trinkets || [];
         if (!R.trinkets.includes("ts_wren_seal")) R.trinkets.push("ts_wren_seal");
         a.tsJobText = "The monks lead the wagon through the postern, and the door closes behind it without a sound. Wren's man presses a small brass seal into your hand. \"The factor says you're one of us now.\"";
@@ -411,6 +411,7 @@
         + (who === "prisoner" ? " You know that smell. You rode in a wagon like this once." : "")
         + " Wren's man closes his book and walks away without a word. One of them follows you.";
       R.journal.push("Opened one of Wren's sealed wagons. There were people inside.");
+      window.tsCleanse?.(1, "You opened Wren's wagon");
       endQuietly();
     }
     tick();
@@ -463,7 +464,7 @@
     won() { W().held = true; },
     reward() {
       if (W().openedCarts) return;
-      R.gold += 150;
+      R.gold += (window.tsIronPay ? window.tsIronPay(150) : 150);
       corrupt(1);
       R.journal.push("Held the Greyford for Wren's carts.");
       advance("wren", 2);
@@ -488,6 +489,7 @@
     setMem("wren", { last: "opened" });
     a.tsJobText = "You stop the first cart and cut the seal. Inside, packed in straw like apples: children, wax in their ears. The drivers whip the other carts into the river and scatter. The raiders across the water watch, and then they go home. You keep the children. One of them is old enough to hold a spear.";
     R.journal.push("Stopped Wren's carts at the Greyford and opened one. There were children inside.");
+    window.tsCleanse?.(1, "You opened Wren's cart");
     endQuietly();
     tick();
     JOBS.wren2.stop(a);
@@ -692,16 +694,17 @@
       scene(BA.runaways, "RUNAWAYS", t[0], [t[1], prisoner() ? "You know them. You rode in the same cage. They know you too, and they don't run. They just look at you." : "They see you, and they don't run. There's nowhere left to run to."],
         `<button class="primary" onclick="tsBuyersRun('catch')">Catch them · 35 gold, +1 Corruption</button><button onclick="tsBuyersRun('free')">Let them go · they share what food they have (heal 8)</button>`);
     },
-    reward() { R.gold += 60; advance("buyers", 1); },
+    reward() { R.gold += (window.tsIronPay ? window.tsIronPay(60) : 60); advance("buyers", 1); },
   };
   window.tsBuyersRun = function (k) {
     const a = R?.active;
     if (a?.tsJob !== "buyers1" || a.tsJobText) return;
-    if (k === "catch") { BY().caught++; R.gold += 35; corrupt(1); a.tsJobText = "You tie their hands. Nobody fights. The grey cloaks come for them before dark, and leave a purse on the fence post."; R.journal.push("Caught runaways for the buyers."); }
+    if (k === "catch") { BY().caught++; R.gold += (window.tsIronPay ? window.tsIronPay(35) : 35); corrupt(1); a.tsJobText = "You tie their hands. Nobody fights. The grey cloaks come for them before dark, and leave a purse on the fence post."; R.journal.push("Caught runaways for the buyers."); }
     else {
       BY().freed++; R.hp = Math.min(R.max, R.hp + 8);
       a.tsJobText = "You let them go. Before they leave they press a heel of bread and a strip of dried meat into your hands. It's all they have.";
       R.journal.push("Let runaways go.");
+      window.tsCleanse?.(1, "You let the runaways go");
       if (BY().freed >= 2) { setMem("buyers", { last: "freed" }); const st = cur(); if (st && !st.done) { st.failed = true; } run("buyers").failed = true; R.journal.push("The buyers' commission is over: too many got away."); }
     }
     tick();
@@ -724,7 +727,7 @@
     won() { BY().witness = "taken"; },
     reward() {
       if (BY().witness !== "taken") return;
-      R.gold += 160; corrupt(1);
+      R.gold += (window.tsIronPay ? window.tsIronPay(160) : 160); corrupt(1);
       R.journal.push("Took the ferryman for the buyers.");
       advance("buyers", 2);
     },
@@ -740,6 +743,7 @@
     quietEnd();
     a.tsJobText = "You tell him who's coming. He pushes off into the current without a word, and from the middle of the river he shouts it back to you: the names of the cloaks, the number of the cages, the price per head. You write it all down.";
     R.journal.push("Warned the ferryman. He told you what he saw.");
+    window.tsCleanse?.(1, "You warned the ferryman");
     tick();
     JOBS.buyers2.stop(a);
   };
@@ -786,7 +790,7 @@
       const i = R.deck.indexOf(a.tsSell);
       if (i < 0) return;
       const nm = C[a.tsSell].name;
-      R.deck.splice(i, 1); R.gold += 200; corrupt(2); BY().ledger = "sold";
+      R.deck.splice(i, 1); R.gold += (window.tsIronPay ? window.tsIronPay(200) : 200); corrupt(2); BY().ledger = "sold";
       setMem("buyers", { last: "sold" });
       a.tsJobText = `He crosses out your name and writes ${nm} in above it, in the same neat hand. The grey cloaks come for them at dusk. You hear them ask for you, once.`;
       R.journal.push(`Wrote ${nm} into the buyers' ledger in your place.`);
@@ -913,6 +917,7 @@
       setMem("reiner", { last: "tolled", tolled: (mem("reiner").tolled || 0) + 1 });
       a.tsJobText = "You ring it. The sound goes down into the crack and keeps going, deeper than the ground should go. Something below answers, very faintly, the way a voice answers in a dream. When you take your hand away, your tongue tastes of bronze.";
       R.journal.push("Rang the last toll at the cracked ground. Something answered.");
+      window.tsCleanse?.(2, "The last toll rang the iron out of you");
     } else if (k === "lie") {
       RE().toll = "silent"; R.max += 8; R.hp += 8;
       setMem("reiner", { last: "silent" });
