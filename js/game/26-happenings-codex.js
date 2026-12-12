@@ -48,7 +48,6 @@
   }
   const unlocked = (base, path) => all() || !!paths()[base + ":" + path];
   window.tsPathUnlocked = unlocked;
-  const pathsOf = (id) => Object.keys(window.tsEliteV2?.[id]?.paths || cardUpgradePaths[id] || {});
 
   const LOCKED = `<div class="card ts-undiscovered-card ts-locked-path"><div class="ts-unknown-mark">?</div><h3>Undiscovered path</h3><div class="ts-unknown-art">✦</div><div class="type">UPGRADE PATH</div><div class="ts-unknown-copy">Unlock this upgrade in a run to see it here.</div></div>`;
   const priorPaths = window.openCardUpgradePaths;
@@ -67,20 +66,6 @@
     if (total) box.insertAdjacentHTML("beforebegin", `<p class="ts-path-found">${found} of ${total} paths discovered.</p>`);
     return r;
   };
-
-  /* ── the card grid: how many paths of each card you've found ── */
-  function badges() {
-    if (all()) return; // the developer library shows every path, so the counter says nothing there
-    for (const el of document.querySelectorAll("#modal .ts-codex-upgrade-card[data-upgrade-card]")) {
-      if (el.querySelector(".ts-path-count")) continue;
-      const id = el.dataset.upgradeCard, ps = pathsOf(id);
-      if (!ps.length) continue;
-      const n = ps.filter((p) => unlocked(id, p)).length;
-      el.insertAdjacentHTML("beforeend", `<span class="ts-path-count ${n === ps.length ? "done" : ""}" title="Upgrade paths discovered">⇮ ${n}/${ps.length} paths</span>`);
-    }
-  }
-  const priorFaction = window.codexCardsFaction;
-  if (priorFaction) window.codexCardsFaction = function () { const r = priorFaction.apply(this, arguments); badges(); return r; };
 
   /* ── 2. Heroes & Villains: the happenings ── */
   const capName = (key) => { const [co, k] = String(key).split(":").map(Number); return window.tsCaptainName ? window.tsCaptainName(co, k) : "A captain"; };
@@ -165,7 +150,6 @@
   window.codex = codex = function (tab) {
     const r = priorCodex.apply(this, arguments);
     try {
-      if (!tab || tab === "cards") badges();
       if (tab === "heroes") {
         const box = document.querySelector("#modal .cx.cx-heroes");
         const before = box && [...box.querySelectorAll(":scope > h3.cx-h")].find((h) => /short stories/i.test(h.textContent));
