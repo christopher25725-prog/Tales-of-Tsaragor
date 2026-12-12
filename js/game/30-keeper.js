@@ -232,14 +232,15 @@
 
   /* ════════ the tab, at the bar ════════ */
   const SHELF_INTRO = (window.tsKeeperShelfIntro ??= {});
+  SHELF_INTRO["Patrons' cards"] = "Two cards from each patron's work. See a patron's work through once, finished or ended your own way, and their set goes on sale. Once bought, the cards can turn up on the road like the Regulars.";
   SHELF_INTRO["The Regulars"] = "Cards from the Boar's own regulars. Once one is on your tab, it can turn up in card rewards and with merchants, for any company.";
   window.tsKeeperTab = function (focus) {
     const t = tales(), st = ST();
     const shelves = [...new Set(ITEMS.map((x) => x.shelf))];
     const item = (it) => {
-      const have = owned(it.id), can = t.have >= it.cost && (!it.ok || it.ok());
-      return `<div class="tsk-item ${have ? "owned" : ""} ${it.card ? "tsk-carditem" : ""}">${it.card ? `<div class="tsk-card">${card(it.card)}</div>` : it.art ? `<img src="${esc(it.art)}" alt="">` : ""}<div><b>${esc(it.name)}</b><p>${esc(it.text)}</p></div>` +
-        (have ? `<span class="tsk-owned">On your tab ✓</span>` : `<button ${can ? "" : "disabled"} onclick="tsKeeperBuy('${it.id}')">${it.cost} tales</button>`) + `</div>`;
+      const have = owned(it.id), open = !it.ok || it.ok(), can = t.have >= it.cost && open, cs = cardsOf(it);
+      return `<div class="tsk-item ${have ? "owned" : ""} ${cs.length ? "tsk-carditem" : ""} ${cs.length > 1 ? "tsk-set" : ""} ${open ? "" : "locked"}">${cs.length ? `<div class="tsk-card">${cs.map((id) => card(id)).join("")}</div>` : it.art ? `<img src="${esc(it.art)}" alt="">` : ""}<div><b>${esc(it.name)}</b><p>${esc(it.text)}</p></div>` +
+        (have ? `<span class="tsk-owned">On your tab ✓</span>` : open ? `<button ${can ? "" : "disabled"} onclick="tsKeeperBuy('${it.id}')">${it.cost} tales</button>` : `<span class="tsk-owned tsk-lock">🔒 ${esc(it.lock || "Not yet")}</span>`) + `</div>`;
     };
     let guests = "";
     if (owned("bed")) {
@@ -318,13 +319,77 @@
       get art() { return CARD_ART[id]; },
       bought() { if (typeof discover === "function") discover(id); },
     });
+
+  /* ════════ patron cards: a set of two per patron, once you've seen their work through ════════ */
+  const gold = (n) => { if (R && n) { R.gold += n; window.addLog?.(`+${n} gold.`); } };
+  const CUSTOM = (window.TS_RW_CUSTOM ??= {});
+  CUSTOM.tsGold = (ctx, n) => gold(n);
+  CUSTOM.tsIfKilledGold = (ctx, n) => ctx.target && ctx.target !== "commander" && ctx.target.hp <= 0 && gold(n);
+  // Stravos
+  spell("ts_pat_book", "Stravos's Account Book", 1, "Draw 2 cards. Gain 10 gold.", "rwSpell", "supplies", { target: "none", rw: { ops: [["draw", 2], ["custom", "tsGold", 10]] }, uncommon: true, tsPatron: "stravos" });
+  troop("ts_pat_deserters", "Hask's Deserters", 2, 3, 3, "soldier", "infantry", { entry: "ready", tsDesert: true, tsPatron: "stravos", text: "Charge. Desertion." });
+  // Wren
+  troop("ts_pat_wagonguard", "Wren's Wagon Guard", 3, 2, 6, "soldier", "infantry", { guard: true, tsToll: 1, uncommon: true, tsPatron: "wren", text: "Guard. Toll (1). Death: gain 15 gold.", rw: { death: [["custom", "tsGold", 15]] } });
+  spell("ts_pat_seal", "The Factor's Seal", 1, "Give an allied unit 4 Armor and Guard.", "rwSpell", "vow", { target: "ally", rw: { ops: [["armorTarget", 4], ["guardTarget"]] }, tsPatron: "wren" });
+  // the Faraday Watch
+  spell("ts_pat_warrant", "Ilsa's Warrant", 1, "Deal 3 damage to an enemy unit. If it dies, gain 10 gold.", "rwSpell", "supplies", { target: "foeUnit", rw: { ops: [["hitTarget", 3], ["custom", "tsIfKilledGold", 10]] }, uncommon: true, tsPatron: "watch" });
+  troop("ts_pat_crossbow", "Watch Crossbowman", 3, 3, 3, "soldier", "archer", { entry: "archerShot", tsPatron: "watch", text: "Deploy: deal 1 damage to an enemy unit of your choice." });
+  // the buyers
+  troop("ts_pat_knife", "A Grey Knife for Hire", 2, 3, 2, "soldier", "infantry", { tsSneak: true, tsPatron: "buyers", text: "Sneak." });
+  spell("ts_pat_ledger", "The Buyers' Ledger", 1, "Sacrifice an allied unit. Gain 2 energy and draw 2 cards.", "rwSpell", "rites", { target: "ally", rw: { ops: [["sacTarget"], ["draw", 2]] }, uncommon: true, tsPatron: "buyers" });
+  // Reiner
+  spell("ts_pat_toll", "The Last Toll", 3, "Deal 2 damage to every enemy unit. Your captain loses 2 health.", "rwSpell", "rites", { target: "none", rw: { ops: [["hitFoes", 2], ["loseHp", 2]] }, rare: true, tsPatron: "reiner" });
+  troop("ts_pat_ringer", "Bell-Ringer of the Old Tower", 2, 1, 5, "vow", "support", { guard: true, tsToll: 2, tsPatron: "reiner", text: "Guard. Toll (2)." });
+  Object.assign(CARD_ART, {
+    ts_pat_book: "assets/802570327634.webp", ts_pat_deserters: "assets/b7c266e093c1.webp",
+    ts_pat_wagonguard: "assets/cab70861c277.webp", ts_pat_seal: "assets/a3ded6998565.webp",
+    ts_pat_warrant: "assets/94d735d774d4.webp", ts_pat_crossbow: "assets/9bdd2a765ec6.webp",
+    ts_pat_knife: "assets/238f9d80059c.webp", ts_pat_ledger: "assets/63e6fa0090bd.webp",
+    ts_pat_toll: "assets/52af15dd6c55.webp", ts_pat_ringer: "assets/493f276e68d0.webp",
+  });
+  Object.assign(CARD_LORE, {
+    ts_pat_book: "Every debt in Riverside, in Stravos's own cramped hand. He keeps finding it again. You keep finding it for him.",
+    ts_pat_deserters: "Hask's men. They'll charge anything. They'll run from anything, too.",
+    ts_pat_wagonguard: "Wren pays his guards well, and asks them never to look inside.",
+    ts_pat_seal: "Nobody opens a wagon with Wren's seal on it. Nobody who wants to keep working.",
+    ts_pat_warrant: "Signed by Ilsa of the Faraday Watch. She doesn't care if they come in standing.",
+    ts_pat_crossbow: "The Watch doesn't chase. It waits on the wall, and it doesn't miss twice.",
+    ts_pat_knife: "Grey cloak, no lantern, no name. Paid in advance, and never asked twice.",
+    ts_pat_ledger: "A name goes in, and something comes out. The buyers' accounts always balance.",
+    ts_pat_toll: "Reiner rang it once, long ago, for everyone. He's been laughing ever since, so he won't hear the echo.",
+    ts_pat_ringer: "The tower fell silent before anyone was born. Someone still climbs it every night.",
+  });
+  const PATRON_SETS = {
+    stravos: ["Stravos's papers", ["ts_pat_book", "ts_pat_deserters"], ["stravos", "wren", "burned"]],
+    wren: ["Wren's road", ["ts_pat_wagonguard", "ts_pat_seal"], ["delivered", "opened"]],
+    watch: ["The Watch's warrant", ["ts_pat_warrant", "ts_pat_crossbow"], ["pell"]],
+    buyers: ["The buyers' trade", ["ts_pat_knife", "ts_pat_ledger"], ["burned", "bought", "sold"]],
+    reiner: ["The old bell", ["ts_pat_toll", "ts_pat_ringer"], ["tolled", "silent"]],
+  };
+  const seenThrough = (pid) => {
+    const m = window.tsPatronMemory ? window.tsPatronMemory(pid) : {};
+    return (m.chains || 0) > 0 || PATRON_SETS[pid][2].includes(m.last);
+  };
+  window.tsPatronSeenThrough = seenThrough;
+  for (const [pid, [name, cards]] of Object.entries(PATRON_SETS))
+    ITEMS.push({
+      id: "pat:" + pid, shelf: "Patrons' cards", cost: 5, name, cards,
+      get text() { return `${window.tsPatrons?.[pid]?.name || pid}. Two cards from their work.`; },
+      get lock() { return `See ${window.tsPatrons?.[pid]?.name || "their"} work through once`; },
+      ok: () => seenThrough(pid),
+      bought() { if (typeof discover === "function") cards.forEach((id) => discover(id)); },
+    });
   const regs = () => Object.keys(REG).filter((id) => owned("reg:" + id));
   window.tsBoarRegulars = regs;
+  // every card on your tab (the Regulars, patron sets) can turn up on the road
+  const cardsOf = (it) => it.cards || (it.card ? [it.card] : []);
+  const roadCards = () => ITEMS.filter((it) => owned(it.id)).flatMap(cardsOf).filter((id) => C[id]);
+  window.tsTabCards = roadCards;
   const priorChoices = cardChoices;
   window.cardChoices = cardChoices = function (rare) {
     const out = priorChoices.apply(this, arguments);
     try {
-      const mine = regs().filter((id) => !out.includes(id) && (!rare || C[id].rare));
+      const mine = roadCards().filter((id) => !out.includes(id) && (!rare || C[id].rare));
       if (R && !R.tsPrologue && mine.length && out.length && Math.random() < (window.__tsRegForce ? 1 : 0.33)) out[out.length - 1] = rnd(mine);
     } catch (e) {}
     return out;
@@ -335,7 +400,7 @@
     const a = R?.active;
     if (a?.type === "shop" && Array.isArray(a.stock) && !a.tsRegChecked) {
       a.tsRegChecked = true;
-      const mine = regs().filter((id) => !a.stock.includes(id));
+      const mine = roadCards().filter((id) => !a.stock.includes(id));
       if (mine.length && Math.random() < (window.__tsRegForce ? 1 : 0.5)) {
         a.stock.push(rnd(mine));
         save();
@@ -350,6 +415,7 @@
   if (Array.isArray(ACH)) ACH.push(
     ["tab_first", "The Loop", "On the Slate", "Buy something on the Keeper's tab.", () => Object.keys(story().tab || {}).length > 0, "✎"],
     ["tab_guest", "The Loop", "Good Company", "Win a run with a guest from the Horned Boar riding with you.", () => (story().guestWins || 0) > 0, "⌂"],
+    ["tab_patrons", "The Loop", "Friends in Every Ledger", "Put all five patrons' cards on your tab.", () => Object.keys(PATRON_SETS).every((pid) => owned("pat:" + pid)), "✒", () => [Object.keys(PATRON_SETS).filter((pid) => owned("pat:" + pid)).length, 5]],
     ["tab_regulars", "The Loop", "Everybody Knows Your Name", "Put all six of the Regulars on your tab.", () => regs().length >= 6, "🍺", () => [regs().length, 6]],
   );
 })();

@@ -296,3 +296,14 @@ html body #app .tsb-card.tsb-tab { margin-top: 18px; }
 .tsk-item.tsk-carditem { display: grid; grid-template-columns: 128px 1fr; grid-template-rows: 1fr auto; column-gap: 12px; align-items: start; }
 .tsk-item.tsk-carditem > .tsk-card { grid-row: 1 / 3; }
 .tsk-item.tsk-carditem > button, .tsk-item.tsk-carditem > .tsk-owned { justify-self: start; align-self: end; }
+.tsk-item.tsk-set { grid-template-columns: 236px 1fr; }
+.tsk-item.tsk-set > .tsk-card { display: flex; gap: 6px; width: 236px; }
+.tsk-item.tsk-set > .tsk-card .card { width: 140px; transform: scale(.8); margin-right: -28px; }
+.tsk-items:has(> .tsk-set) { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
+.tsk-item.locked > .tsk-card { filter: grayscale(.85) brightness(.6); }
+.tsk-lock { font-size: .8em; opacity: .8; white-space: normal; }
+@media (max-width: 640px) {
+  .tsk-items:has(> .tsk-set), .tsk-items:has(> .tsk-carditem) { grid-template-columns: 1fr; }
+  .tsk-item.tsk-set { grid-template-columns: 1fr; }
+  .tsk-item.tsk-set > .tsk-card { grid-row: auto; }
+}
