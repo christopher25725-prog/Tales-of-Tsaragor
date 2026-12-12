@@ -22,12 +22,15 @@
       .map((id) => ({ id, w: seen[id] === undefined ? 6 : 1 + Math.min(5, runs - seen[id]) }));
     const n = Math.min(bag.length, Math.random() < 0.5 ? 1 : 2);
     const out = [];
+    // a rumour followed at the Horned Boar's noticeboard (29-boar.js) comes true
+    const rumour = story().rumour, ri = bag.findIndex((b) => b.id === rumour);
+    if (ri >= 0) out.push(bag.splice(ri, 1)[0].id);
     while (out.length < n && bag.length) {
       let r = Math.random() * bag.reduce((t, b) => t + b.w, 0);
       const i = Math.max(0, bag.findIndex((b) => (r -= b.w) < 0));
       out.push(bag.splice(i, 1)[0].id);
     }
-    TS_STORE.update("story", (s) => { s.hapSeen = { ...(s.hapSeen || {}) }; out.forEach((id) => (s.hapSeen[id] = runs)); });
+    TS_STORE.update("story", (s) => { s.hapSeen = { ...(s.hapSeen || {}) }; out.forEach((id) => (s.hapSeen[id] = runs)); s.rumour = null; });
     return out;
   }
   // The draw happens when a new run's first map is built (before the run itself exists),

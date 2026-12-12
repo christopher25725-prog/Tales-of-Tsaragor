@@ -242,3 +242,25 @@ body.tsh-wax-broken .card .tsh-seal { opacity: 0.45; transform: rotate(18deg); }
 .card[data-entry$=":iron"], .card.tsi-iron-card { box-shadow: inset 0 0 0 3px rgba(122, 52, 34, 0.75), 0 0 12px rgba(160, 60, 30, 0.35); }
 .card[data-entry$=":iron"] img, .card.tsi-iron-card img { filter: saturate(0.6) contrast(1.15) sepia(0.25) hue-rotate(-12deg); }
 .tsi-note { margin-top: 10px; font-style: italic; color: #8a3a26; }
+/* the Horned Boar hub: noticeboard and back room */
+html body #app .tsb-card.tsb-board, html body #app .tsb-card.tsb-back { margin-top: 18px; }
+html body #app .tsb-card.tsb-back { background: linear-gradient(rgba(40, 18, 12, .92), rgba(28, 12, 8, .96)); color: #f0dcc4; }
+html body #app .tsb-card.tsb-back small { color: #e0855e; }
+html body #app .tsb-card button { margin-top: 6px; }
+.tsbb-board h3, .tsbb-back h3 { font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; margin: 14px 0 6px; }
+.tsbb-intro { opacity: .8; font-style: italic; margin: 2px 0 8px; }
+.tsbb-patrons { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.tsbb-patron { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border: 1px solid rgba(214, 178, 106, .35); border-radius: 6px; background: rgba(0, 0, 0, .18); }
+.tsbb-patron b { display: block; }
+.tsbb-patron i { display: block; font-size: 12px; opacity: .75; }
+.tsbb-patron p { margin: 4px 0 0; font-size: 13px; }
+.tsbb-face { flex: 0 0 56px; height: 56px; border-radius: 50%; background-size: cover; background-position: center 25%; border: 2px solid rgba(214, 178, 106, .6); }
+.tsbb-rumours { display: grid; gap: 8px; }
+.tsbb-rumour { text-align: left; padding: 10px 12px; border-radius: 6px; border: 1px solid rgba(214, 178, 106, .35); background: rgba(0, 0, 0, .2); color: inherit; cursor: pointer; }
+.tsbb-rumour span { display: block; font-style: italic; }
+.tsbb-rumour i { display: block; font-size: 12px; margin-top: 4px; opacity: .75; }
+.tsbb-rumour.on { border-color: #d6b26a; box-shadow: 0 0 0 1px #d6b26a inset; background: rgba(214, 178, 106, .15); }
+.tsbb-art { display: block; width: 100%; max-height: 240px; object-fit: cover; border-radius: 6px; margin: 8px 0 10px; }
+.tsbb-iron { font-weight: 600; color: #c4573a; }
+.tsbb-took { font-style: italic; }
+html body #app .tsb-card.tsb-back h3, html body #app .tsb-card.tsb-back p { color: #f0dcc4 !important; }

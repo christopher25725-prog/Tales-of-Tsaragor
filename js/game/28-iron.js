@@ -107,6 +107,7 @@
     CARD_LORE[key] = "The iron went in warm. It hasn't cooled since.";
     return key;
   }
+  window.tsTemperCard = (id) => registerIron(baseCardId(id));
   const restoreIron = () => { for (const id of R?.deck || []) if (isIron(id) && !C[id]) registerIron(id.split(":")[1]); };
   restoreIron();
   TS_EVENTS.on("run:start", restoreIron);
