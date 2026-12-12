@@ -3260,3 +3260,149 @@
   };
 })();
 /* ── end ts-elite-decks-v3 ── */
+
+/* ════════════════════════════════════════════════════════════════════
+   ts-elite-traits — elite fights are meant to be harder than road fights
+   (2026-12-12). Three parts, all only while R.active.type === "elite":
+   1. a front-loaded schedule: two arrivals on most of the first turns, then
+      singles (replaces 06's plan(); about the same number of units overall);
+   2. the elite's own unit arrives on the fifth enemy turn with +1 Attack,
+      +2/+4/+6 Health and 1/2/3 Armor by act;
+   3. one trait per elite, shown in the fight's rule line.
+   Hooks: window.tsEnemyArrives, window.tsEnemyTurnStart, enemyAttack and the
+   unit:died event (all from ts-keywords-for-all / the emitters).
+   ════════════════════════════════════════════════════════════════════ */
+(function () {
+  const roster = window.tsEliteRoster;
+  const W = window.tsKw;
+  if (!Array.isArray(roster) || !W) return;
+  const { alive, foesA, grow, armor, pop, log } = W;
+  const fc = (u) => C[u?.id] || {};
+  const name = (u) => fc(u).name || "a unit";
+  const champ = () => (B && R?.active?.type === "elite" && B.encounter?.champion) || null;
+  const isGuard = (u) => !!(u && (u.guard || fc(u).guard));
+  const isBeast = (u) => !!(fc(u).beast || fc(u).wolf);
+  const strongestAlly = () => alive().slice().sort((a, b) => effectiveAttack(b) - effectiveAttack(a) || b.hp - a.hp)[0];
+  const weakestAlly = () => alive().slice().sort((a, b) => a.hp - b.hp)[0];
+  const healFoe = (u, n) => { if (u && n > 0 && u.hp < u.max) { u.hp = Math.min(u.max, u.hp + n); pop(u, false, "+" + n); } };
+  const healCmd = (n) => { if (B) B.enemy = Math.min(B.enemyMax, B.enemy + n); };
+  const hurtCaptain = (n, why) => { if (B && n > 0) { B.hp -= n; log(why + ": your captain takes " + n + "."); } };
+  const hold = (a, kind) => { if (!a) return; a.tsHold = kind; pop(a, true, kind); log((kind === "Hymn" ? "HYMN: " : "SNARE: ") + name(a) + " cannot attack next turn."); };
+  const capArmor = (u, n, cap) => { if (u && (u.armor || 0) < cap) armor(u, Math.min(n, cap - (u.armor || 0))); };
+  const nextToFoe = (u) => foesA().some((o) => o !== u && Math.abs(o.slot - u.slot) === 1);
+
+  /* ── 3. the traits ── */
+  // arrive(u): a unit of theirs arrives · turn(): start of each enemy turn · atk(f, a): attack bonus
+  // died(d): any unit died (d.side "ally" | "foe")
+  const T = {
+    garran: { name: "Tollbreaker's Road", text: "Enemy Guards arrive with 3 Armor.", arrive: (u) => isGuard(u) && armor(u, 3) },
+    maela: { name: "Snare Queen", text: "Every second enemy turn, your strongest unit is Snared.", turn: () => B.turn % 2 === 0 && hold(strongestAlly(), "Snared") },
+    orric: { name: "Keeper of Gates", text: "Enemy Guards arrive with +3 Health.", arrive: (u) => isGuard(u) && grow(u, 0, 3) },
+    rusk: { name: "Strength in Numbers", text: "Enemy units with 3 Health or less arrive with +1/+1.", arrive: (u) => u.hp <= 3 && grow(u, 1, 1) },
+    hessa: { name: "Crowmark", text: "At the start of each enemy turn, the crows peck your weakest unit for 1.", turn: () => { const a = weakestAlly(); if (a) { tsDamageUnit(a, 1); pop(a, true, "Crows −1"); } } },
+    bram: { name: "Deserters' Fury", text: "Enemy deserters (Desertion) and knife runners arrive with +2 Attack.", arrive: (u) => (fc(u).tsDesert || u.id === "knife_runner") && grow(u, 2, 0) },
+    ysolda: { name: "Quartermaster's Stores", text: "At the start of each enemy turn, wounded enemies heal 1 and the commander heals 2.", turn: () => { foesA().forEach((f) => healFoe(f, 1)); healCmd(2); } },
+    corven: { name: "Road Discipline", text: "At the start of each enemy turn, every enemy standing next to another gains 1 Armor (up to 3).", turn: () => foesA().filter(nextToFoe).forEach((f) => capArmor(f, 1, 3)) },
+    sereth: { name: "Cinder Rite", text: "Whenever an enemy unit dies, your captain takes 1 damage.", died: (d) => d.side === "foe" && hurtCaptain(1, "CINDER RITE") },
+    dorran: { name: "Ashshield", text: "At the start of each enemy turn, enemy Guards gain 1 Armor (up to 3).", turn: () => foesA().filter(isGuard).forEach((f) => capArmor(f, 1, 3)) },
+    kestrel: { name: "Short Fuses", text: "Enemy fuses deal 5 damage instead of 4.", arrive: () => (B.tsEFuses || []).forEach((z) => { if (!z.tsKestrel) { z.dmg += 1; z.tsKestrel = true; } }) },
+    mirelle: { name: "The Last Banner", text: "While the commander is above half health, enemies deal +1 damage.", atk: (f, a) => (B.enemy > B.enemyMax / 2 ? a + 1 : a) },
+    varric: { name: "Red-Maw Pack", text: "Enemy Beasts deal +1 damage for each other enemy Beast (up to +2).", atk: (f, a) => (isBeast(f) ? a + Math.min(2, foesA().filter((o) => o !== f && isBeast(o)).length) : a) },
+    tamsin: { name: "Paymaster's Ledger", text: "Each of your units that falls costs you 5 gold.", died: (d) => { if (d.side === "ally" && !d.sacrificed && R) { R.gold = Math.max(0, R.gold - 5); log("LEDGER: −5 gold."); } } },
+    halvek: { name: "Scarred Hide", text: "Enemy Beasts arrive with 2 Armor.", arrive: (u) => isBeast(u) && armor(u, 2) },
+    edris: { name: "Hold the Pass", text: "At the start of each enemy turn, enemies next to a pike gain 1 Armor (up to 4).", turn: () => { const pikes = foesA().filter((f) => fc(f).tsPikeCard || f.id === "pike"); foesA().forEach((f) => pikes.some((p) => p !== f && Math.abs(p.slot - f.slot) === 1) && capArmor(f, 1, 4)); } },
+    veska: { name: "Bell-Hunter", text: "Enemy hunters (Hunt) arrive with +1 Attack.", arrive: (u) => fc(u).tsHunt && grow(u, 1, 0) },
+    motherwax: { name: "Candlelight", text: "At the start of each enemy turn, your captain takes 1 damage (2 from the seventh turn).", turn: () => hurtCaptain(B.turn >= 7 ? 2 : 1, "CANDLELIGHT") },
+    othren: { name: "Stitchwork", text: "At the start of each enemy turn, every wounded enemy heals 1.", turn: () => foesA().forEach((f) => healFoe(f, 1)) },
+    sistervale: { name: "Hollow Hymn", text: "Every second enemy turn, a Hymn silences your strongest unit.", turn: () => B.turn % 2 === 1 && hold(strongestAlly(), "Hymn") },
+    pale: { name: "Confession", text: "Each of your units that falls heals the commander for 2.", died: (d) => { if (d.side === "ally") { healCmd(2); log("CONFESSION: the commander heals 2."); } } },
+    rhett: { name: "Gravebound", text: "Enemies that Rise come back with 2 Health instead of 1.", turn: () => foesA().forEach((f) => { if (f.tsRisen && !f.tsRhett) { f.tsRhett = true; f.hp = Math.max(f.hp, 2); f.max = Math.max(f.max || 0, 2); } }) },
+    alwen: { name: "Reliquary Plate", text: "Enemy units arrive with 2 Armor.", arrive: (u) => armor(u, 2) },
+    penitent: { name: "Shared Penance", text: "Enemy Penance counts double.", turn: () => { if (B.tsEPenance) B.tsEPenance *= 2; } },
+  };
+  window.tsEliteTraits = T;
+  for (const e of roster) {
+    const t = T[e.id];
+    if (t && !e.tsTraitShown) { e.rule = e.rule + " " + t.name + ": " + t.text; e.tsTraitShown = true; }
+  }
+
+  /* ── 1. denser waves ── */
+  function densePlan(e) {
+    const w = (e.deck || []).map((x) => x.filter((id) => C[id]));
+    const a = w[0] || [], b = w[1] || a, c = w[2] || b;
+    const at = (x, i) => x[i % x.length];
+    // front-loaded: about as many units as the old schedule (17 in 12 turns), but two at once early on
+    return [
+      [at(a, 0), at(a, 1)], [at(a, 0), at(b, 0)], [at(b, 0)], [at(b, 0), at(b, 1)],
+      [at(b, 1)], [at(c, 0)], [at(a, 0)], [at(c, 0), at(c, 1)],
+      [at(b, 0)], [at(a, 1)], [at(c, 0)], [at(b, 1)],
+    ].map((x) => x.filter(Boolean));
+  }
+  const SIG_TURN = 4;
+  const priorBegin = window.beginBattle;
+  window.beginBattle = beginBattle = function () {
+    const r = priorBegin.apply(this, arguments);
+    const id = champ();
+    if (id && !B.tsDense) {
+      const e = roster.find((x) => x.id === id);
+      if (e) {
+        const plan = densePlan(e);
+        if (e.tsSig) plan[SIG_TURN] = [e.tsSig, ...plan[SIG_TURN]].slice(0, 2);
+        B.encounter.plan = plan;
+        B.encounter.rule = e.rule;
+        B.tsDense = true;
+        const t = T[id];
+        if (t) log("ELITE TRAIT · " + t.name + ": " + t.text);
+      }
+    }
+    return r;
+  };
+
+  /* ── 2 + 3. arrivals ── */
+  const priorArrive = window.tsEnemyArrives;
+  window.tsEnemyArrives = function (u) {
+    const r = priorArrive?.apply(this, arguments);
+    const id = champ();
+    if (!id || !u) return r;
+    const e = roster.find((x) => x.id === id);
+    if (e?.tsSig && u.id === e.tsSig && !u.tsEliteBoost) {
+      const act = R.act || 0;
+      u.tsEliteBoost = true;
+      grow(u, 1, 2 + act * 2);
+      armor(u, 1 + act);
+      pop(u, false, "Elite");
+      log(name(u) + " takes the field in person.");
+    }
+    try { T[id]?.arrive?.(u); } catch (err) { console.warn("ts-elite-traits", err); }
+    return r;
+  };
+
+  /* ── 3. start of each enemy turn ── */
+  const priorTurn = window.tsEnemyTurnStart;
+  window.tsEnemyTurnStart = function () {
+    const over = priorTurn?.apply(this, arguments);
+    if (over || !B) return over;
+    const id = champ();
+    if (!id || !T[id]?.turn) return over;
+    try { T[id].turn(); } catch (err) { console.warn("ts-elite-traits", err); }
+    cleanup();
+    return !!checkEnd();
+  };
+
+  /* ── 3. enemy attacks ── */
+  const priorEA = enemyAttack;
+  enemyAttack = function (f) {
+    const a = priorEA.apply(this, arguments);
+    const id = champ();
+    if (!id || !T[id]?.atk || !f || !B.foes.includes(f)) return a;
+    return Math.max(0, T[id].atk(f, a));
+  };
+  window.enemyAttack = enemyAttack;
+
+  /* ── 3. deaths ── */
+  TS_EVENTS.on("unit:died", (d) => {
+    const id = champ();
+    if (id && T[id]?.died) T[id].died(d);
+  });
+})();
+/* ── end ts-elite-traits ── */
