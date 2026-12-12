@@ -229,3 +229,4 @@ body .card .tsh-seal { position: absolute !important; left: 7px !important; righ
 body.tsh-wax-broken .card .tsh-seal { opacity: 0.45; transform: rotate(18deg); }
 .campaign-node.tsh-msg .campaign-marker { color: #9fc0e0; text-shadow: 0 0 8px rgba(159, 192, 224, 0.7); }
 .campaign-node.tsh-msg .campaign-node-name { color: #cfe0f0; }
+.campaign-node.tsh-grave .campaign-marker { color: #b7c2b0; text-shadow: 0 0 8px rgba(183, 194, 176, 0.6); }

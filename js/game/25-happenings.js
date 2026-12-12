@@ -2144,3 +2144,272 @@
   window.tsMessengerArt = ART;
 })();
 /* ── end ts-happening-messenger ── */
+
+/* ── ts-happening-gravedigger: the Forsaken's keeper of the dead ──
+   After Helion's camp burned he buried everyone who fought, alone, by the river. Then the night
+   came back and the graves were empty, and he has dug them again every loop since. The graves
+   keep the names even when the world forgets. One grave per act: Acts I and II each hold
+   someone who rode with you in an earlier loop and mattered (an elite, Brakkus, Tigress,
+   Anders, the Courier, even Helion). He digs only for something of equal weight: bury one of
+   your strong cards and the dead come back, Forsaken, with Rise, and bitter. In Act III the
+   name on the grave is yours. If you let him dig both graves, he asks you to bury him in it. */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const story = () => TS_STORE.get("story");
+  const GL = () => story().gravedigger || {};
+  const setGL = (o) => TS_STORE.update("story", (s) => { s.gravedigger = { ...(s.gravedigger || {}), ...o }; });
+  const abs = (p) => new URL(p, location.href).href;
+
+  // once you've buried him, he's gone from every loop after
+  window.TS_HAPPENINGS.gravedigger = { name: "The Gravedigger", ok: () => !GL().buried };
+
+  const ART = {
+    river: "assets/ef7dde3c36fe.webp",
+    yours: "assets/044f0a9576d3.webp",
+    digger: "assets/5f4e6bdca660.webp",
+    rest: "assets/dd822d242ba6.webp",
+    spade: "assets/89605ea6a4c2.webp",
+  };
+  window.tsStorySpeakers = window.tsStorySpeakers || {};
+  window.tsStorySpeakers.gravedigger = { name: "The Gravedigger", sub: "by the river", img: ART.digger, zoom: true };
+
+  /* ── who died with you: every loop ends, and he remembers who was in your company ── */
+  const HAPPENING_CARDS = ["ts_brakkus", "ts_anders", "ts_tigress", "ts_helion", "ts_courier"];
+  const notable = (id) => {
+    const b = baseCardId(id);
+    if (!C[b] || C[b].type !== "unit" || /^ts_crim_/.test(b)) return false;
+    return HAPPENING_CARDS.includes(b) || (window.tsEliteRoster || []).some((e) => e.card === b) || C[b].rarity === "legendary";
+  };
+  TS_EVENTS.on("run:ending", ({ dev } = {}) => {
+    if (dev || !R?.deck) return;
+    const fallen = [...new Set(R.deck.filter(notable).map(baseCardId))];
+    if (!fallen.length) return;
+    setGL({ names: [...new Set([...fallen, ...(GL().names || [])])].slice(0, 16) });
+  });
+  function graveFor() {
+    const taken = new Set([...(R.tsGrave?.dug || []), ...R.deck.map(baseCardId)]);
+    const names = (GL().names || []).filter((id) => C[id] && !taken.has(id));
+    if (names.length) return rnd(names.slice(0, 6));
+    // nobody of yours yet: an elite you once rode with, or one of this act's
+    const rec = (window.tsEliteRoster || []).filter((e) => C[e.card] && !taken.has(e.card));
+    const mine = rec.filter((e) => M?.tsHeroes?.[e.id] === "recruited");
+    return (rnd(mine) || rnd(rec.filter((e) => e.act <= R.act)) || rnd(rec))?.card || null;
+  }
+
+  /* ── the risen: a Forsaken copy with Rise ── */
+  function registerRisen(base) {
+    const key = "trained:" + base + ":risen";
+    if (C[key]) return key;
+    const b = C[base];
+    if (!b) return null;
+    const r = { ...b, tsRise: b.tsRise || "once", tsRisenGrave: true, name: b.name + ", Risen" };
+    r.text = "Rise. " + (b.text || "") + " Dug up by the Gravedigger. They remember dying.";
+    Object.defineProperty(C, key, { value: r, configurable: true });
+    CARD_ART[key] = CARD_ART[base] || (typeof EMBEDDED_ASSETS !== "undefined" ? EMBEDDED_ASSETS[b.img] : "");
+    CARD_LORE[key] = "\"You let me die once already. Try not to make a habit of it.\"";
+    return key;
+  }
+  const restoreRisen = () => { for (const id of R?.deck || []) if (/^trained:[^:]+:risen$/.test(id) && !C[id]) registerRisen(id.split(":")[1]); };
+  restoreRisen();
+  TS_EVENTS.on("run:start", restoreRisen);
+  const priorCanTrain = canTrainCard;
+  window.canTrainCard = canTrainCard = (id) => (/:risen$/.test(String(id)) ? false : priorCanTrain(id));
+
+  // what he'll take: something of equal weight
+  const weighty = (id) => /^trained:/.test(id) || ["rare", "legendary"].includes(C[id]?.rarity) || C[id]?.rare;
+
+  /* ── the map: one grave per act ── */
+  const GR = () => R?.tsGrave;
+  const plainStop = (x) => !x.dstop && !x.mercenary && !x.monster && !x.tsBrakkus && !x.tsAnders && !x.tsCrimsonCart && !x.tsCellar && !x.tsTigressMeet && !x.tsGold && !x.tsGoldOffer && !x.tsRed && !x.tsGreyCloaks && !x.tsShepCart && !x.tsShepMeet && !x.tsShepGate && !x.tsMsgMeet && !x.tsMsgHorse && !x.tsMsgLetter && !x.tsGraveNode;
+  const pickStop = (rows, a, b) => rnd(rows.slice(a, b).flat().filter((x) => x.type === "event" && plainStop(x))) || rnd(rows.slice(a, b).flat().filter((x) => x.type === "battle" && plainStop(x)));
+  const priorRoute = makeRoute;
+  window.makeRoute = makeRoute = function (act) {
+    const rows = priorRoute.apply(this, arguments);
+    const on = act === 0 ? window.tsHappening("gravedigger") : !!GR();
+    if (on) {
+      const n = pickStop(rows, act === 2 ? 4 : 2, act === 2 ? 8 : 6);
+      if (n) { n.type = "event"; n.tsGraveNode = act + 1; }
+    }
+    return rows;
+  };
+  const priorMap = window.map;
+  window.map = map = function () {
+    const r = priorMap.apply(this, arguments);
+    for (const n of (R?.route || []).flat()) {
+      if (n.done || n.fog || !n.tsGraveNode) continue;
+      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
+      if (!btn) continue;
+      btn.classList.add("tsh-grave");
+      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
+      if (m) m.textContent = "✝";
+      if (name) name.textContent = n.tsGraveNode === 3 ? "A Grave With Your Name" : "A Fresh Grave";
+      btn.title = n.tsGraveNode === 3 ? "He's digging one more grave. He won't say whose" : "An old man digging by the road. He knows a name you've forgotten";
+    }
+    return r;
+  };
+
+  /* ── the graves ── */
+  function scene(art, label, title, paras, actions) {
+    screen = "stop";
+    header();
+    $("#app").innerHTML =
+      `<section class="journey-stop road-stop-scene tsh-scene" style="--road-stop-art:url('${abs(art)}')"><article>` +
+      `<small>${esc(label)}</small><h1>${esc(title)}</h1>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}` +
+      `<div class="actions">${actions}</div></article></section>`;
+    const a = R?.active;
+    if (a && !a.tsGraveShown) { a.tsGraveShown = true; TS_EVENTS.emit("stop:shown", { type: a.type, node: a }); }
+  }
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a?.type === "event" && a.tsGraveNode && !a.tsRite) return a.tsGraveNode === 3 ? yourGrave() : graveStop();
+    return priorShow.apply(this, arguments);
+  };
+  const cont = `<button class="primary" onclick="completeStop()">Continue →</button>`;
+  function graveStop() {
+    const a = R.active;
+    if (!GR()) { R.tsGrave = { dug: [], met: true }; setGL({ met: (GL().met || 0) + 1 }); }
+    if (a.tsDone) return scene(ART.river, "THE RIVERBANK", "A Fresh Grave", [a.tsDone], cont);
+    if (a.tsGraveFor === undefined) a.tsGraveFor = graveFor();
+    const who = a.tsGraveFor;
+    const first = a.tsGraveNode === 1;
+    const twice = who && (GL().raised?.[who] || 0) > 0;
+    const paras = [];
+    if (first) {
+      paras.push(
+        "An old man is digging by the side of the road, waist-deep in the earth, with a lantern on the mound beside him. Behind him the grave markers run all the way down to the river.",
+        GL().met > 1
+          ? "\"You again,\" he says, without stopping. \"You never remember me. That's all right. I remember all of you.\""
+          : story().origin?.who === "prisoner"
+            ? "\"You were in the cages,\" he says. \"I buried the ones who fought that night. Nobody buried the ones in the cages. Nobody had to. They were sold.\""
+            : "\"After the camp burned, someone had to bury them,\" he says. \"The ones who fought. I did. All of them. Then the night came back and the graves were empty, so I dug them again.\"",
+      );
+    } else paras.push("He's there again, by the road, further on than he could have walked. The same lantern. A new grave.");
+    if (who) {
+      paras.push(
+        `The marker at the head of this one says: ${C[who].name.toUpperCase()}.`,
+        twice
+          ? "\"This one again,\" he says. \"They asked me last time why you keep letting them die.\""
+          : "\"They rode with you once. In another loop. The world forgot them. The grave didn't.\"",
+        "\"I can dig them up. But I only dig for something of equal weight. Something strong goes in the ground, and they come out.\"",
+      );
+    } else paras.push("The marker is blank. \"Nobody yet,\" he says. \"There will be.\"");
+    const can = who && R.deck.some(weighty);
+    scene(ART.river, "THE RIVERBANK", "A Fresh Grave", paras,
+      (who ? `<button class="primary" ${can ? "" : "disabled"} onclick="tsGrave('dig')">Bury a strong card · ${esc(C[who].name)} rises, Forsaken, with Rise</button>` : "") +
+      `<button onclick="tsGrave('leave')">Let them rest</button>`);
+  }
+  window.tsGrave = function (k) {
+    const a = R?.active;
+    if (!a?.tsGraveNode || a.tsDone || !GR()) return;
+    if (k === "leave") {
+      a.tsDone = a.tsGraveFor ? "He nods and fills the grave back in, slowly. \"Next loop, maybe,\" he says. \"They'll keep.\"" : "He goes back to digging. He doesn't say who it's for.";
+      save();
+      return graveStop();
+    }
+    const pool = R.deck.map((id, i) => [id, i]).filter(([id]) => weighty(id));
+    window.__tsGravePick = pool.map((p) => p[1]);
+    modal(
+      `<h2>Something of equal weight</h2><p>Choose a card to bury. It won't come back.</p>` +
+        `<div class="grid">${pool.map(([id, i]) => `<button type="button" class="unit-button" onclick="tsGravePick(${i})">${card(id)}</button>`).join("")}</div>`,
+      true,
+    );
+  };
+  window.tsGravePick = function (i) {
+    const a = R?.active, ok = window.__tsGravePick;
+    window.__tsGravePick = null;
+    closeModal();
+    if (!a?.tsGraveFor || a.tsDone || !ok?.includes(i) || !R.deck[i]) return;
+    const gone = R.deck[i], who = a.tsGraveFor;
+    R.deck.splice(i, 1);
+    const k = registerRisen(who);
+    R.deck.push(k);
+    if (typeof discover === "function") discover(who);
+    GR().dug.push(who);
+    const n = (GL().raised?.[who] || 0) + 1;
+    setGL({ raised: { ...(GL().raised || {}), [who]: n } });
+    a.tsDone = `${C[gone].name} goes into the ground. He digs until the spade hits wood, and ${C[who].name} climbs out, grey with river clay, and stands beside you without a word.`;
+    R.journal.push(`Buried ${C[gone].name} by the river. ${C[who].name} rose from the grave.`);
+    save();
+    graveStop();
+    const lines = n > 1
+      ? [[who, "Why do you keep letting me die?"]]
+      : [[who, rnd(["I remember the cold. Don't tell me it was worth it.", "You left me in the ground. You don't even remember doing it.", "Fine. I'll fight. I've had a long rest."])]];
+    window.tsStorySpeakers[who] ||= { name: C[who].name, img: CARD_ART[who] };
+    setTimeout(() => say(lines), 300);
+  };
+
+  /* ── Act III: the grave with your name ── */
+  function yourGrave() {
+    const a = R.active;
+    const dugAll = (GR()?.dug || []).length >= 2;
+    if (a.tsDone) return scene(ART.yours, "THE LAST GRAVE", "A Grave With Your Name", [a.tsDone], cont);
+    scene(ART.yours, "THE LAST GRAVE", "A Grave With Your Name", [
+      "He is digging one more grave, by the road, with the lantern beside him. He doesn't look up when you come.",
+      "The marker at the head of it has your name on it. Your real name. You'd forgotten it.",
+      "\"Every loop,\" he says. \"Every loop it ends here. I dig it, and the night comes back, and it's empty again.\"",
+      dugAll
+        ? "He climbs out and leans on the spade, and for the first time he looks his age. \"You let me dig them all. That's more than anyone. So I'll ask you. It's a good grave. It's deep, and it's dry. Would you put me in it? I'd like to stop.\""
+        : "\"Lie down in it a while, if you want. It's quiet. Most of them get up again, after.\"",
+    ], dugAll
+      ? `<button class="primary" onclick="tsYourGrave('bury')">Bury him · he's gone from every loop after this; you keep his spade</button><button onclick="tsYourGrave('refuse')">Refuse · \"Then I'll keep digging\"</button>`
+      : `<button class="primary" onclick="tsYourGrave('lie')">Lie down in your grave · rise again at full health</button><button onclick="tsYourGrave('leave')">Walk past it</button>`);
+  }
+  T.ts_grave_spade = { name: "The Gravedigger's Spade", rare: true, eventOnly: true, text: "The first of your units to die in each battle rises again with 1 health." };
+  PORTRAIT_ART.t_ts_grave_spade = ART.spade;
+  TS_EVENTS.on("cleanup:done", ({ died } = {}) => {
+    if (!B || !R?.trinkets?.includes("ts_grave_spade") || B.tsSpadeUsed) return;
+    const d = (died || []).find((x) => x.side === "ally" && x.unit && !x.sacrificed);
+    if (!d) return;
+    const free = [0, 1, 2, 3, 4, 5].find((s) => !B.allies.some((u) => u.hp > 0 && u.slot === s));
+    if (free === undefined) return;
+    B.tsSpadeUsed = true;
+    const u = unit(d.unit.cardId || d.unit.id);
+    u.hp = 1;
+    u.slot = free;
+    B.allies.push(u);
+    addLog("THE GRAVEDIGGER'S SPADE: " + (C[u.cardId]?.name || "the fallen") + " climbs back out with 1 health.");
+    try { renderBattle(); } catch (e) {}
+  });
+  window.tsYourGrave = function (k) {
+    const a = R?.active;
+    if (!a || a.tsGraveNode !== 3 || a.tsDone) return;
+    if (k === "bury") {
+      if (!R.trinkets.includes("ts_grave_spade")) R.trinkets.push("ts_grave_spade");
+      setGL({ buried: true });
+      a.tsDone = "He lies down in the grave with your name on it and folds his hands, and you fill it in yourself. It takes a long time. When you're done the marker says nothing at all. His spade is still warm.";
+      R.journal.push("Buried the Gravedigger in the grave with your name. He won't dig again.");
+      setTimeout(() => say([["gravedigger", "Thank you. Don't come back for me. Promise."]]), 200);
+    } else if (k === "refuse") {
+      a.tsDone = "He nods as if he expected it, climbs back in, and keeps digging. \"Someone has to,\" he says. \"Next loop, then.\"";
+      setGL({ refused: (GL().refused || 0) + 1 });
+    } else if (k === "lie") {
+      R.hp = R.max || R.hp;
+      a.tsDone = "You lie down in your own grave and look up at the stars. It's very quiet. After a while you climb out again, and you feel better than you have in days. He doesn't seem surprised.";
+      R.journal.push("Lay down in the grave with your name, and got up again.");
+    } else a.tsDone = "You walk past your own grave. Behind you, the spade keeps going.";
+    save();
+    yourGrave();
+  };
+
+  /* ── traces at the Horned Boar ── */
+  window.tsBoarGuestList.push(() => {
+    if (!GL().met) return null;
+    if (GL().buried) return { key: "gravedigger", name: "An empty chair", img: ART.rest, line: "Nobody sits in the chair by the door any more. The Keeper still sets a cup there, out of habit, and nobody drinks it." };
+    return {
+      key: "gravedigger",
+      name: "The Gravedigger",
+      img: ART.digger,
+      line: rnd([
+        "He comes in with clay on his boots, drinks one cup, and leaves. He never pays. The Keeper never asks.",
+        "\"Busy night,\" he says, to no one. \"It's always a busy night.\"",
+        "He knows everyone's name in here. All of them. He doesn't say how.",
+      ]),
+    };
+  });
+  window.tsGravediggerArt = ART;
+  window.tsRegisterRisen = registerRisen;
+})();
+/* ── end ts-happening-gravedigger ── */
