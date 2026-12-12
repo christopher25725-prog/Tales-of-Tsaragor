@@ -227,3 +227,5 @@ body.tsh-wax-broken .card[data-entry*=":wax_"]::after, .card.tsh-wax-card::after
 body .card .tsh-seal { position: absolute !important; left: 7px !important; right: auto !important; top: 40px !important; margin: 0 !important; z-index: 5; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: #8a7a55; background: radial-gradient(circle at 35% 35%, #fbf3dc, #d9cba4 70%, #b9a879); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55); pointer-events: none; }
 .card.tsh-wax-card::after { display: none; }
 body.tsh-wax-broken .card .tsh-seal { opacity: 0.45; transform: rotate(18deg); }
+.campaign-node.tsh-msg .campaign-marker { color: #9fc0e0; text-shadow: 0 0 8px rgba(159, 192, 224, 0.7); }
+.campaign-node.tsh-msg .campaign-node-name { color: #cfe0f0; }

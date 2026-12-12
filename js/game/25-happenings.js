@@ -1856,3 +1856,291 @@
   window.tsRegisterWax = registerWax;
 })();
 /* ── end ts-happening-shepherd ── */
+
+/* ── ts-happening-messenger: the rider who carried Helion's letter ──
+   He carried Helion's letter to the buyers that night without knowing what it said. In the
+   loop he carries letters the other way: orders from your own lost runs. Each act he's with
+   you, his order clears the fog, names the act's boss, and warns you off one elite (the one
+   that killed you, if it's in this act). In Act II his horse gives out: take him in (the
+   Courier joins your deck) or buy him a fresh horse and send him on (the Act III boss starts
+   weaker: he warned the right people). In Act III he brings a letter in your own hand, from
+   a run where you won, pointing at the ending your origin is closest to. */
+(function () {
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+  const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
+  const story = () => TS_STORE.get("story");
+  const ML = () => story().messenger || {};
+  const setML = (o) => TS_STORE.update("story", (s) => { s.messenger = { ...(s.messenger || {}), ...o }; });
+  const abs = (p) => new URL(p, location.href).href;
+
+  window.TS_HAPPENINGS.messenger = { name: "The Messenger" };
+
+  const ART = {
+    meet: "assets/05bb8d3d29b4.webp",
+    letter: "assets/05e1f1ecc1b4.webp",
+    courier: "assets/b63068447471.webp",
+    boar: "assets/5b016034ac4f.webp",
+  };
+  window.tsStorySpeakers = window.tsStorySpeakers || {};
+  window.tsStorySpeakers.messenger = { name: "The Messenger", sub: "of Murrow's Wings", img: ART.courier, zoom: true };
+
+  /* ── what killed you last time: remembered for his letters ── */
+  TS_EVENTS.on("battle:start", () => {
+    if (!B || !R?.active) return;
+    R.tsLastFight = { name: B.name, act: R.act, type: R.active.type, boss: R.active.tsBossId || null, elite: B.encounter?.champion || null };
+  });
+  TS_EVENTS.on("run:ending", ({ win, dev } = {}) => {
+    if (dev || win || !R?.tsLastFight) return;
+    setML({ lastDeath: R.tsLastFight, deaths: (ML().deaths || 0) + 1 });
+  });
+
+  /* ── the Courier ── */
+  troop("ts_courier", "The Courier", 2, 2, 3, "soldier", "cavalry", {
+    rarity: "rare", rare: true, eventOnly: true,
+    text: "Deploy: read the enemy's next two waves. You may swap them.",
+  });
+  CARD_ART.ts_courier = ART.courier;
+  CARD_LORE.ts_courier = "He's carried this battle's orders before. In another loop, from the other side.";
+  const waveNames = (w) => (w || []).map((id) => C[id]?.name || id).join(", ") || "nothing";
+  TS_EVENTS.on("unit:deployed", ({ unit: u } = {}) => {
+    if (!B || !u || baseCardId(u.cardId || u.id) !== "ts_courier") return;
+    const plan = B.encounter?.plan;
+    if (!Array.isArray(plan) || plan.length < 2 || R?.active?.monster) return;
+    const a = (B.turn - 1 + plan.length) % plan.length, b = B.turn % plan.length;
+    window.__tsCourier = { a, b, turn: B.turn };
+    setTimeout(() => modal(
+      `<h2>The Courier's report</h2><p>He's read these orders before.</p>` +
+        `<p><b>Arriving this turn:</b> ${esc(waveNames(plan[a]))}</p><p><b>After that:</b> ${esc(waveNames(plan[b]))}</p>` +
+        `<div class="actions"><button class="primary" onclick="tsCourierSwap(true)">Swap them</button><button onclick="tsCourierSwap(false)">Leave the orders as they are</button></div>`,
+    ), 200);
+  });
+  window.tsCourierSwap = function (yes) {
+    const c = window.__tsCourier;
+    window.__tsCourier = null;
+    closeModal();
+    if (!yes || !c || !B || B.turn !== c.turn) return;
+    const plan = B.encounter.plan.map((w) => (Array.isArray(w) ? w.slice() : w));
+    [plan[c.a], plan[c.b]] = [plan[c.b], plan[c.a]];
+    B.encounter = { ...B.encounter, plan };
+    addLog("THE COURIER swaps the enemy's orders: " + waveNames(plan[c.a]) + " now arrives first.");
+    try { renderBattle(); } catch (e) {}
+  };
+
+  /* ── orders: clear the fog, name the boss, warn you off one elite ── */
+  const MS = () => R?.tsMsg;
+  // Act I definitions carry no act number; Acts II and III are numbered 2 and 3
+  const bossDefs = (act) => (window.tsBossActOneDefinitions || []).filter((d) => (d.act || 1) === act + 1);
+  function giveOrder(rows, act) {
+    const flat = rows.flat();
+    flat.forEach((n) => (n.fog = false));
+    const last = ML().lastDeath;
+    // the boss: the same one that killed you, if it was this act's
+    const boss = flat.find((n) => n.type === "boss");
+    let bossName = null;
+    const defs = bossDefs(act);
+    if (boss && defs.length) {
+      const same = last?.act === act && last.boss && defs.find((d) => d.id === last.boss);
+      const d = same || defs.find((x) => x.id === boss.tsBossId) || rnd(defs);
+      boss.tsBossId = d.id;
+      bossName = d.name;
+    }
+    // one elite to avoid
+    const roster = (window.tsEliteRoster || []).filter((e) => e.act === act);
+    const elites = flat.filter((n) => n.type === "elite" && !n.done && !n.encounter && !n.tsGold);
+    let warned = null;
+    if (elites.length && roster.length) {
+      const killer = last?.act === act && last.elite && roster.find((e) => e.id === last.elite);
+      const e = killer || roster.slice().sort((x, y) => y.hp - x.hp)[0];
+      const n = rnd(elites);
+      n.encounter = { name: e.name, hp: e.hp, plan: e.plan, rule: e.rule, kind: e.kind, champion: e.id, tsEliteFate: true };
+      n.tsWarned = e.short || e.name;
+      warned = { name: e.name, short: e.short || e.name, road: n.roadName || n.road, killer: !!killer };
+    }
+    const order = { act, bossName, warned, lastName: last?.act === act ? last.name : null };
+    (R.tsMsg.orders ||= [])[act] = order;
+    R.journal.push(`A sealed order (Act ${act + 1}): ${orderText(order)}`);
+    return order;
+  }
+  const along = (road) => (road ? " along " + String(road).replace(/^The /, "the ") : "");
+  function orderText(o) {
+    const bits = [];
+    if (o.warned?.killer) bits.push(`${o.warned.name} finished you last time. ${o.warned.short} waits${along(o.warned.road)} again. Go around.`);
+    else {
+      if (o.lastName) bits.push(`Last time ${o.lastName} finished you on this road.`);
+      if (o.warned) bits.push(`${o.warned.name} waits${along(o.warned.road)}. Go around.`);
+    }
+    if (o.bossName) bits.push(`At the end of the road: ${o.bossName}.`);
+    bits.push("The fog is lifted. Ride on.");
+    return bits.join(" ");
+  }
+  const plainStop = (x) => !x.dstop && !x.mercenary && !x.monster && !x.tsBrakkus && !x.tsAnders && !x.tsCrimsonCart && !x.tsCellar && !x.tsTigressMeet && !x.tsGold && !x.tsGoldOffer && !x.tsRed && !x.tsGreyCloaks && !x.tsShepCart && !x.tsShepMeet && !x.tsShepGate && !x.tsMsgMeet && !x.tsMsgHorse && !x.tsMsgLetter;
+  const pickStop = (rows, a, b) => rnd(rows.slice(a, b).flat().filter((x) => x.type === "event" && plainStop(x))) || rnd(rows.slice(a, b).flat().filter((x) => x.type === "battle" && plainStop(x)));
+  const priorRoute = makeRoute;
+  window.makeRoute = makeRoute = function (act) {
+    const rows = priorRoute.apply(this, arguments);
+    if (act === 0 && window.tsHappening("messenger")) {
+      const n = pickStop(rows, 1, 3);
+      if (n) { n.type = "event"; n.tsMsgMeet = true; }
+    }
+    if (act > 0 && MS()) {
+      const o = giveOrder(rows, act);
+      setTimeout(() => say([["messenger", act === 1 ? "Another order. Same hand as the last one." : "The last order. Read it before the gate."], ["narrator", orderText(o)]]), 900);
+      if (act === 1) { const n = pickStop(rows, 3, 6); if (n) { n.type = "event"; n.tsMsgHorse = true; } }
+      if (act === 2) { const n = pickStop(rows, 2, 5); if (n) { n.type = "event"; n.tsMsgLetter = true; } }
+    }
+    return rows;
+  };
+  const LABEL = {
+    tsMsgMeet: ["✉", "A Lame Horse", "A rider on a lame horse, waiting at the crossroads"],
+    tsMsgHorse: ["✉", "The Messenger", "His horse won't go much further"],
+    tsMsgLetter: ["✉", "The Last Letter", "He has one more letter. It's addressed to you, in your own hand"],
+  };
+  const priorMap = window.map;
+  window.map = map = function () {
+    const r = priorMap.apply(this, arguments);
+    for (const n of (R?.route || []).flat()) {
+      if (n.done || n.fog) continue;
+      const k = Object.keys(LABEL).find((k) => n[k]) || (n.tsWarned ? "warned" : null);
+      if (!k) continue;
+      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
+      if (!btn) continue;
+      btn.classList.add("tsh-msg");
+      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
+      if (k === "warned") {
+        if (name) name.textContent = "Warned: " + n.tsWarned;
+        btn.title = "The Messenger's order warns you off this fight";
+        continue;
+      }
+      if (m) m.textContent = LABEL[k][0];
+      if (name) name.textContent = LABEL[k][1];
+      btn.title = LABEL[k][2];
+    }
+    return r;
+  };
+
+  /* ── the stops ── */
+  function scene(art, label, title, paras, actions) {
+    screen = "stop";
+    header();
+    $("#app").innerHTML =
+      `<section class="journey-stop road-stop-scene tsh-scene" style="--road-stop-art:url('${abs(art)}')"><article>` +
+      `<small>${esc(label)}</small><h1>${esc(title)}</h1>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}` +
+      `<div class="actions">${actions}</div></article></section>`;
+    const a = R?.active;
+    if (a && !a.tsMsgShown) { a.tsMsgShown = true; TS_EVENTS.emit("stop:shown", { type: a.type, node: a }); }
+  }
+  const priorShow = showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a?.type === "event" && !a.tsRite) {
+      if (a.tsMsgMeet) return meetStop();
+      if (a.tsMsgHorse) return horseStop();
+      if (a.tsMsgLetter) return letterStop();
+    }
+    return priorShow.apply(this, arguments);
+  };
+  const cont = `<button class="primary" onclick="completeStop()">Continue →</button>`;
+  function meetStop() {
+    const a = R.active;
+    if (!MS()) {
+      R.tsMsg = { met: true };
+      setML({ met: (ML().met || 0) + 1 });
+      // his first order covers the rest of this act
+      a.tsOrder = giveOrder(R.route.slice(a.row + 1), 0);
+    }
+    const losses = (M?.history || []).filter((h) => !h.win).length;
+    const who = story().origin?.who;
+    scene(ART.meet, "THE CROSSROADS", "A Lame Horse", [
+      "A rider waits at the crossroads on a grey horse that can barely stand. He wears the winged badge of Murrow's Wings, and his satchel is stuffed with letters, some of them burned at the edges.",
+      who === "merc"
+        ? "He knows you. \"You were at the camp,\" he says. \"I carried the letter that night. I didn't know what was in it. I swear I didn't know.\""
+        : "\"You don't know me,\" he says. \"I carried a letter to the buyers once, the night of Helion's camp. I've been carrying letters back ever since.\"",
+      losses > 0
+        ? `He leans down and hands you a sealed order. The handwriting on it is yours. "From the last time," he says. "And the time before. ${losses > 5 ? "There have been a lot of times." : "Read it."}"`
+        : "He leans down and hands you a sealed order. The handwriting on it is yours, though you've never written it. \"Read it,\" he says. \"You'll want to.\"",
+      "\"" + orderText(a.tsOrder || MS().orders?.[0] || {}) + "\"",
+      "Then he turns the horse and rides off, slowly, the way he came.",
+    ], cont);
+  }
+  function horseStop() {
+    const a = R.active;
+    if (a.tsDone) return scene(ART.meet, "THE ROAD", "The Messenger", [a.tsDone], cont);
+    scene(ART.meet, "THE ROAD", "The Messenger", [
+      "You find him by the side of the road. The grey horse is down and won't get up again, and he is sitting beside it with his hand on its neck.",
+      "\"I've ridden this road more times than I can count,\" he says. \"She always dies here. I keep hoping this'll be the time she doesn't.\"",
+      "\"I can still carry your letters. I just can't carry them alone.\"",
+    ], `<button class="primary" onclick="tsMsgHorse('join')">Take him in · the Courier joins your deck</button>` +
+      `<button ${R.gold >= 25 ? "" : "disabled"} onclick="tsMsgHorse('send')">Buy him a fresh horse · 25 gold: he rides ahead and warns the right people (the Act III boss starts weaker)</button>`);
+  }
+  window.tsMsgHorse = function (k) {
+    const a = R?.active;
+    if (!a?.tsMsgHorse || a.tsDone || !MS()) return;
+    if (k === "join") {
+      R.deck.push("ts_courier");
+      if (typeof discover === "function") discover("ts_courier");
+      MS().joined = true;
+      a.tsDone = "He takes his satchel off the dead horse, slings it over his shoulder and falls in with your company. He doesn't look back.";
+      R.journal.push("The Messenger joined the company as its courier.");
+    } else {
+      if (R.gold < 25) return;
+      R.gold -= 25;
+      MS().ahead = true;
+      a.tsDone = "You give him the coin. He buys a horse at the next farm and is gone before dark, riding ahead of you with a satchel full of your letters.";
+      R.journal.push("Bought the Messenger a fresh horse. He rode ahead to warn the right people.");
+    }
+    save();
+    horseStop();
+  };
+  // ridden ahead: the Act III boss starts weaker
+  TS_EVENTS.on("battle:start", () => {
+    if (!B || !MS()?.ahead || R.act !== 2 || R.active?.type !== "boss" || B.tsMsgAhead) return;
+    B.tsMsgAhead = true;
+    const cut = Math.round(B.enemyMax * 0.15);
+    B.enemy -= cut;
+    addLog(`THE MESSENGER rode ahead: ${B.name} starts with ${cut} less health.`);
+  });
+  const ENDING_HINT = {
+    merc: ["Kill Helion. Take the golden banner from his hand.", "It's the Wings' road out. Murrow knew it."],
+    cult: ["Give her your voice. Not to the Abbey. To her.", "It's the Plague's road out, and it doesn't come back."],
+    prisoner: ["Burn your page in the buyers' ledger.", "It's the Forsaken road out. Walk out with no name."],
+    free: ["Find the tiger. She knows the way out.", "It's the Beastmasters' road. Break free yourself."],
+  };
+  function letterStop() {
+    const a = R.active;
+    const who = story().origin?.who;
+    const h = ENDING_HINT[who] || ENDING_HINT.free;
+    if (!a.tsRead) {
+      a.tsRead = true;
+      setML({ done: true, hint: who || "free" });
+      R.journal.push(`The last letter, in your own hand: "${h[0]}"`);
+      save();
+    }
+    scene(ART.letter, "THE LAST LETTER", "The Last Letter", [
+      MS().joined
+        ? "He's been quiet all day. At the fire he finally takes one letter out of the bottom of his satchel, the one he's never opened, and hands it to you."
+        : "He's waiting for you by the road on a horse that isn't grey. He's had this one letter the whole time, at the bottom of the satchel, and today he gives it to you.",
+      "It's in your hand. It's from a run where you won. The ink is fresh.",
+      `"${h[0]}"`,
+      `"${h[1]} I've done it once. I don't remember how it felt, only that it was the end. Don't let him carry this for ever."`,
+      "\"That's the last one,\" the Messenger says. \"I don't have any more. I think that means it's nearly over.\"",
+    ], cont);
+  }
+
+  /* ── traces at the Horned Boar ── */
+  window.tsBoarGuestList.push(() => {
+    if (!ML().done) return null;
+    return {
+      key: "messenger",
+      name: "The Messenger",
+      img: ART.boar,
+      line: rnd([
+        "He sits by the window with an empty satchel. He keeps reaching for it out of habit.",
+        "\"No letters today,\" he says, and smiles for the first time. \"No letters at all.\"",
+        "He's writing one himself, slowly. He won't say who it's for.",
+      ]),
+    };
+  });
+  window.tsMessengerArt = ART;
+})();
+/* ── end ts-happening-messenger ── */
