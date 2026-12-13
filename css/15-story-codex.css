@@ -2476,3 +2476,7 @@ html body .tsx-outs button.bad { color: #7a1e18 !important; }
   content: attr(data-tsn-mark); position: absolute; left: 8px; top: 8px; z-index: 4; pointer-events: none;
   padding: 2px 9px; border-radius: 999px; background: rgba(110, 24, 18, .95); border: 1px solid #ff8a7a; color: #ffe1da; font: 600 11px Inter, Arial, sans-serif; letter-spacing: .02em; white-space: nowrap;
 }
+
+/* ── the Plague's counters under your captain ── */
+#app section.battle .player-vitals .tsp-count { order: 4; display: flex; gap: 12px; font: 600 11.5px Inter, Arial, sans-serif; color: #cdbd9c; }
+#app section.battle .player-vitals .tsp-count b { color: #e8a090; font-weight: 700; }
