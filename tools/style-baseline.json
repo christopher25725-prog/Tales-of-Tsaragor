@@ -121,12 +121,12 @@
  },
  "battle-start@desktop": {
   "styles": "9197380633171cd1",
-  "png": "2a4f4e65d205bd14",
+  "png": "7b405dee78715601",
   "elements": 345
  },
  "battle-start@phone": {
   "styles": "88e25c9b099d2785",
-  "png": "0a6ff1db9c27fc94",
+  "png": "0c315d7ee8c1bc79",
   "elements": 345
  },
  "battle-deployed@desktop": {
@@ -180,7 +180,7 @@
   "elements": 335
  },
  "reward@desktop": {
-  "styles": "2bea88ec3b7a74c8",
+  "styles": "50ddc2d6e278bf57",
   "png": "50ae9825ef4e7ea1",
   "elements": 222
  },
@@ -191,7 +191,7 @@
  },
  "deck@desktop": {
   "styles": "e4505760ccda199e",
-  "png": "64d08ad0a7b03e35",
+  "png": "6cb7025d17c9b3ef",
   "elements": 369
  },
  "deck@phone": {

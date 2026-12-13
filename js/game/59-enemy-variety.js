@@ -21,7 +21,7 @@
      window.tsSlotHook(u,open) → a preferred free slot on arrival
      window.tsIntentHook(f)    → { cls, text } for the warning label
      window.tsOrderDanger()    → the order line under "versus"
-   Art: company art as placeholders until the new pictures are made (see ART). */
+   Art: each enemy has its own picture (ART), made in ChatGPT. */
 (function () {
   if (typeof C === "undefined" || typeof enemy !== "function") return;
   const name = (u) => C[u?.cardId || u?.id]?.name || "a unit";
@@ -46,7 +46,7 @@
   const U = {
     // Act I · outlaws
     highway_lancer: ["Highway Lancer", 3, 3, "soldier", "Lane: attacks the field straight across. If that field is empty, it hits your captain for double.", "rider"],
-    hired_knife: ["Hired Knife", 1, 3, "soldier", "Contract: every second enemy turn it strikes your captain for 6. Guard can't stop it.", "ts_pat_knife", "duelist"],
+    hired_knife: ["Hired Knife", 1, 3, "soldier", "Contract: every second enemy turn it strikes your captain for 6. Guards can't stop it.", "ts_pat_knife", "duelist"],
     rope_crew: ["Rope Crew", 1, 4, "soldier", "Each enemy turn: Snares your strongest unit (it can't attack next turn).", "scout", "archer"],
     sworn_shield: ["Sworn Shield", 2, 6, "soldier", "While it lives, the enemy commander takes half damage.", "guard"],
     gear_looter: ["Gear Looter", 2, 4, "soldier", "Strip: a unit it hits loses its bonus Attack and all Armor.", "recruit"],
@@ -82,10 +82,40 @@
     ["venom_acolyte", "bell_ringer", "reliquary_bearer", "grave_hook", "mirror_penitent", "censer_bearer", "hushing_cantor", "bell_of_penance", "gilded_reliquary"],
   ];
   ACT_IDS.forEach((ids, a) => ids.forEach((id) => (ACT_OF[id] = a)));
+  // their own art (ChatGPT, 2026-12-13); the company card keys after each row's text are the old placeholders
+  const ART = {
+    highway_lancer: "assets/9304dbdc3eab.jpg",
+    hired_knife: "assets/8f9af27a6b3b.jpg",
+    rope_crew: "assets/b730c7c8305f.jpg",
+    sworn_shield: "assets/a408a14857bb.jpg",
+    gear_looter: "assets/c9a399d83848.jpg",
+    bandit_quartermaster: "assets/c30879732122.jpg",
+    jeering_rabble: "assets/f41ca793c328.jpg",
+    ridge_lookout: "assets/8daeb0abfcbe.jpg",
+    strongbox_mule: "assets/ceb2990afb9c.jpg",
+    powder_crew: "assets/3f538fd73311.jpg",
+    giant_killer: "assets/19f49d022114.jpg",
+    deserter_pack: "assets/558c02063469.jpg",
+    blood_zealot: "assets/0e667c7ecadc.jpg",
+    spiteful_retainer: "assets/3042763e56d5.jpg",
+    turncoat_drillmaster: "assets/e3b7b29842c9.jpg",
+    oathbreaker_herald: "assets/2df8475df735.jpg",
+    ember_thrower: "assets/ef04709110b6.jpg",
+    deserter_paymaster: "assets/002893826b8e.jpg",
+    venom_acolyte: "assets/c992c463a630.jpg",
+    bell_ringer: "assets/4fe748d87f79.jpg",
+    reliquary_bearer: "assets/8f48ae169818.jpg",
+    grave_hook: "assets/e9e56ac77cc1.jpg",
+    mirror_penitent: "assets/ff5143686fae.jpg",
+    censer_bearer: "assets/aea6ba74393f.jpg",
+    hushing_cantor: "assets/955c1324ce6b.jpg",
+    bell_of_penance: "assets/f7c4b66dbc0b.jpg",
+    gilded_reliquary: "assets/ea6da3a8fa50.jpg",
+  };
   for (const [id, [nm, atk, hp, img, text, ...art]] of Object.entries(U)) {
     if (C[id]) continue;
     enemy(id, nm, atk, hp, img, { text, tsVariety: true });
-    const pic = art.map((k) => CARD_ART[k]).find(Boolean);
+    const pic = ART[id] || art.map((k) => CARD_ART[k]).find(Boolean);
     if (pic) CARD_ART[id] = pic;
   }
   C.venom_acolyte.erase = true;
