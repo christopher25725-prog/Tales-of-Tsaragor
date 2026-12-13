@@ -2305,3 +2305,59 @@ html body #modal .dialog .ts-codex-main .codex-tabs button.active:not(.cxt-b) { 
 #modal .cxt-bestiary .cxt-portrait.unmet { border-style: solid; border-color: #4a3e2c; }
 #modal .cxt-bestiary .cxt-bpic.q { background: #1a140e var(--tsk-back, url("../assets/2953b328c21f.webp")) center / cover no-repeat; filter: brightness(.6); }
 #modal .cxt-bestiary .cxt-bdetail .cxt-dblank { width: 200px; height: 284px; align-self: center; border: 1px solid #4a3e2c; border-radius: 8px; background: #1a140e var(--tsk-back, url("../assets/2953b328c21f.webp")) center / cover no-repeat; color: transparent; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
+
+/* ── ts-map-panorama: the act left to right, the choice in a bar below (58-map-panorama.js) ── */
+@media (min-width: 1100px) {
+  html body #app section.ts-campaign-layout.tsmc.tsmp {
+    grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; gap: 14px;
+    height: calc(calc(100 * var(--vh, 1svh)) - var(--tsmc-top, 60px)); min-height: 0; padding: 12px 20px 14px;
+  }
+  html body #app .tsmp .tsmc-rail, html body #app .tsmp .campaign-sidebar { display: none !important; }
+  html body #app .tsmp .ts-campaign-map { position: relative; min-height: 0; padding: 0 !important; overflow: hidden; }
+  html body #app .tsmp .ts-campaign-map.tsm-v2 .campaign-parchment {
+    position: absolute !important; inset: 0; width: auto !important; height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; margin: 0 !important;
+    background: linear-gradient(90deg, rgba(10, 8, 6, .35), rgba(10, 8, 6, .05) 40%, rgba(10, 8, 6, .4)), var(--tsmp-art) center 55% / cover no-repeat !important;
+  }
+  html body #app .tsmp .campaign-parchment > svg.campaign-terrain, html body #app .tsmp .tsm-road-label, html body #app .tsmp .tsm-cross, html body #app .tsmp .campaign-compass { display: none !important; }
+  html body #app .tsmp .tsmp-roads-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .tsmp-roads-svg line { vector-effect: non-scaling-stroke; stroke-linecap: round; fill: none; }
+  .tsmp-roads-svg .future { stroke: rgba(239, 227, 196, .6); stroke-width: 2.5; stroke-dasharray: 2 8; }
+  .tsmp-roads-svg .fog { stroke: rgba(239, 227, 196, .25); stroke-width: 2.5; stroke-dasharray: 2 8; }
+  .tsmp-roads-svg .open { stroke: #f3d18a; stroke-width: 3; stroke-dasharray: 7 6; }
+  .tsmp-roads-svg .taken { stroke: #e0b862; stroke-width: 4; }
+  html body #app .tsmp .campaign-node { z-index: 3; }
+  .tsmp-x { position: absolute; left: var(--nx); top: var(--ny); width: 20px; height: 20px; transform: translate(-50%, -50%) rotate(45deg); z-index: 2; background: #3a2a1c; border: 2px solid #c9b48a; box-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
+  .tsmp-x.done, .tsmp-x.here { background: #e0b862; border-color: #fff1c8; }
+  .tsmp-x.here { box-shadow: 0 0 0 4px rgba(224, 184, 98, .35), 0 0 18px 4px rgba(243, 209, 138, .45); }
+  .tsmp-road { position: absolute; left: var(--nx); top: var(--ny); transform: translate(-50%, calc(-100% - 28px)); z-index: 3; text-align: center; white-space: nowrap; font: 400 15px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #f3e6c4; text-shadow: 0 1px 3px #000, 0 0 10px #000; }
+  .tsmp-road i { display: block; margin-top: 3px; font: italic 12.5px "TS Crimson", Georgia, serif; font-variant: normal; color: #e0b862; }
+  .tsmp-road.fog { opacity: .7; }
+  html body #app .tsmp .campaign-map-heading { position: absolute; left: 20px; top: 14px; z-index: 4; text-shadow: 0 2px 6px #000; pointer-events: none; }
+  /* the bar */
+  .tsmp-bar { display: grid; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr) minmax(240px, 300px); gap: 14px; align-items: stretch; min-height: 0; }
+  html body #app .tsmp .tsmp-bar .tsmc-next { margin: 0 !important; }
+  .tsmp-roads, .tsmp-side { position: relative; box-sizing: border-box; padding: 14px 16px; border-radius: 6px; background: rgba(14, 11, 8, .92); border: 1px solid rgba(224, 184, 98, .35); color: #f0e6d0; }
+  .tsmp-roads > small, .tsmp-side small { display: block; margin-bottom: 8px; font: 600 10.5px/1.3 Inter, system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #b8862e; }
+  .tsmp-picks { display: flex; gap: 10px; }
+  html body #app .tsmp-pick { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; text-align: left; border-radius: 4px; cursor: pointer; background: rgba(255, 255, 255, .03) !important; border: 1px solid rgba(224, 184, 98, .3) !important; color: #f6ecd4 !important; }
+  html body #app .tsmp-pick:hover:not(:disabled) { background: rgba(224, 184, 98, .12) !important; border-color: #e0b862 !important; }
+  html body #app .tsmp-pick.info { cursor: default; opacity: .9; }
+  .tsmp-pick b { font: 400 18px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; }
+  .tsmp-pick i { font: italic 14px "TS Crimson", Georgia, serif; color: #e0b862; }
+  .tsmp-gs { display: flex; gap: 6px; margin-top: 6px; }
+  .tsmp-g { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 35%, #f3e9cd, #cdb98e); border: 1.5px solid #5a4530; color: #2a1d10; font: 700 12px Inter, system-ui, sans-serif; }
+  .tsmp-g.done { background: #3a2a1c; color: #e0b862; border-color: #e0b862; }
+  .tsmp-note { margin: 0; font: italic 15px/1.4 "TS Crimson", Georgia, serif; color: #cdbd9c; }
+  html body #app .tsmp-side .ts-contract-strip { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; padding: 0; border: none !important; background: none !important; }
+  html body #app .tsmp-rites { margin-top: 10px; padding: 7px 12px; font: 15px "TS Cardo", Georgia, serif; font-variant-caps: small-caps; background: none !important; border: 1px solid rgba(224, 184, 98, .45) !important; color: #e9dcbc !important; cursor: pointer; }
+  .tsmp-rites[hidden] { display: none; }
+  .tsmp-pop { position: absolute; right: 0; bottom: calc(100% + 10px); width: 380px; max-height: 60vh; overflow: auto; z-index: 20; padding: 14px 16px; border-radius: 6px; background: #14100c; border: 1px solid rgba(224, 184, 98, .55); box-shadow: 0 16px 36px rgba(0, 0, 0, .7); }
+  .tsmp-pop[hidden] { display: none; }
+}
+@media (min-width: 1100px) {
+  html body #app .tsmp-side .ts-contract-strip.ts-contract-strip { box-shadow: none !important; font: italic 15px/1.35 "TS Crimson", Georgia, serif !important; color: #cdbd9c !important; }
+  html body #app .tsmp-side .ts-contract-strip b { display: block; margin-bottom: 2px; font-size: 19px; color: #f6ecd4; }
+  html body #app .tsmp-side .ts-contract-strip button { padding: 6px 12px !important; border: 1px solid rgba(224, 184, 98, .45) !important; background: none !important; color: #e9dcbc !important; }
+  html body #app .tsmp .campaign-map-heading { top: auto; bottom: 12px; left: 18px; }
+  html body #app .tsmp .campaign-map-heading small { color: #e0b862; }
+}
