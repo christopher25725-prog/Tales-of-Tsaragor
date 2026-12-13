@@ -1643,9 +1643,9 @@ html body #modal .tsbn-card .card { width: 220px !important; min-height: 330px !
 
 /* ── ts-elite-fate: an elite's fate as three panels (js/game/50-elite-fate.js) ── */
 html body #app > section.tsef { position: relative; display: flex; max-width: none; width: 100%; margin: 0; padding: 0; min-height: calc(100vh - 61px); box-sizing: border-box; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; text-align: left; background: #0b0908; border: 0; box-shadow: none; }
-html body #app > section.tsef::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,8,6,.5), rgba(10,8,6,.93) 38%), url("../assets/d9cb21fcdd72.webp") center / cover no-repeat; opacity: .9; }
+html body #app > section.tsef::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,8,6,.5), rgba(10,8,6,.93) 38%), url("../assets/d9cb21fcdd72.webp") center / cover no-repeat; opacity: .9; }
 .tsef .tsef-k { font: 600 11px/1.2 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
-.tsef .tsef-left { position: relative; width: clamp(360px, 35vw, 500px); flex: none; overflow: hidden; }
+.tsef .tsef-left { position: relative; z-index: 1; width: clamp(360px, 35vw, 500px); flex: none; overflow: hidden; }
 .tsef .tsef-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
 .tsef .tsef-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,0) 40%, rgba(10,8,6,.96) 82%), linear-gradient(90deg, rgba(10,8,6,0) 75%, rgba(10,8,6,1)); }
 .tsef .tsef-who { position: absolute; left: 40px; right: 36px; bottom: 36px; display: flex; flex-direction: column; gap: 10px; }
@@ -1654,7 +1654,7 @@ html body #app > section.tsef::before { content: ""; position: absolute; inset: 
 .tsef .tsef-tie { display: flex; align-items: center; gap: 10px; margin-top: 4px; font: 13px Inter, sans-serif; color: #b8aa8c; }
 .tsef .tsef-tie img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 1px solid #e0b862; }
 .tsef .tsef-tie b { color: #f0e6d0; font-weight: 500; }
-.tsef .tsef-right { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 32px 48px 76px 40px; box-sizing: border-box; }
+.tsef .tsef-right { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 32px 48px 76px 40px; box-sizing: border-box; }
 .tsef .tsef-head h2 { margin: 0; font: 400 30px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
 .tsef .tsef-head p { margin: 4px 0 0; font: 16px "TS Crimson", Georgia, serif; color: #a89a80; }
 .tsef .tsef-row { flex: 1; display: flex; gap: 18px; margin-top: 24px; min-height: 560px; }
@@ -1685,3 +1685,47 @@ html body #app .tsef .tsef-card .card { width: 180px !important; min-height: 262
   .tsef .tsef-row { flex-direction: column; min-height: 0; }
 }
 /* ── end ts-elite-fate ── */
+
+/* ── ts-boss-reward: claiming a boss's signature card (js/game/51-boss-reward.js) ── */
+html body #app > section.tsbr { position: relative; display: flex; max-width: none; width: 100%; margin: 0; padding: 0; min-height: calc(100vh - 61px); box-sizing: border-box; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; text-align: left; background: #0b0908; border: 0; box-shadow: none; }
+html body #app > section.tsbr::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10,8,6,.5), rgba(10,8,6,.93) 34%), url("../assets/d9cb21fcdd72.webp") center / cover no-repeat; opacity: .9; }
+.tsbr .tsbr-k { font: 600 11px/1.2 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
+.tsbr .tsbr-left { position: relative; z-index: 1; width: clamp(340px, 32vw, 460px); flex: none; overflow: hidden; }
+.tsbr .tsbr-face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; filter: saturate(.8); }
+.tsbr .tsbr-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,6,0) 35%, rgba(10,8,6,.97) 80%), linear-gradient(90deg, rgba(10,8,6,0) 72%, rgba(10,8,6,1)); }
+.tsbr .tsbr-who { position: absolute; left: 40px; right: 36px; bottom: 38px; display: flex; flex-direction: column; gap: 10px; }
+.tsbr .tsbr-who h1 { margin: 0; font: 400 42px/1.05 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+.tsbr .tsbr-sub { margin: 0; font: italic 19px "TS Crimson", Georgia, serif; color: #e6c79a; }
+.tsbr .tsbr-acts { margin-top: 10px; padding: 12px 14px; border: 1px solid rgba(184,134,46,.35); border-radius: 6px; background: rgba(14,11,8,.8); display: flex; flex-direction: column; gap: 6px; }
+.tsbr .tsbr-act { display: flex; justify-content: space-between; gap: 10px; font: 13.5px Inter, sans-serif; color: #8f826a; }
+.tsbr .tsbr-act small { font: 13px Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #8f826a !important; }
+.tsbr .tsbr-act.done span { color: #98c873; }
+.tsbr .tsbr-act.next span { color: #f0e6d0; }
+.tsbr .tsbr-right { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding: 32px 48px 76px 40px; box-sizing: border-box; }
+.tsbr .tsbr-head h2 { margin: 0; font: 400 32px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+.tsbr .tsbr-head p { margin: 4px 0 0; font: 17px "TS Crimson", Georgia, serif; color: #a89a80; }
+.tsbr .tsbr-cards { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-top: 14px; }
+#app .tsbr button.tsbr-pick { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform .18s; }
+#app .tsbr button.tsbr-pick > * { pointer-events: none; }
+#app .tsbr button.tsbr-pick:hover { transform: translateY(-6px); }
+#app .tsbr button.tsbr-pick.on { transform: translateY(-12px); }
+#app .tsbr button.tsbr-pick.on .card { box-shadow: 0 0 0 3px #e0b862, 0 24px 44px rgba(0,0,0,.7) !important; }
+#app .tsbr button.tsbr-pick:focus-visible { outline: 3px solid #e5bb67; outline-offset: 4px; border-radius: 10px; }
+#app .tsbr button.tsbr-pick > span { font: 600 10.5px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8f826a; }
+#app .tsbr button.tsbr-pick.on > span { color: #e0b862; }
+html body #app .tsbr .tsbr-pick .card { width: 196px !important; min-height: 292px !important; margin: 0 !important; }
+.tsbr .tsbr-detail { display: flex; align-items: center; gap: 24px; padding: 18px 22px; min-height: 64px; border: 1px solid rgba(224,184,98,.5); border-radius: 8px; background: rgba(14,11,8,.9); }
+.tsbr .tsbr-say { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.tsbr .tsbr-say p { margin: 0; font: 15px/1.45 Inter, sans-serif; color: #e6dac2; }
+.tsbr .tsbr-hint { margin: 0; font: italic 17px "TS Crimson", Georgia, serif; color: #a89a80; }
+html body #app .tsbr button.tsbr-go { all: unset; box-sizing: border-box; cursor: pointer; padding: 11px 22px !important; border-radius: 3px !important; background: #a3322a !important; border: 1px solid #f3d18a !important; color: #fff4e0 !important; font: 17px "TS Cardo", Georgia, serif !important; white-space: nowrap; box-shadow: none !important; min-height: 0 !important; }
+html body #app .tsbr button.tsbr-go:hover { background: #b93a30 !important; }
+#app .tsbr button.tsbr-go:focus-visible { outline: 3px solid #e5bb67; outline-offset: 3px; }
+@media (max-width: 1100px) { .tsbr .tsbr-cards { flex-wrap: wrap; justify-content: center; } }
+@media (max-width: 900px) {
+  html body #app > section.tsbr { flex-direction: column; }
+  .tsbr .tsbr-left { width: auto; height: 420px; }
+  .tsbr .tsbr-right { padding: 20px 14px; }
+  .tsbr .tsbr-detail { flex-direction: column; align-items: stretch; }
+}
+/* ── end ts-boss-reward ── */
