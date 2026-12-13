@@ -50,6 +50,9 @@
     return pressure && (f.id === "arbalest" || (Number(f.atk) || 0) >= 2);
   }
   function targetFor(f) {
+    // units with their own targeting (59-enemy-variety.js): a unit, null for the captain, undefined for the default
+    const hooked = window.tsTargetHook?.(f);
+    if (hooked !== undefined) return hooked;
     const allies = B.allies.filter((u) => u.hp > 0);
     // HUNT: the Matriarch ignores Guard and captain-pressure targeting.
     // Prefer the lowest-health surviving unit, with Vulnerable as a tiebreaker.
@@ -81,6 +84,8 @@
     );
     const open = [0, 1, 2, 3, 4, 5].filter((i) => !used.has(i));
     if (!open.length) return null;
+    const own = window.tsSlotHook?.(u, open);
+    if (own != null && open.includes(own)) return own;
     const allies = B.allies.filter((a) => a.hp > 0);
     const guards = allies.filter((a) => unitGuard(a));
     const pool = guards.length ? guards : allies;
@@ -204,6 +209,7 @@
     // Each enemy acts from its actual slot; formations persist as troops fall.
     for (const f of [...B.foes]) {
       if (f.hp <= 0 || abbessWaiting(f)) continue;
+      if (window.tsEnemySkips?.(f)) continue; // acts at the start of the enemy turn instead (59-enemy-variety.js)
       if (f.id === "arbalest") {
         // Individual charge/fire cycle begins after this unit enters the formation.
         // On its first eligible enemy turn it charges; on the next it fires.
@@ -438,7 +444,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
     const actions = [];
     try {
       B.allies = simulated;
-      for (const f of B.foes.filter((f) => f.hp > 0 && f !== offering?.follower && !abbessWaiting(f))) {
+      for (const f of B.foes.filter((f) => f.hp > 0 && f !== offering?.follower && !abbessWaiting(f) && !window.tsEnemySkips?.(f))) {
         const charging = f.id === "arbalest" && f.tsSiegePhase !== 1;
         const attack = f.id === "arbalest" ? 6 : typeof enemyAttack === "function" ? enemyAttack(f) : f.atk;
         const target = charging

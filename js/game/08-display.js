@@ -735,6 +735,8 @@
       if (typeof abbessWaiting === "function" && abbessWaiting(f)) return { cls: "wait", text: "Waits this turn" };
     } catch (e) {}
     const card = C[f.cardId || f.id] || {};
+    const own = window.tsIntentHook?.(f);
+    if (own) return own;
     if (f.id === "arbalest") {
       if (!(f.tsSiegePhase === 1)) return { cls: "load", text: "Loads a Heavy Shot" };
       const t = window.tsEnemyCombatTargetFor ? window.tsEnemyCombatTargetFor(f) : null;
@@ -798,7 +800,7 @@
     const phaseBox = sec.querySelector(".ts-boss-phase");
     const spans = phaseBox ? [...phaseBox.querySelectorAll("span")].map((s) => s.textContent.trim()) : [];
     const phaseName = phaseBox ? (phaseBox.querySelector("b")?.textContent || "").split("·").pop().trim() : "";
-    const danger = (spans.find((s) => /^Next danger:/i.test(s)) || "").replace(/^Next danger:\s*/i, "");
+    const danger = (spans.find((s) => /^Next danger:/i.test(s)) || "").replace(/^Next danger:\s*/i, "") || window.tsOrderDanger?.() || "";
     const act = typeof R !== "undefined" && R && typeof ACTS !== "undefined" && ACTS[R.act] ? ACTS[R.act].name : "";
     const kind = typeof R !== "undefined" && R && R.active ? R.active.type : "";
     const phaseIx = B.tsBoss ? Number(B.tsBoss.phase) || 0 : -1;
