@@ -31,12 +31,12 @@
  },
  "company-select@desktop": {
   "styles": "40280c2bf84e0326",
-  "png": "2a31284ec970917d",
+  "png": "54a3106ff4512496",
   "elements": 179
  },
  "company-select@phone": {
   "styles": "130adda55f316dd4",
-  "png": "44b311754ba6d970",
+  "png": "fdd328692b38a661",
   "elements": 179
  },
  "captain-select@desktop": {
@@ -191,7 +191,7 @@
  },
  "deck@desktop": {
   "styles": "b3cf5fb00645b444",
-  "png": "b2df0c7cc1d832e4",
+  "png": "64d08ad0a7b03e35",
   "elements": 367
  },
  "deck@phone": {
@@ -240,24 +240,24 @@
   "elements": 678
  },
  "codex-trinkets@desktop": {
-  "styles": "5d2261173eb3c0f7",
-  "png": "96231a3d1a7ca5a2",
-  "elements": 297
+  "styles": "2e1bb9f35b55fab4",
+  "png": "44b9726c5d7b5ee6",
+  "elements": 181
  },
  "codex-trinkets@phone": {
-  "styles": "1de5dc85b7a04d73",
-  "png": "6abc8c8e5090e8fb",
-  "elements": 297
+  "styles": "46e8d07697808fa2",
+  "png": "cfa0e11d523c5737",
+  "elements": 181
  },
  "codex-enemies@desktop": {
-  "styles": "e516326a53964e09",
-  "png": "e2d2b539e0a546e2",
-  "elements": 652
+  "styles": "379246a1798e275d",
+  "png": "a43e52d8b2deebbe",
+  "elements": 614
  },
  "codex-enemies@phone": {
-  "styles": "99a8fc5029f6f1f7",
-  "png": "86b36f1d54cec208",
-  "elements": 652
+  "styles": "173aed583431db51",
+  "png": "3ca60a4e780a420c",
+  "elements": 614
  },
  "profile@desktop": {
   "styles": "534d471a5a3cf337",

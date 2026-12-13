@@ -215,8 +215,54 @@
     if (keepFocus) { const s = now?.querySelector(".cxt-search input"); if (s) { s.focus(); if (caret != null) s.setSelectionRange(caret, caret); } }
   }
 
+  /* split a box's tiles into pages that fit its height (no scrolling); the pager turns them,
+     as do the mouse wheel and Page Up/Down. PG keeps the page per list. */
+  const PG = {};
+  function pageKids(box, pager, key, pickSel) {
+    const kids = [...box.children];
+    const H = box.clientHeight;
+    const pages = [];
+    let rest = kids.slice(), guard = 0;
+    while (rest.length && guard++ < 60) {
+      kids.forEach((k) => (k.style.display = rest.includes(k) ? "" : "none"));
+      let n = rest.findIndex((k) => k.offsetTop + k.offsetHeight > H + 1);
+      if (n === -1) n = rest.length;
+      if (n === 0) n = 1;
+      pages.push(rest.slice(0, n));
+      rest = rest.slice(n);
+    }
+    if (!pages.length) pages.push([]);
+    const picked = pickSel ? box.querySelector(pickSel) : null;
+    if (PG[key] == null && picked) PG[key] = Math.max(0, pages.findIndex((pg) => pg.includes(picked)));
+    const show = (i) => {
+      PG[key] = Math.max(0, Math.min(pages.length - 1, i || 0));
+      kids.forEach((k) => (k.style.display = pages[PG[key]].includes(k) ? "" : "none"));
+      if (!pager) return;
+      pager.classList.toggle("none", pages.length < 2);
+      pager.querySelector("span").textContent = `Page ${PG[key] + 1} of ${pages.length}`;
+      pager.querySelector('[data-pg="-1"]').disabled = PG[key] === 0;
+      pager.querySelector('[data-pg="1"]').disabled = PG[key] >= pages.length - 1;
+    };
+    show(PG[key]);
+    if (pager && !pager.dataset.wired) {
+      pager.dataset.wired = 1;
+      pager.addEventListener("click", (e) => { const b = e.target.closest("[data-pg]"); if (b && !b.disabled) show(PG[key] + +b.dataset.pg); });
+      let at = 0;
+      box.addEventListener("wheel", (e) => {
+        if (pages.length < 2 || Math.abs(e.deltaY) < 4) return;
+        e.preventDefault();
+        if (Date.now() - at < 260) return;
+        at = Date.now();
+        show(PG[key] + (e.deltaY > 0 ? 1 : -1));
+      }, { passive: false });
+    }
+    return show;
+  }
+  const PAGER = `<div class="cxt-pager"><button type="button" class="cxt-b cxt-pg" data-pg="-1" aria-label="Previous page">◀</button><span></span><button type="button" class="cxt-b cxt-pg" data-pg="1" aria-label="Next page">▶</button></div>`;
+
   /* ════════ Enemies: the bestiary ════════ */
   let ACT = 0, PICK = null;
+  const GSEL = {}; // the group open in each act
   const faceOf = (a) => (a.querySelector(".cx-face")?.getAttribute("style") || "").match(/url\('([^']+)'\)/)?.[1] || "";
   function readEnemies(box) {
     return [...box.querySelectorAll("section.cx-act")].map((sec, si) => {
@@ -271,9 +317,12 @@
       }).join("");
       let n = 0;
       const ids = [];
-      const groupHtml = A.groups.map((g) => {
+      const G = Math.min(GSEL[ACT] ?? 0, A.groups.length - 1);
+      const gtabs = A.groups.length > 1 ? `<nav class="cxt-gtabs" aria-label="Kinds">${A.groups.map((g, gi) => `<button type="button" class="cxt-b${gi === G ? " on" : ""}" data-g="${gi}">${esc(g.title)} <em>${g.items.filter((x) => !x.unmet).length} / ${g.items.length}</em></button>`).join("")}</nav>` : "";
+      const groupHtml = A.groups.map((g, gi) => {
+        if (gi !== G) { n += g.items.length; g.items.forEach((x) => ids.push(x)); return ""; }
         const met = g.items.filter((x) => !x.unmet).length;
-        const head = `<small class="cxt-gh">${esc(g.title)} <em>${met} of ${g.items.length}</em></small>`;
+        const head = A.groups.length > 1 ? "" : `<small class="cxt-gh">${esc(g.title)} <em>${met} of ${g.items.length}</em></small>`;
         if (g.kind === "units") {
           return `<div class="cxt-group">${head}<div class="cxt-rounds">${g.items.map((x) => {
             const i = n++; ids.push(x);
@@ -297,10 +346,15 @@
             `<span class="cxt-plate"><b>${esc(x.unmet ? "? ? ?" : x.name)}</b>${!x.unmet && x.sub ? `<em>${esc(x.sub)}</em>` : ""}<i>${esc(x.unmet ? x.hint : note)}</i></span></button>`;
         }).join("")}</div></div>`;
       }).join("");
-      if (PICK == null || !ids[PICK]) PICK = Math.max(0, ids.findIndex((x) => !x.unmet));
+      // the first face of the open group, unless the pick is already in it
+      const start = A.groups.slice(0, G).reduce((a, g) => a + g.items.length, 0), end = start + (A.groups[G]?.items.length || 0);
+      if (PICK == null || !ids[PICK] || PICK < start || PICK >= end) { const f = ids.slice(start, end).findIndex((x) => !x.unmet); PICK = start + Math.max(0, f); }
       page.innerHTML = `<nav class="cxt-acts" aria-label="Acts">${tabs}</nav>` +
-        `<div class="cxt-bwrap"><section class="cxt-bmain">${A.sub ? `<p class="cxt-sub">${esc(A.sub)}</p>` : intro && ACT === 0 ? `<p class="cxt-sub">${esc(intro)}</p>` : ""}${groupHtml}${A.enc ? `<p class="cxt-enc">${A.enc}</p>` : ""}</section>` +
+        `<div class="cxt-bwrap"><section class="cxt-bmain">${A.sub ? `<p class="cxt-sub">${esc(A.sub)}</p>` : intro && ACT === 0 ? `<p class="cxt-sub">${esc(intro)}</p>` : ""}${gtabs}${groupHtml}${PAGER}${A.enc && A.groups[G]?.kind === "units" ? `<p class="cxt-enc">${A.enc}</p>` : ""}</section>` +
         `<aside class="cxt-detail cxt-bdetail" aria-live="polite"></aside></div>`;
+      const gbox = page.querySelector(".cxt-group > :not(small)");
+      if (gbox) pageKids(gbox, page.querySelector(".cxt-bmain .cxt-pager"), `e${ACT}:${G}`, `[data-i="${PICK}"]`);
+      page.querySelector(".cxt-gtabs")?.addEventListener("click", (e) => { const b = e.target.closest("[data-g]"); if (b) { GSEL[ACT] = +b.dataset.g; PICK = null; draw(); } });
       const show = (i) => {
         const x = ids[i];
         if (!x) return;
@@ -317,8 +371,7 @@
   }
 
   /* ════════ Trinkets: the display case ════════ */
-  let TPICK = null;
-  const OPEN = new Set();
+  let TPICK = null, TSEC = null;
   const tFound = (id) => window.tsDevFullLibrary === true || (M.seenTrinkets || []).includes(id);
   const tArt = (id) => (typeof PORTRAIT_ART !== "undefined" && PORTRAIT_ART["t_" + id]) || "";
   function howToFind(t) {
@@ -346,25 +399,28 @@
     ];
     const found = ids.filter(tFound).length;
     if (!TPICK || !T[TPICK]) TPICK = ids.find(tFound) || ids[0];
-    const SHOW = 9;
+    const shown = groups.filter(([, , , list]) => list.length);
+    if (!shown.some(([k]) => k === TSEC)) TSEC = (shown.find(([, , , list]) => list.includes(TPICK)) || shown[0])[0];
     const item = (id) => {
       const f = tFound(id), on = id === TPICK;
       return `<button type="button" class="cxt-b cxt-trink${f ? "" : " unmet"}${on ? " on" : ""}" data-t="${esc(id)}" aria-label="${esc(f ? T[id].name : "Not yet found")}">` +
         (f ? `<span class="cxt-tpic" style="background-image:url('${esc(tArt(id))}')"></span>` : `<span class="cxt-tpic q">?</span>`) +
         `<b>${esc(f ? T[id].name : "Not found")}</b></button>`;
     };
-    const shelves = groups.filter(([, , , list]) => list.length).map(([key, label, col, list]) => {
-      const sorted = list.slice().sort((a, b) => tFound(b) - tFound(a) || (T[a].rare - T[b].rare));
-      const open = OPEN.has(key), shown = open ? sorted : sorted.slice(0, SHOW), more = sorted.length - shown.length;
-      const have = list.filter(tFound).length;
-      return `<div class="cxt-shelfrow"><div class="cxt-shelflabel"><small style="color:${col}">${esc(label)}</small><span>${have} of ${list.length} found</span></div>` +
-        `<div class="cxt-shelf${open ? " open" : ""}">${shown.map(item).join("")}${more > 0 ? `<button type="button" class="cxt-b cxt-more" data-open="${key}">+${more} more ›</button>` : open && sorted.length > SHOW ? `<button type="button" class="cxt-b cxt-more" data-close="${key}">Show fewer ‹</button>` : ""}</div></div>`;
-    }).join("");
-    page.innerHTML = `<section class="cxt-tmain"><div class="cxt-bar-top"><h3>${found} of ${ids.length} trinkets found</h3><span class="cxt-note">Each company has its own, and the rarest come from elites and finales.</span></div><div class="cxt-shelves">${shelves}</div></section>` +
+    const nav = shown.map(([key, label, col, list]) =>
+      `<button type="button" class="cxt-b cxt-tsec${key === TSEC ? " on" : ""}" data-sec="${key}" style="--c:${col}"><b>${esc(label)}</b><i>${list.filter(tFound).length} / ${list.length}</i></button>`).join("");
+    const [, secLabel, secCol, secList] = shown.find(([k]) => k === TSEC);
+    const sorted = secList.slice().sort((a, b) => tFound(b) - tFound(a) || (T[a].rare - T[b].rare));
+    page.innerHTML = `<nav class="cxt-tsecs" aria-label="Shelves"><small>${found} of ${ids.length} found</small>${nav}</nav>` +
+      `<section class="cxt-tmain"><div class="cxt-bar-top"><h3 style="color:${secCol}">${esc(secLabel)}</h3><span class="cxt-note">${secList.filter(tFound).length} of ${secList.length} found · each company has its own, and the rarest come from elites and finales.</span></div>` +
+      `<div class="cxt-tgrid">${sorted.map(item).join("")}</div>${PAGER}</section>` +
       `<aside class="cxt-detail cxt-tdetail" aria-live="polite">${trinketDetail(TPICK)}</aside>`;
-    page.querySelector(".cxt-shelves").addEventListener("click", (e) => {
-      const o = e.target.closest("[data-open]"), c = e.target.closest("[data-close]");
-      if (o || c) { o ? OPEN.add(o.dataset.open) : OPEN.delete(c.dataset.close); const sc = page.querySelector(".cxt-shelves").scrollTop; redraw("trinkets"); const s = document.querySelector("#modal .cxt-shelves"); if (s) s.scrollTop = sc; return; }
+    pageKids(page.querySelector(".cxt-tgrid"), page.querySelector(".cxt-tmain .cxt-pager"), "t:" + TSEC, ".cxt-trink.on");
+    page.querySelector(".cxt-tsecs").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sec]");
+      if (b) { TSEC = b.dataset.sec; redraw("trinkets"); }
+    });
+    page.querySelector(".cxt-tgrid").addEventListener("click", (e) => {
       const b = e.target.closest("[data-t]");
       if (!b) return;
       TPICK = b.dataset.t;

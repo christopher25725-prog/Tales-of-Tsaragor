@@ -2266,3 +2266,42 @@ html body #modal .dialog .ts-codex-main .codex-tabs button.active:not(.cxt-b) { 
 #app section.battle .hand .hand-card > .cycle:hover:not(:disabled) { background: #3a2a1c !important; border-color: #f3d18a !important; color: #fff4e0 !important; }
 /* Cardo has no bold: a bold Cardo is the browser smearing the regular. Names and titles stay regular. */
 .tsb-talk b, .tsr-ach-toast b, #modal .tstk-c h3, #modal .tst-tile b { font-weight: 400; }
+
+/* ── ts-pages: codex Enemies and Trinkets page instead of scrolling (42-codex-tabs) ── */
+#modal .cxt-pager.none { display: none; }
+#modal .cxt-bestiary .cxt-bmain { overflow: hidden; gap: 12px; }
+#modal .cxt-bestiary .cxt-group { flex: 1; min-height: 0; }
+#modal .cxt-bestiary .cxt-group > :is(.cxt-rounds, .cxt-portraits, .cxt-posters) { flex: 1; min-height: 0; position: relative; overflow: hidden; align-content: flex-start; padding: 4px 4px 0; }
+#modal .cxt-bestiary .cxt-rounds { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); align-content: start; }
+#modal .cxt-bestiary .cxt-bmain > :is(.cxt-sub, .cxt-gtabs, .cxt-pager, .cxt-enc) { flex: none; }
+#modal .cxt-bestiary .cxt-enc { margin: 0; }
+#modal .cxt-gtabs { display: flex; gap: 6px; }
+#modal .cxt-gtabs button { all: unset; cursor: pointer; padding: 7px 14px; border-radius: 3px; border: 1px solid rgba(224, 184, 98, .35); font: 15px "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #d8c8a6; }
+#modal .cxt-gtabs button em { font: normal 600 11px Inter, system-ui, sans-serif; color: #b8862e; margin-left: 4px; }
+#modal .cxt-gtabs button.on { background: #e0b862; border-color: #e0b862; color: #1a120a; }
+#modal .cxt-gtabs button.on em { color: #5a3e12; }
+#modal .cxt-gtabs button:hover:not(.on) { border-color: #e0b862; color: #fbf2dc; }
+#modal .cxt-gtabs button:focus-visible { outline: 2px solid #f3d18a; outline-offset: 2px; }
+#modal .cxt-case .cxt-tsecs { width: 230px; flex: none; display: flex; flex-direction: column; gap: 3px; padding-right: 16px; border-right: 1px solid rgba(184, 134, 46, .25); }
+#modal .cxt-case .cxt-tsecs small { margin: 2px 0 8px; }
+#modal .cxt-tsec { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 4px 12px; border-radius: 4px; border: 1px solid transparent; }
+#modal .cxt-tsec b { font: 400 16px/1.15 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #d9cbab; }
+#modal .cxt-tsec b::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--c); vertical-align: 1px; }
+#modal .cxt-tsec i { flex: none; font: normal 12px Inter, system-ui, sans-serif; color: #b8862e; }
+#modal .cxt-tsec:hover { border-color: rgba(224, 184, 98, .45); }
+#modal .cxt-tsec.on { background: #2a1d10; border-color: rgba(224, 184, 98, .6); }
+#modal .cxt-tsec.on b { color: #f6ecd4; }
+#modal .cxt-tsec:focus-visible { outline: 2px solid #f3d18a; outline-offset: 2px; }
+#modal .cxt-case .cxt-bar-top h3 { font-size: 22px; }
+#modal .cxt-case .cxt-tgrid { flex: 1; min-height: 0; position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 16px 14px; padding: 6px 4px 0; }
+#modal .cxt-case .cxt-tgrid .cxt-trink { width: 104px; }
+@media (max-width: 900px) {
+  #modal .cxt-case .cxt-tsecs { width: auto; border-right: none; padding-right: 0; }
+}
+#modal .cxt-gtabs { flex-wrap: wrap; }
+#modal .cxt-gtabs button { white-space: nowrap; }
+#modal .cxt-bestiary .cxt-portrait { width: 160px; height: 252px; }
+/* foes not yet faced lie face down too, like the binder's cards */
+#modal .cxt-bestiary .cxt-portrait.unmet { border-style: solid; border-color: #4a3e2c; }
+#modal .cxt-bestiary .cxt-bpic.q { background: #1a140e var(--tsk-back, url("../assets/2953b328c21f.webp")) center / cover no-repeat; filter: brightness(.6); }
+#modal .cxt-bestiary .cxt-bdetail .cxt-dblank { width: 200px; height: 284px; align-self: center; border: 1px solid #4a3e2c; border-radius: 8px; background: #1a140e var(--tsk-back, url("../assets/2953b328c21f.webp")) center / cover no-repeat; color: transparent; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); }
