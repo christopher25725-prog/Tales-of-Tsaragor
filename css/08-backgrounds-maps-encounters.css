@@ -34,7 +34,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   display: none !important;
 }
 .battle.act-battle .enemy-formation-label {
-  min-height: 18px !important;
+  min-height: 18px;
 }
 .battle.act-battle .ts-pile-dock {
   position: fixed;
@@ -79,7 +79,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
     position: relative;
     bottom: auto;
     left: auto !important;
-    right: auto !important;
+    right: auto;
     display: inline-flex;
     margin: 8px;
   }
@@ -87,12 +87,12 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 
 /* ── ts-safe-cardbacks-music-v10 ── */
 .battle.act-battle .ts-pile-dock .ts-pile-symbol {
-  display: block !important;
+  display: block;
   width: 76px !important;
   height: 108px !important;
   flex: none !important;
-  font-size: 0 !important;
-  line-height: 0 !important;
+  font-size: 0;
+  line-height: 0;
   border-radius: 5px;
   border: 1px solid #aa905f;
   background: #19120f url("../assets/964f2a0312db.webp") center / cover no-repeat;
@@ -103,21 +103,21 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 }
 @media(min-width:1100px) {
   body.ts-battle-screen #music-dock {
-    position: fixed !important;
-    right: 153px !important;
+    position: fixed;
+    right: 153px;
     left: auto !important;
     bottom: auto !important;
     inset: auto 153px auto auto !important;
-    display: flex !important;
+    display: flex;
     align-items: center !important;
     gap: 4px !important;
-    max-width: 205px !important;
-    padding: 2px 5px !important;
-    margin: 0 !important;
+    max-width: 205px;
+    padding: 2px 5px;
+    margin: 0;
     box-shadow: none !important;
   }
   body.ts-battle-screen #music-dock #music-now {
-    max-width: 95px !important;
+    max-width: 95px;
     font-size: 10px !important;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -128,13 +128,13 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
     white-space: nowrap;
   }
   body.ts-battle-screen .battle.act-battle>.battle-head {
-    position: relative !important;
+    position: relative;
   }
   body.ts-battle-screen .battle.act-battle>.battle-head>button[onclick="abandon()"] {
-    position: absolute !important;
-    right: 8px !important;
+    position: absolute;
+    right: 8px;
     top: 3px !important;
-    z-index: 101 !important;
+    z-index: 101;
   }
 }
 @media(min-width:1100px) {
@@ -142,13 +142,13 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
     visibility: visible;
     opacity: 1 !important;
     top: 7px !important;
-    z-index: 105 !important;
-    pointer-events: auto !important;
+    z-index: 105;
+    pointer-events: auto;
   }
   body.ts-battle-screen #music-dock #music-toggle {
-    display: inline-block !important;
+    display: inline-block;
     visibility: visible;
-    pointer-events: auto !important;
+    pointer-events: auto;
   }
 }
 
@@ -235,7 +235,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   filter: none !important;
 }
 .ts-campaign-map .campaign-terrain {
-  overflow: visible !important;
+  overflow: visible;
 }
 .ts-campaign-map .campaign-road-network .journey-road-outline {
   fill: none;
@@ -267,20 +267,20 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   background: #221a12ed !important;
   border: 1px solid #b99250 !important;
   color: #fff0ca !important;
-  font-weight: 700 !important;
-  text-shadow: 0 1px 2px #000 !important;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #000;
 }
 
 /* ── ts-landscape-route-clarity-v5 ── */
 .ts-campaign-map .campaign-parchment {
   height: clamp(740px,calc(105 * var(--vh, 1vh)),1100px) !important;
-  min-height: 740px !important;
+  min-height: 740px;
   background-size: cover !important;
   background-position: center center !important;
 }
 .ts-campaign-map .campaign-terrain {
   background: transparent !important;
-  pointer-events: none !important;
+  pointer-events: none;
 }
 .ts-campaign-map .campaign-node {
   width: clamp(57px,calc(5.4 * var(--vw, 1vw)),76px) !important;
@@ -290,15 +290,15 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 .ts-campaign-map .campaign-node .campaign-marker {
   width: 30px !important;
   height: 30px !important;
-  font-size: 16px !important;
+  font-size: 16px;
 }
 .ts-campaign-map .campaign-node .campaign-node-name {
-  font-size: 9px !important;
-  line-height: 1.05 !important;
-  padding: 3px 5px !important;
+  font-size: 9px;
+  line-height: 1.05;
+  padding: 3px 5px;
 }
 .ts-campaign-map .campaign-node .campaign-node-stage {
-  display: none !important;
+  display: none;
 }
 .ts-campaign-map .campaign-road-network .journey-road-outline {
   vector-effect: non-scaling-stroke;
@@ -325,7 +325,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 @media(max-width:900px) {
   .ts-campaign-map .campaign-parchment {
     height: 900px !important;
-    min-height: 900px !important;
+    min-height: 900px;
   }
 }
 
@@ -343,8 +343,8 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   outline: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  max-width: 1150px !important;
-  overflow: visible !important;
+  max-width: 1150px;
+  overflow: visible;
 }
 .ts-campaign-map .campaign-parchment:before {
   background: transparent !important;
@@ -353,7 +353,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   box-shadow: none !important;
 }
 .ts-campaign-map .campaign-terrain {
-  z-index: 2 !important;
+  z-index: 2;
 }
 .ts-campaign-map .campaign-node {
   z-index: 5 !important;
@@ -375,20 +375,14 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 /* ── ts-portrait-act-backgrounds-v1 ── */
 .road.ts-campaign-map.ts-act-1 {
   background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/2406e40da2a0.webp") !important;
-  background-size: cover !important;
-  background-position: center center !important;
   background-repeat: no-repeat !important;
 }
 .road.ts-campaign-map.ts-act-2 {
   background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/1a7e804da608.webp") !important;
-  background-size: cover !important;
-  background-position: center center !important;
   background-repeat: no-repeat !important;
 }
 .road.ts-campaign-map.ts-act-3 {
   background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/75eb0a304870.webp") !important;
-  background-size: cover !important;
-  background-position: center center !important;
   background-repeat: no-repeat !important;
 }
 
@@ -419,13 +413,13 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 
 /* ── ts-fullscreen-encounter-layout-v2 ── */
 .journey-stop.ts-illustrated-encounter {
-  box-sizing: border-box !important;
+  box-sizing: border-box;
   width: 100% !important;
-  min-height: calc(calc(100 * var(--vh, 1svh)) - 88px) !important;
-  padding: clamp(24px,calc(4 * var(--vw, 1vw)),64px) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
+  min-height: calc(calc(100 * var(--vh, 1svh)) - 88px);
+  padding: clamp(24px,calc(4 * var(--vw, 1vw)),64px);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   background-color: #11130f !important;
   background-image: linear-gradient(90deg,rgba(7,9,10,.97) 0%,rgba(7,9,10,.87) 31%,rgba(7,9,10,.32) 62%,rgba(7,9,10,.05) 100%),var(--ts-encounter-scene) !important;
   background-size: 100% 100%,auto 100% !important;
@@ -435,32 +429,32 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 .journey-stop.ts-illustrated-encounter article {
   box-sizing: border-box !important;
   width: min(100%,650px) !important;
-  max-width: 650px !important;
-  padding: clamp(20px,calc(2.7 * var(--vw, 1vw)),40px) !important;
+  max-width: 650px;
+  padding: clamp(20px,calc(2.7 * var(--vw, 1vw)),40px);
   background: rgba(8,9,11,.88) !important;
   border: 1px solid rgba(184,151,94,.48) !important;
   box-shadow: 0 16px 50px rgba(0,0,0,.45) !important;
 }
 .journey-stop.ts-illustrated-encounter h1 {
-  font-size: clamp(30px,calc(3.4 * var(--vw, 1vw)),54px) !important;
-  line-height: 1.14 !important;
+  font-size: clamp(30px,calc(3.4 * var(--vw, 1vw)),54px);
+  line-height: 1.14;
 }
 .journey-stop.ts-illustrated-encounter p {
-  font-size: clamp(14px,calc(1.15 * var(--vw, 1vw)),17px) !important;
-  line-height: 1.65 !important;
+  font-size: clamp(14px,calc(1.15 * var(--vw, 1vw)),17px);
+  line-height: 1.65;
 }
 .journey-stop.ts-illustrated-encounter .actions {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  gap: 10px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
 }
 .journey-stop.ts-illustrated-encounter .actions button {
   width: 100% !important;
-  text-align: left !important;
-  white-space: normal !important;
-  line-height: 1.45 !important;
-  padding: 12px 15px !important;
+  text-align: left;
+  white-space: normal;
+  line-height: 1.45;
+  padding: 12px 15px;
 }
 @media(max-width:700px) {
   .journey-stop.ts-illustrated-encounter {
@@ -470,7 +464,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
     background-size: 100% 100%,auto 100% !important;
   }
   .journey-stop.ts-illustrated-encounter article {
-    padding: 20px !important;
+    padding: 20px;
   }
 }
 

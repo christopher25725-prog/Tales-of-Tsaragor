@@ -50,10 +50,22 @@ const SCENARIOS = {
   'options': `options();`,
   'run-end': `window.__tsBoarPass = true; newGame(); pickCompany(3); pickCaptain(0); beginRun(); closeModal(); finishRun(false);`,
   'pact': `${DEV(1, 1, 2)} ${STOP('battle')} return [3000, "B.turn = 3; B.hp = 3; tsOfferPact();"];`,
+  'journal': `${DEV(1, 1, 0)} journal();`,
+  'elite-fate': `${DEV(1, 2, 1)} ${STOP('elite')} return [3000, "victory();"];`,
+  'boss-reward': `${DEV(2, 1, 0)} ${STOP('boss', ", tsBossId: 'castellan'")} return [3000, "victory();"];`,
+  'lair-spoils': `${DEV(0, 0, 1)} ${STOP('battle', ", monster: Object.keys(window.tsMonsters || {})[0]")} return [3000, "victory();"];`,
+  'ending-choice': `${DEV(0, 0, 2)} finalChoice();`,
+  'keepers-tab': `tsBoar(); while (document.querySelector('.tsb-talk')) tsBoarSkip(); tsKeeperTab();`,
+  'trophy-wall': `tsBoar(); while (document.querySelector('.tsb-talk')) tsBoarSkip(); tsTrophyWall();`,
+  'inn-train': `${DEV(3, 1, 1)} ${STOP('camp')} showInnTraining();`,
+  'plague-cart': `${DEV(1, 0, 0)} ${STOP('event', ', tsCrimsonCart: true')}`,
+  'between-acts': `${DEV(0, 0, 1)} tsBetweenActs();`,
 };
 const VIEWPORTS = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };
 
-async function capture(browser, name, code, vp, probe) {
+// hook(page): optional; when given, it runs on the settled page instead of the style and
+// screenshot capture, and its result is returned as `extra` (used by tools/css-cascade.js)
+async function capture(browser, name, code, vp, probe, hook) {
   const p = await browser.newPage({ viewport: VIEWPORTS[vp], deviceScaleFactor: 1 });
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
@@ -91,6 +103,7 @@ async function capture(browser, name, code, vp, probe) {
     }
   });
   await p.clock.runFor(50); // let style and layout settle (the frozen clock also drives animation frames)
+  if (hook) { const extra = await hook(p); await p.close(); return { errors, extra }; }
   const styles = await p.evaluate(() => {
     const out = [];
     const all = document.querySelectorAll('body *');

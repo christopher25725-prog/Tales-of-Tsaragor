@@ -474,10 +474,10 @@
 }
 .card[class*="ts-frame-"] {
   border: 3px solid var(--ts-metal) !important;
-  border-radius: 7px !important;
+  border-radius: 7px;
   background: #d4c4a6 !important;
   box-shadow: inset 0 0 0 1px var(--ts-edge),0 4px 13px #0009 !important;
-  position: relative !important;
+  position: relative;
   isolation: isolate;
 }
 .card[class*="ts-frame-"]::before {
@@ -495,7 +495,7 @@
   color: #251d18 !important;
 }
 .card[class*="ts-frame-"]>.cost {
-  z-index: 6 !important;
+  z-index: 6;
   border: 2px solid var(--ts-edge) !important;
   background: var(--ts-inlay) !important;
   color: #fff1d6 !important;
@@ -562,16 +562,16 @@
 
 /* ── ts-captain-compact-universal-v1 ── */
 .battle .ts-cap-panel.ts-cap-compact {
-  max-width: 340px !important;
-  padding: 9px 11px !important;
-  line-height: 1.3 !important;
+  max-width: 340px;
+  padding: 9px 11px;
+  line-height: 1.3;
 }
 .battle .ts-cap-panel.ts-cap-compact>p {
-  display: none !important;
+  display: none;
 }
 .battle .ts-cap-panel.ts-cap-compact>.ts-cap-heading {
   font-size: 13px !important;
-  margin: 0 0 5px !important;
+  margin: 0 0 5px;
 }
 .battle .ts-cap-panel.ts-cap-compact .ts-cap-compact-summary {
   font-size: 12px;

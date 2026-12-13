@@ -235,7 +235,7 @@ main {
   backdrop-filter: blur(6px);
 }
 .hidden {
-  display: none !important;
+  display: none;
 }
 .dialog {
   width: 780px;
@@ -910,7 +910,7 @@ header nav {
   height: 100%;
 }
 .rare-card {
-  border-color: #c6a14a !important;
+  border-color: #c6a14a;
   box-shadow: 0 0 12px #cfaa402c;
 }
 .rare-card .type {
@@ -1169,7 +1169,6 @@ body[data-act="2"] .act-atmosphere {
   border-top: 1px solid #a99b7f;
   padding-top: 7px;
   margin: 5px 8px 9px;
-  display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
@@ -1459,7 +1458,7 @@ body[data-act="2"] .act-atmosphere {
 }
 .enemy-leader-portrait {
   flex: 0 0 auto;
-  padding: 0 !important;
+  padding: 0;
   border: 2px solid #9e5e52;
   background: #151713;
   overflow: hidden;

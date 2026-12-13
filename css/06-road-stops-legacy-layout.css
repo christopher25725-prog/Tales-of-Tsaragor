@@ -76,7 +76,7 @@ html {
   scrollbar-gutter: stable;
 }
 .battle .formation-board {
-  align-items: stretch !important;
+  align-items: stretch;
   align-content: start;
 }
 .battle .formation-slot.occupied .unit-button {
@@ -135,8 +135,8 @@ html {
   box-sizing: border-box;
   width: 100% !important;
   height: 230px !important;
-  min-height: 230px !important;
-  max-height: 230px !important;
+  min-height: 230px;
+  max-height: 230px;
   overflow: hidden;
   transform: none;
 }
@@ -161,8 +161,8 @@ html {
   .battle .hand>.hand-card>.unit-button,
   .battle .hand>.hand-card>.unit-button>.card {
     height: 218px !important;
-    min-height: 218px !important;
-    max-height: 218px !important;
+    min-height: 218px;
+    max-height: 218px;
   }
 }
 .battle.act-battle.ts-act-1,
@@ -176,18 +176,18 @@ html {
   min-height: calc(calc(100 * var(--vh, 1vh)) - 88px);
 }
 .battle .formation-board {
-  grid-template-rows: 270px !important;
+  grid-template-rows: 270px;
   grid-auto-rows: 270px;
   height: 290px !important;
-  min-height: 290px !important;
-  max-height: 290px !important;
-  overflow: visible !important;
+  min-height: 290px;
+  max-height: 290px;
+  overflow: visible;
 }
 .battle .formation-board>.formation-slot {
   box-sizing: border-box;
   height: 270px !important;
-  min-height: 270px !important;
-  max-height: 270px !important;
+  min-height: 270px;
+  max-height: 270px;
   min-width: 0;
   overflow: visible;
 }
@@ -196,9 +196,9 @@ html {
   box-sizing: border-box;
   width: 100%;
   height: 232px !important;
-  min-height: 232px !important;
-  max-height: 232px !important;
-  flex: 0 0 232px !important;
+  min-height: 232px;
+  max-height: 232px;
+  flex: 0 0 232px;
   overflow: hidden;
   padding: 0;
   margin: 0;
@@ -208,10 +208,10 @@ html {
   box-sizing: border-box;
   width: 100% !important;
   height: 232px !important;
-  min-height: 232px !important;
-  max-height: 232px !important;
-  margin: 0 !important;
-  overflow: hidden !important;
+  min-height: 232px;
+  max-height: 232px;
+  margin: 0;
+  overflow: hidden;
   transform: none !important;
 }
 .battle .formation-slot.occupied>.unit-button>.card:hover {
@@ -224,7 +224,7 @@ html {
   box-sizing: border-box;
   height: 25px;
   max-height: 25px;
-  margin: 5px auto 0 !important;
+  margin: 5px auto 0;
   z-index: 1;
 }
 .battle .formation-slot .card .flavour,
@@ -237,27 +237,27 @@ html {
 }
 @media(max-width:720px) {
   .battle .formation-board {
-    grid-template-rows: 242px !important;
+    grid-template-rows: 242px;
     grid-auto-rows: 242px;
     height: 260px !important;
-    min-height: 260px !important;
-    max-height: 260px !important;
+    min-height: 260px;
+    max-height: 260px;
   }
   .battle .formation-board>.formation-slot {
     height: 242px !important;
-    min-height: 242px !important;
-    max-height: 242px !important;
+    min-height: 242px;
+    max-height: 242px;
   }
   .battle .formation-slot.occupied>.unit-button {
     height: 208px !important;
-    min-height: 208px !important;
-    max-height: 208px !important;
-    flex-basis: 208px !important;
+    min-height: 208px;
+    max-height: 208px;
+    flex-basis: 208px;
   }
   .battle .formation-slot.occupied>.unit-button>.card {
     height: 208px !important;
-    min-height: 208px !important;
-    max-height: 208px !important;
+    min-height: 208px;
+    max-height: 208px;
   }
   .battle .formation-slot.occupied>.withdraw {
     height: 24px;
@@ -267,7 +267,7 @@ html {
 }
 .card .card-lore,
 .battle .formation-slot .card .card-lore {
-  display: none !important;
+  display: none;
 }
 #art-preview .card .card-lore {
   display: block !important;

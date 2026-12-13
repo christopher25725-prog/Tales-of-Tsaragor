@@ -14,9 +14,8 @@ html body #app .tsb-card small { letter-spacing: .16em; font-size: 11px; color: 
 html body #app .tsb-card h3 { margin: 6px 0; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; font-size: 24px; }
 html body #app .tsb-card p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
 html body #app .tsb-story p { font-style: italic; font-size: 18px; }
-html body #app .tsb-card button { margin-top: 12px; }
 html body #app .tsb-seats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-html body #app .tsb-seat { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 12px !important; background: rgba(20, 16, 12, .78) !important; border: 1px solid rgba(201, 168, 106, .5) !important; color: #efe2c8 !important; cursor: pointer; }
+html body #app .tsb-seat { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 12px; background: rgba(20, 16, 12, .78) !important; border: 1px solid rgba(201, 168, 106, .5) !important; color: #efe2c8 !important; cursor: pointer; }
 html body #app .tsb-seat:hover { border-color: #e7c873 !important; background: rgba(40, 30, 20, .9) !important; }
 html body #app .tsb-seat b { display: block; font-family: "TS Cardo", Georgia, serif; font-size: 17px; }
 html body #app .tsb-seat i { display: block; font-size: 13px; opacity: .75; }
@@ -32,14 +31,14 @@ html .tsb-say { flex: 1; }
 html .tsb-say b { font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; font-size: 20px; color: #e7c873; }
 html .tsb-say p { margin: 6px 0 8px; font-family: "TS Crimson", Georgia, serif; font-size: 19px; line-height: 1.45; }
 html .tsb-say small { opacity: .55; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-html .tsb-skip { align-self: flex-start; background: transparent !important; border: 1px solid rgba(239,226,200,.35) !important; color: #efe2c8 !important; font-size: 12px; padding: 4px 10px !important; }
+html .tsb-skip { align-self: flex-start; background: transparent !important; border: 1px solid rgba(239,226,200,.35) !important; color: #efe2c8 !important; font-size: 12px; padding: 4px 10px; }
 html body #app .tsb-epitaph { font-style: italic; opacity: .85; margin-top: 10px; }
 @keyframes tsbIn { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (max-width: 900px) { html body #app .tsb-grid { grid-template-columns: 1fr; } html body #app .tsb-boar { padding: 28px 18px 160px; } html body #app .tsb-seats { grid-template-columns: 1fr; } }
 /* ── end ts-horned-boar ── */
 html body #app .tsb-boar .tsb-card p, html body #app .tsb-boar .tsb-card h3 { color: #2b241b !important; opacity: 1 !important; }
 html body #app .tsb-boar .tsb-story p { color: #3a2c1e !important; }
-html body #app .tsb-boar .tsb-head { background: none !important; border: 0 !important; padding: 0 !important; display: block !important; }
+html body #app .tsb-boar .tsb-head { background: none !important; border: 0 !important; padding: 0; display: block; }
 html body #app .tsb-boar .tsb-head h1 { color: #efe2c8 !important; line-height: 1.05; }
 html body #app .tsb-boar .tsb-head p { color: #d9ccb1 !important; }
 
@@ -61,7 +60,7 @@ html body #app .captain-tile .tsn-name { display: block; font-family: "TS Cardo"
 #modal .tsd-choices button i { display: block; font-size: 13px; opacity: .75; font-style: normal; }
 #modal .tsd-choices .tsd-refuse { opacity: .85; }
 #stats .tsd-corr { color: #d8563f; font-weight: 600; }
-html body #app .journey-stop .tsd-helion { border-color: #8a6a1e !important; }
+html body #app .journey-stop .tsd-helion { border-color: #8a6a1e; }
 /* ── end ts-draghul-helion ── */
 
 /* ── ts-horned-boar-art ── */
@@ -289,7 +288,6 @@ html body #app .tsb-card.tsb-back .tsbb-thumb { object-position: 50% 35%; box-sh
 .tsk-note { margin-top: 8px; font-style: italic; color: #7a5a1e; }
 html body #app .tsb-card.tsb-tab { margin-top: 18px; }
 @media (max-width: 640px) { .tsk-item, .tsk-guest { flex-wrap: wrap; } }
-.tsk-item.tsk-carditem { align-items: center; }
 .tsk-item > div.tsk-card { flex: none; width: 128px; }
 .tsk-card .card { transform: scale(.82); transform-origin: top left; width: 156px; margin-bottom: -40px; }
 .tsk-items:has(> .tsk-carditem) { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
@@ -363,16 +361,16 @@ html body #app .tsr-ds-sergeant { --road-stop-art: url("../assets/a2616da23d3c.w
 .tsk-item[data-id^="stop:"] img { width: 96px; height: 64px; }
 
 /* ── ts-boar-room: the Horned Boar as the painting itself (js/game/35-boar-room.js) ── */
-html body #app section.tsb-boar.tsbr { position: relative; z-index: 0; overflow: hidden; padding: 0 !important; height: calc(calc(100 * var(--vh, 1svh)) - var(--tsbr-top, 60px)); min-height: 600px; background: #0b0907 !important; }
-html body #app section.tsbr > .tsb-wrap { display: none !important; }
+html body #app section.tsb-boar.tsbr { position: relative; z-index: 0; overflow: hidden; padding: 0; height: calc(calc(100 * var(--vh, 1svh)) - var(--tsbr-top, 60px)); min-height: 600px; background: #0b0907 !important; }
+html body #app section.tsbr > .tsb-wrap { display: none; }
 html body #app .tsbr-stage { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 html body #app .tsbr-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; user-select: none; pointer-events: none; }
 html body #app section.tsbr::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(10,8,6,.82) 0%, rgba(10,8,6,.2) 24%, rgba(10,8,6,0) 50%, rgba(10,8,6,.55) 76%, rgba(10,8,6,.94) 100%),
               linear-gradient(90deg, rgba(10,8,6,.55) 0%, rgba(10,8,6,0) 42%); }
 /* the pins */
-html body #app .tsbr-pin { position: absolute; z-index: 3; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); margin: 0 !important; cursor: pointer; font: inherit; color: #f0e6d0 !important; animation: tsbrIn .5s ease both; }
-html body #app .tsbr-place { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px !important; border-radius: 999px !important; border: 1px solid #b8862e !important; background: rgba(12,10,8,.84) !important; box-shadow: 0 6px 18px rgba(0,0,0,.55) !important; transform: translate(calc(-23px + var(--dx, 0px)), -50%); text-align: left; transition: border-color .15s, background .15s, box-shadow .15s; }
+html body #app .tsbr-pin { position: absolute; z-index: 3; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); margin: 0; cursor: pointer; font: inherit; color: #f0e6d0 !important; animation: tsbrIn .5s ease both; }
+html body #app .tsbr-place { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid #b8862e !important; background: rgba(12,10,8,.84) !important; box-shadow: 0 6px 18px rgba(0,0,0,.55) !important; transform: translate(calc(-23px + var(--dx, 0px)), -50%); text-align: left; transition: border-color .15s, background .15s, box-shadow .15s; }
 html body #app .tsbr-place.tsbr-left { flex-direction: row-reverse; padding: 6px 6px 6px 14px !important; transform: translate(calc(-100% + 23px + var(--dx, 0px)), -50%); text-align: right; }
 html body #app .tsbr-place:hover, html body #app .tsbr-place:focus-visible { border-color: #f3d18a !important; background: rgba(34,24,12,.94) !important; box-shadow: 0 0 22px rgba(224,184,98,.35), 0 6px 18px rgba(0,0,0,.55) !important; }
 html body #app .tsbr-dot { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%; display: grid; place-items: center; background: #2a2016; color: #e0b862; font-family: "TS Cardo", Georgia, serif; font-size: 17px; }
@@ -384,7 +382,7 @@ html body #app .tsbr-tab .tsbr-label i { color: #f3d18a; }
 html body #app .tsbr-back { border-color: #a4402a !important; background: rgba(30,10,6,.86) !important; }
 html body #app .tsbr-back .tsbr-dot { background: #3a140c; color: #e0855e; }
 html body #app .tsbr-back .tsbr-label i { color: #e0a585; }
-html body #app .tsbr-person { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; transform: translate(calc(-50% + var(--dx, 0px)), -50%); }
+html body #app .tsbr-person { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0; border: 0 !important; background: none !important; box-shadow: none !important; transform: translate(calc(-50% + var(--dx, 0px)), -50%); }
 html body #app .tsbr-person .tsb-face { width: 56px; height: 56px; flex: 0 0 56px; transition: transform .15s, box-shadow .15s; }
 html body #app .tsbr-person:hover .tsb-face, html body #app .tsbr-person:focus-visible .tsb-face { transform: scale(1.08); border-color: #f3d18a; box-shadow: 0 0 16px rgba(243,209,138,.5); }
 html body #app .tsbr-name { font-family: "TS Cardo", Georgia, serif; font-size: 14px; padding: 1px 8px; border-radius: 3px; background: rgba(10,8,6,.7); white-space: nowrap; }
@@ -396,7 +394,7 @@ html body #app .tsbr-top h1 { margin: 4px 0 6px; font-size: 50px; line-height: 1
 html body #app .tsbr-story { margin: 0; font-family: "TS Crimson", Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.4; color: #d8cbb0; cursor: pointer; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; text-shadow: 0 1px 4px #000; }
 html body #app .tsbr-story.tsbr-open { -webkit-line-clamp: unset; background: rgba(10,8,6,.85); padding: 8px 10px; margin: -8px -10px; border-radius: 4px; }
 html body #app .tsbr-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-html body #app .tsbr-go { display: inline-flex; align-items: baseline; gap: 6px; margin: 0 !important; padding: 4px 10px !important; font-size: 13px; border: 1px solid rgba(184,134,46,.45) !important; background: rgba(12,10,8,.6) !important; color: #e6dac2 !important; border-radius: 999px !important; }
+html body #app .tsbr-go { display: inline-flex; align-items: baseline; gap: 6px; margin: 0; padding: 4px 10px; font-size: 13px; border: 1px solid rgba(184,134,46,.45) !important; background: rgba(12,10,8,.6) !important; color: #e6dac2 !important; border-radius: 999px; }
 html body #app .tsbr-go:hover { border-color: #f3d18a !important; color: #fff4e0 !important; }
 html body #app .tsbr-go span { color: #e0b862; }
 html body #app .tsbr-go b { font-family: "TS Cardo", Georgia, serif; font-weight: 400; }
@@ -409,7 +407,7 @@ html body #app .tsbr-box small { display: block; font-size: 10.5px; letter-spaci
 html body #app .tsbr-chapter { flex: 1 1 0; min-width: 0; }
 html body #app .tsbr-chapter b { display: block; margin: 3px 0 2px; font-family: "TS Cardo", Georgia, serif; font-weight: 400; font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html body #app .tsbr-chapter p { margin: 0 0 4px; font-size: 13px; line-height: 1.4; color: #cdbd9c; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-html body #app .tsbr-link { margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: #e0b862 !important; font-size: 13px; cursor: pointer; }
+html body #app .tsbr-link { margin: 0; padding: 0; border: 0 !important; background: none !important; color: #e0b862 !important; font-size: 13px; cursor: pointer; }
 html body #app .tsbr-link:hover { color: #f3d18a !important; text-decoration: underline; }
 html body #app .tsbr-guests > div { display: flex; gap: 8px; margin-top: 7px; }
 html body #app .tsbr-guest { width: 44px; height: 44px; padding: 0 !important; margin: 0 !important; border-radius: 50% !important; overflow: hidden; border: 1.5px solid #b8862e !important; background: #2a2016 !important; color: #f0e6d0 !important; }
@@ -421,8 +419,8 @@ html body #app .tsbr-out > div:not(.tsbr-acts) { flex: 1; min-width: 0; }
 html body #app .tsbr-out small { color: #e0a585; }
 html body #app .tsbr-out p { margin: 3px 0 0; font-family: "TS Crimson", Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.35; color: #f0dcc4; }
 html body #app .tsbr-acts { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
-html body #app .tsbr-sign { margin: 0 !important; padding: 12px 18px !important; font-family: "TS Cardo", Georgia, serif; font-size: 18px; white-space: nowrap; }
-html body #app .tsbr-leave { margin: 0 !important; padding: 3px 10px !important; font-size: 12px; background: transparent !important; border: 1px solid rgba(240,220,196,.3) !important; color: #e6d2b8 !important; }
+html body #app .tsbr-sign { margin: 0; padding: 12px 18px; font-family: "TS Cardo", Georgia, serif; font-size: 18px; white-space: nowrap; }
+html body #app .tsbr-leave { margin: 0; padding: 3px 10px; font-size: 12px; background: transparent !important; border: 1px solid rgba(240,220,196,.3) !important; color: #e6d2b8 !important; }
 @media (min-width: 901px) { body:has(#app .tsbr) .tsb-talk { bottom: 170px; } }
 @keyframes tsbrIn { from { opacity: 0; } to { opacity: 1; } }
 /* a phone or a narrow window: the painting as a banner, the places as a list */
@@ -438,7 +436,7 @@ html body #app .tsbr-leave { margin: 0 !important; padding: 3px 10px !important;
   html body #app .tsbr-go b { font-size: 16px; }
   html body #app .tsbr-go i { display: block; font-style: normal; font-size: 11px; color: #cdbd9c; }
   html body #app .tsbr-people { display: flex; gap: 12px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; }
-  html body #app .tsbr-who { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: #e6dac2 !important; font-size: 12px; width: 64px; }
+  html body #app .tsbr-who { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; padding: 0; border: 0 !important; background: none !important; color: #e6dac2 !important; font-size: 12px; width: 64px; }
   html body #app .tsbr-who .tsb-face { width: 52px; height: 52px; flex-basis: 52px; }
   html body #app .tsbr-chapter p { display: none; }
   html body #app .tsbr-dock { position: relative; left: auto; right: auto; bottom: auto; flex-direction: column; margin: 16px 16px 0; }
@@ -452,12 +450,12 @@ html body #app .tsbr-leave { margin: 0 !important; padding: 3px 10px !important;
 html body #app .tsmc-rail { display: none; }
 html body #app .tsmc-next { display: none; }
 @media (min-width: 1100px) {
-  html body #app section.ts-campaign-layout.tsmc { display: grid !important; grid-template-columns: 240px max-content minmax(300px, 1fr) !important; gap: 22px; align-items: start; padding: 16px 22px 0; min-height: calc(calc(100 * var(--vh, 1svh)) - var(--tsmc-top, 60px)); box-sizing: border-box; background: radial-gradient(ellipse at 45% 40%, #1d1913, #0b0a08 70%) !important; }
+  html body #app section.ts-campaign-layout.tsmc { display: grid; gap: 22px; align-items: start; padding: 16px 22px 0; min-height: calc(calc(100 * var(--vh, 1svh)) - var(--tsmc-top, 60px)); box-sizing: border-box; background: radial-gradient(ellipse at 45% 40%, #1d1913, #0b0a08 70%) !important; }
   html body #app .tsmc .ts-campaign-map { padding: 12px 14px 14px !important; border-radius: 4px; box-shadow: 0 0 0 1px #6b4e2e, 0 0 0 6px #1a140e, 0 0 0 7px #6b4e2e, 0 20px 50px rgba(0,0,0,.7); }
-  html body #app .tsmc .campaign-map-heading { padding: 0 !important; margin: 0 0 4px !important; min-height: 0 !important; }
+  html body #app .tsmc .campaign-map-heading { padding: 0; margin: 0 0 4px; min-height: 0; }
   html body #app .tsmc .campaign-map-heading h2 { font-size: 26px !important; margin: 2px 0 0 !important; }
-  html body #app .tsmc .campaign-map-heading p, html body #app .tsmc .act-atmosphere, html body #app .tsmc .campaign-map-footer { display: none !important; }
-  html body #app .tsmc .ts-campaign-map.tsm-v2 .campaign-parchment { height: max(500px, calc(calc(100 * var(--vh, 1svh)) - var(--tsmc-top, 60px) - 140px)) !important; min-height: 0 !important; width: auto !important; aspect-ratio: 1049 / 1320; margin: 6px 0 0 !important; max-width: none !important; border-width: 0 !important; background: none !important; }
+  html body #app .tsmc .campaign-map-heading p, html body #app .tsmc .act-atmosphere, html body #app .tsmc .campaign-map-footer { display: none; }
+  html body #app .tsmc .ts-campaign-map.tsm-v2 .campaign-parchment { min-height: 0 !important; width: auto !important; aspect-ratio: 1049 / 1320; margin: 6px 0 0; max-width: none !important; border-width: 0 !important; background: none !important; }
   html body #app .tsmc .campaign-node { width: 40px !important; height: 40px !important; }
   html body #app .tsmc .campaign-node .campaign-node-name, html body #app .tsmc .campaign-node .tsm-stake, html body #app .tsmc .campaign-node .campaign-node-stage { display: none !important; }
   html body #app .tsmc .campaign-node.boss-node { width: 52px !important; height: 52px !important; }
@@ -480,12 +478,12 @@ html body #app .tsmc-next { display: none; }
   html body #app .tsmc-act.tsmc-done em { color: #9fd08a; }
   html body #app .tsmc-act.tsmc-here em { color: #f3d18a; }
   html body #app .tsmc-link { display: block; height: 14px; margin-left: 34px; border-left: 2px dashed rgba(224,184,98,.45); }
-  html body #app .tsmc-rail .ts-contract-strip { margin-top: 16px !important; display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 8px; padding: 12px 14px !important; border: 1px solid rgba(184,134,46,.35) !important; border-radius: 6px; background: rgba(18,15,11,.92) !important; font-size: 13px; line-height: 1.45; width: auto !important; }
+  html body #app .tsmc-rail .ts-contract-strip { margin-top: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 14px; border: 1px solid rgba(184,134,46,.35) !important; border-radius: 6px; background: rgba(18,15,11,.92) !important; font-size: 13px; line-height: 1.45; width: auto !important; }
   /* the right side: the next stop, then the old sidebar, scrolling on its own */
   html body #app .tsmc .campaign-sidebar { position: sticky; top: calc(var(--tsmc-top, 60px) + 16px); max-height: calc(calc(100 * var(--vh, 1svh)) - var(--tsmc-top, 60px) - 32px); overflow-y: auto; box-sizing: border-box; padding-bottom: 84px !important; width: auto !important; }
   html body #app .tsmc-next { display: block; margin: -4px -4px 16px; padding: 16px 18px; border: 1px solid rgba(184,134,46,.45); border-radius: 6px; background: linear-gradient(180deg, #2a1e10, #17130f); color: #f0e6d0; box-shadow: 0 8px 22px rgba(0,0,0,.35); }
   html body #app .tsmc-next.tsmc-open { border-color: #e0b862; }
-  html body #app .tsmc-next small { display: block; font-size: 10.5px !important; letter-spacing: .18em; color: #f3d18a !important; margin: 0 !important; }
+  html body #app .tsmc-next small { display: block; font-size: 10.5px !important; letter-spacing: .18em; color: #f3d18a !important; margin: 0; }
   html body #app .tsmc-nhead { display: flex; gap: 12px; align-items: center; margin: 8px 0; }
   html body #app .tsmc-nmark { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%; display: grid; place-items: center; background: #dccfae; color: #2a2016; font-size: 22px; }
   html body #app .tsmc-next.tsmc-open .tsmc-nmark { box-shadow: 0 0 0 3px rgba(243,209,138,.55), 0 0 18px 4px rgba(243,209,138,.4); }
@@ -493,7 +491,7 @@ html body #app .tsmc-next { display: none; }
   html body #app .tsmc-nhead i { display: block; font-style: normal; font-size: 12.5px; color: #e0c48a; }
   html body #app .tsmc-next p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.5; color: #e6dac2 !important; }
   html body #app .tsmc-next p.tsmc-road { font-size: 12.5px; color: #cdbd9c !important; font-style: italic; }
-  html body #app .tsmc-next .tsmc-march { display: block; width: 100%; margin-top: 8px !important; padding: 11px !important; font-family: "TS Cardo", Georgia, serif; font-size: 17px !important; font-variant: normal !important; text-transform: none !important; letter-spacing: 0 !important; background: #a3322a !important; color: #fff4e0 !important; border: 1px solid #f3d18a !important; border-radius: 4px; cursor: pointer; }
+  html body #app .tsmc-next .tsmc-march { display: block; width: 100%; margin-top: 8px; padding: 11px !important; font-family: "TS Cardo", Georgia, serif; font-size: 17px !important; font-variant: normal !important; text-transform: none !important; letter-spacing: 0 !important; background: #a3322a !important; color: #fff4e0 !important; border: 1px solid #f3d18a !important; border-radius: 4px; cursor: pointer; }
   html body #app .tsmc-next .tsmc-march:hover { background: #b83c30 !important; }
 }
 
@@ -528,7 +526,7 @@ html body #app .tsba-stamp { position: absolute; left: 50%; top: 44%; transform:
 html body #app .tsba-road { flex: 0 0 60px; height: 0; border-top: 2.5px dashed rgba(239,227,196,.45); }
 html body #app .tsba-road.tsba-walked { border-top: 4px solid #f3d18a; }
 html body #app .tsba-acts { display: flex; gap: 14px; justify-content: center; align-items: center; margin-top: 30px; }
-html body #app .tsba-acts .primary { padding: 14px 30px !important; font-family: "TS Cardo", Georgia, serif; font-size: 21px; }
+html body #app .tsba-acts .primary { padding: 14px 30px; font-family: "TS Cardo", Georgia, serif; font-size: 21px; }
 @media (max-width: 900px) {
   html body #app .tsba-top { flex-direction: column; align-items: flex-start; }
   html body #app .tsba-top .tsba-now { text-align: left; }
@@ -542,15 +540,15 @@ html body #app .tsba-acts .primary { padding: 14px 30px !important; font-family:
 
 /* ── ts-menu-doors: the main menu as three ways in (js/game/37-menu-doors.js) ── */
 html body .intro.main-menu.tsmd-on > article { display: none !important; }
-html body .intro.main-menu.tsmd-on { display: flex !important; align-items: center; justify-content: center; }
+html body .intro.main-menu.tsmd-on { display: flex; align-items: center; justify-content: center; }
 html body .intro.main-menu.tsmd-on::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(12,11,9,.5), rgba(12,11,9,.9) 75%); }
 html body .tsmd { position: relative; z-index: 2; width: min(1160px, 100%); padding: 48px 24px 40px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; color: #efe2c8; }
 html body .tsmd-title { text-align: center; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; }
 html body .tsmd-title span { display: block; font-size: 22px; letter-spacing: .3em; }
-html body .tsmd-title h1 { margin: 0 !important; font-size: clamp(52px, calc(6 * var(--vw, 1vw)), 74px) !important; font-weight: 400; letter-spacing: .1em; line-height: 1 !important; color: #efe2c8 !important; }
+html body .tsmd-title h1 { margin: 0; font-size: clamp(52px, calc(6 * var(--vw, 1vw)), 74px); font-weight: 400; letter-spacing: .1em; line-height: 1; color: #efe2c8 !important; }
 html body .tsmd-title p { margin: 8px 0 0; font-size: 19px; letter-spacing: .2em; color: #d9b874; }
 html body .tsmd-cards { display: flex; gap: 30px; justify-content: center; margin-top: 40px; width: 100%; }
-html body .tsmd-card { position: relative; flex: 0 1 340px; height: 400px; padding: 0 !important; margin: 0 !important; border-radius: 4px !important; overflow: hidden; text-align: left; color: #f0e6d0 !important; background: #14110d !important; border: 1px solid rgba(201,168,106,.45) !important; box-shadow: 0 18px 40px rgba(0,0,0,.6) !important; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
+html body .tsmd-card { position: relative; flex: 0 1 340px; height: 400px; padding: 0; margin: 0; border-radius: 4px; overflow: hidden; text-align: left; color: #f0e6d0 !important; background: #14110d !important; border: 1px solid rgba(201,168,106,.45) !important; box-shadow: 0 18px 40px rgba(0,0,0,.6) !important; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; }
 html body .tsmd-card:hover, html body .tsmd-card:focus-visible { transform: translateY(-4px); border-color: #f3d18a !important; }
 html body .tsmd-hot { border-color: #e0b862 !important; box-shadow: 0 0 36px rgba(224,184,98,.3), 0 18px 40px rgba(0,0,0,.6) !important; }
 html body .tsmd-art { position: absolute; inset: 0; background-size: cover; background-position: center 40%; transition: transform .4s; }
@@ -565,7 +563,7 @@ html body .tsmd-text i { display: block; min-height: 42px; font: italic 15px/1.4
 html body .tsmd-text em { display: inline-block; margin-top: 12px; padding: 9px 16px; border: 1px solid rgba(240,230,208,.4); border-radius: 3px; font: normal 17px "TS Cardo", Georgia, serif; color: #fff4e0; }
 html body .tsmd-hot .tsmd-text em { background: #a3322a; border-color: #f3d18a; }
 html body .tsmd-links { display: flex; flex-wrap: wrap; gap: 6px 30px; justify-content: center; margin-top: 44px; }
-html body .tsmd-links button { margin: 0 !important; padding: 6px 2px !important; background: none !important; border: 0 !important; box-shadow: none !important; color: #e0b862 !important; font: 17px "TS Cardo", Georgia, serif; font-variant: small-caps; letter-spacing: .04em; cursor: pointer; }
+html body .tsmd-links button { margin: 0; padding: 6px 2px; background: none !important; border: 0 !important; box-shadow: none !important; color: #e0b862 !important; font: 17px "TS Cardo", Georgia, serif; font-variant: small-caps; letter-spacing: .04em; cursor: pointer; }
 html body .tsmd-links button:hover { color: #f3d18a !important; text-decoration: underline; }
 @media (max-width: 900px) {
   html body .tsmd { padding: 28px 16px 90px; }
@@ -621,7 +619,7 @@ body.menu-open .tsn-caption { display: none !important; }
 #modal .cxg-group h3 i { font: normal 12px Inter, system-ui, sans-serif; color: #a89a80; letter-spacing: 0; }
 #modal .cxg-group > p { margin: 2px 0 6px; font-size: 13px; color: #a89a80; }
 #modal .cxg-wall { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
-#modal .cxg-frame { width: 112px; padding: 5px !important; margin: 0 !important; border: 1px solid #5b4428 !important; border-radius: 2px !important; background: #2a1e12 !important; box-shadow: 0 6px 16px rgba(0,0,0,.5) !important; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+#modal .cxg-frame { width: 112px; padding: 5px; margin: 0; border: 1px solid #5b4428 !important; border-radius: 2px; background: #2a1e12 !important; box-shadow: 0 6px 16px rgba(0,0,0,.5) !important; cursor: pointer; transition: transform .15s, box-shadow .15s; }
 #modal .cxg-frame:hover, #modal .cxg-frame:focus-visible { transform: translateY(-3px); }
 #modal .cxg-frame.cxg-on { box-shadow: 0 0 0 2px #f3d18a, 0 0 22px rgba(243,209,138,.35) !important; }
 #modal .cxg-pic { display: block; height: 120px; background-size: cover; background-position: 50% 18%; }
@@ -660,14 +658,14 @@ html body #app .tspf-who small { font: 600 11px Inter, system-ui, sans-serif; le
 html body #app .tspf-who h1 { margin: 2px 0 2px !important; font-size: 34px !important; line-height: 1 !important; color: #f6ecd4 !important; }
 html body #app .tspf-who p { margin: 0; font: italic 16px "TS Crimson", Georgia, serif; color: #d8cbb0 !important; }
 html body #app .tspf-who > i { display: block; font: normal 12.5px Inter, system-ui, sans-serif; color: #a89a80; margin-top: 2px; }
-html body #app .tspf-switch { margin: 4px 0 0 !important; padding: 0 !important; border: 0 !important; background: none !important; color: #e0b862 !important; font: 13px Inter, system-ui, sans-serif !important; cursor: pointer; }
+html body #app .tspf-switch { margin: 4px 0 0; padding: 0; border: 0 !important; background: none !important; color: #e0b862 !important; font: 13px Inter, system-ui, sans-serif; cursor: pointer; }
 html body #app .tspf-big { display: flex; }
 html body #app .tspf-big > div { padding: 0 20px; text-align: center; border-left: 1px solid rgba(184,134,46,.25); }
 html body #app .tspf-big b { display: block; font: 400 36px/1 "TS Cardo", Georgia, serif; color: #f6ecd4; }
 html body #app .tspf-big small { display: block; margin-top: 6px; font: 600 10px Inter, system-ui, sans-serif; letter-spacing: .18em; color: #cdbd9c; }
 html body #app .tspf-tabs { display: flex; gap: 4px; margin: 16px 0 18px; border-bottom: 1px solid rgba(184,134,46,.25); }
 html body #app .tspf-tabs span { flex: 1; }
-html body #app .tspf-tabs button { margin: 0 !important; padding: 8px 14px !important; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0 !important; background: none !important; color: #cdbd9c !important; font: 16px "TS Cardo", Georgia, serif !important; font-variant: small-caps !important; cursor: pointer; }
+html body #app .tspf-tabs button { margin: 0; padding: 8px 14px; border: 0 !important; border-bottom: 2px solid transparent !important; border-radius: 0; background: none !important; color: #cdbd9c !important; font: 16px "TS Cardo", Georgia, serif; font-variant: small-caps !important; cursor: pointer; }
 html body #app .tspf-tabs button.on { color: #f3d18a !important; border-bottom-color: #e0b862 !important; }
 html body #app .tspf-tabs small { font: 11px Inter, system-ui, sans-serif; color: #a89a80; }
 html body #app .tspf-rec { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 34px; }
@@ -682,7 +680,7 @@ html body #app .tspf-cap small { display: block; margin: 2px 0 3px; font: 11px/1
 html body #app .tspf-cap em { display: flex; gap: 4px; align-items: center; font: normal 10.5px Inter, system-ui, sans-serif; color: #a89a80; }
 html body #app .tspf-cap em i { width: 7px; height: 7px; border-radius: 50%; background: rgba(201,168,106,.25); }
 html body #app .tspf-cap em i.on { background: #e0b862; }
-html body #app .tspf-off { border-color: rgba(184,134,46,.15) !important; background: #110f0c !important; }
+html body #app .tspf-off { border-color: rgba(184,134,46,.15); background: #110f0c !important; }
 html body #app .tspf-off img { filter: grayscale(1) brightness(.45); border-color: #3a2c1c !important; }
 html body #app .tspf-off b { color: #8a7a5a !important; }
 html body #app .tspf-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
@@ -700,7 +698,7 @@ html body #app .tspf-boss.tspf-off > span:first-child { background: #15120e; col
 html body #app .tspf-nem { display: flex; gap: 10px; padding: 5px 0; font-size: 13.5px; }
 html body #app .tspf-nem span { color: #d9503c; } html body #app .tspf-nem b { flex: 1; font-weight: 400; color: #e6dac2; } html body #app .tspf-nem i { font-style: normal; color: #a89a80; }
 html body #app .tspf-empty { margin: 0; font: italic 15px "TS Crimson", Georgia, serif; color: #a89a80 !important; }
-html body #app .tspf-back { margin: 28px 0 0 !important; }
+html body #app .tspf-back { margin: 28px 0 0; }
 /* achievements */
 html body #app .tspf-recent { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-bottom: 18px; }
 html body #app .tspf-recent .tspf-k { margin: 0; color: #a89a80; }
@@ -739,23 +737,23 @@ html body #app .tspf-detail small { display: block; margin-top: 14px; padding-to
   html body #app .tspf-rec, html body #app .tspf-ach { grid-template-columns: 1fr; }
   html body #app .tspf-corow { grid-template-columns: 1fr; }
   html body #app .tspf-more { grid-template-columns: 1fr 1fr; }
-  html body #app .tspf-cats { display: flex; flex-wrap: wrap; gap: 4px; } html body #app .tspf-cats { display: flex !important; flex-direction: column !important; gap: 2px; min-width: 0; }
+  html body #app .tspf-cats { flex-wrap: wrap; } html body #app .tspf-cats { display: flex !important; flex-direction: column !important; gap: 2px; min-width: 0; }
 html body #app .tspf-cats button { width: auto; }
   html body #app .tspf-detail { position: static; order: -1; }
 }
 /* ── end ts-profile-v3 ── */
 
 /* ── ts-run-end: the end of a run as a page (js/game/40-run-end.js) ── */
-html body #app .journey-stop.tsre { position: relative; padding: 0 !important; min-height: calc(calc(100 * var(--vh, 1svh)) - 64px); box-sizing: border-box; color: #f0e6d0; overflow: hidden;
+html body #app .journey-stop.tsre { position: relative; padding: 0; min-height: calc(calc(100 * var(--vh, 1svh)) - 64px); box-sizing: border-box; color: #f0e6d0; overflow: hidden;
   background: linear-gradient(90deg, rgba(10, 8, 6, .95) 0%, rgba(10, 8, 6, .84) 44%, rgba(22, 7, 4, .58) 100%), var(--tsre-art) center 40% / cover no-repeat, #0c0b09 !important; }
 html body #app .journey-stop.tsre.tsre-won { background: radial-gradient(ellipse at 50% 12%, rgba(255, 214, 140, .34), rgba(40, 26, 10, .6) 50%, rgba(12, 9, 6, .95) 100%), var(--tsre-art) center 35% / cover no-repeat, #120e08 !important; }
 html body #app .journey-stop.tsre > article { width: auto !important; max-width: 1320px !important; margin: 0 auto !important; padding: 34px 56px 30px !important; background: none !important; clip-path: none !important; filter: none !important; color: inherit !important; display: block !important; }
 html body #app .tsre-page { display: flex; flex-direction: column; gap: 22px; }
 html body #app .tsre small { display: block; font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; color: #d9a85a !important; text-transform: uppercase; }
-html body #app .tsre h1 { margin: 0 !important; font: 400 44px/1.04 "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps !important; color: #f6ecd4 !important; text-shadow: 0 2px 18px rgba(0, 0, 0, .6) !important; letter-spacing: .3px !important; }
+html body #app .tsre h1 { margin: 0; font: 400 44px/1.04 "TS Cardo", Georgia, serif; font-variant-caps: small-caps !important; color: #f6ecd4 !important; text-shadow: 0 2px 18px rgba(0, 0, 0, .6); letter-spacing: .3px !important; }
 html body #app .tsre p { margin: 0 !important; color: #e6dac2 !important; }
-html body #app .tsre p::first-letter { float: none !important; font: inherit !important; color: inherit !important; padding: 0 !important; }
-html body #app .tsre-sub { font: 14px/1.4 Inter, system-ui, sans-serif !important; color: #cdbd9c !important; margin-top: 8px !important; }
+html body #app .tsre p::first-letter { float: none; font: inherit; color: inherit !important; padding: 0; }
+html body #app .tsre-sub { font: 14px/1.4 Inter, system-ui, sans-serif; color: #cdbd9c !important; margin-top: 8px; }
 html body #app .tsre-text { font: italic 18px/1.45 "TS Crimson", Georgia, serif !important; color: #eadcbc !important; max-width: 760px; }
 html body #app .tsre-cols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 html body #app .tsre-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
@@ -768,12 +766,12 @@ html body #app .tsre-killer { display: flex; gap: 14px; align-items: center; pad
 html body #app .tsre-killer img, html body #app .tsre-kface { flex: none; width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid #d9503c; display: grid; place-items: center; font-size: 24px; color: #e0855e; background: #2a0c08; box-sizing: border-box; }
 html body #app .tsre-killer small { color: #e0855e !important; }
 html body #app .tsre-killer b { display: block; font: 400 21px "TS Cardo", Georgia, serif; color: #f6ecd4; }
-html body #app .tsre-killer p { font: 13px/1.4 Inter, system-ui, sans-serif !important; color: #e6cdb0 !important; }
+html body #app .tsre-killer p { font: 13px/1.4 Inter, system-ui, sans-serif; color: #e6cdb0 !important; }
 html body #app .tsre-acts { display: flex; gap: 14px; }
 html body #app .tsre-act { flex: 1; display: flex; gap: 10px; align-items: center; min-width: 0; }
 html body #app .tsre-act > i { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; border: 1.5px solid currentColor; }
 html body #app .tsre-act b { display: block; font: 400 15px "TS Cardo", Georgia, serif; color: #f0e6d0; }
-html body #app .tsre-act span > small { font: 11.5px Inter, system-ui, sans-serif !important; letter-spacing: 0 !important; text-transform: none; color: inherit !important; }
+html body #app .tsre-act span > small { font: 11.5px Inter, system-ui, sans-serif; letter-spacing: 0 !important; text-transform: none; color: inherit !important; }
 html body #app .tsre-act.tsre-done { color: #9fd08a; }
 html body #app .tsre-act.tsre-fell { color: #e86a52; }
 html body #app .tsre-act.tsre-never { color: #7d6f55; }
@@ -794,7 +792,7 @@ html body #app .tsre-stats { display: flex; flex-wrap: wrap; row-gap: 12px; }
 html body #app .tsre-stats > div { padding: 0 18px; border-left: 1px solid rgba(184, 134, 46, .3); }
 html body #app .tsre-stats > div:first-child { padding-left: 0; border-left: 0; }
 html body #app .tsre-stats b { display: block; font: 400 30px/1 "TS Cardo", Georgia, serif; color: #f6ecd4; }
-html body #app .tsre-stats small { margin-top: 5px; font-size: 9.5px !important; color: #cdbd9c !important; }
+html body #app .tsre-stats small { margin-top: 5px; font-size: 9.5px; color: #cdbd9c !important; }
 html body #app .tsre-fan { display: flex; align-items: flex-end; padding: 6px 0 8px 8px; }
 html body #app .tsre-card { flex: none; width: 104px; height: 146px; margin-left: -16px; border-radius: 5px; overflow: hidden; background: #e6d9bd; border: 1px solid #3a2c1c; box-shadow: 0 8px 18px rgba(0, 0, 0, .6); transform: rotate(var(--r)) translateY(var(--y)); transition: transform .15s; }
 html body #app .tsre-card:first-child { margin-left: 0; }
@@ -804,20 +802,20 @@ html body #app .tsre-card b { display: block; padding: 4px 6px; font: 400 12px/1
 html body #app .tsre-card.r-legendary { border-color: #d9a85a; box-shadow: 0 0 0 1px #d9a85a, 0 8px 18px rgba(0, 0, 0, .6); }
 html body #app .tsre-keeper { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border: 1px solid rgba(184, 134, 46, .45); border-radius: 6px; background: rgba(18, 14, 10, .9); }
 html body #app .tsre-keeper img { flex: none; width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid #c9a86a; }
-html body #app .tsre-keeper p { font: italic 18px/1.4 "TS Crimson", Georgia, serif !important; color: #f0e6d0 !important; margin-bottom: 6px !important; }
-html body #app .tsre-keeper small { font-size: 10px !important; color: #a89a80 !important; }
-html body #app .tsre :is(.tsk-note, .tsi-note) { padding: 10px 14px; border: 1px dashed rgba(224, 184, 98, .5); border-radius: 4px; font: 14px/1.4 Inter, system-ui, sans-serif !important; font-style: normal !important; color: #f3d18a !important; }
+html body #app .tsre-keeper p { font: italic 18px/1.4 "TS Crimson", Georgia, serif; color: #f0e6d0 !important; margin-bottom: 6px !important; }
+html body #app .tsre-keeper small { font-size: 10px; color: #a89a80 !important; }
+html body #app .tsre :is(.tsk-note, .tsi-note) { padding: 10px 14px; border: 1px dashed rgba(224, 184, 98, .5); border-radius: 4px; font: 14px/1.4 Inter, system-ui, sans-serif; font-style: normal !important; color: #f3d18a !important; }
 html body #app .tsre .tsi-note { border-color: rgba(217, 100, 70, .5); color: #f0a68e !important; margin-top: 8px !important; }
 html body #app .tsre .tse-epilogue { margin: 0; padding: 14px 16px; border: 1px solid rgba(184, 134, 46, .3); border-radius: 6px; background: rgba(14, 11, 8, .8); }
 html body #app .tsre .tse-epilogue li, html body #app .tsre .tse-epilogue span { color: #eadcbc; }
 html body #app .tsre-foot { display: flex; align-items: center; gap: 20px; margin-top: 6px; }
 html body #app .tsre-foot-l { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 html body #app .journey-stop.tsre > article .actions { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: 12px !important; margin: 0 !important; padding: 0 !important; }
-html body #app .journey-stop.tsre .actions > button { flex: none; width: auto !important; min-height: 44px; margin: 0 !important; padding: 12px 18px !important; border: 1px solid rgba(240, 230, 208, .3) !important; border-radius: 3px !important; background: rgba(10, 8, 6, .5) !important; color: #e6dac2 !important; font: 14px Inter, system-ui, sans-serif !important; text-align: center !important; display: inline-flex !important; align-items: center; grid-template-columns: none !important; }
+html body #app .journey-stop.tsre .actions > button { flex: none; width: auto !important; min-height: 44px; margin: 0; padding: 12px 18px; border: 1px solid rgba(240, 230, 208, .3) !important; border-radius: 3px; background: rgba(10, 8, 6, .5) !important; color: #e6dac2 !important; font: 14px Inter, system-ui, sans-serif; text-align: center; display: inline-flex; align-items: center; grid-template-columns: none; }
 html body #app .journey-stop.tsre .actions > button.primary { padding: 13px 28px !important; border-color: #f3d18a !important; background: #a3322a !important; color: #fff4e0 !important; font: 20px "TS Cardo", Georgia, serif !important; }
 html body #app .tsre .actions > button:hover { filter: brightness(1.12); }
 html body #app .tsre .actions .tsu-tags, html body #app .tsre .actions .tsu-num { display: none !important; }
-html body #app .tsre .tsu-divider, html body #app .tsre .tsu-ring { display: none !important; }
+html body #app .tsre .tsu-divider, html body #app .tsre .tsu-ring { display: none; }
 html body #app .tsre-more > i { font-size: 14px !important; }
 /* the won page */
 html body #app .tsre-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -876,7 +874,7 @@ html body #app .tscs-tab.on { background: linear-gradient(180deg, rgba(var(--dee
 html body #app .tscs-tab .tscs-sig { color: var(--acc); font-size: 20px; }
 html body #app .tscs-tab b { font: 400 19px "TS Cardo", Georgia, serif; font-variant-caps: small-caps; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html body #app .tscs-tab small { color: var(--acc); font-size: 9.5px; letter-spacing: .1em; }
-html body #app .tscs-desc { margin: 0 !important; text-align: center; font: italic 17px/1.3 "TS Crimson", Georgia, serif !important; color: #d6cbb4 !important; }
+html body #app .tscs-desc { margin: 0; text-align: center; font: italic 17px/1.3 "TS Crimson", Georgia, serif; color: #d6cbb4 !important; }
 html body #app .tscs-stage { display: flex; justify-content: center; align-items: flex-end; gap: 26px; min-height: 300px; height: clamp(300px, calc(calc(100 * var(--vh, 1svh)) - 61px - 340px), 560px); }
 html body #app .tscs-cap { all: unset; box-sizing: border-box; position: relative; height: 84%; aspect-ratio: 27 / 42; border-radius: 6px; overflow: hidden; cursor: pointer;
   border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 16px 40px rgba(0, 0, 0, .6); transition: transform .15s, box-shadow .15s; }
@@ -898,9 +896,9 @@ html body #app .tscs-plate em.tscs-lock { font: normal 12.5px/1.3 Inter, system-
 html body #app .tscs-bar { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 270px; gap: 28px; align-items: center; padding: 14px 24px; margin-right: 52px; border: 1px solid rgba(184, 134, 46, .35); border-radius: 6px; background: rgba(16, 12, 9, .94); }
 html body #app .tscs-tabs { margin-right: 0; }
 html body #app .tscs-abs { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-html body #app .tscs-ab p { margin: 3px 0 0 !important; font: 15px/1.4 "TS Crimson", Georgia, serif !important; color: #f0e6d0 !important; }
+html body #app .tscs-ab p { margin: 3px 0 0; font: 15px/1.4 "TS Crimson", Georgia, serif; color: #f0e6d0 !important; }
 html body #app .tscs-active small { color: #e0855e; }
-html body #app .tscs-lore { margin: 2px 0 0 !important; font: italic 14px/1.35 "TS Crimson", Georgia, serif !important; color: #a89a80 !important; }
+html body #app .tscs-lore { margin: 2px 0 0; font: italic 14px/1.35 "TS Crimson", Georgia, serif; color: #a89a80 !important; }
 html body #app .tscs-deck { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 html body #app .tscs-count { order: -1; }
 html body #app .tscs-fan { display: flex; align-items: flex-end; padding: 4px 0 6px 6px; }
@@ -913,7 +911,7 @@ html body #app .tscs-card i { position: absolute; left: 4px; top: 4px; width: 20
 html body #app .tscs-card em { position: absolute; right: 4px; top: 4px; padding: 1px 6px; border-radius: 9px; background: rgba(10, 8, 6, .85); color: #f6ecd4; font: normal 600 11px/16px Inter, system-ui, sans-serif; }
 html body #app .tscs-card b { display: block; height: 28px; padding: 3px 5px; font: 400 11px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d12; overflow: hidden; }
 html body #app .tscs-go { display: flex; flex-direction: column; gap: 10px; }
-html body #app .tscs-go > .primary { width: 100% !important; margin: 0 !important; min-height: 52px; padding: 12px 20px !important; border: 1px solid #f3d18a !important; border-radius: 3px !important; background: #a3322a !important; color: #fff4e0 !important; font: 20px "TS Cardo", Georgia, serif !important; cursor: pointer; }
+html body #app .tscs-go > .primary { width: 100% !important; margin: 0; min-height: 52px; padding: 12px 20px; border: 1px solid #f3d18a !important; border-radius: 3px; background: #a3322a !important; color: #fff4e0 !important; font: 20px "TS Cardo", Georgia, serif; cursor: pointer; }
 html body #app .tscs-go > .primary:hover { filter: brightness(1.12); }
 html body #app .tscs-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 12.5px Inter, system-ui, sans-serif; color: #b8aa8c; }
 html body #app .tscs-meta span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -928,7 +926,7 @@ html body #app .tscs-back:hover { color: #f3d18a; }
 /* ── end ts-company-select ── */
 
 /* ── ts-codex-tabs: binder, bestiary, display case (js/game/42-codex-tabs.js) ── */
-#modal .dialog.ts-codex-dialog.cxt-wide { width: min(1376px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 940px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden !important; padding-bottom: 20px !important; }
+#modal .dialog.ts-codex-dialog.cxt-wide { width: min(1376px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 940px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden; padding-bottom: 20px !important; }
 #modal .cxt-wide .ts-codex-main { flex: none; }
 #modal .cxt { flex: 1; min-height: 0; display: flex; gap: 24px; color: #f0e6d0; padding-top: 14px; }
 #modal .cxt small { display: block; font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
@@ -1002,7 +1000,7 @@ html body #app .tscs-back:hover { color: #f3d18a; }
 #modal .cxt-act i { font: normal 12px Inter, system-ui, sans-serif; color: #cdbd9c; }
 #modal .cxt-bwrap { flex: 1; min-height: 0; display: flex; gap: 24px; }
 #modal .cxt-bmain { flex: 1; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 2px 6px 10px 2px; }
-#modal .cxt-sub { margin: 0 !important; font: italic 16px/1.35 "TS Crimson", Georgia, serif !important; color: #b3a58a !important; max-width: none !important; }
+#modal .cxt-sub { margin: 0; font: italic 16px/1.35 "TS Crimson", Georgia, serif; color: #b3a58a !important; max-width: none; }
 #modal .cxt-gh em { font-style: normal; letter-spacing: 0; color: #8f826a; margin-left: 6px; text-transform: none; font-weight: 400; }
 #modal .cxt-group { display: flex; flex-direction: column; gap: 10px; }
 #modal .cxt-portraits, #modal .cxt-posters { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
@@ -1032,12 +1030,12 @@ html body #app .tscs-back:hover { color: #f3d18a; }
 #modal .cxt-round b { font: 400 13px/1.05 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #d6cbb4; }
 #modal .cxt-round.unmet b { color: #6b5d46; font: 11.5px Inter, system-ui, sans-serif; }
 #modal .cxt-round em { font: normal 600 11px Inter, system-ui, sans-serif; color: #c9a36a; }
-#modal .cxt-enc { margin: 0 !important; font: 13px/1.5 Inter, system-ui, sans-serif !important; color: #b3a58a !important; max-width: none !important; }
+#modal .cxt-enc { margin: 0; font: 13px/1.5 Inter, system-ui, sans-serif; color: #b3a58a !important; max-width: none; }
 #modal .cxt-dpic { height: 260px; flex: none; border-radius: 6px; border: 1px solid rgba(184, 134, 46, .5); background: center 20% / cover no-repeat; }
 #modal .cxt-dbody small { margin-bottom: 4px; }
 #modal .cxt-dbody h4, #modal .cxt-dbody h5 { margin: 0 0 4px; font: 400 26px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #fbf2dc; }
 #modal .cxt-dbody em { display: block; font: italic 16px "TS Crimson", Georgia, serif; color: #e0b862; margin-bottom: 6px; }
-#modal .cxt-dbody p, #modal .cxt-dbody blockquote { margin: 0 0 10px !important; font: 16px/1.45 "TS Crimson", Georgia, serif !important; color: #f0e6d0 !important; max-width: none !important; }
+#modal .cxt-dbody p, #modal .cxt-dbody blockquote { margin: 0 0 10px; font: 16px/1.45 "TS Crimson", Georgia, serif; color: #f0e6d0 !important; max-width: none; }
 #modal .cxt-dbody blockquote { font-style: italic !important; color: #d6c39b !important; padding-left: 12px; border-left: 2px solid rgba(224, 184, 98, .4); }
 #modal .cxt-dbody blockquote cite { display: block; font: normal 12px Inter, system-ui, sans-serif; color: #a89a80; margin-top: 4px; }
 #modal .cxt-dbody .cx-stat { display: block; font: 600 14px Inter, system-ui, sans-serif; color: #c9a36a; margin-bottom: 6px; }
@@ -1077,8 +1075,8 @@ html body #app .tscs-back:hover { color: #f3d18a; }
 /* ── end ts-codex-tabs ── */
 
 /* ── ts-chronicles: the memorial wall and the Keeper's page (js/game/43-chronicles.js) ── */
-#modal .dialog.tsr-chronicles.chr-wide { width: min(1376px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 940px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden !important; }
-#modal .chr-sub { margin: 2px 0 0 !important; max-width: none !important; font: 13px Inter, system-ui, sans-serif !important; color: #b3a58a !important; }
+#modal .dialog.tsr-chronicles.chr-wide { width: min(1376px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 940px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden; }
+#modal .chr-sub { margin: 2px 0 0; max-width: none; font: 13px Inter, system-ui, sans-serif; color: #b3a58a !important; }
 #modal .chr { flex: 1; min-height: 0; display: flex; flex-direction: column; color: #f0e6d0; }
 #modal .chr small { display: block; font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
 #modal .chr-sp { flex: 1; }
@@ -1087,7 +1085,7 @@ html body #app .tscs-back:hover { color: #f3d18a; }
 #modal .chr-stat:first-child { padding-left: 0; border-left: 0; }
 #modal .chr-stat b { display: block; font: 400 26px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #f6ecd4; }
 #modal .chr-stat b.sm { font-size: 18px; line-height: 1.1; }
-#modal .chr-stat small { font-size: 9.5px !important; color: #b8aa8c !important; margin-top: 4px; }
+#modal .chr-stat small { font-size: 9.5px; color: #b8aa8c !important; margin-top: 4px; }
 #modal .chr-sface { width: 38px; height: 38px; flex: none; border-radius: 50%; background: center 15% / cover no-repeat; border: 2px solid #8a6a3a; }
 #modal .chr-chips { display: flex; gap: 6px; flex-wrap: wrap; }
 #modal .chr-chip { all: unset; box-sizing: border-box; cursor: pointer; padding: 6px 12px; border-radius: 14px; border: 1px solid rgba(184, 134, 46, .3); color: #b3a58a; font: 12.5px Inter, system-ui, sans-serif; }
@@ -1213,7 +1211,7 @@ html body #app .tscs-back:hover { color: #f3d18a; }
 #app .tssp button.tssp-pick:hover { transform: translateY(-6px); }
 #app .tssp button.tssp-pick.on { transform: translateY(-14px); box-shadow: 0 0 0 3px #e0b862, 0 26px 50px rgba(0,0,0,.7); }
 #app .tssp button.tssp-pick:focus-visible { outline: 3px solid #e5bb67; outline-offset: 4px; }
-html body #app .tssp-card .tssp-cards .card { width: 214px !important; min-height: 326px !important; }
+html body #app .tssp-card .tssp-cards .card { width: 214px !important; min-height: 326px; }
 html body #app .tssp-both .tssp-cards .card { width: 196px !important; min-height: 300px !important; }
 
 /* normal fight (A) */
@@ -1326,7 +1324,7 @@ html body #app .tssp button.tssp-pick.on .card { box-shadow: 0 0 0 1px #000, 0 0
 .tsm .tsm-ware { --w: min(166px, calc((min(1040px, calc(72 * var(--vw, 1vw))) - 16px - (var(--n) - 1) * 18px) / var(--n))); display: flex; flex-direction: column; align-items: center; transform: rotate(var(--t, 0deg)); transform-origin: 50% 0; transition: transform .2s; }
 .tsm .tsm-ware:hover { transform: rotate(0deg) translateY(4px); z-index: 4; }
 .tsm .tsm-peg { width: 14px; height: 14px; border-radius: 50%; background: #6b4a26; border: 2px solid #2a1c10; margin-bottom: -7px; position: relative; z-index: 3; }
-html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: calc(var(--w) * 1.5) !important; box-shadow: 0 14px 28px rgba(0,0,0,.6); }
+html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: calc(var(--w) * 1.5); box-shadow: 0 14px 28px rgba(0,0,0,.6); }
 #app .tsm button.tsm-tag { margin-top: -10px; position: relative; z-index: 3; padding: 4px 12px 5px; background: #efe1bf; color: #3a2814; border: 0; border-radius: 2px; box-shadow: 0 6px 12px rgba(0,0,0,.5); font: 18px "TS Cardo", Georgia, serif; cursor: pointer; transform: rotate(calc(var(--t, 0deg) * -1.5)); transition: background .15s, transform .15s; white-space: nowrap; }
 #app .tsm button.tsm-tag:hover:not(:disabled) { background: #fff3d2; transform: rotate(0deg) scale(1.06); border: 0; }
 #app .tsm button.tsm-tag:disabled { background: #b9ae95; color: #6a5c46; opacity: .85; }
@@ -1374,7 +1372,7 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
 /* ── end ts-merchant ── */
 
 /* ── ts-deck: the deck as one list, the picked card big (js/game/46-deck.js) ── */
-#modal .dialog.tsdk-wide { width: min(1320px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 920px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden !important; }
+#modal .dialog.tsdk-wide { width: min(1320px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 920px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden; }
 #modal .dialog.tsdk-wide > h2 { margin-bottom: 2px; }
 #modal .tsdk-sub { margin: 0 0 10px; font: italic 15px "TS Crimson", Georgia, serif; color: #b3a58a; }
 #modal .tsdk { flex: 1; min-height: 0; display: flex; gap: 24px; font-family: Inter, system-ui, sans-serif; color: #f0e6d0; }
@@ -1410,7 +1408,7 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
 #modal .tsdk-deed.none { font: italic 12px Inter, sans-serif; color: #6f6452; }
 #modal .tsdk-empty { padding: 20px; margin: 0; font: italic 15px "TS Crimson", Georgia, serif; color: #a89a80; }
 #modal .tsdk-side { width: 420px; flex: none; overflow-y: auto; padding: 20px 22px; box-sizing: border-box; border: 1px solid rgba(184,134,46,.35); border-radius: 8px; background: rgba(14,11,8,.8); display: flex; flex-direction: column; align-items: center; gap: 12px; }
-#modal .tsdk-card .card { width: 220px !important; min-height: 330px !important; }
+#modal .tsdk-card .card { width: 220px !important; min-height: 330px; }
 #modal .tsdk-who { font: 14px Inter, sans-serif; color: #e6dac2; text-align: center; }
 #modal .tsdk-who b { font: 400 18px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
 #modal .tsdk-scar { width: 100%; box-sizing: border-box; padding: 6px 10px; border-radius: 4px; font: 12.5px Inter, sans-serif; color: #e6dac2; border: 1px solid rgba(152,200,115,.4); }
@@ -1436,10 +1434,10 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
   #modal button.tsdk-row .tsdk-deed { grid-column: 3; }
 }
 /* ── end ts-deck ── */
-#modal .tsdk small { text-transform: none !important; letter-spacing: 0 !important; }
+#modal .tsdk small { text-transform: none; letter-spacing: 0 !important; }
 
 /* ── ts-journal: the journal as a chapter book (js/game/47-journal.js) ── */
-#modal .dialog.tsj-wide { width: min(1340px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 920px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden !important; }
+#modal .dialog.tsj-wide { width: min(1340px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 920px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden; }
 #modal .tsj { flex: 1; min-height: 0; display: flex; gap: 22px; margin-top: 10px; font-family: Inter, system-ui, sans-serif; color: #f0e6d0; }
 #modal .tsj small { text-transform: none; letter-spacing: 0; }
 #modal .tsj-acts { width: 240px; flex: none; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
@@ -1447,7 +1445,7 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
 #modal button.tsj-act:hover:not(:disabled) { border-color: #e0b862; }
 #modal button.tsj-act.on { border-color: #e0b862; background: rgba(224,184,98,.1); }
 #modal button.tsj-act:disabled { opacity: .55; cursor: default; }
-#modal .tsj-act small, #modal .tsj-run small, #modal .tsj-k { display: block; font: 600 10px Inter, sans-serif !important; letter-spacing: .18em !important; text-transform: uppercase !important; color: #d9a85a; }
+#modal .tsj-act small, #modal .tsj-run small, #modal .tsj-k { display: block; font: 600 10px Inter, sans-serif; letter-spacing: .18em !important; text-transform: uppercase; color: #d9a85a; }
 #modal .tsj-act b { display: block; font: 400 18px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
 #modal .tsj-act span { display: block; font: 12px Inter, sans-serif; color: #b3a58a; }
 #modal .tsj-run { margin-top: 6px; padding: 12px 14px; border: 1px solid rgba(184,134,46,.25); border-radius: 6px; font: 13px/1.6 Inter, sans-serif; color: #e6dac2; }
@@ -1541,8 +1539,8 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
 /* ── end ts-ending ── */
 
 /* ── ts-train-burn: training, burning and retiring cards (js/game/49-train-burn.js) ── */
-#modal .dialog.tstr-wide, #modal .dialog.tsbn-wide { width: min(1320px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 880px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden !important; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; }
-#modal .tstr-k { font: 600 11px/1.2 Inter, sans-serif !important; letter-spacing: .2em !important; text-transform: uppercase !important; color: #d9a85a !important; }
+#modal .dialog.tstr-wide, #modal .dialog.tsbn-wide { width: min(1320px, calc(calc(100 * var(--vw, 1vw)) - 32px)) !important; max-width: calc(calc(100 * var(--vw, 1vw)) - 32px) !important; height: min(calc(90 * var(--vh, 1vh)), 880px); max-height: calc(90 * var(--vh, 1vh)); display: flex; flex-direction: column; overflow: hidden; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; }
+#modal .tstr-k { font: 600 11px/1.2 Inter, sans-serif; letter-spacing: .2em !important; text-transform: uppercase; color: #d9a85a !important; }
 #modal .tstr-top { display: flex; align-items: flex-end; gap: 20px; padding-right: 56px; }
 #modal .tstr-top > div { flex: 1; }
 #modal .tstr-top h2, #modal .tsbn-head h2 { margin: 4px 0 0; font: 400 34px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
@@ -1563,7 +1561,7 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
 #modal .tstr-nm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 #modal .tstr-nm b { font: 400 17px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #modal .tstr-row.wait .tstr-nm b { font-size: 15px; color: #cdbd9c; }
-#modal .tstr-nm small { font: 11px Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #8f826a !important; }
+#modal .tstr-nm small { font: 11px Inter, sans-serif; letter-spacing: 0 !important; text-transform: none; color: #8f826a !important; }
 #modal .tstr-ok { font: 600 10.5px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #98c873; white-space: nowrap; }
 #modal .tstr-bar { width: 140px; flex: none; display: flex; flex-direction: column; gap: 3px; }
 #modal .tstr-bar > span { display: flex; justify-content: space-between; gap: 6px; font: 10.5px Inter, sans-serif; color: #b8aa8c; }
@@ -1607,7 +1605,6 @@ html body #modal .tstr-path .tstr-card .card { width: 214px !important; min-heig
 #modal .tsbn-head h2 { font-size: 44px; }
 #modal .tsbn-head p { margin: 8px 0 0; font: 17px/1.4 "TS Crimson", Georgia, serif; color: #cdbd9c; }
 #modal .tsbn-info { grid-column: 2; grid-row: 1; position: relative; margin: 52px 32px 0 0; align-self: start; padding: 16px 18px; border: 1px solid rgba(184,134,46,.35); border-radius: 8px; background: rgba(14,11,8,.84); display: flex; flex-direction: column; gap: 10px; }
-#modal .tsbn-info div { display: flex; justify-content: space-between; font: 14.5px Inter, sans-serif; }
 #modal .tsbn-info span { color: #b8aa8c; }
 #modal .tsbn-info b { font-weight: 400; }
 #modal .tsbn-info u { text-decoration: none; font-weight: 600; color: #f3d18a; }
@@ -1663,7 +1660,7 @@ html body #app > section.tsef::before { content: ""; position: absolute; inset: 
 .tsef .tsef-kill { --c: #e8705f; }
 .tsef .tsef-p > .tsef-k { color: var(--c); }
 .tsef .tsef-top { height: 270px; display: flex; align-items: center; justify-content: center; }
-html body #app .tsef .tsef-card .card { width: 180px !important; min-height: 262px !important; margin: 0 !important; }
+html body #app .tsef .tsef-card .card { width: 180px !important; min-height: 262px; margin: 0; }
 .tsef .tsef-ring { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(158,193,232,.4); background: radial-gradient(circle, rgba(158,193,232,.14), rgba(14,11,8,0) 70%); }
 .tsef .tsef-medal { width: 160px; height: 160px; border-radius: 50%; overflow: hidden; border: 3px solid #e0b862; box-shadow: 0 0 0 4px rgba(14,11,8,.9), 0 0 30px rgba(224,184,98,.3); }
 .tsef .tsef-medal img { width: 100%; height: 100%; object-fit: cover; }
@@ -1698,7 +1695,7 @@ html body #app > section.tsbw::before { content: ""; position: absolute; inset: 
 .tsbw .tsbw-sub { margin: 0; font: italic 19px "TS Crimson", Georgia, serif; color: #e6c79a; }
 .tsbw .tsbw-acts { margin-top: 10px; padding: 12px 14px; border: 1px solid rgba(184,134,46,.35); border-radius: 6px; background: rgba(14,11,8,.8); display: flex; flex-direction: column; gap: 6px; }
 .tsbw .tsbw-act { display: flex; justify-content: space-between; gap: 10px; font: 13.5px Inter, sans-serif; color: #8f826a; }
-.tsbw .tsbw-act small { font: 13px Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #8f826a !important; }
+.tsbw .tsbw-act small { font: 13px Inter, sans-serif; letter-spacing: 0 !important; text-transform: none; color: #8f826a !important; }
 .tsbw .tsbw-act.done span { color: #98c873; }
 .tsbw .tsbw-act.next span { color: #f0e6d0; }
 .tsbw .tsbw-right { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding: 32px 48px 76px 40px; box-sizing: border-box; }
@@ -1713,7 +1710,7 @@ html body #app > section.tsbw::before { content: ""; position: absolute; inset: 
 #app .tsbw button.tsbw-pick:focus-visible { outline: 3px solid #e5bb67; outline-offset: 4px; border-radius: 10px; }
 #app .tsbw button.tsbw-pick > span { font: 600 10.5px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8f826a; }
 #app .tsbw button.tsbw-pick.on > span { color: #e0b862; }
-html body #app .tsbw .tsbw-pick .card { width: 196px !important; min-height: 292px !important; margin: 0 !important; }
+html body #app .tsbw .tsbw-pick .card { width: 196px !important; min-height: 292px; margin: 0; }
 .tsbw .tsbw-detail { display: flex; align-items: center; gap: 24px; padding: 18px 22px; min-height: 64px; border: 1px solid rgba(224,184,98,.5); border-radius: 8px; background: rgba(14,11,8,.9); }
 .tsbw .tsbw-say { flex: 1; display: flex; flex-direction: column; gap: 6px; }
 .tsbw .tsbw-say p { margin: 0; font: 15px/1.45 Inter, sans-serif; color: #e6dac2; }
@@ -1865,25 +1862,25 @@ body.tsz-on #art-preview {
 
 /* ── the map on a wide screen: the chart gets the room, the side panel a column's width ── */
 @media (min-width: 1100px) {
-  html body #app section.ts-campaign-layout.tsmc { grid-template-columns: 250px max-content minmax(330px, 460px) !important; justify-content: center; column-gap: 28px !important; }
+  html body #app section.ts-campaign-layout.tsmc { grid-template-columns: 250px max-content minmax(330px, 460px) !important; justify-content: center; column-gap: 28px; }
   html body #app .tsmc .ts-campaign-map.tsm-v2 .campaign-parchment { height: max(520px, calc(calc(100 * var(--vh, 1svh)) - var(--tsmc-top, 60px) - 112px)) !important; }
   html body #app .tsmc .campaign-sidebar p, html body #app .tsmc .campaign-sidebar .hint { font-size: 15.5px !important; line-height: 1.5 !important; }
   html body #app .tsmc .tsmc-next p { font-size: 14.5px; }
 }
 
 /* the boss's signature cards: big enough to read at a glance */
-html body #app .tsbw .tsbw-cards .card { width: 228px !important; min-height: 344px !important; }
+html body #app .tsbw .tsbw-cards .card { width: 228px !important; min-height: 344px; }
 
 /* ── the contract board fits one screen: the Accept buttons are visible without scrolling ── */
 @media (min-width: 901px) {
-  html body #app .ts-contract-board { margin: 22px auto 26px !important; padding: 24px 34px 22px !important; max-width: 1180px; }
-  html body #app .ts-contract-board > h1 { margin: 4px 0 6px !important; }
-  html body #app .ts-contract-offers { margin: 18px 0 10px !important; gap: 24px !important; }
-  html body #app .ts-contract-offer { min-height: 0 !important; gap: 8px !important; padding: 18px 20px 16px !important; }
+  html body #app .ts-contract-board { margin: 22px auto 26px; padding: 24px 34px 22px; max-width: 1180px; }
+  html body #app .ts-contract-board > h1 { margin: 4px 0 6px; }
+  html body #app .ts-contract-offers { margin: 18px 0 10px; gap: 24px !important; }
+  html body #app .ts-contract-offer { min-height: 0; gap: 8px; padding: 18px 20px 16px !important; }
   html body #app .ts-contract-offer .tsc-ally { height: 104px; }
   html body #app .ts-contract-offer p { line-height: 1.3 !important; }
   html body #app .ts-contract-offer .tsc-chain { line-height: 1.3 !important; }
-  html body #app .ts-contract-offer button { margin-top: auto !important; }
+  html body #app .ts-contract-offer button { margin-top: auto; }
 }
 
 /* ── ts-elite-offer: an elite's new path as before → after (11-elites showOffer) ── */

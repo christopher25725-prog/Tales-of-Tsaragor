@@ -10,7 +10,7 @@ body.ts-battle-screen { overflow: hidden; }
   box-sizing: border-box;
   height: calc(100 * var(--vh, 1vh)) !important;
   min-height: 640px !important;
-  max-height: none !important;
+  max-height: none;
   margin: 0;
   padding: 0 24px 0 !important;
   display: grid !important;
@@ -56,50 +56,50 @@ body.ts-battle-screen { overflow: hidden; }
 #app section.battle.tsx .ts-boss-phase,
 #app section.battle.tsx .war-preparations-heading,
 #app section.battle.tsx .war-preparations-status,
-#app section.battle.tsx .war-preparations-deck { display: none !important; }
+#app section.battle.tsx .war-preparations-deck { display: none; }
 
 /* ── Duel header: your captain ── */
 #app section.battle.tsx .player-commander {
-  grid-area: you !important;
+  grid-area: you;
   z-index: 1;
   align-self: center;
   display: flex !important;
   flex-direction: row !important;
-  flex-wrap: nowrap !important;
+  flex-wrap: nowrap;
   align-items: center !important;
-  justify-content: flex-start !important;
+  justify-content: flex-start;
   gap: 14px !important;
   width: auto !important;
   height: auto !important;
-  padding: 0 !important;
+  padding: 0;
   background: none !important;
   border: 0 !important;
   box-shadow: none !important;
 }
-#app section.battle.tsx .player-portrait { position: static !important; inset: auto !important; transform: none !important; width: 78px !important; height: 78px !important; flex: none; margin: 0 !important; }
+#app section.battle.tsx .player-portrait { position: static; inset: auto !important; transform: none !important; width: 78px !important; height: 78px !important; flex: none; margin: 0; }
 #app section.battle.tsx .player-portrait img,
 #app section.battle.tsx .enemy-leader-portrait,
-#app section.battle.tsx .enemy-leader-portrait img { position: static !important; inset: auto !important; transform: none !important; margin: 0 !important; }
+#app section.battle.tsx .enemy-leader-portrait img { position: static; inset: auto !important; transform: none !important; margin: 0; }
 #app section.battle.tsx .player-portrait img {
   width: 78px !important; height: 78px !important; object-fit: cover;
-  border-radius: 50% !important; border: 2px solid #c2a36a !important;
+  border-radius: 50%; border: 2px solid #c2a36a !important;
 }
 #app section.battle.tsx .player-vitals {
-  display: grid !important; gap: 5px; min-width: 0; width: min(420px, 100%) !important;
-  padding: 0 !important; background: none !important; border: 0 !important; text-align: left !important;
+  display: grid; gap: 5px; min-width: 0; width: min(420px, 100%) !important;
+  padding: 0; background: none !important; border: 0 !important; text-align: left;
 }
-#app section.battle.tsx .player-vitals > strong { font: 600 13px/1.2 Inter, Arial, sans-serif !important; color: #e3d7be; order: 2; }
+#app section.battle.tsx .player-vitals > strong { font: 600 13px/1.2 Inter, Arial, sans-serif; color: #e3d7be; order: 2; }
 #app section.battle.tsx .player-vitals .ts-captain-gold,
 #app section.battle.tsx .player-vitals .owned-relics { display: none !important; }
-#app section.battle.tsx .player-commander, #app section.battle.tsx .player-vitals { min-height: 0 !important; max-height: 96px; }
-#app section.battle.tsx .player-vitals, #app section.battle.tsx .enemy-vitals { height: auto !important; flex: 1 1 auto !important; max-width: 400px !important; }
+#app section.battle.tsx .player-commander, #app section.battle.tsx .player-vitals { min-height: 0; max-height: 96px; }
+#app section.battle.tsx .player-vitals, #app section.battle.tsx .enemy-vitals { height: auto !important; flex: 1 1 auto; max-width: 400px !important; }
 
 /* ── Duel header: the enemy commander ── */
 #app section.battle.tsx > .enemy-plan {
   grid-area: foe !important;
   z-index: 1;
   align-self: center !important;
-  justify-self: end !important;
+  justify-self: end;
   display: flex !important; align-items: center !important; justify-content: flex-end !important;
   width: min(560px, 100%) !important;
   height: auto !important;
@@ -111,26 +111,25 @@ body.ts-battle-screen { overflow: hidden; }
 }
 #app section.battle.tsx .enemy-plan .portrait { width: auto !important; height: auto !important; padding: 0 !important; background: none !important; border: 0 !important; }
 #app section.battle.tsx .enemy-commander {
-  display: flex !important; flex-direction: row-reverse !important; flex-wrap: nowrap !important; align-items: center !important; gap: 14px !important;
-  width: auto !important; height: auto !important; padding: 0 !important; background: none !important; border: 0 !important;
+  display: flex; flex-direction: row-reverse !important; flex-wrap: nowrap; align-items: center !important; gap: 14px !important;
+  width: auto !important; height: auto !important; padding: 0; background: none !important; border: 0 !important;
 }
-#app section.battle.tsx .enemy-leader-portrait { width: 78px !important; height: 78px !important; flex: none; padding: 0 !important; border: 0 !important; background: none !important; border-radius: 50% !important; }
+#app section.battle.tsx .enemy-leader-portrait { width: 78px !important; height: 78px !important; flex: none; padding: 0 !important; border: 0 !important; background: none !important; border-radius: 50%; }
 #app section.battle.tsx .enemy-leader-portrait img {
-  width: 78px !important; height: 78px !important; object-fit: cover; border-radius: 50% !important;
+  width: 78px !important; height: 78px !important; object-fit: cover; border-radius: 50%;
   border: 2px solid #c0584c !important;
 }
-#app section.battle.tsx .enemy-vitals {
-  flex: 1; display: grid !important; gap: 5px; justify-items: end; text-align: right !important;
-  padding: 0 !important; background: none !important; border: 0 !important; min-width: 0;
+#app section.battle.tsx .enemy-vitals { display: grid; gap: 5px; justify-items: end; text-align: right;
+  padding: 0; background: none !important; border: 0 !important; min-width: 0;
 }
-#app section.battle.tsx .enemy-vitals > small { order: 1; font: 700 22px/1 'Cormorant Garamond', Georgia, serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #e3d7be !important; }
+#app section.battle.tsx .enemy-vitals > small { order: 1; font: 700 22px/1 'Cormorant Garamond', Georgia, serif; letter-spacing: 0 !important; text-transform: none; color: #e3d7be !important; }
 #app section.battle.tsx .enemy-vitals > button {
-  order: 3; min-height: 30px !important; height: auto !important; padding: 4px 12px !important; width: auto !important;
-  font: 600 12.5px Inter, Arial, sans-serif !important; border-radius: 999px !important;
+  order: 3; min-height: 30px; height: auto !important; padding: 4px 12px !important; width: auto !important;
+  font: 600 12.5px Inter, Arial, sans-serif !important; border-radius: 999px;
   border: 1px solid #c0584c !important; background: rgba(90, 31, 26, .85) !important; color: #ffe1da !important;
 }
 #app section.battle.tsx .enemy-vitals > p {
-  order: 4; margin: 0 !important; font-size: 12px !important; line-height: 1.35 !important; color: #cfc3a8 !important;
+  order: 4; margin: 0; font-size: 12px; line-height: 1.35; color: #cfc3a8 !important;
   max-width: 420px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 /* health bars (added) */
@@ -146,7 +145,7 @@ body.ts-battle-screen { overflow: hidden; }
   position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1;
   display: grid; justify-items: center; gap: 3px; text-align: center; pointer-events: none; width: 320px;
 }
-.tsx-mid small { font-size: 12px !important; color: #a99e8c !important; letter-spacing: 0 !important; text-transform: none !important; }
+.tsx-mid small { font-size: 12px; color: #a99e8c !important; letter-spacing: 0 !important; text-transform: none; }
 .tsx-mid strong { font: 700 26px/1 'Cormorant Garamond', Georgia, serif; color: #c2a36a; }
 .tsx-mid .tsx-pips { display: flex; gap: 5px; margin-top: 2px; }
 .tsx-mid .tsx-pips i { width: 40px; height: 5px; border-radius: 3px; background: #3a3026; }
@@ -161,7 +160,7 @@ body.ts-battle-screen { overflow: hidden; }
   justify-self: center; width: min(1400px, 100%) !important; height: auto !important;
   padding: 2px 6px !important; background: none !important; border: 0 !important;
 }
-#app section.battle.tsx .battle-field-label span { font-size: 12px !important; letter-spacing: .06em !important; color: #a99e8c !important; }
+#app section.battle.tsx .battle-field-label span { font-size: 12px; letter-spacing: .06em !important; color: #a99e8c !important; }
 #app section.battle.tsx .enemy-formation { grid-area: eboard !important; }
 #app section.battle.tsx .allied-formation { grid-area: aboard !important; }
 #app section.battle.tsx .formation-board {
@@ -171,8 +170,8 @@ body.ts-battle-screen { overflow: hidden; }
 }
 #app section.battle.tsx .formation-slot {
   position: relative; width: auto !important; height: 100% !important; min-height: 0;
-  display: flex !important; flex-direction: column; align-items: center; justify-content: center;
-  border-radius: 12px !important; background: rgba(10, 9, 7, .32) !important; border: 1px solid rgba(169, 158, 140, .2) !important;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border-radius: 12px; background: rgba(10, 9, 7, .32) !important; border: 1px solid rgba(169, 158, 140, .2) !important;
 }
 #app section.battle.tsx .formation-slot > .unit-button { zoom: var(--tsx-unit-zoom, 1); }
 #app section.battle.tsx .formation-slot > .withdraw { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); z-index: 3; }
@@ -189,7 +188,7 @@ body.ts-battle-screen { overflow: hidden; }
 .tsx-intent.load { background: rgba(74, 58, 18, .94); border-color: #e8c063; color: #fff1c9; }
 
 /* ── Bottom: energy and captain power (left) ── */
-.tsx-energy { grid-area: left1 !important; z-index: 2; display: grid; justify-items: center; gap: 6px; align-self: end; padding-bottom: 4px; }
+.tsx-energy { grid-area: left1; z-index: 2; display: grid; justify-items: center; gap: 6px; align-self: end; padding-bottom: 4px; }
 .tsx-energy .tsx-gems { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; max-width: 260px; }
 .tsx-energy .tsx-gems i {
   width: 24px; height: 24px; transform: rotate(45deg); border-radius: 5px;
@@ -197,32 +196,32 @@ body.ts-battle-screen { overflow: hidden; }
 }
 .tsx-energy .tsx-gems i.spent { background: #2a2219; box-shadow: inset 0 0 0 1px #6b5a40; }
 .tsx-energy b { font: 700 22px/1 Inter, Arial, sans-serif; color: #e3d7be; }
-.tsx-energy b small { font: 500 12px Inter, Arial, sans-serif !important; color: #a99e8c !important; letter-spacing: 0 !important; text-transform: none !important; }
+.tsx-energy b small { font: 500 12px Inter, Arial, sans-serif; color: #a99e8c !important; letter-spacing: 0 !important; text-transform: none; }
 #app section.battle.tsx .ts-cap-panel {
-  grid-area: left2 !important; z-index: 2; align-self: start;
-  width: auto !important; height: auto !important; max-height: none !important; padding: 10px 12px !important; margin: 0 !important;
-  border-radius: 12px !important; background: rgba(16, 14, 11, .9) !important; border: 1px solid #514738 !important;
-  display: grid !important; gap: 6px; position: static !important; inset: auto !important;
+  grid-area: left2; z-index: 2; align-self: start;
+  width: auto !important; height: auto !important; max-height: none; padding: 10px 12px !important; margin: 0 !important;
+  border-radius: 12px; background: rgba(16, 14, 11, .9) !important; border: 1px solid #514738 !important;
+  display: grid; gap: 6px; position: static; inset: auto !important;
 }
 #app section.battle.tsx .ts-cap-panel > .ts-cap-heading,
 #app section.battle.tsx .ts-cap-panel > .ts-cap-compact-summary,
 #app section.battle.tsx .ts-cap-panel > .ts-cap-details,
 #app section.battle.tsx .ts-cap-panel > .ts-cap-ability-line:first-of-type { display: none !important; }
-#app section.battle.tsx .ts-cap-panel > .ts-cap-ability-line { display: block !important; margin: 0 !important; font-size: 12.5px !important; line-height: 1.35 !important; color: #e3d7be !important; }
+#app section.battle.tsx .ts-cap-panel > .ts-cap-ability-line { display: block !important; margin: 0; font-size: 12.5px; line-height: 1.35; color: #e3d7be !important; }
 #app section.battle.tsx .ts-cap-panel .ts-cap-ability-label { color: #c2a36a; font-weight: 600; margin-right: 6px; }
-#app section.battle.tsx .ts-cap-panel .ts-cap-actions { display: flex !important; }
+#app section.battle.tsx .ts-cap-panel .ts-cap-actions { display: flex; }
 #app section.battle.tsx .ts-cap-panel .ts-cap-actions button {
-  width: 100% !important; min-height: 38px !important; border-radius: 9px !important;
-  border: 1px solid #c2a36a !important; background: #3a1714 !important; color: #ffe1da !important; font: 600 13px Inter, Arial, sans-serif !important;
+  width: 100% !important; min-height: 38px; border-radius: 9px;
+  border: 1px solid #c2a36a !important; background: #3a1714 !important; color: #ffe1da !important; font: 600 13px Inter, Arial, sans-serif;
 }
 #app section.battle.tsx .battle-actions > button[onclick^="showTrinkets"] {
-  grid-area: left3 !important; z-index: 2; justify-self: start; align-self: start; margin-top: 4px !important;
-  height: 32px !important; padding: 0 12px !important; border-radius: 8px !important; font-size: 12.5px !important;
+  grid-area: left3; z-index: 2; justify-self: start; align-self: start; margin-top: 4px;
+  height: 32px !important; padding: 0 12px !important; border-radius: 8px; font-size: 12.5px;
 }
 
 /* ── Bottom: the fanned hand ── */
 #app section.battle.tsx > .hand {
-  grid-area: hand !important; z-index: 3; position: static !important;
+  grid-area: hand !important; z-index: 3; position: static;
   width: 100% !important; height: calc(256px * var(--tsx-hand-zoom, 1)) !important; min-height: 0; max-height: none !important; align-self: end;
   display: flex !important; justify-content: center; align-items: flex-end;
   padding: 0 0 38px !important; margin: 0 !important; gap: 0 !important;
@@ -230,7 +229,7 @@ body.ts-battle-screen { overflow: hidden; }
 }
 #app section.battle.tsx > .hand > .hand-card {
   --k: 0;
-  position: relative;  margin: 0 -16px !important;
+  position: relative;  margin: 0 -16px;
   transform-origin: 50% 120%;
   transform: translateY(calc(var(--k) * var(--k) * 2px)) rotate(calc(var(--k) * 2deg));
   transition: transform .18s ease, filter .18s ease;
@@ -245,8 +244,8 @@ body.ts-battle-screen { overflow: hidden; }
 /* Cycle sits just below its card (in the hand's bottom padding), big enough to hit, and is always
    faintly visible: hovering a card lifts it, and the button rides along with the card */
 #app section.battle.tsx > .hand > .hand-card > .cycle {
-  position: absolute !important; left: 50%; bottom: -30px; transform: translateX(-50%); z-index: 2; margin: 0 !important;
-  min-height: 28px !important; height: auto !important; padding: 4px 14px !important; font-size: 13px !important; line-height: 1.2 !important; white-space: nowrap;
+  position: absolute; left: 50%; bottom: -30px; transform: translateX(-50%); z-index: 2; margin: 0 !important;
+  min-height: 28px !important; height: auto !important; padding: 4px 14px !important; font-size: 13px !important; line-height: 1.2; white-space: nowrap;
   opacity: .55; transition: opacity .15s;
 }
 #app section.battle.tsx > .hand > .hand-card:hover > .cycle,
@@ -256,51 +255,51 @@ body.ts-battle-screen { overflow: hidden; }
 #app section.battle.tsx > .hand > .hand-card { width: 136px !important; flex: 0 0 136px !important; zoom: var(--tsx-hand-zoom, 1); }
 #app section.battle.tsx > .hand .card { width: 136px !important; height: 214px !important; }
 #app section.battle.tsx > .hand .card > img { height: 64px !important; min-height: 0 !important; object-fit: cover; }
-#app section.battle.tsx > .hand .card > .ts-card-info { flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; max-height: none !important; overflow: hidden; }
+#app section.battle.tsx > .hand .card > .ts-card-info { flex: 1 1 auto; min-height: 0 !important; height: auto !important; max-height: none; overflow: hidden; }
 #app section.battle.tsx > .hand .card.tsx-dense .ts-card-rules,
 #app section.battle.tsx > .hand .card.tsx-dense .ts-deploy-copy,
 #app section.battle.tsx > .hand .card.tsx-dense .ts-deathrattle-copy { font-size: 10px !important; line-height: 1.22 !important; }
 /* card text: smaller rules, no cut-off */
 #app section.battle.tsx .hand .card .ts-card-rules,
 #app section.battle.tsx .hand .card .ts-deploy-copy,
-#app section.battle.tsx .hand .card .ts-deathrattle-copy { font-size: 11px !important; line-height: 1.27 !important; }
+#app section.battle.tsx .hand .card .ts-deathrattle-copy { font-size: 11px; line-height: 1.27; }
 #app section.battle.tsx .hand .card .card-lore { display: none !important; }
 
 /* ── Bottom right: End Turn, War Preparations and the piles ── */
 #app section.battle.tsx .battle-actions > button.primary {
-  grid-area: right1 !important; z-index: 2; align-self: start; justify-self: stretch; margin-top: 8px !important;
-  height: 62px !important; width: auto !important; border-radius: 14px !important;
+  grid-area: right1; z-index: 2; align-self: start; justify-self: stretch; margin-top: 8px;
+  height: 62px !important; width: auto !important; border-radius: 14px;
   border: 1px solid #e08a76 !important; background: linear-gradient(180deg, #a84a3e, #7e2f27) !important;
-  color: #fff3ea !important; font: 700 19px Inter, Arial, sans-serif !important; box-shadow: 0 8px 22px rgba(160, 60, 45, .45) !important;
+  color: #fff3ea !important; font: 700 19px Inter, Arial, sans-serif; box-shadow: 0 8px 22px rgba(160, 60, 45, .45) !important;
 }
 #app section.battle.tsx .battle-actions > .ts-cancel-placeholder:not(:empty) {
   position: absolute; left: 50%; bottom: 252px; transform: translateX(-50%); z-index: 40;
 }
 #app section.battle.tsx .war-preparations-control {
-  position: absolute !important; right: 230px; bottom: 30px; width: 84px !important; height: 112px !important; z-index: 2;
-  padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; transform: none !important;
+  position: absolute; right: 230px; bottom: 30px; width: 84px !important; height: 112px !important; z-index: 2;
+  padding: 0; margin: 0; background: none !important; border: 0 !important; transform: none !important;
 }
 #app section.battle.tsx .war-preparations-button {
-  width: 84px !important; height: 112px !important; min-height: 0 !important; padding: 8px 6px !important; margin: 0 !important;
-  display: flex !important; flex-direction: column !important; align-items: center; justify-content: center; gap: 4px;
-  border-radius: 8px !important; border: 1px solid #c2a36a !important; background: linear-gradient(180deg, #3a2c17, #22190f) !important;
-  font: 600 11px/1.2 Inter, Arial, sans-serif !important; color: #f3e6c6 !important; text-align: center; white-space: normal !important;
+  width: 84px !important; height: 112px !important; min-height: 0; padding: 8px 6px !important; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border-radius: 8px; border: 1px solid #c2a36a !important; background: linear-gradient(180deg, #3a2c17, #22190f) !important;
+  font: 600 11px/1.2 Inter, Arial, sans-serif; color: #f3e6c6 !important; text-align: center; white-space: normal;
   box-shadow: 0 10px 20px rgba(0, 0, 0, .55) !important;
 }
-#app section.battle.tsx .war-preparations-button .war-preparations-icon { font-size: 18px !important; margin: 0 !important; color: #e8c063; }
-#app section.battle.tsx .war-preparations-button small { font-size: 10px !important; opacity: .85; letter-spacing: 0 !important; text-transform: none !important; }
+#app section.battle.tsx .war-preparations-button .war-preparations-icon { font-size: 18px; margin: 0; color: #e8c063; }
+#app section.battle.tsx .war-preparations-button small { font-size: 10px; opacity: .85; letter-spacing: 0 !important; text-transform: none; }
 #app section.battle.tsx .war-preparations-control::after {
   content: "War prep"; position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font: 600 11px Inter, Arial, sans-serif; color: #e3d7be;
 }
 #app section.battle.tsx > .ts-pile-rail {
-  grid-area: auto !important; z-index: 2; position: absolute !important; right: 24px; bottom: 30px; inset-inline-start: auto; top: auto !important;
-  display: flex !important; gap: 22px; width: auto !important; height: auto !important;
-  padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important;
+  grid-area: auto; z-index: 2; position: absolute; right: 24px; bottom: 30px; inset-inline-start: auto; top: auto !important;
+  display: flex; gap: 22px; width: auto !important; height: auto !important;
+  padding: 0; margin: 0 !important; background: none !important; border: 0 !important;
 }
-#app section.battle.tsx .ts-pile-dock { width: 84px !important; height: 118px !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; position: relative; }
+#app section.battle.tsx .ts-pile-dock { width: 84px !important; height: 118px !important; margin: 0; padding: 0; background: none !important; border: 0 !important; position: relative; }
 #app section.battle.tsx > .ts-pile-rail > .ts-pile-dock > button {
-  position: relative; width: 78px !important; height: 112px !important; min-height: 0 !important; max-height: 112px !important; padding: 0 !important;
-  border-radius: 8px !important; border: 2px solid #c2a36a !important; overflow: visible !important;
+  position: relative; width: 78px !important; height: 112px !important; min-height: 0 !important; max-height: 112px; padding: 0 !important;
+  border-radius: 8px; border: 2px solid #c2a36a !important; overflow: visible !important;
   background: url(../assets/964f2a0312db.webp) center/cover no-repeat !important;
   box-shadow: 3px 3px 0 #241b14, 6px 6px 0 #1d1611, 0 10px 20px rgba(0, 0, 0, .55) !important;
 }
@@ -308,7 +307,7 @@ body.ts-battle-screen { overflow: hidden; }
 #app section.battle.tsx .ts-pile-dock > button .ts-pile-symbol { display: none !important; }
 #app section.battle.tsx .ts-pile-dock > button small {
   position: absolute; left: 0; right: 0; bottom: -18px; font: 600 11px Inter, Arial, sans-serif !important;
-  letter-spacing: 0 !important; text-transform: none !important; color: #e3d7be !important; text-align: center;
+  letter-spacing: 0 !important; text-transform: none; color: #e3d7be !important; text-align: center;
 }
 #app section.battle.tsx .ts-pile-dock > button .ts-pile-count {
   position: absolute; right: -9px; top: -10px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px;
@@ -356,8 +355,8 @@ body.ts-battle-screen { overflow: hidden; }
 
 /* ── Phones and small windows ── */
 @media (max-width: 900px) {
-  body.ts-battle-screen { overflow: auto !important; }
-  body.ts-battle-screen > header { display: none !important; }
+  body.ts-battle-screen { overflow: auto; }
+  body.ts-battle-screen > header { display: none; }
   #app section.battle.act-battle.tsx {
     height: auto !important; min-height: calc(100 * var(--vh, 1vh)) !important; overflow: visible; padding: 8px 10px 0 !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
@@ -372,10 +371,10 @@ body.ts-battle-screen { overflow: hidden; }
   #app section.battle.tsx::before { display: none; }
   .tsx-mid { display: none; }
   #app section.battle.tsx > .enemy-plan, #app section.battle.tsx .player-commander {
-    justify-self: stretch !important; width: auto !important; max-height: none !important;
-    padding: 8px 10px !important; border-radius: 12px !important; background: rgba(16, 14, 11, .9) !important; border: 1px solid #514738 !important;
+    justify-self: stretch !important; width: auto !important; max-height: none;
+    padding: 8px 10px !important; border-radius: 12px; background: rgba(16, 14, 11, .9) !important; border: 1px solid #514738 !important;
   }
-  #app section.battle.tsx .player-vitals { max-height: none !important; max-width: none !important; }
+  #app section.battle.tsx .player-vitals { max-height: none; max-width: none !important; }
   #app section.battle.tsx .player-portrait, #app section.battle.tsx .player-portrait img,
   #app section.battle.tsx .enemy-leader-portrait, #app section.battle.tsx .enemy-leader-portrait img { width: 52px !important; height: 52px !important; }
   #app section.battle.tsx .enemy-vitals > small, .tsx-name { font-size: 18px !important; }
@@ -384,7 +383,7 @@ body.ts-battle-screen { overflow: hidden; }
      max-height: none !important; overflow: visible !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;  gap: 6px !important;
   }
-  #app section.battle.tsx .formation-slot {   overflow: hidden; justify-content: flex-end !important; padding-bottom: 4px; }
+  #app section.battle.tsx .formation-slot {   overflow: hidden; justify-content: flex-end; padding-bottom: 4px; }
   #app section.battle.tsx > .hand {
     height: auto !important; overflow-x: auto !important; overflow-y: visible !important;
     justify-content: flex-start !important; align-items: flex-end; padding: 6px 2px 8px !important;
@@ -396,18 +395,18 @@ body.ts-battle-screen { overflow: hidden; }
   #app section.battle.tsx .ts-cap-panel { justify-self: stretch; }
   #app section.battle.tsx .battle-actions > button[onclick^="showTrinkets"] { grid-area: piles !important;   }
   #app section.battle.tsx > .ts-pile-rail { position: static !important; grid-area: piles !important;   }
-  body.ts-battle-screen:not(.tsx-menu-open) #music-dock { display: none !important; }
+  body.ts-battle-screen:not(.tsx-menu-open) #music-dock { display: none; }
   html body.ts-battle-screen.tsx-menu-open #music-dock { display: flex !important; position: fixed !important; inset: auto 20px 24px auto !important; z-index: 47 !important; }
   #app section.battle.tsx.tsx-open-menu .battle-head { bottom: 84px !important; }
   /* the bottom bar: energy and End Turn stay in reach */
   .tsx-energy, #app section.battle.tsx .battle-actions > button.primary {
-        align-self: stretch !important;
+        align-self: stretch;
     background: rgba(10, 9, 7, .96); border-top: 1px solid #514738;
   }
-  .tsx-energy { display: flex; align-items: center;  justify-content: flex-start;  margin-right: 0 !important; }
+  .tsx-energy { display: flex; align-items: center;  justify-content: flex-start;  margin-right: 0; }
   .tsx-energy b { font-size: 16px; }
   #app section.battle.tsx .battle-actions > button.primary {
-    margin-left: 0 !important; margin-top: 0 !important; height: auto !important; min-height: 58px; border-radius: 0 !important;
+    margin-left: 0; margin-top: 0; border-radius: 0 !important;
     padding: 0 12px !important; box-shadow: none !important; 
   }
   .tsx-drawer { width: min(340px, calc(92 * var(--vw, 1vw))); }

@@ -114,7 +114,7 @@ html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1320px !imp
 /* ── end ts-map-v2 ── */
 
 /* ── contracts v2: patrons, allies, the whole-road contract ── */
-html body #app .ts-contract-offer .tsc-patron { margin: 2px 0 0 !important; font: 400 15px/1.2 "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps; font-style: normal !important; color: #5c1810 !important; }
+html body #app .ts-contract-offer .tsc-patron { margin: 2px 0 0; font: 400 15px/1.2 "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps; font-style: normal !important; color: #5c1810 !important; }
 html body #app .ts-contract-offer .tsc-quote { font: italic 15px/1.35 "TS Crimson", Georgia, serif !important; color: #4e3f2a !important; }
 html body #app .ts-contract-offer .tsc-ally { display: block; width: 100%; height: 120px; object-fit: cover; object-position: 50% 25%; margin: 4px 0 2px; filter: sepia(.25) saturate(.8) contrast(1.1); box-shadow: 0 0 0 1px #1d1710, 0 0 0 3px #e6dbc0, 0 0 0 3.6px rgba(29, 23, 16, .5); }
 html body #app .ts-contract-offer .tsc-chain { font: 15px/1.35 "TS Crimson", Georgia, serif !important; font-style: normal !important; color: #2e2418 !important; border-top: 1px solid rgba(60, 45, 25, .25); padding-top: 8px; }
@@ -296,9 +296,9 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-retain, .ts-manual-kw.ts-kw-re
 /* ── ts-keyword-row: several badges sit side by side ── */
 html :is(#app, body) .card .ts-card-info .ts-keywords {
   flex-direction: row !important;
-  flex-wrap: wrap !important;
+  flex-wrap: wrap;
   align-items: center !important;
-  gap: 3px 5px !important;
+  gap: 3px 5px;
 }
 
 /* ── ts-drag-play ── */

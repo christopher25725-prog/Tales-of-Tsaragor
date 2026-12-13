@@ -308,5 +308,105 @@
   "styles": "9eb161f3fbe5fa26",
   "png": "5240195b0ccf4a36",
   "elements": 330
+ },
+ "journal@desktop": {
+  "styles": "f8d3c09b89394ce9",
+  "png": "c9aa91e40090cc1c",
+  "elements": 191
+ },
+ "journal@phone": {
+  "styles": "3b49bd2418fadc96",
+  "png": "34d680ef3464d920",
+  "elements": 191
+ },
+ "elite-fate@desktop": {
+  "styles": "daa47a1b908fe314",
+  "png": "45bdf5e79dd6accd",
+  "elements": 171
+ },
+ "elite-fate@phone": {
+  "styles": "db8b4bc64de3578f",
+  "png": "b130ae8ff1f75757",
+  "elements": 171
+ },
+ "boss-reward@desktop": {
+  "styles": "728103a47cee433c",
+  "png": "3493975b9bec38ee",
+  "elements": 201
+ },
+ "boss-reward@phone": {
+  "styles": "38d03389e3d76c5b",
+  "png": "163bda9c3d8d67a4",
+  "elements": 201
+ },
+ "lair-spoils@desktop": {
+  "styles": "b5c33a0de41f7356",
+  "png": "b0412d2c8a38fada",
+  "elements": 213
+ },
+ "lair-spoils@phone": {
+  "styles": "53cad98932ffe7d8",
+  "png": "00f23d63d83d5509",
+  "elements": 213
+ },
+ "ending-choice@desktop": {
+  "styles": "eec05382194f7cec",
+  "png": "333b185b01e5f8f0",
+  "elements": 179
+ },
+ "ending-choice@phone": {
+  "styles": "11115273b6568e5d",
+  "png": "2981a03a20c46b03",
+  "elements": 179
+ },
+ "keepers-tab@desktop": {
+  "styles": "d471dd731794749e",
+  "png": "949b29ee635f1e94",
+  "elements": 805
+ },
+ "keepers-tab@phone": {
+  "styles": "1ba4474820079e2c",
+  "png": "d1fcd683bca21f42",
+  "elements": 805
+ },
+ "trophy-wall@desktop": {
+  "styles": "3c681d30e530b5ce",
+  "png": "dbbd833e762797ce",
+  "elements": 257
+ },
+ "trophy-wall@phone": {
+  "styles": "7d36c369787ffa00",
+  "png": "a12648690f4032cb",
+  "elements": 257
+ },
+ "inn-train@desktop": {
+  "styles": "9c2b6f7e721765de",
+  "png": "ef252dd357986038",
+  "elements": 273
+ },
+ "inn-train@phone": {
+  "styles": "d49e0b02727dc838",
+  "png": "a2b3deb6630dfd51",
+  "elements": 273
+ },
+ "plague-cart@desktop": {
+  "styles": "460af7a6aeab655a",
+  "png": "fcd8324c89c2749a",
+  "elements": 118
+ },
+ "plague-cart@phone": {
+  "styles": "6bba90d902f777bc",
+  "png": "eeb4b31799873410",
+  "elements": 118
+ },
+ "between-acts@desktop": {
+  "styles": "4e78a3db8770173a",
+  "png": "df39826395bff3fa",
+  "elements": 135
+ },
+ "between-acts@phone": {
+  "styles": "66afafcc0a0ce238",
+  "png": "2c6afae8bdef3bbf",
+  "elements": 135
  }
 }
