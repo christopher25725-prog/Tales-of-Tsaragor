@@ -110,21 +110,6 @@
   };
   /* Existing event structure remains intact; a recruit is an alternative to the deserter reward. */
 
-  window.resolveNamedRecruit = function () {
-    if (
-      !R ||
-      !R.active ||
-      R.active.type !== "event" ||
-      (R.act + R.active.lane) % 3 !== 2 ||
-      tsNamedOwned("mara_vesk")
-    )
-      return;
-    R.deck.push("mara_vesk");
-    tsNamedMark("mara_vesk");
-    discover("mara_vesk");
-    R.journal.push("Mara Vesk joined the company on the road.");
-    completeStop();
-  };
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -521,10 +506,6 @@ function tsRewardClick(event, kind, id) {
   // Never offer encounter-exclusive prizes through ordinary victory, elite, or shop pools.
   for (let i = 0; i < REWARDS.length; i++)
     REWARDS[i] = REWARDS[i].filter((id) => !NAMED.includes(id) && !C[id]?.eventOnly);
-  const baseTrinketPool = trinketPool;
-  trinketPool = function () {
-    return baseTrinketPool().filter((id) => !T[id].eventOnly);
-  };
   const baseChoices = cardChoices;
   cardChoices = function (rare = false) {
     return baseChoices(rare).filter((id) => !NAMED.includes(id) && !C[id]?.eventOnly);
@@ -1050,52 +1031,4 @@ function tsRewardClick(event, kind, id) {
       /[&<>"']/g,
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
     );
-  function profile() {
-    screen = "profile";
-    closeModal();
-    header();
-    const historic = Array.isArray(M.history) ? M.history : [];
-    const runs = Math.max(stats.runs, historic.length),
-      finished = Math.max(stats.completed, historic.length);
-    const wins = Math.max(stats.wins, historic.filter((h) => h.win).length);
-    const companyCounts = CO.map((c, i) =>
-      Math.max(stats.companies[i] || 0, historic.filter((h) => h.company === i).length),
-    );
-    const totalCompany = companyCounts.reduce((a, b) => a + b, 0);
-    const favIndex = companyCounts.indexOf(Math.max(...companyCounts));
-    const mostPlayed = Object.entries(stats.cards)
-      .filter(([id, n]) => C[id] && n > 0)
-      .sort((a, b) => b[1] - a[1])[0];
-    const awards = [
-      ["first", "First Contract", "Begin your first mercenary run.", runs >= 1, "⚑"],
-      ["veteran", "Seasoned Commander", "Complete 5 expeditions.", finished >= 5, "⚔"],
-      ["road", "Road-Worn", "Complete 20 expeditions.", finished >= 20, "✦"],
-      ["victory", "The Road Endures", "Win a complete campaign.", wins >= 1, "♛"],
-      ["champion", "Conqueror of Tsaragor", "Win 5 complete campaigns.", wins >= 5, "♜"],
-      [
-        "variety",
-        "Four Standards",
-        "Lead all four mercenary companies.",
-        companyCounts.every((n) => n > 0),
-        "❖",
-      ],
-      ["cards", "A Hand Well Played", "Play 100 cards across battles.", stats.cardsPlayed >= 100, "✧"],
-      ["cards500", "Master Tactician", "Play 500 cards across battles.", stats.cardsPlayed >= 500, "✥"],
-      ["battles", "Battle-Hardened", "Win 25 battles.", stats.battles >= 25, "⚒"],
-    ];
-    const achieved = awards.filter((a) => a[3]).length;
-    const bars = CO.map(
-      (c, i) =>
-        `<div class="ts-profile-bar-row"><span>${esc(c.name)}</span><div class="ts-profile-bar"><span style="width:${totalCompany ? Math.round((companyCounts[i] / Math.max(...companyCounts)) * 100) : 0}%"></span></div><b>${companyCounts[i]}</b></div>`,
-    ).join("");
-    const favorite = totalCompany
-      ? `<div class="ts-profile-feature">${window.tsCompanyHeraldry && window.tsCompanyHeraldry[favIndex] ? `<img src="${window.tsCompanyHeraldry[favIndex]}" alt="">` : ""}<div><small>MOST PLAYED COMPANY</small><br><strong>${esc(CO[favIndex].name)}</strong><p class="muted">${companyCounts[favIndex]} runs started</p></div></div>`
-      : '<p class="muted">Begin a run to establish your favourite company.</p>';
-    const cardFav = mostPlayed
-      ? `<div class="ts-profile-feature"><img src="${CARD_ART[mostPlayed[0]] || EMBEDDED_ASSETS[C[mostPlayed[0]].img]}" alt=""><div><small>MOST PLAYED CARD</small><br><strong>${esc(C[mostPlayed[0]].name)}</strong><p class="muted">Played ${mostPlayed[1]} times</p></div></div>`
-      : '<p class="muted">Play cards in battle to start tracking your favourites. Older plays were not recorded.</p>';
-    $("#app").innerHTML =
-      `<section class="ts-profile"><div class="ts-profile-top"><div><small>THE MERCENARY'S RECORD</small><h1>Player Profile</h1><p class="lead">Your history across the roads of Tsaragor.</p></div><button onclick="menu()">← Main Menu</button></div><div class="ts-profile-stats"><div class="ts-profile-stat"><small>RUNS STARTED</small><strong>${runs}</strong></div><div class="ts-profile-stat"><small>CAMPAIGNS WON</small><strong>${wins}</strong></div><div class="ts-profile-stat"><small>BATTLES WON</small><strong>${stats.battles}</strong></div><div class="ts-profile-stat"><small>CARDS PLAYED</small><strong>${stats.cardsPlayed}</strong></div></div><div class="ts-profile-grid"><div class="ts-profile-panel"><h2>Company Allegiance</h2>${favorite}${bars}</div><div class="ts-profile-panel"><h2>Favourite Card</h2>${cardFav}<p class="muted">Card usage counts successful plays, including deployed units. Tracking begins with this version.</p></div></div><div class="ts-profile-panel" style="margin-top:18px"><div class="ts-profile-top"><h2>Achievements</h2><small>${achieved} / ${awards.length} UNLOCKED</small></div><div class="ts-profile-achievements">${awards.map((a) => `<div class="ts-profile-achievement ${a[3] ? "" : "locked"}"><span class="symbol">${a[3] ? a[4] : "◇"}</span><div><b>${esc(a[1])}</b><p>${esc(a[2])}</p><small>${a[3] ? "UNLOCKED" : "LOCKED"}</small></div></div>`).join("")}</div></div><p class="muted">Past runs in the Chronicles of the Fallen contribute to historical run and victory totals where available. Detailed card plays, battles won, and new achievements are tracked from this update onward. Developer Mode does not contribute to your profile.</p></section>`;
-  }
-  window.tsProfile = profile;
 })();

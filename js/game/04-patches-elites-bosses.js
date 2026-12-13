@@ -1891,7 +1891,6 @@
       trinketText: "At battle start, draw up to 2 cards if there is room in your hand.",
     },
   ];
-  const originalElite = ELITES.map((e) => ({ ...e }));
   champions.forEach((ch) => {
     const e = ELITES[ch.act];
     Object.assign(e, {

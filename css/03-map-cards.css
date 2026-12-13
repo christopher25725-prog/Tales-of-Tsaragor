@@ -41,25 +41,7 @@
   color: #bdb6a1;
   font: italic 14px Georgia;
 }
-.campaign-seal {
-  border: 2px solid #a17b4b;
-  box-shadow: 0 0 0 4px #29251c,inset 0 0 12px #000;
-  background: #392b22;
-  color: #d9ba79;
-  border-radius: 50%;
-  width: 80px;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  font: 32px Georgia;
-  flex-shrink: 0;
-}
-.campaign-seal small {
-  font: 7px Georgia;
-  letter-spacing: 1px;
-}
+
 .campaign-parchment {
   position: relative;
   isolation: isolate;
@@ -129,33 +111,7 @@
 .campaign-node.boss-node {
   height: 86px;
 }
-.campaign-place {
-  position: absolute;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  font: 30px Georgia;
-  color: #3e3120;
-  text-shadow: 0 1px 1px #e4d4b0;
-  pointer-events: none;
-}
-.campaign-place small {
-  font: 9px Georgia;
-  letter-spacing: 1px;
-}
-.camp-place {
-  left: 8%;
-  bottom: 3%;
-}
-.fortress-place {
-  right: 4%;
-  top: 2%;
-  font-size: 35px;
-}
-.fortress-place small {
-  max-width: 100px;
-  text-align: center;
-}
+
 .campaign-compass {
   position: absolute;
   font: 40px Georgia;
@@ -218,9 +174,7 @@
   .campaign-node-stage {
     font-size: 7px;
   }
-  .campaign-seal {
-    display: none;
-  }
+
   .campaign-map-footer {
     font-size: 10px;
   }
@@ -319,9 +273,7 @@ body .selection .grid>button.unit-button:focus-visible {
   width: 49px !important;
   height: 49px !important;
 }
-.campaign-place {
-  display: none !important;
-}
+
 .campaign-compass {
   right: 2% !important;
   bottom: 3% !important;

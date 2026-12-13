@@ -603,22 +603,6 @@ function returnToUpgradeCodex() {
     .querySelector('.ts-codex-upgrade-card[aria-label="' + C[upgradeCodexCard].name + ' upgrade paths"]')
     ?.focus({ preventScroll: true });
 }
-function chooseInnUpgrade(index, id) {
-  const options = Object.entries(cardUpgradePaths[id])
-    .map(
-      ([path, def]) =>
-        `<button type="button" class="unit-button" onclick="trainInnCard(${index},'${path}')" aria-label="Train ${C[id].name} as ${def.name}">${card("trained:" + id + ":" + path)}</button>`,
-    )
-    .join("");
-  modal(
-    "<h2>Upgrade " +
-      C[id].name +
-      '</h2><p>Choose one path for this copy.</p><div class="grid">' +
-      options +
-      '</div><button type="button" onclick="showInnTraining()">Back</button>',
-    true,
-  );
-}
 function trainInnCard(index, path) {
   if (R?.active?.type !== "camp" || !Number.isInteger(index)) return;
   const id = R.deck[index];

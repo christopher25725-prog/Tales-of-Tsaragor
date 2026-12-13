@@ -767,7 +767,6 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
       !O.motion;
     if (!enabled) return oldEndTurn.apply(this, arguments);
     busy = true;
-    const oldButton = document.querySelector('.player-panel button[onclick*="endTurn"]');
     let resolved = false;
     try {
       const actions = capture();

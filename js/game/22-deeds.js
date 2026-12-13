@@ -449,23 +449,6 @@
     const html = priorCard.apply(this, arguments);
     return u?.tsCopy && B?.allies?.includes(u) ? dress(html, u.tsCopy.k, recOf(u)) : html;
   };
-  // the deck: every copy with its name, scar and deed
-  const priorDeck = showDeck;
-  showDeck = function () {
-    const r = priorDeck.apply(this, arguments);
-    if (!R?.deck) return r;
-    sync();
-    const els = document.querySelectorAll("#modal .grid > .card");
-    if (els.length !== R.deck.length) return r;
-    els.forEach((el, i) => {
-      const k = R.deck[i],
-        rec = recAt(i);
-      if (!rec) return;
-      el.outerHTML = `<div class="tsx-deckcard${done(k, rec) ? " tsx-done" : ""}">${dress(el.outerHTML, k, rec)}<small class="tsx-deed">${esc(deedLine(k, rec))}</small></div>`;
-    });
-    return r;
-  };
-  window.showDeck = showDeck;
 
   /* ── 8. for the Chronicles ─────────────────────────────────────────── */
   window.tsVeteransOfRun = function () {

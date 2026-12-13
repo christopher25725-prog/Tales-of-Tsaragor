@@ -2000,19 +2000,6 @@
     }
     return r;
   };
-  if (typeof buyTrinket === "function") {
-    const priorBuyT = buyTrinket;
-    buyTrinket = function () {
-      const g = R?.gold;
-      const r = priorBuyT.apply(this, arguments);
-      if (R && g > R.gold) {
-        spent(g - R.gold);
-        R.tsSpend.shop += g - R.gold;
-        riteEvent("buy");
-      }
-      return r;
-    };
-  }
   const priorCamp = camp;
   camp = function (kind) {
     const r = priorCamp.apply(this, arguments);

@@ -423,7 +423,6 @@
   };
   for (const [id, m] of Object.entries(META)) if (m[3] && BYID[id]) BYID[id][6] = m[3];
   // these patrons join you themselves
-  const FIXED_ALLY = { merra: "ts_merc_merra", iron: "ts_merc_brannoc", hale: "ts_merc_hale", gorm: "ts_merc_gorm" };
   // hunts and challenges that only fit some acts
   const ACT_ONLY = { hunt_wyrm: [0], hunt_hound: [1], hunt_golem: [1, 2], hunt_belleater: [2], fogwalk: [0, 1, 2] };
   const MONSTER_OF = { hunt_wyrm: "wyrm", hunt_hound: "hound", hunt_golem: "golem", hunt_belleater: "belleater" };

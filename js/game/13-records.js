@@ -33,7 +33,6 @@
   const bossName = (id) => TS_BOSSES.name(id) || id;
   // the four hunt monsters of the "Monster Hunter" achievements (Skrall is a story hunt, not one of them)
   const MONSTERS = Object.fromEntries(["wyrm", "hound", "golem", "belleater"].map((id) => [id, window.tsMonsters?.[id]?.name || id]));
-  const monsterName = (id) => window.tsMonsters?.[id]?.name || MONSTERS[id] || id;
   const count = (o) => Object.keys(o || {}).length;
   const sum = (o) => Object.values(o || {}).reduce((a, b) => a + (+b || 0), 0);
 
@@ -289,119 +288,13 @@
     const src = CARD_ART[id] || (typeof EMBEDDED_ASSETS !== "undefined" && C[id] && EMBEDDED_ASSETS[C[id].img]) || "";
     return src ? `<img src="${src}" alt="" loading="lazy">` : "";
   };
-  function deckList(deck) {
-    const counts = {};
-    for (const id of deck) counts[id] = (counts[id] || 0) + 1;
-    return Object.entries(counts)
-      .filter(([id]) => C[id])
-      .sort((a, b) => (C[b[0]].rarity === "legendary") - (C[a[0]].rarity === "legendary") || (C[a[0]].cost || 0) - (C[b[0]].cost || 0))
-      .map(([id, n]) => `<span class="tsr-chip-card r-${C[id].rarity || "common"}">${thumb(id)}<em>${C[id].cost ?? ""}</em><b>${esc(C[id].name)}</b>${n > 1 ? `<i>×${n}</i>` : ""}</span>`)
-      .join("");
-  }
   const date = (t) => (t ? new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "");
-  function whereText(r) {
-    const w = r.rec?.where;
-    if (r.win && window.tsEndingSummary?.[r.ending]) return window.tsEndingSummary[r.ending];
-    if (r.win) return r.ending === "expose" ? "Completed the contract and exposed the evidence." : r.ending === "sell" ? "Completed the contract and sold their silence." : r.ending === "helion" ? "Took Helion's bargain. Serves Draghul now." : r.ending === "bells" ? "Rang the abbey's bells. Still ringing." : "Completed the contract.";
-    if (!w) return "Fell in Act " + r.act + ".";
-    if (w.abandoned) return "Abandoned the contract in Act " + w.act + ".";
-    const what = w.boss ? "the act boss, " + bossName(w.boss) : w.monster ? "the monster hunt, " + (window.tsMonsters?.[w.monster] ? monsterName(w.monster) : w.enemy) : w.type === "elite" ? "an elite fight against " + w.enemy : w.enemy;
-    return `Fell to ${esc(what)} on turn ${w.turn} · Act ${w.act}, stop ${w.stop}.`;
-  }
-  history = function () {
-    const list = Array.isArray(M.history) ? M.history : [];
-    const wins = list.filter((r) => r.win).length;
-    const items = list
-      .map((r, i) => {
-        const rec = r.rec;
-        const cap = rec?.captainName || capName(r.company, r.captain);
-        const fates = rec ? Object.entries(rec.fates || {}) : [];
-        const fateLine = fates.length
-          ? fates.map(([id, f]) => `${esc((window.tsEliteRoster || []).find((e) => e.id === id)?.short || id)} <small>${f === "recruit" ? "recruited" : f === "spare" ? "spared" : f === "kill" ? "killed" : f}</small>`).join(" · ")
-          : "";
-        const details = rec
-          ? `<details${i === 0 ? " open" : ""}><summary>The company's last muster · ${rec.deck.length} cards</summary><div class="tsr-deck">${deckList(rec.deck)}</div>${
-              rec.trinkets.length ? `<h4>Trinkets</h4><p class="tsr-trinkets">${rec.trinkets.filter((id) => T[id]).map((id) => esc(T[id].name)).join(" · ")}</p>` : ""
-            }${rec.upgrades.length ? `<h4>Elite upgrades</h4><p>${rec.upgrades.map((id) => esc(C[id]?.name || id)).join(" · ")}</p>` : ""}${fateLine ? `<h4>Elites met</h4><p>${fateLine}</p>` : ""}${
-              rec.veterans?.length ? `<h4>Veterans</h4><p>${rec.veterans.map((v) => esc(v.name + ", " + v.card) + (v.vet ? " ✦" : "") + (v.scar ? " · " + esc(v.scar) : "") + (v.falls ? " · fell " + v.falls + (v.falls === 1 ? " time" : " times") : "")).join("<br>")}</p>` : ""
-            }${
-              rec.bosses.length || rec.monsters.length ? `<h4>Defeated</h4><p>${[...rec.bosses.map(bossName), ...rec.monsters.map(monsterName)].map(esc).join(" · ")}</p>` : ""
-            }</details>`
-          : `<p class="muted">Recorded before detailed chronicles were kept.</p>`;
-        return `<article class="tsr-chron ${r.win ? "win" : "loss"}"><header>${CO[r.company] && window.tsCompanyHeraldry?.[r.company] ? `<img class="tsr-herald" src="${window.tsCompanyHeraldry[r.company]}" alt="">` : ""}<div><small>${r.win ? "VICTORY" : "DEFEAT"} · ACT ${r.act} · ${date(r.date)}</small><h3>${esc(cap)} <span>· ${esc(CO[r.company]?.name || "")}</span></h3><p class="tsr-where">${whereText(r)}</p></div></header><div class="tsr-stats"><span><b>${r.wins}</b> battles won</span>${rec ? `<span><b>${rec.goldEarned}</b> gold earned</span><span><b>${rec.played}</b> cards played</span><span><b>${rec.trinkets.length}</b> trinkets</span><span><b>${rec.hp}/${rec.max}</b> health at the end</span>${rec.minutes ? `<span><b>${rec.minutes}</b> min</span>` : ""}` : ""}</div>${details}</article>`;
-      })
-      .join("");
-    modal(
-      `<small>${window.tsChapterUnlocked?.(7, true) ? "THE ABBEY'S RECEIPTS" : "THE MERCENARY'S RECORD"}</small><h2>Chronicles of the Fallen</h2>${window.tsChapterUnlocked?.(7, true) ? `<p class="tsr-sub"><i>Every company here was paid for. Read the dates as delivery dates.</i></p>` : ""}<p class="tsr-sub">${list.length} expedition${list.length === 1 ? "" : "s"} recorded · ${wins} victor${wins === 1 ? "y" : "ies"} · the last 30 are kept.</p>${items || "<p>Your completed expeditions will appear here.</p>"}`,
-      true,
-    );
-    document.querySelector("#modal .dialog")?.classList.add("tsr-chronicles");
-  };
 
   /* ── Profile with a Record and an Achievements page ──────────────── */
   let tab = "record";
   window.tsProfileTab = (t) => {
     tab = t;
     window.tsProfile();
-  };
-  window.tsProfile = function () {
-    screen = "profile";
-    closeModal();
-    header();
-    const o = oldStats();
-    const hist = Array.isArray(M.history) ? M.history : [];
-    const runs = Math.max(o.runs || 0, hist.length);
-    const wins = Math.max(o.wins || 0, hist.filter((h) => h.win).length);
-    const unlocked = ACH.filter((a) => S.ach[a[0]]).length;
-    const tabs = `<div class="tsr-tabs"><button class="${tab === "record" ? "on" : ""}" onclick="tsProfileTab('record')">The Record</button><button class="${tab === "ach" ? "on" : ""}" onclick="tsProfileTab('ach')">Achievements <small>${unlocked}/${ACH.length}</small></button></div>`;
-    let body = "";
-    if (tab === "record") {
-      const tiles = [
-        ["Runs started", runs], ["Campaigns won", wins], ["Battles won", Math.max(S.battles, o.battles || 0)], ["Cards played", o.cardsPlayed || 0],
-        ["Bosses defeated", sum(S.bosses)], ["Monsters slain", sum(S.monsters)], ["Elites recruited", sum(S.elites.recruit)], ["Gold earned", S.gold],
-        ["Contracts done", S.contracts], ["Elite upgrades", sum(S.upgrades)], ["Furthest act", S.bestAct ? "Act " + ["I", "II", "III"][Math.min(2, S.bestAct - 1)] : "—"], ["Fastest win", S.fastest ? "Turn " + S.fastest : "—"],
-      ].map(([k, v]) => `<div class="ts-profile-stat"><small>${k.toUpperCase()}</small><strong>${v}</strong></div>`).join("");
-      const caps = [];
-      for (let co = 0; co < 4; co++)
-        for (let cap = 0; cap < 3; cap++) {
-          const c = S.captains[co + ":" + cap] || {};
-          const started = o.captains?.[co + ":" + cap] || 0;
-          caps.push(`<tr class="${started || c.runs ? "" : "muted"}"><td>${esc(capName(co, cap))}<small>${esc(CO[co].name)}</small></td><td>${Math.max(started, c.runs || 0)}</td><td>${c.wins || 0}</td><td>${c.bestAct ? "Act " + ["I", "II", "III"][Math.min(2, c.bestAct - 1)] : "—"}</td></tr>`);
-        }
-      const killers = Object.entries(S.killers).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      const bosses = Object.keys(BOSSES).map((id) => `<li class="${S.bosses[id] ? "" : "muted"}"><span>${esc(bossName(id))}</span><b>${S.bosses[id] || 0}</b></li>`).join("");
-      const fav = Object.entries(o.cards || {}).filter(([id]) => C[id]).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      const companyCounts = CO.map((c, i) => Math.max(o.companies?.[i] || 0, hist.filter((h) => h.company === i).length));
-      const top = Math.max(1, ...companyCounts);
-      const bars = CO.map((c, i) => `<div class="ts-profile-bar-row"><span>${esc(c.name)}</span><div class="ts-profile-bar"><span style="width:${Math.round((companyCounts[i] / top) * 100)}%"></span></div><b>${companyCounts[i]}</b></div>`).join("");
-      body = `<div class="ts-profile-stats tsr-tiles">${tiles}</div><div class="ts-profile-grid"><div class="ts-profile-panel"><h2>Captains</h2><table class="tsr-table"><thead><tr><th>Captain</th><th>Runs</th><th>Wins</th><th>Best</th></tr></thead><tbody>${caps.join("")}</tbody></table></div><div class="ts-profile-panel"><h2>Company allegiance</h2>${bars}<h2 style="margin-top:20px">Favourite cards</h2>${
-        fav.length ? `<ol class="tsr-fav">${fav.map(([id, n]) => `<li>${thumb(id)}<span>${esc(C[id].name)}</span><b>${n}</b></li>`).join("")}</ol>` : '<p class="muted">Play cards in battle to fill this in.</p>'
-      }</div><div class="ts-profile-panel"><h2>Bosses</h2><ul class="tsr-list">${bosses}</ul></div><div class="ts-profile-panel"><h2>Nemeses</h2>${
-        killers.length ? `<ul class="tsr-list">${killers.map(([n, c]) => `<li><span>${esc(n)}</span><b>${c} run${c > 1 ? "s" : ""}</b></li>`).join("")}</ul>` : '<p class="muted">No one has ended one of your runs yet — that is being tracked from now on.</p>'
-      }<h2 style="margin-top:20px">Elites</h2><ul class="tsr-list"><li><span>Recruited</span><b>${sum(S.elites.recruit)}</b></li><li><span>Spared</span><b>${sum(S.elites.spare)}</b></li><li><span>Killed</span><b>${sum(S.elites.kill)}</b></li></ul></div></div><p class="muted">Detailed records are kept from this update on. Developer Mode does not count.</p>`;
-    } else {
-      const cats = [...new Set(ACH.map((a) => a[1]))];
-      body = cats
-        .map((cat) => {
-          const list = ACH.filter((a) => a[1] === cat);
-          const got = list.filter((a) => S.ach[a[0]]).length;
-          return `<div class="ts-profile-panel tsr-ach-cat"><div class="ts-profile-top"><h2>${cat}</h2><small>${got} / ${list.length}</small></div><div class="ts-profile-achievements">${list
-            .map((a) => {
-              const on = !!S.ach[a[0]];
-              let pr = "";
-              if (!on && a[6]) {
-                try {
-                  const [n, m] = a[6](S, o);
-                  pr = `<div class="tsr-prog"><span style="width:${Math.min(100, Math.round((n / m) * 100))}%"></span></div><em>${n} / ${m}</em>`;
-                } catch (e) {}
-              }
-              return `<div class="ts-profile-achievement ${on ? "" : "locked"}"><span class="symbol">${on ? a[5] : "◇"}</span><div><b>${esc(a[2])}</b><p>${esc(a[3])}</p>${pr}<small>${on ? "UNLOCKED · " + date(S.ach[a[0]]) : "LOCKED"}</small></div></div>`;
-            })
-            .join("")}</div></div>`;
-        })
-        .join("");
-    }
-    $("#app").innerHTML = `<section class="ts-profile tsr-profile"><div class="ts-profile-top"><div><small>THE MERCENARY'S RECORD</small><h1>Player Profile</h1><p class="lead">Your history across the roads of Tsaragor.</p></div><button onclick="menu()">← Main Menu</button></div>${tabs}${body}</section>`;
   };
   // past achievements from the old profile count
   setTimeout(checkAch, 1500);

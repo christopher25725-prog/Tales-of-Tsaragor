@@ -1664,11 +1664,6 @@
     }
     renderBattle();
   };
-  window.tsCancelSummonPlacement = function () {
-    if (!pending) return; // Preserve the already paid-for summons in free positions.
-    while (pending.ids.length && B.allies.length < 6) summon(pending.ids.shift());
-    finish();
-  };
   play = function (i) {
     if (!B || !B.hand?.[i]) return basePlay(i);
     if (pending) return toast("Place the summoned creatures first.");

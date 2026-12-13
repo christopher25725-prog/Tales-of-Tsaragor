@@ -147,6 +147,7 @@ const NAV = () => {
     await p.addInitScript(`(()=>{let a=${seed};Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};HTMLMediaElement.prototype.play=function(){return Promise.resolve()};window.__tsNoPrologue=true})()`);
     await p.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
     await p.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
+    await require('./coverage.js').start(p);
     await p.goto('file://' + require('path').resolve(file));
     await p.clock.runFor(1500);
     await p.evaluate(BOT); await p.evaluate(NAV);
@@ -238,6 +239,7 @@ const NAV = () => {
     for (const e of ev.errors) errs.push('event ' + e.event + ': ' + e.message);
     const fin = await p.evaluate(() => ({ hap: R && { list: R.tsHap, state: Object.fromEntries(Object.entries(R).filter(([k, v]) => /^ts(Anders|Crimson|Tigress|Helion|Shep|Msg|Grave|Gold)/.test(k) && v)) }, story: (({ crimsonMet, fever, tigress, gravedigger, shepherd, messenger, anders, helion }) => ({ crimsonMet, fever, tigress, gravedigger, shepherd, messenger, anders, helion }))(TS_STORE.get('story')), cap: TS_STORE.get('story').cap, fires: window.__fires || [], stalls: window.__stalls || [], battles: window.__battles, rescues: window.__rescue, end: window.__end, R: R && { act: R.act, hp: R.hp, max: R.max, gold: R.gold, deck: R.deck.length, wins: R.wins, trinkets: (R.trinkets || []).length, over: R.over }, log: __nav.log, dbg: { screen: typeof screen !== 'undefined' ? screen : null, B: B && { turn: B.turn, hp: B.hp, enemy: B.enemy, foes: B.foes.map((f) => f.id + ':' + f.hp), allies: B.allies.map((u) => u.id + ':' + u.hp + (u.ready ? 'R' : '')), hand: B.hand, energy: B.energy, name: B.name, keep: B.tsKeepMode }, modal: !document.getElementById('modal').classList.contains('hidden') && document.getElementById('modal').innerText.slice(0, 200), app: document.getElementById('app').innerText.slice(0, 300) }, hist: M.history?.[0] && { result: M.history[0].result, act: M.history[0].act, rec: M.history[0].rec && { where: M.history[0].rec.where, deck: M.history[0].rec.deck?.length, bosses: M.history[0].rec.bosses, minutes: M.history[0].rec.minutes } } }));
     results.push({ co, cap, seed, steps, fin, errs, recent: global.__recent }); global.__recent = [];
+    await require('./coverage.js').stop(p);
     process.stdout.write(`${co}/${cap} s${seed} cap ${JSON.stringify(fin.cap?.[co + ":" + cap] || null)}: ${JSON.stringify(fin.end)} wins ${fin.R?.wins} deck ${fin.R?.deck} steps ${steps} errs ${errs.length} events ${JSON.stringify(ev.counts)}\n`);
     await p.close();
   }

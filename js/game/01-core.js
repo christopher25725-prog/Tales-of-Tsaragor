@@ -492,49 +492,6 @@ const STARTER_DECKS = [
 function startingDeck(c, k) {
   return [...(STARTER_DECKS[c]?.[k] || DECKS[c])];
 }
-function makeRoute(act) {
-  const stages = [
-    ["battle", "battle", "battle"],
-    ["event", "battle", "camp"],
-    ["battle", "event", "shop"],
-    ...shuffle([
-      ["battle", "event", "elite"],
-      ["battle", "camp", "elite"],
-      ["battle", "event", "shop"],
-      ["battle", "camp", "shop"],
-      ["battle", "event", "camp"],
-      ["battle", "event", "elite"],
-    ]),
-    ["camp", "battle", "camp"],
-    ["boss"],
-  ];
-  const rows = stages.map((types, row) =>
-    shuffle(types).map((type, lane) => ({
-      id: act + "-" + row + "-" + lane,
-      row,
-      lane,
-      type,
-      done: false,
-      from: row ? [lane] : [],
-    })),
-  );
-  // Keep a continuous route in each lane and add occasional adjacent forks.
-  for (let row = 1; row < rows.length - 1; row++) {
-    for (let lane = 0; lane < rows[row].length - 1; lane++) {
-      if (Math.random() >= 0.56) continue;
-      const fromLeft = Math.random() < 0.5;
-      rows[row][lane + (fromLeft ? 1 : 0)].from.push(lane + (fromLeft ? 0 : 1));
-    }
-  }
-  rows[rows.length - 1][0].from = [0, 1, 2];
-  const recruitStops = rows
-    .slice(3, 8)
-    .flat()
-    .filter((n) => n.type === "event");
-  shuffle(recruitStops)[0].mercenary = true;
-  rows[0].forEach((n) => (n.randomizedRoute = true));
-  return rows;
-}
 const NAMED = ["mara_vesk", "isel_ash", "torren_grey", "nara_fen"];
 function canMeetMercenary() {
   return !R.namedEncounterDone && !tsNamedOwned(NAMED[R.company]);
@@ -652,11 +609,6 @@ function mapBase() {
           );
         }
     }
-  const forests = Array.from({ length: 58 }, (_, i) => {
-    const x = (i * 37 + 11) % 98,
-      y = (i * 29 + 7) % 94;
-    return `<path d="M${x} ${y + 2.4}l1.7 -3.7 1.7 3.7h-1.2v1.8h-1.1v-1.8z" fill="${i % 3 ? "#3c4934" : "#667051"}" opacity=".52"/>`;
-  }).join("");
   const mountains = Array.from({ length: 21 }, (_, i) => {
     const x = 3 + i * 4.65,
       y = 7 + (i % 4) * 1.6;
@@ -728,42 +680,6 @@ function trimCard(i) {
 }
 
 var eventStop; // implemented in ts-expanded-road-encounters-v1
-function resolveEvent(i) {
-  if (!R.active || R.active.type !== "event") return;
-  const kind = (R.act + R.active.lane) % 3;
-  if (kind === 0) {
-    if (i === 0) {
-      R.hp = Math.max(1, R.hp - 4);
-      R.gold += 22;
-    } else {
-      if (R.gold < 8) return toast("You need 8 gold.");
-      R.gold -= 8;
-      R.hp = Math.min(R.max, R.hp + 8);
-    }
-  }
-  if (kind === 1) {
-    if (i === 0) R.hp = Math.min(R.max, R.hp + 6);
-    else {
-      if (R.gold < 8) return toast("You need 8 gold.");
-      R.gold -= 8;
-      R.deck.push("supplies");
-      discover("supplies");
-    }
-  }
-  if (kind === 2) {
-    if (i === 0) {
-      R.deck.push("guard");
-      discover("guard");
-    } else {
-      if (R.gold < 6) return toast("You need 6 gold.");
-      R.gold -= 6;
-      R.max += 3;
-      R.hp += 3;
-    }
-  }
-  R.journal.push("Your company resolved a roadside encounter in " + ACTS[R.act].name + ".");
-  completeStop();
-}
 function shuffle(a) {
   a = [...a];
   for (let i = a.length - 1; i > 0; i--) {
@@ -1038,21 +954,9 @@ function finishRun(win, ending = "") {
     `<button class="primary" onclick="selection()">Choose another company</button><button onclick="menu()">Main menu</button>`,
   );
 }
-function showDeck() {
-  const s = R;
-  if (!s) return codex();
-  modal(
-    `<small>YOUR COMPANY DECK</small><h2>${s.deck.length} cards</h2><p>Cards are added through rewards and trade. Inns let you remove cards. Fallen units return next battle.</p><div class="grid">${s.deck.map((id) => card(id)).join("")}</div>`,
-    true,
-  );
-}
-function journal() {
-  if (!R) return codex("world");
-  modal(
-    "<small>CONTRACT JOURNAL</small><h2>The road so far.</h2>" +
-      R.journal.map((t) => "<p>" + t + "</p>").join(""),
-  );
-}
+// The Chronicles screen (43-chronicles.js) replaces this. The declaration has to stay: without it
+// `history` would be the browser's window.history, which can't be overwritten.
+function history() {}
 function codexBase(tab = "cards") {
   let html = "";
   if (tab === "cards")
@@ -1102,19 +1006,6 @@ function option(k) {
   persist(OPT_KEY, O);
   prefs();
   options();
-}
-function history() {
-  modal(
-    "<h2>Chronicles of the Fallen</h2>" +
-      (M.history.length
-        ? M.history
-            .map(
-              (r) =>
-                `<div class="codex-entry"><small>${r.win ? "VICTORY" : "DEFEAT"} · ACT ${r.act}</small><h3>${CO[r.company].name}</h3><p>${CO[r.company].caps[r.captain][0]} · ${r.wins} battles won${r.ending ? " · " + (r.ending === "expose" ? "Evidence exposed" : "Silence sold") : ""}</p></div>`,
-            )
-            .join("")
-        : "<p>Your completed expeditions will appear here.</p>"),
-  );
 }
 function helpBase() {
   modal(
@@ -1469,20 +1360,7 @@ function tsOldT(id) {
 function hasT(id) {
   return !!R?.trinkets?.includes(id);
 }
-function trinketPool() {
-  return Object.keys(T).filter(
-    (id) => (T[id].company === undefined || T[id].company === R.company) && !hasT(id),
-  );
-}
 
-function showTrinkets() {
-  modal(
-    '<small>COMPANY HEIRLOOMS</small><h2>Trinkets</h2><p>All owned effects are active for the rest of this run.</p><div class="trinket-grid">' +
-      (R?.trinkets || []).map(trinketCard).join("") +
-      "</div>",
-    true,
-  );
-}
 function migrateRun() {
   if (!R) return;
   if (R.orricMaxHealthGained > 0) {
@@ -2455,21 +2333,6 @@ function relicCleanup() {
 function intent() {
   return B.encounter.plan[(B.turn - 1) % B.encounter.plan.length];
 }
-function specialIntent() {
-  const e = B.encounter.kind,
-    t = B.turn;
-  return e === "embers" && t % 3 === 0
-    ? "Embers: deal 2 captain damage."
-    : e === "warcry" && t % 3 === 0
-      ? "War cry: existing enemies gain +1 attack."
-      : e === "collector" && t % 3 === 0
-        ? "Drain: steal 2 captain health."
-        : e === "procession" && t % 3 === 0
-          ? "Procession: lose 1 health per Chorister."
-          : e === "saint" && (t + 1) % 3 === 0
-            ? "Next player turn: 1 less energy."
-            : "No additional action.";
-}
 var endTurn; // implemented in ts-enemy-formation-ai (extended by later sections)
 function checkEnd() {
   if (B.tsBoss?.id === "abbess" && B.tsBoss.eraseKills >= 6) {
@@ -2637,9 +2500,6 @@ function chooseTrinket(id) {
   }
   finishReward();
 }
-function cardPrice(id) {
-  return C[id]?.rare ? 28 : C[id]?.uncommon ? 23 : 18;
-}
 function tsRarityText(c) {
   const r = c.rarity || (c.rare ? "rare" : c.uncommon ? "uncommon" : "");
   return r && r !== "common" && r !== "normal" ? " · " + r.charAt(0).toUpperCase() + r.slice(1) : "";
@@ -2677,21 +2537,6 @@ function buy(id) {
   R.deck.push(id);
   tsNamedMark(id);
   discover(id);
-  save();
-  shop();
-}
-function buyTrinket(id) {
-  if (
-    !R.active ||
-    R.active.type !== "shop" ||
-    !R.active.relicStock?.includes(id) ||
-    hasT(id) ||
-    R.gold < shopCost(45)
-  )
-    return;
-  R.gold -= shopCost(45);
-  R.trinkets.push(id);
-  if (!M.seenTrinkets.includes(id)) M.seenTrinkets.push(id);
   save();
   shop();
 }
@@ -3516,16 +3361,16 @@ window.addEventListener("resize", hideArtPreview);
 window.addEventListener("scroll", hideArtPreview, true);
 
 const MUSIC_TRACKS = {
-  menu: { title: "A Fire Before the Road", src: "assets/1aa5025c0d02.mp3" },
-  road0: { title: "Dust on the Standard", src: "assets/e70f1808460e.mp3" },
-  road1: { title: "Ashes of the Company", src: "assets/29836f207ddc.mp3" },
-  road2: { title: "Where the Bells Fell Silent", src: "assets/1e6e575a48d3.mp3" },
-  combat: { title: "Steel Against the Dusk", src: "assets/4d944330ab0d.mp3" },
-  boss0: { title: "The Toll of Iron", src: "assets/cc37332e7f1f.mp3" },
-  boss1: { title: "Oaths Written in Ash", src: "assets/2cc67d4336d0.mp3" },
-  boss2: { title: "The Saint Beneath the Bells", src: "assets/7214963386a2.mp3" },
-  // The full soundtrack (see the music brief): each slot plays its own track once it has
-  // a src, and falls back along musicChain() until then, so nothing ever goes silent.
+  menu: { title: "A Fire Before the Road", src: null },
+  road0: { title: "Dust on the Standard", src: null },
+  road1: { title: "Ashes of the Company", src: null },
+  road2: { title: "Where the Bells Fell Silent", src: null },
+  combat: { title: "Steel Against the Dusk", src: null },
+  boss0: { title: "The Toll of Iron", src: null },
+  boss1: { title: "Oaths Written in Ash", src: null },
+  boss2: { title: "The Saint Beneath the Bells", src: null },
+  // The soundtrack's files are assigned in 56-music.js. A slot without a src falls back
+  // along musicChain(), so nothing ever goes silent.
   boar: { title: "The Horned Boar", src: null },
   inn: { title: "A Roof for the Night", src: null },
   merchant: { title: "Stravos Sets Out His Wares", src: null },
@@ -3550,7 +3395,7 @@ const MUSIC_TRACKS = {
   ending_bells: { title: "A Bell That Never Stops", src: null },
   ending_helion: { title: "The Song of Iron", src: null },
 };
-// Original, locally rendered score; every track is embedded in this HTML.
+// Music player: plays the soundtrack files (56-music.js) with crossfades between screens.
 if (typeof O.music !== "boolean") O.music = true;
 if (!Number.isFinite(O.musicVolume)) O.musicVolume = 0.28;
 O.musicVolume = Math.max(0, Math.min(1, O.musicVolume));

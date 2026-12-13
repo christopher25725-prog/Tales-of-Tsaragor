@@ -191,7 +191,6 @@
     return shopCost(p);
   };
   window.tsTrinketPrice = trinketPrice;
-  const priorBuyT = buyTrinket;
   buyTrinket = function (id) {
     if (!R.active || R.active.type !== "shop" || !R.active.relicStock?.includes(id) || own(id)) return;
     const c = trinketPrice(id);

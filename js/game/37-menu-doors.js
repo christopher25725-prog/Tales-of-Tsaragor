@@ -72,7 +72,7 @@
     try { const P = TS_STORE.profiles(); prof = P.list.find((p) => p.id === P.active)?.name || ""; } catch (e) {}
     const links = [
       ["codex", "Codex"], ["history", "Chronicles of the Fallen"], ["options", "Options"],
-      window.tsProfile ? ["profile", prof ? `Profile: ${prof}` : "Profile"] : null,
+      ["profile", prof ? `Profile: ${prof}` : "Profile"], // the profile screen loads later (39-profile.js)
       ["end", "Leave the road"],
     ].filter((l) => l && !shown.has(l[0]));
     const box = document.createElement("div");

@@ -69,7 +69,6 @@
   const coName = (co) => CO[co]?.name || "the company";
   const coPoss = (co) => { const n = coName(co) === "Beastmasters" ? "The Beastmasters" : coName(co); return n.endsWith("s") ? n + "'" : n + "'s"; };
   const storiesOf = (names) => (names.length === 1 ? `${names[0]}'s story` : `the stories of ${list(names)}`);
-  const coThe = (co) => { const n = coName(co); return n === "Beastmasters" ? "the Beastmasters" : n.replace(/^The /, "the "); };
   // your roads: your origin's, and the Beastmasters' for everyone
   function mine() {
     const who = story().origin?.who;

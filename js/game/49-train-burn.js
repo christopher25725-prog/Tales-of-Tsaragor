@@ -128,7 +128,7 @@ ${wait.length ? `<div class="tstr-lk">Still proving themselves · ${wait.length}
     return r;
   };
   // a card with paths opens on this screen, not the old path dialog
-  window.chooseInnUpgrade = chooseInnUpgrade = function (index) {
+  window.chooseInnUpgrade = function (index) {
     PICK = index;
     return showInnTraining();
   };

@@ -66,6 +66,7 @@ async function capture(browser, name, code, vp, probe) {
   });
   await p.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
   await p.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
+  await require('./coverage.js').start(p);
   await p.goto(INDEX);
   await p.clock.runFor(1500);
   let wait = 600;
@@ -113,6 +114,7 @@ async function capture(browser, name, code, vp, probe) {
   for (const st of styles) st[2] = st[2].split(root).join('<game>/');
   const png = await p.screenshot();
   const extra = probe ? await p.evaluate(probe) : null;
+  await require("./coverage.js").stop(p);
   await p.close();
   return { errors, styles, png, extra };
 }

@@ -265,7 +265,7 @@ html body #art-preview .card.tsf.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size
     margin: 0 !important; border-radius: 0 !important; border-left: 0 !important; border-right: 0 !important;
     padding: 18px 14px 80px !important; box-sizing: border-box !important; overflow-y: auto !important;
   }
-  #modal .dialog > button[onclick*="closeModal"], #modal .dialog > .close, #modal .dialog .modal-close {
+  #modal .dialog > button[onclick*="closeModal"], #modal .dialog > .close {
     position: sticky !important; top: 0; float: right; z-index: 5;
   }
   #modal .dialog .grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; justify-items: center; }

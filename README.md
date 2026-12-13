@@ -74,6 +74,7 @@ The game needs no build. The tests use Playwright (`npm install` once).
 - `npm run test:runs`: plays full games with the bot. Choose the runs with `JOBS='[[company,captain,seed],...]'`; add `GUIDED=1` to rescue the bot from deaths, so it reaches the later acts.
 - `npm run test:render`: plays 23 fixed battles (every captain, all nine bosses, elites) with frozen timers and compares the battle screen after each step (138 snapshots) with `tools/render-baseline.json`. When a visual change is intended, accept it with `node tools/render-snapshot.js --update`.
 - `npm run test:style`: opens 31 screens at desktop and phone size and compares each one's screenshot and the computed style and position of every element with `tools/style-baseline.json` (62 snapshots). Run it for any CSS change; accept intended changes with `node tools/style-snapshot.js --update`. `node tools/style-snapshot.js dirA` and `--diff dirA dirB` show exactly which elements and properties changed.
+- **Clean-up check**: run the style snapshots or the bot with `COV=<dir>` to record which code ran and which CSS rules matched, then `node tools/coverage-report.js <dir>` lists code that never ran and CSS that never matched. Never-ran is a hint, not proof: check each one before removing it.
 - `npm run css:coverage`: lists the CSS rules that match nothing on those screens (`css-coverage.md`). Candidates to check by hand, not to delete blindly.
 - `npm run test:all`: all of the above.
 

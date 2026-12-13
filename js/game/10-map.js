@@ -26,23 +26,6 @@
     hard: "Ambushes, bounties and elites. Rich, and dangerous.",
   };
   // stops per stretch: [type, modifier]
-  const RECIPES = {
-    safe: [
-      [["battle", "mend"], ["shop"], ["battle", "mend"]],
-      [["battle", "mend"], ["camp"], ["battle"], ["shop"]],
-      [["battle", "mend"], ["camp"]],
-    ],
-    wild: [
-      [["event"], ["battle", "fog"], ["event"]],
-      [["event", "fog"], ["battle"], ["event"], ["battle", "fog"]],
-      [["event"], ["camp"]],
-    ],
-    hard: [
-      [["battle", "ambush"], ["elite"], ["battle", "bounty"]],
-      [["battle", "bounty"], ["elite"], ["battle", "ambush"], ["battle", "bounty"]],
-      [["battle", "ambush"], ["camp"]],
-    ],
-  };
   const STRETCH_START = [1, 4, 8]; // rows you enter from a crossroads
   const BOSS_ROW = 10;
   const stretchOf = (row) => (row >= 8 ? 2 : row >= 4 ? 1 : row >= 1 ? 0 : -1);

@@ -342,7 +342,6 @@ html body #app .tss-curios .trinket-card .trinket-art { max-height: 150px; objec
 html body #app .tss-curios .trinket-card h3 { font-size: 19px !important; }
 html body #app .tss-curios .relic-flavour { display: none; }
 
-
 /* ── ts-deeds: names, deeds, scars, Veterans (22-deeds.js) ── */
 .card .tsx-of { display: block; font-size: .62em; letter-spacing: .5px; opacity: .85; margin-top: 1px; }
 .tsx-deckcard { display: flex; flex-direction: column; align-items: center; gap: 4px; }

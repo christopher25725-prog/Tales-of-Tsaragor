@@ -12,7 +12,6 @@
   const hist = () => (Array.isArray(M?.history) ? M.history : []);
   const ironTier = () => (window.tsIron ? window.tsIron().tier || 0 : 0);
 
-  MUSIC_TRACKS.boar.src = "assets/12e2f679ef79.mp3";
   // [id, title, src, line, ok, lock]
   const SONGS = [
     ["boots", "Forty Pairs of Boots", "assets/e94d5ab0bd6d.mp3", "A quick, silly jig about a cobbler who follows a company to the end of the world to get paid.", null, ""],
