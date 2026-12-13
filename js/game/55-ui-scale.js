@@ -36,5 +36,19 @@
     if (!zoomed) return 1;
     return z;
   };
+
+  /* moving between screens: the new screen fades in instead of a hard cut. Only when the
+     screen itself changes (map → stop → battle …), not on every redraw of the same screen. */
+  let lastScreen = null;
+  const app = document.getElementById("app");
+  if (app) new MutationObserver(() => {
+    const now = typeof screen === "string" ? screen : null;
+    if (now === lastScreen) return;
+    lastScreen = now;
+    const sec = app.firstElementChild;
+    if (!sec || document.body.classList.contains("ts-dev-active")) return;
+    sec.classList.add("tsfx-in");
+    setTimeout(() => sec.classList.remove("tsfx-in"), 400);
+  }).observe(app, { childList: true });
 })();
 /* ── end ts-ui-scale ── */

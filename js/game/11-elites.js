@@ -1279,10 +1279,17 @@
       return showOffer();
     }
     const key = tk(q.b, q.p);
+    // before → after, the way the training screen shows a path (CSS: ts-elite-offer)
+    const pathName = String(C[key].name || "").split(/,\s*/).slice(-1)[0];
     modal(
-      `<small>AN ELITE STEPS FORWARD</small><h2>${C[key].name}</h2><p class="tsr-line">${E[q.b].line[q.p]}</p>${q.note ? `<p class="tsr-note">${q.note}</p>` : ""}<div class="ts-codex-upgrade-paths">${card(key)}</div><p class="tsr-note">${E[q.b].rite[q.p]}</p><div class="actions"><button class="primary" onclick="tsRiteAnswer(true)">Take the upgrade</button><button onclick="tsRiteAnswer(false)">Keep ${E[q.b].short} unchanged</button></div>`,
+      `<div class="tsro2"><div class="tsro2-head"><small>AN ELITE STEPS FORWARD</small><h2>${C[key].name}</h2><p class="tsr-line">${E[q.b].line[q.p]}</p></div>` +
+        `<div class="tsro2-row"><div class="tsro2-col">${card(q.b)}<span>As they are</span></div><div class="tsro2-arrow" aria-hidden="true">→</div>` +
+        `<div class="tsro2-col tsro2-new">${card(key)}<span>${pathName}</span></div>` +
+        `<div class="tsro2-info">${q.note ? `<small>What happened</small><p class="tsr-note">${q.note}</p>` : ""}<small>The new path</small><p class="tsr-note">${E[q.b].rite[q.p]}</p>` +
+        `<div class="actions"><button class="primary" onclick="tsRiteAnswer(true)">Take the new path</button><button onclick="tsRiteAnswer(false)">Keep ${E[q.b].short} as they are</button></div></div></div></div>`,
       true,
     );
+    document.querySelector("#modal .dialog")?.classList.add("tsro2-wide");
     document.querySelector("#modal .close")?.setAttribute("onclick", "tsRiteAnswer(false)");
     return true;
   }

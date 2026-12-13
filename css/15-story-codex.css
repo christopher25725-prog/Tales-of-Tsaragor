@@ -1885,3 +1885,28 @@ html body #app .tsbw .tsbw-cards .card { width: 228px !important; min-height: 34
   html body #app .ts-contract-offer .tsc-chain { line-height: 1.3 !important; }
   html body #app .ts-contract-offer button { margin-top: auto !important; }
 }
+
+/* ── ts-elite-offer: an elite's new path as before → after (11-elites showOffer) ── */
+html body #modal .dialog.tsro2-wide { width: min(1080px, 94vw) !important; max-width: none !important; }
+html body #modal .tsro2-head small { display: block; font: 600 11px/1.4 Inter, sans-serif; letter-spacing: .2em; color: #e0b862; }
+html body #modal .tsro2-head h2 { margin: 4px 0 6px !important; }
+html body #modal .tsro2-head .tsr-line { margin: 0; font-style: italic; font-size: 17px; color: #d9c9a8; }
+html body #modal .tsro2-row { display: flex; align-items: center; gap: 22px; margin-top: 22px; }
+html body #modal .tsro2-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+html body #modal .tsro2-col .card { width: 200px !important; min-height: 300px !important; margin: 0 !important; }
+html body #modal .tsro2-col > span { font: 600 10.5px Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8f826a; }
+html body #modal .tsro2-new .card { box-shadow: 0 0 0 2px #e0b862, 0 0 28px rgba(224, 184, 98, .28), 0 18px 36px rgba(0, 0, 0, .6) !important; }
+html body #modal .tsro2-new > span { color: #e0b862; }
+html body #modal .tsro2-arrow { font-size: 34px; color: #e0b862; opacity: .8; }
+html body #modal .tsro2-info { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border: 1px solid rgba(184, 134, 46, .35); border-radius: 6px; background: rgba(12, 10, 8, .55); }
+html body #modal .tsro2-info small { font: 600 10.5px Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #c9a86a; margin-top: 6px; }
+html body #modal .tsro2-info .tsr-note { margin: 0 0 4px; font-size: 15px; line-height: 1.5; color: #e6dac2; }
+html body #modal .tsro2-info .actions { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 900px) { html body #modal .tsro2-row { flex-wrap: wrap; justify-content: center; } html body #modal .tsro2-info { flex-basis: 100%; } }
+html body #modal .tsro2-info .actions button.primary { background: #a3322a !important; color: #fff4e0 !important; border-color: #f3d18a !important; }
+html body #modal .tsro2-info .actions button.primary:hover { background: #b93a30 !important; }
+
+/* ── moving between screens: a short fade instead of a hard cut (55-ui-scale.js marks the new screen) ── */
+@keyframes tsfxIn { from { opacity: 0; } to { opacity: 1; } }
+html body #app > .tsfx-in { animation: tsfxIn .32s ease-out both; }
+@media (prefers-reduced-motion: reduce) { html body #app > .tsfx-in { animation: none; } }
