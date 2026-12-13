@@ -7,6 +7,7 @@ const HAPS=['anders','crimson','tigress','helion','shepherd','messenger','graved
 for(const h of HAPS) for(const seed of [11,23,47]) for(const co of [0,3]){
   const p=await b.newPage({viewport:{width:1920,height:1080}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.addInitScript(([h,seed])=>{let a=seed*7919;Math.random=()=>{a|=0;a=(a+0x6d2b79f5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};window.__tsNoPrologue=true;window.__tsHapForce=[h];HTMLMediaElement.prototype.play=()=>Promise.resolve();try{localStorage.clear()}catch(e){}},[h,seed]);
+    await require('./coverage.js').start(p);
   await p.goto('file://'+require('path').join(__dirname,'..','index.html'));await p.waitForTimeout(600);
   const r=await p.evaluate(async(co)=>{O.motion=true;window.say=()=>{};TS_STORE.update("story",s=>{s.seen={...s.seen,prologue:true};});window.__tsBoarPass=true;newGame();closeModal();pickCompany(co);pickCaptain(0);beginRun();closeModal();
     const acc=document.querySelector('[onclick^="tsAcceptContract"]');acc&&acc.click();closeModal();document.querySelectorAll('.tsb-talk').forEach(x=>x.remove());
@@ -25,5 +26,5 @@ for(const h of HAPS) for(const seed of [11,23,47]) for(const co of [0,3]){
       res.acts.push({m,stops,fogs:R.route.flat().filter(n=>n.fog).map(n=>n.id).join(',')});
     }
     return res;},co);
-  out[h+'/'+seed+'/'+co]={...r,errs};await p.close();}
+  out[h+'/'+seed+'/'+co]={...r,errs};await require('./coverage.js').stop(p);await p.close();}
 fs.writeFileSync(process.argv[2],JSON.stringify(out,null,1));await b.close();console.log('ok',Object.keys(out).length);})();

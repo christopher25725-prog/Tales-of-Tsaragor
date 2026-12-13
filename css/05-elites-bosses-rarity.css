@@ -30,17 +30,7 @@
   line-height: 1.5;
   opacity: .85;
 }
-.ts-roster-grid {
-  display: grid;
-  gap: 12px;
-}
-.ts-roster-grid article {
-  padding: 15px;
-}
-.ts-roster-grid h4 {
-  font: 20px Georgia,serif;
-  margin: 8px 0;
-}
+
 @media(max-width:800px) {
   .ts-fate-grid {
     grid-template-columns: 1fr;
@@ -48,182 +38,6 @@
   .ts-fate-grid button {
     min-height: unset;
   }
-}
-
-/* ── ts-elite-codex-visible-repair ── */
-.ts-roster-grid .ts-elite-mechanics {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
-  padding: 10px;
-  margin: 12px 0;
-  border: 1px solid #695c3d;
-  background: #171b17;
-  border-radius: 5px;
-}
-.ts-roster-grid .ts-elite-deploy-label {
-  display: inline-block;
-  flex: none;
-  background: #6c511e;
-  color: #ffdc82;
-  border: 1px solid #c49a42;
-  border-radius: 3px;
-  padding: 3px 7px;
-  font-weight: 700;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-.ts-roster-grid .ts-elite-mechanics-text {
-  color: #e2dcca;
-  line-height: 1.45;
-  font-size: 13px;
-}
-.ts-roster-grid .ts-elite-faction {
-  color: #c5ad7c;
-  font-size: 12px;
-  font-weight: 700;
-  margin: 4px 0 9px;
-}
-.ts-roster-grid .ts-elite-lore {
-  color: #bcb7a8;
-  font-style: italic;
-}
-.ts-roster-grid .ts-elite-deck {
-  border-top: 1px solid #5c5340;
-  margin: 12px 0;
-  padding-top: 10px;
-}
-.ts-roster-grid .ts-elite-deck b {
-  color: #d6c49d;
-  font-size: 13px;
-}
-.ts-roster-grid .ts-elite-deck p {
-  font-size: 12px;
-  margin: 5px 0;
-  color: #c5c0b4;
-}
-
-/* ── ts-hv-final-override-style ── */
-.ts-hv-new-intro {
-  max-width: 900px;
-  color: #d7c6a8;
-  line-height: 1.6;
-}
-.ts-hv-new-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(245px,1fr));
-  gap: 14px;
-  margin: 14px 0 26px;
-}
-.ts-hv-new-card {
-  background: #1d201b;
-  border: 1px solid #68563d;
-  border-radius: 5px;
-  padding: 13px;
-  min-width: 0;
-}
-.ts-hv-new-card .ts-hv-art {
-  height: 135px;
-  background-size: cover;
-  background-position: center 25%;
-  border: 1px solid #574631;
-  margin-bottom: 10px;
-}
-.ts-hv-new-card h3 {
-  font: 21px Georgia,serif;
-  color: #e8c58b;
-  margin: 5px 0 8px;
-}
-.ts-hv-new-card small {
-  color: #d2a66e;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  font-size: 10px;
-}
-.ts-hv-new-card p {
-  font-size: 13px;
-  line-height: 1.5;
-  margin: 7px 0;
-}
-.ts-hv-new-card .ts-hv-rules,
-.ts-hv-new-card .ts-hv-relic,
-.ts-hv-new-card .ts-hv-deck {
-  background: #151915;
-  border: 1px solid #514b39;
-  padding: 9px;
-  margin: 9px 0;
-  font-size: 13px;
-  line-height: 1.5;
-}
-.ts-hv-new-card .ts-hv-keyword {
-  display: inline-block;
-  background: #775a23;
-  border: 1px solid #bb943e;
-  color: #ffe7a0;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 3px;
-  margin-right: 7px;
-}
-.ts-hv-new-card .ts-hv-relic b {
-  color: #e2b98b;
-}
-.ts-hv-new-card .ts-hv-deck b {
-  color: #c7c1a2;
-}
-
-/* ── ts-elite-codex-native-style ── */
-.ts-elite-codex-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(235px,1fr));
-  gap: 12px;
-  margin: 15px 0 25px;
-}
-.ts-elite-codex-entry {
-  background: #1a1b17;
-  border: 1px solid #665842;
-  border-radius: 5px;
-  padding: 13px;
-}
-.ts-elite-codex-entry h3 {
-  font: 20px Georgia,serif;
-  color: #f0c78e;
-  margin: 9px 0;
-}
-.ts-elite-codex-entry p {
-  font-size: 13px;
-  line-height: 1.5;
-}
-.ts-elite-codex-entry small {
-  color: #cda66d;
-}
-.ts-elite-codex-rules {
-  padding: 9px;
-  border: 1px solid #61563c;
-  background: #24251f;
-  font-size: 13px;
-}
-.ts-elite-codex-keyword {
-  background: #8b681f;
-  color: #fff1b7;
-  border: 1px solid #bb963c;
-  padding: 3px 6px;
-  margin-right: 7px;
-  border-radius: 3px;
-  font-weight: bold;
-}
-.ts-elite-codex-art {
-  height: 130px;
-  background-position: center 30%;
-  background-size: cover;
-  margin-bottom: 10px;
-}
-
-/* ── ts-elite-face-reframing ── */
-.card img.ts-elite-face-art {
-  object-position: center 18% !important;
 }
 
 /* ── ts-boss-rework-style ── */
@@ -430,27 +244,6 @@
   white-space: nowrap;
 }
 
-/* ── ts-matriarch-codex-legendary-css ── */
-.card.ts-matriarch-legendary {
-  border: 3px solid #d7ac46 !important;
-  box-shadow: 0 0 0 1px #6d451b,0 0 16px #e8b44d66 !important;
-}
-.card.ts-matriarch-legendary .ts-card-info .ts-keywords {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 3px !important;
-  align-items: flex-start !important;
-}
-.card.ts-matriarch-legendary .ts-card-info .ts-keyword {
-  display: inline-flex !important;
-  visibility: visible;
-  opacity: 1 !important;
-}
-.card.ts-matriarch-legendary .type {
-  background: #946b25 !important;
-  color: #fff0c5 !important;
-}
-
 /* ── ts-rarity-frame-system-v1 ── */
 .card.ts-frame-normal {
   --ts-metal: #625b51;
@@ -578,9 +371,7 @@
   color: #decda9;
   margin: 3px 0 7px;
 }
-.battle .ts-cap-panel.ts-cap-compact .ts-order-note {
-  display: none !important;
-}
+
 .battle .ts-cap-panel.ts-cap-compact .ts-cap-details {
   display: none;
   position: absolute;

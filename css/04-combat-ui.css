@@ -31,29 +31,6 @@
   min-width: 0;
 }
 
-/* ── ts-company-captain-row-alignment-final ── */
-.ts-company-gallery {
-  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
-}
-.ts-company-body {
-  grid-template-rows: auto auto auto minmax(94px,auto) 1fr !important;
-  align-content: stretch;
-}
-.ts-company-body>.ts-company-captains {
-  margin-top: 0 !important;
-  padding-top: 0 !important;
-}
-@media(max-width:960px) {
-  .ts-company-gallery {
-    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-  }
-}
-@media(max-width:530px) {
-  .ts-company-gallery {
-    grid-template-columns: 1fr !important;
-  }
-}
-
 /* ── ts-captain-specializations-style ── */
 .ts-cap-panel {
   margin: 12px 0;
@@ -127,46 +104,7 @@
   position: relative;
   z-index: 4;
 }
-.battle.act-battle .ts-cycle-title {
-  font-size: 13px;
-  color: #ead5a8;
-  font-weight: 700;
-  letter-spacing: .08em;
-  margin-bottom: 7px;
-}
-.battle.act-battle .ts-cycle-help {
-  color: #c6b99e;
-  font-size: 11px;
-  margin-left: 8px;
-  font-weight: 400;
-  letter-spacing: normal;
-}
-.battle.act-battle .ts-cycle-actions {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-.battle.act-battle .ts-cycle-actions .cycle {
-  min-height: 37px !important;
-  min-width: 125px !important;
-  margin: 0 !important;
-  padding: 8px 12px !important;
-  font-size: 12px !important;
-  line-height: 1.3 !important;
-  color: #f0e2bc !important;
-  background: #34412d !important;
-  border: 1px solid #8da46c !important;
-  border-radius: 5px !important;
-  cursor: pointer;
-}
-.battle.act-battle .ts-cycle-actions .cycle:disabled {
-  opacity: .42;
-  cursor: default;
-}
-.battle.act-battle .ts-cycle-actions .cycle:not(:disabled):hover {
-  background: #526943 !important;
-}
+
 @media(max-width:900px) {
   .battle.act-battle .ts-cycle-panel {
     width: calc(100% - 24px);
@@ -300,16 +238,13 @@
 .ts-combat-impact {
   animation: tsCombatImpact .48s ease-out !important;
 }
-.ts-combat-damage {
-  animation: tsCombatDamage .48s ease-out !important;
-}
+
 @keyframes tsCombatLunge {0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-16px) scale(1.045)}70%{transform:translateY(-4px) scale(1.02)}}
 @keyframes tsCombatImpact {0%,100%{filter:none}28%{filter:brightness(1.8) sepia(.8) saturate(3);transform:scale(1.045)}60%{filter:brightness(1.2);transform:translateX(3px)}}
 @keyframes tsCombatDamage {0%,100%{filter:none}25%{filter:brightness(1.6) sepia(1) hue-rotate(-35deg);transform:translateX(-4px)}50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce) {
   .ts-combat-lunge,
-  .ts-combat-impact,
-  .ts-combat-damage {
+.ts-combat-impact {
     animation: none !important;
   }
 }
@@ -412,60 +347,9 @@
   }
 }
 
-/* ── ts-enemy-attack-sequence-style ── */
-.ts-enemy-fx-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 99999;
-  overflow: hidden;
-}
-.ts-enemy-fx-ghost {
-  position: fixed;
-  width: 108px;
-  height: 142px;
-  object-fit: cover;
-  border: 2px solid #c58b52;
-  border-radius: 7px;
-  box-shadow: 0 0 25px #f4a04c;
-  transform: translate(-50%,-50%);
-  opacity: 0;
-  animation: ts-foe-lunge .85s ease-in-out forwards;
-}
-.ts-enemy-fx-strike {
-  position: fixed;
-  transform: translate(-50%,-50%);
-  font: bold 28px Georgia,serif;
-  color: #ffe1a2;
-  text-shadow: 0 2px 2px #000,0 0 12px #b32718;
-  animation: ts-foe-impact .85s ease-out forwards;
-  white-space: nowrap;
-}
-.ts-enemy-fx-caption {
-  position: fixed;
-  top: 14%;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: calc(80 * var(--vw, 1vw));
-  padding: 9px 20px;
-  background: #160e0de8;
-  border: 1px solid #c69b64;
-  color: #f6dfb7;
-  font: bold 16px Georgia,serif;
-  text-align: center;
-  animation: ts-foe-caption 1.3s ease-out forwards;
-}
 @keyframes ts-foe-lunge {0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}15%{opacity:1}45%{left:var(--to-x);top:var(--to-y);transform:translate(-50%,-50%) scale(1.15) rotate(-5deg)}65%{left:var(--to-x);top:var(--to-y);transform:translate(-50%,-50%) scale(1.2) rotate(4deg)}100%{left:var(--from-x);top:var(--from-y);opacity:0;transform:translate(-50%,-50%) scale(.8)}}
 @keyframes ts-foe-impact {0%,35%{opacity:0;transform:translate(-50%,-50%) scale(.4)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.6)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
 @keyframes ts-foe-caption {0%{opacity:0;transform:translate(-50%,-8px)}12%,75%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce) {
-  .ts-enemy-fx-ghost,
-  .ts-enemy-fx-strike,
-  .ts-enemy-fx-caption {
-    animation: none !important;
-    display: none !important;
-  }
-}
 
 /* ── ts-card-stats-visibility-v3 ── */
 .battle .card {
@@ -628,19 +512,6 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   }
 }
 
-/* ── ts-targeted-armor-summons-style ── */
-.ts-summon-instructions {
-  padding: 10px 14px;
-  margin: 10px 0;
-  background: #2c281e;
-  border: 1px solid #b5965e;
-  border-radius: 6px;
-  color: #f1d9a9;
-}
-.ts-summon-instructions button {
-  margin-left: 12px;
-  cursor: pointer;
-}
 .ts-empty-slot.ts-deploy-open,
 .allied-formation .formation-slot.vacant.ts-deploy-open {
   outline: 2px solid #e9c275;
@@ -752,11 +623,6 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   outline-offset: -3px;
   box-shadow: inset 0 0 14px rgba(233,191,98,.22),0 0 12px rgba(233,191,98,.4) !important;
 }
-.ts-drill-legend {
-  font-size: 12px;
-  color: #e9cb8e;
-  margin: 5px 0;
-}
 
 /* ── ts-breakthrough-style ── */
 .battle .allied-formation .formation-slot.ts-breakthrough-marked {
@@ -774,8 +640,6 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   margin: 4px 0;
 }
 
-/* ── ts-drillmaster-clean-description ── */
-.battle .ts-drill-legend,
 .battle .ts-breakthrough-note {
   display: none !important;
 }
@@ -943,8 +807,7 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   pointer-events: none;
 }
 .battle .battle-head,
-.battle .player-panel,
-.battle .player-sidebar {
+.battle .player-panel {
   overflow: visible;
 }
 

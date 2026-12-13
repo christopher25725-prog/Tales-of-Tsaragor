@@ -434,11 +434,7 @@ body .selection .trinket-grid>button.trinket-choice * {
 .card .ts-card-info:has(.ts-keyword-deploy) .ts-keywords {
   margin-right: 4px !important;
 }
-.card .ts-card-info:has(.ts-keyword-deploy) p.ts-deploy-effect {
-  display: inline !important;
-  margin: 0 !important;
-  vertical-align: baseline !important;
-}
+
 .card .ts-card-info:has(.ts-keyword-deploy) .ts-keyword-deploy {
   margin-right: 1px;
 }

@@ -73,13 +73,7 @@
   padding: 6px 11px;
   cursor: pointer;
 }
-.ts-contract-notice {
-  margin: 10px 0;
-  padding: 10px;
-  border: 1px solid #b18a54;
-  background: #191611e8;
-  color: #eed8a8;
-}
+
 @media(max-width:820px) {
   .ts-contract-offers {
     grid-template-columns: 1fr;
@@ -381,105 +375,7 @@
 .card .ts-card-rules {
   margin-top: 4px;
 }
-.ts-company-gallery {
-  display: grid;
-  gap: 15px;
-  margin: 18px 0;
-}
-.ts-company-profile {
-  background: linear-gradient(155deg,#27231e,#151715);
-  border: 1px solid #8d7450;
-  border-radius: 7px;
-  overflow: hidden;
-  min-width: 0;
-  color: #e9d8b6;
-}
-.ts-company-portrait {
-  width: 100%;
-  display: block;
-  border-bottom: 1px solid #8d7450;
-}
-.ts-company-body {
-  padding: 13px;
-}
-.ts-company-body h3 {
-  margin: 4px 0 8px;
-  color: #f2d39a;
-  font: 22px/1.15 Georgia,serif;
-}
-.ts-company-body p {
-  font-size: 12px;
-  line-height: 1.55;
-  margin: 6px 0 12px;
-}
-.ts-company-body .ts-company-motto {
-  color: #d9bb7b;
-  font-style: italic;
-}
-.ts-company-captains {
-  display: grid;
-}
-.ts-company-captain {
-  gap: 9px;
-  border-top: 1px solid #554b3b;
-  padding-top: 9px;
-}
-.ts-company-captain img {
-  width: 57px;
-  height: 66px;
-  flex: none;
-  object-fit: cover;
-  border: 1px solid #756448;
-}
-.ts-company-captain b {
-  color: #f2d7a8;
-}
-.ts-company-captain small {
-  display: block;
-  line-height: 1.35;
-  font-size: 11px;
-}
-.ts-company-portrait {
-  object-fit: contain !important;
-  object-position: center !important;
-  background: #151310 !important;
-  padding: 7px !important;
-}
-.ts-company-body {
-  display: flex !important;
-  flex-direction: column !important;
-  flex: 1 !important;
-}
-.ts-company-captains {
-  margin-top: auto !important;
-  padding-top: 12px !important;
-  gap: 0 !important;
-}
-.ts-company-captain {
-  display: grid !important;
-  grid-template-columns: 57px minmax(0,1fr) !important;
-  align-items: start !important;
-  column-gap: 10px !important;
-  min-width: 0 !important;
-  padding: 10px 0 !important;
-}
-.ts-company-captain>div {
-  min-width: 0 !important;
-}
-.ts-company-captain b {
-  display: block !important;
-  font: 600 15px/1.25 Georgia,serif !important;
-  letter-spacing: normal !important;
-  text-transform: none !important;
-}
-.ts-company-captain small {
-  font: 12px/1.45 Inter,Arial,sans-serif !important;
-  letter-spacing: normal !important;
-  text-transform: none !important;
-  overflow-wrap: break-word !important;
-  color: #cfc5b4 !important;
-  margin-top: 5px !important;
-}
+
 .card .ts-keyword-guard {
   background: #344c60 !important;
   color: #f8f1e5 !important;
@@ -499,70 +395,6 @@
   background: #66513b !important;
   color: #fff0d9 !important;
   border-color: #967b57;
-}
-
-/* ── ts-company-captains-true-row-alignment ── */
-.ts-company-gallery {
-  align-items: stretch !important;
-}
-.ts-company-profile {
-  display: flex !important;
-  flex-direction: column !important;
-  height: 100% !important;
-}
-.ts-company-portrait {
-  box-sizing: border-box !important;
-  height: 190px !important;
-  flex: 0 0 190px !important;
-}
-.ts-company-profile>.ts-company-body {
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) !important;
-  grid-template-rows: 18px 56px 48px 105px minmax(0,1fr) !important;
-  align-content: start;
-  flex: 1 1 auto !important;
-  row-gap: 0 !important;
-  min-width: 0 !important;
-}
-.ts-company-body>small {
-  grid-row: 1 !important;
-  align-self: start !important;
-}
-.ts-company-body>h3 {
-  grid-row: 2 !important;
-  align-self: start !important;
-  margin: 3px 0 0 !important;
-}
-.ts-company-body>.ts-company-motto {
-  grid-row: 3 !important;
-  align-self: start !important;
-  margin: 0 !important;
-}
-.ts-company-body>p:not(.ts-company-motto) {
-  grid-row: 4 !important;
-  align-self: start !important;
-  margin: 0 !important;
-}
-.ts-company-body>.ts-company-captains {
-  grid-row: 5 !important;
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) !important;
-  grid-template-rows: repeat(3,minmax(122px,auto)) !important;
-  align-self: stretch !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  gap: 0 !important;
-}
-.ts-company-captain {
-  box-sizing: border-box !important;
-  margin: 0 !important;
-  min-height: 122px !important;
-  align-content: start;
-}
-@media(max-width:560px) {
-  .ts-company-body>p:not(.ts-company-motto) {
-    overflow-wrap: anywhere;
-  }
 }
 
 /* ── ts-battle-card-rules-visibility-fix ── */
@@ -831,103 +663,6 @@ body.ts-battle-screen .battle.act-battle .card .ts-keyword {
 .enemy-formation .formation-slot.occupied::before {
   content: 'POSITION ' attr(data-position);
   display: none;
-}
-
-/* ── ts-enemy-codex-roster-style ── */
-.ts-enemy-codex-intro {
-  color: #cdbb9c;
-  margin: 10px 0 18px;
-}
-.ts-enemy-codex-section {
-  margin: 24px 0;
-}
-.ts-enemy-codex-section h3 {
-  color: #e7d4aa;
-  border-bottom: 1px solid #79654c;
-  padding-bottom: 8px;
-}
-.ts-enemy-codex-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-  gap: 12px;
-}
-.ts-enemy-codex-entry {
-  background: linear-gradient(140deg,#302820,#1b1b1b);
-  border: 1px solid #746047;
-  border-radius: 8px;
-  padding: 14px;
-  min-width: 0;
-}
-.ts-enemy-codex-entry h4 {
-  color: #f0d9a8;
-  margin: 0 0 8px;
-  font-size: 17px;
-}
-.ts-enemy-codex-stats {
-  display: flex;
-  gap: 12px;
-  color: #e8cfa0;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-.ts-enemy-codex-entry p {
-  color: #ddd0b7;
-  line-height: 1.45;
-  margin: 7px 0;
-}
-.ts-enemy-codex-tag {
-  display: inline-block;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  border: 1px solid #977c53;
-  color: #e5d6b8;
-  background: #56452f;
-  border-radius: 4px;
-  padding: 3px 7px;
-  margin: 0 5px 5px 0;
-}
-.ts-enemy-codex-tag.guard {
-  background: #34556c;
-}
-.ts-enemy-codex-tag.charge {
-  background: #795337;
-}
-.ts-enemy-codex-tag.deploy {
-  background: #89631e;
-}
-.ts-enemy-codex-tag.deathrattle {
-  background: #7e3537;
-}
-.ts-enemy-codex-tag.formation {
-  background: #4b5944;
-}
-.ts-enemy-codex-tag.ritual {
-  background: #55426b;
-}
-.ts-enemy-codex-encounters {
-  border-top: 1px solid #66543e;
-  margin-top: 24px;
-  padding-top: 12px;
-}
-.ts-enemy-codex-encounters details {
-  padding: 8px 0;
-  border-bottom: 1px solid #544535;
-}
-.ts-enemy-codex-encounters summary {
-  cursor: pointer;
-  color: #e7d4aa;
-  font-weight: bold;
-}
-
-/* ── core ── */
-.ts-enemy-codex-portrait {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 5px;
-  border: 1px solid #65533b;
-  margin-bottom: 10px;
 }
 
 /* ── ts-final-keyword-visibility ── */
@@ -1243,37 +978,6 @@ body.ts-battle-screen .battle.act-battle .ts-pile-dock button {
 .battle .ts-cap-panel.ts-unified-captain-panel .ts-recruit-rally-note {
   margin: 0;
   font-size: 12px;
-}
-
-/* ── ts-elite-codex-upgrade ── */
-.ts-roster-grid {
-  grid-template-columns: repeat(auto-fit,minmax(280px,1fr)) !important;
-}
-.ts-roster-grid article {
-  background: linear-gradient(145deg,#27291f,#171a16) !important;
-  border: 1px solid #756448 !important;
-  border-radius: 8px;
-}
-.ts-roster-grid .ts-elite-ability,
-.ts-roster-grid .ts-elite-heirloom {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 11px;
-  margin: 12px 0;
-  border: 1px solid #6b6044;
-  background: #171c18;
-}
-.ts-roster-grid .ts-elite-ability b {
-  color: #d7bc7d;
-}
-.ts-roster-grid .ts-elite-heirloom b {
-  color: #d1a28c;
-}
-.ts-roster-grid .ts-elite-ability span,
-.ts-roster-grid .ts-elite-heirloom span {
-  font-size: 13px;
-  line-height: 1.5;
 }
 
 /* ── ts-elite-company-decks-style ── */

@@ -18,6 +18,7 @@ const TABS = ['home', 'cards', 'companies', 'heroes', 'trinkets', 'enemies', 'wo
       window.__tsNoPrologue = true; HTMLMediaElement.prototype.play = () => Promise.resolve();
       try { localStorage.clear(); } catch (e) {}
     });
+    await require('./coverage.js').start(p);
     await p.goto('file://' + path.join(__dirname, '..', 'index.html'));
     await p.waitForTimeout(500);
     const r = await p.evaluate(([tab, prog]) => {
@@ -38,7 +39,7 @@ const TABS = ['home', 'cards', 'companies', 'heroes', 'trinkets', 'enemies', 'wo
       return { screen, cls: d.className, html: c.outerHTML };
     }, [tab, prog]);
     out[(prog ? 'progress/' : 'fresh/') + tab] = { ...r, errs };
-    await p.close();
+    await require('./coverage.js').stop(p);await p.close();
   }
   fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
   await b.close();
