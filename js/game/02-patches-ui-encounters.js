@@ -840,48 +840,8 @@ function tsRewardClick(event, kind, id) {
     }
     storyHtml(n.tsEvent.title, n.tsEvent.description, n.tsEvent.choices, n.tsEvent.tag);
   };
-  // Ensure new event relics actually do what their descriptions promise.
   window.TS_DEV_ENCOUNTER_BOOK = encounterBook;
   window.TS_DEV_NAMED_STORY = namedStory;
-  const oldNewTurn = newTurn;
-  newTurn = function () {
-    oldNewTurn();
-    if (!B) return;
-    if (B.turn === 1) {
-      if (tsOldT("ts_crowsign")) B.energy++;
-      if (tsOldT("ts_ironseal")) tsGrantArmor(5);
-      if (tsOldT("ts_wolfglass")) draw(2);
-    }
-  };
-  const oldSummon = summon;
-  summon = function (id) {
-    const before = B?.allies?.length || 0;
-    const ok = oldSummon(id);
-    if (ok && B && B.allies.length > before && C[id]?.beast && tsOldT("ts_bonewhistle") && !B.tsWhistleUsed) {
-      B.allies[B.allies.length - 1].atk += 2;
-      B.tsWhistleUsed = true;
-    }
-    return ok;
-  };
-  const oldBeginBattle = beginBattle;
-  beginBattle = function () {
-    oldBeginBattle();
-    if (B) B.tsWhistleUsed = false;
-  };
-  const oldSacrifice = sacrifice;
-  sacrifice = function (u) {
-    const count = B?.sacrifices || 0;
-    oldSacrifice(u);
-    if (B && tsOldT("ts_votive") && B.sacrifices > count && !B.tsVotiveUsed) {
-      draw(2);
-      B.tsVotiveUsed = true;
-    }
-  };
-  const oldVictory = victory;
-  victory = function () {
-    if (R && tsOldT("ts_roadtithe")) R.gold += 6;
-    oldVictory();
-  };
 })();
 
 /* ════════════════════════════════════════════════════════════════════

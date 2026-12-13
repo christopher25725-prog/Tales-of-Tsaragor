@@ -697,28 +697,6 @@
     addLog(e.short + ": " + e.ability);
     return ok;
   };
-  const tsOriginalBattleStart = beginBattle;
-  beginBattle = function () {
-    tsOriginalBattleStart();
-    if (!B || !R) return;
-    for (const e of roster) {
-      continue; // heirloom effects now live in ts-trinkets-v2
-      const i = roster.indexOf(e),
-        m = i;
-      if ([0, 11, 19].includes(m)) {
-        B.tsEliteFirstUnitBuff = (B.tsEliteFirstUnitBuff || []).concat("attack1");
-      } else if ([1, 8, 10, 20].includes(m)) B.enemy = Math.max(1, B.enemy - 2);
-      else if ([2, 9, 18].includes(m)) tsGrantArmor(3);
-      else if ([3, 13, 23].includes(m)) {
-        if (B.hand.length < HAND_MAX) B.hand.push("recruit");
-      } else if ([4, 16, 22].includes(m)) draw(1);
-      else if ([5, 12, 21].includes(m))
-        B.tsEliteFirstUnitBuff = (B.tsEliteFirstUnitBuff || []).concat("attack2");
-      else if ([6, 14, 17].includes(m)) B.hp = Math.min(R.max, B.hp + 3);
-      else if ([7, 15].includes(m)) B.tsEliteFirstUnitBuff = (B.tsEliteFirstUnitBuff || []).concat("both1");
-    }
-    renderBattle();
-  };
   // Apply first-unit heirloom buffs when the first ally is actually deployed.
   const tsEliteSummonWithAbility = summon;
   summon = function (id) {
@@ -830,8 +808,6 @@
   beginBattle = function () {
     oldBegin();
     if (!R || !B) return;
-    const heals = 0;
-    if (heals) B.hp = Math.min(R.max, B.hp + heals);
     if (R.tsEliteAllies > 0) {
       R.tsEliteAllies--;
       R.gold += 12;
@@ -839,7 +815,7 @@
       R.journal.push("A spared elite’s contacts delivered 12 gold and battlefield aid.");
       save();
     }
-    if (heals || R.tsEliteAllies >= 0) renderBattle();
+    if (R.tsEliteAllies >= 0) renderBattle();
   };
   // Show the entire elite roster in the existing Heroes & Villains codex, with per-run outcomes.
   const oldCodex = codex;
@@ -1951,20 +1927,6 @@
       if (B.allies.some((u) => u.id === "nara_fen")) tsGrantArmor(2);
     }
     return success;
-  };
-  /* Unique trinkets have real, immediate combat effects. */
-  const heroBeginBattle = beginBattle;
-  beginBattle = function () {
-    heroBeginBattle();
-    if (!B) return;
-    if (tsOldT("garran_chain")) tsGrantArmor(4);
-    if (tsOldT("veska_bell")) draw(1);
-    renderBattle();
-  };
-  const heroSacrifice = sacrifice;
-  sacrifice = function (u) {
-    heroSacrifice(u);
-    if (B && tsOldT("sereth_censer")) tsGrantArmor(2);
   };
   const oldVictory = victory;
   victory = function () {

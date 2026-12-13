@@ -229,6 +229,15 @@ const NAV = () => {
         global.__shots ||= new Set();
         if (!sig.talk && !global.__shots.has(key) && global.__shots.size < 80) { global.__shots.add(key); await p.screenshot({ path: require('path').join(process.env.SHOTS, String(global.__shots.size).padStart(2, '0') + '_' + key.slice(0, 90) + '.jpg'), type: 'jpeg', quality: 55 }); }
       }
+      // TRACE=file: the game state after every step, to compare two versions step by step
+      if (process.env.TRACE) {
+        const st = await p.evaluate(() => {
+          const u = (x) => [x.id, x.hp, x.maxHp ?? x.max, x.armor || 0, x.atk ?? x.attack, x.slot].join(':');
+          return JSON.stringify([typeof screen !== 'undefined' ? screen : '', R && [R.act, R.row, R.hp, R.max, R.gold, R.deck.length, (R.trinkets || []).join(','), R.active?.id || ''],
+            B && [B.turn, B.hp, B.energy, B.armor || 0, (B.hand || []).join(','), (B.allies || []).map(u).join('|'), (B.foes || []).map(u).join('|'), B.foe?.hp ?? B.enemy?.hp ?? '']]);
+        });
+        (global.__trace ||= []).push(r + ' ' + st);
+      }
       if (r === 'END') break;
       if (r === last && /stuck|other|m:close/.test(r)) { if (++same > 30) { errs.push('stuck at ' + r); break; } } else same = 0;
       last = r; (global.__recent ||= []).push(r); if (global.__recent.length > 25) global.__recent.shift();
@@ -244,6 +253,7 @@ const NAV = () => {
     await p.close();
   }
   if (out) fs.writeFileSync(out, JSON.stringify(results, null, 1));
+  if (process.env.TRACE) fs.writeFileSync(process.env.TRACE, (global.__trace || []).join('\n'));
   process.exitCode = results.some((r) => r.errs && r.errs.length) ? 1 : 0;
   await b.close();
 })();

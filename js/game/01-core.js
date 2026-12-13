@@ -1353,10 +1353,6 @@ const T = {
   purse: { name: "Merchant’s Scale", text: "Shop prices are reduced by 5 gold." },
   charm: { name: "Cracked Gate Charm", text: "Once per battle, survive lethal damage at 1 health." },
 };
-function tsOldT(id) {
-  // trinkets are handled by ts-trinkets-v2; the old checks stay switched off
-  return false;
-}
 function hasT(id) {
   return !!R?.trinkets?.includes(id);
 }
@@ -1409,7 +1405,6 @@ function map() {
 }
 
 function camp(kind) {
-  if (kind === "rest" && tsOldT("bedroll")) R.hp = Math.min(R.max, R.hp + 4);
   campBase(kind);
 }
 // Enemies use their own unit sets, plans, and telegraphed abilities.
@@ -1831,12 +1826,7 @@ function relicNewTurn() {
     u.ready = true;
     if (C[u.id].regen) u.hp = Math.min(u.max, u.hp + C[u.id].regen);
   });
-  if (tsOldT("badge") && B.allies.length > 0 && B.allies.length <= 2) tsGrantArmor(3);
-  draw(
-    (B.turn === 1 ? 5 : 3) +
-      (tsOldT("signet") && B.turn === 1 ? 2 : 0) +
-      (tsOldT("collar") && B.allies.filter((u) => C[u.id].beast).length >= 2 ? 1 : 0),
-  );
+  draw(B.turn === 1 ? 5 : 3);
   if (R.company === 3 && B.turn === 1 && !B.hand.some((id) => C[id].handler)) {
     const id = takeFromPiles((c) => c.handler);
     if (id) {
@@ -1874,29 +1864,6 @@ function relicSummon(id) {
   if (!summonBase(id)) return false;
   const u = B.allies[before],
     c = C[id];
-  if (tsOldT("pennant") && !B.tSoldierUsed && ["infantry", "archer", "cavalry", "support"].includes(c.role)) {
-    B.tSoldierUsed = true;
-    u.hp++;
-    u.max++;
-  }
-  if (tsOldT("boots") && !B.firstSoldier && ["infantry", "archer", "cavalry", "support"].includes(c.role)) {
-    B.firstSoldier = true;
-    u.ready = true;
-  }
-  if (tsOldT("tag") && c.beast && !B.firstBeast) {
-    B.firstBeast = true;
-    u.hp += 3;
-    u.max += 3;
-  }
-  if (tsOldT("oathring") && c.role === "veteran" && !B.firstVeteran) {
-    B.firstVeteran = true;
-    u.hp += 3;
-    u.max += 3;
-  }
-  if (tsOldT("gloves") && c.handler && !B.firstHandler) {
-    B.firstHandler = true;
-    draw(1);
-  }
   const deployedCard = C[u.cardId || id];
   if (deployedCard.entry === "draw") draw(deployedCard.deployDraw ?? 1);
   if (deployedCard.entry === "oldGuard" && !placingOldGuardEcho) deployOldGuardAdjacent(u);
@@ -1961,12 +1928,6 @@ function pay(i) {
   }
   return result;
 }
-function relicAfterRitual() {
-  if (tsOldT("candle") && !B.tRitualUsed) {
-    B.tRitualUsed = true;
-    draw(1);
-  }
-}
 function spend(i) {
   const id = pay(i);
   return C[id];
@@ -1981,10 +1942,6 @@ function relicBuff(u, c) {
   if (c.effect === "bond") {
     a = 1;
     h = 3;
-  }
-  if (tsOldT("whetstone") && !B.tBuffUsed) {
-    B.tBuffUsed = true;
-    a++;
   }
   u.atk += a;
   u.hp += h;
@@ -2185,8 +2142,6 @@ function play(i) {
 
 function relicSacrifice(u) {
   sacrificeBase(u);
-  if (tsOldT("bowl")) tsGrantArmor(3);
-  if (tsOldT("chain") && B.sacrifices % 3 === 0) B.hp = Math.min(R.max, B.hp + 5);
 }
 function allyTarget(i) {
   if (!B || !B.allies[i]) return;
@@ -2340,14 +2295,8 @@ function checkEnd() {
     return true;
   }
   if (B.hp <= 0) {
-    if (tsOldT("charm") && !B.charmUsed) {
-      B.hp = 1;
-      B.charmUsed = true;
-      addLog("The Gate Charm breaks your fall. You survive at 1 health.");
-    } else {
-      finishRun(false);
-      return true;
-    }
+    finishRun(false);
+    return true;
   }
   if (B.enemy <= 0 || (B.tsBoss?.id === "abbess" && B.tsBoss.transformed && !abbessFinalFormAlive())) {
     victory();
@@ -2430,11 +2379,10 @@ function cardChoices(rare = false) {
 function victory() {
   const boss = R.active.type === "boss",
     elite = R.active.type === "elite",
-    gold = (boss ? 40 : elite ? 35 : 16) + (tsOldT("paybook") ? 6 : 0) + (tsOldT("blackcoin") ? 10 : 0);
-  R.hp = Math.max(1, B.hp - (tsOldT("blackcoin") ? 2 : 0));
+    gold = boss ? 40 : elite ? 35 : 16;
+  R.hp = Math.max(1, B.hp);
   R.gold += gold;
   R.wins++;
-  if (tsOldT("blackcoin")) R.journal.push("The Black Coin claims 2 health (minimum 1) for 10 extra gold.");
   R.journal.push("Defeated " + B.name + ". Earned " + gold + " gold.");
   B = null;
   attack = null;
@@ -2505,7 +2453,7 @@ function tsRarityText(c) {
   return r && r !== "common" && r !== "normal" ? " · " + r.charAt(0).toUpperCase() + r.slice(1) : "";
 }
 function shopCost(base) {
-  return base - (tsOldT("purse") ? 5 : 0);
+  return base;
 }
 function shop() {
   screen = "stop";
@@ -2892,25 +2840,7 @@ function newTurn() {
   B.relicCycle = false;
   B.relicKill = false;
   relicNewTurn();
-  if (tsOldT("mapseal") && B.turn === 1) {
-    B.energy++;
-    addLog("The Compass grants 1 opening energy.");
-  }
-  if (
-    tsOldT("formation") &&
-    new Set(B.allies.filter((u) => soldier(C[u.id])).map((u) => C[u.id].role)).size >= 3
-  ) {
-    draw(1);
-    tsGrantArmor(2);
-    addLog("Three Arms: draw 1 and grant 2 armor to an ally.");
-  }
   const beasts = B.allies.filter((u) => C[u.id].beast);
-  if (tsOldT("oakheart") && beasts.length === 1) {
-    const u = beasts[0];
-    u.hp = Math.min(u.max, u.hp + 3);
-    u.guard = true;
-    addLog("Heartwood shelters " + C[u.cardId || u.id].name + ".");
-  }
   renderBattle();
 }
 
@@ -2924,111 +2854,36 @@ function summon(id) {
   if (!u) return true;
   if (soldier(c)) {
     B.relicSoldiers = (B.relicSoldiers || 0) + 1;
-    if (tsOldT("musterdrum") && B.relicSoldiers === 3) {
-      B.energy++;
-      addLog("Third Rank: gain 1 energy.");
-    }
-  }
-  if (tsOldT("twinfang") && c.wolf && !B.relicWolf) {
-    B.relicWolf = true;
-    if (wolfAlready) {
-      u.ready = true;
-      addLog("Running Pack readies " + c.name + ".");
-    }
-  }
-  if (tsOldT("redmirror") && c.role === "follower" && B.mirrorPower) {
-    u.atk += B.mirrorPower;
-    u.hp += B.mirrorPower;
-    u.max += B.mirrorPower;
-    addLog("The Mirror grants +" + B.mirrorPower + "/+" + B.mirrorPower + ".");
-    B.mirrorPower = 0;
   }
   return true;
 }
 
 function effectiveAttack(u, foe = false) {
   let a = relicEffective(u, foe);
-  if (!foe && tsOldT("duelmedal") && B.allies.length === 1 && C[u.id].role === "veteran") a += 2;
   return a;
 }
 
 function sacrifice(u) {
   u.sacrificed = true;
   relicSacrifice(u);
-  if (tsOldT("redmirror")) B.mirrorPower = Math.min(3, (B.mirrorPower || 0) + 1);
-  if (tsOldT("censer") && !B.relicCenser) {
-    B.relicCenser = true;
-    draw(2);
-    addLog("Hungry Prayers draws 2 cards.");
-  }
 }
 
 function cleanup() {
   if (!B) return;
-  if (tsOldT("gravebell") && !B.gravebellUsed) {
-    const u = B.allies.find((u) => u.hp <= 0 && !u.sacrificed && C[u.id].role === "veteran");
-    if (u) {
-      u.hp = 1;
-      B.gravebellUsed = true;
-      addLog("The Bell That Waits preserves " + C[u.cardId || u.id].name + ".");
-    }
-  }
-  const soldierFell = B.allies.some((u) => u.hp <= 0 && soldier(C[u.id])),
-    enemyFell = B.foes.some((u) => u.hp <= 0);
   relicCleanup();
-  if (tsOldT("casualty") && soldierFell && !B.relicCasualty) {
-    B.relicCasualty = true;
-    if (B.allies.length < 6) {
-      summon("free_recruit");
-      addLog("The Roll of the Missing calls a reinforcement.");
-    }
-  }
-  if (tsOldT("emberlantern") && enemyFell && !B.relicKill) {
-    B.relicKill = true;
-    draw(1);
-    tsGrantArmor(2);
-    addLog("Borrowed Embers: draw 1 and grant 2 armor to an ally.");
-  }
 }
 
 function buffUnit(u, c) {
   relicBuff(u, c);
-  if (tsOldT("leash") && ["command", "bond"].includes(c.effect) && !B.relicLead) {
-    B.relicLead = true;
-    B.energy++;
-    draw(1);
-    addLog("The Unspoken Lead refunds 1 energy and draws a card.");
-  }
-  if (tsOldT("heirloom") && !B.swordpinsUsed && [C.blade, C.plate].includes(c)) {
-    const other = B.allies.find((x) => x !== u && C[x.id].role === "veteran");
-    if (C[u.id].role === "veteran" && other) {
-      B.swordpinsUsed = true;
-      other.atk += c.power || 0;
-      other.hp += c.health || 0;
-      other.max += c.health || 0;
-      addLog("The Swordpins share the equipment with " + C[other.id].name + ".");
-    }
-  }
 }
 
 function afterRitual() {
-  relicAfterRitual();
   B.relicRituals = (B.relicRituals || 0) + 1;
-  if (tsOldT("ashglass") && B.relicRituals === 3) {
-    harmAll(3);
-    addLog("Red Ash burns every enemy for 3.");
-  }
 }
 
 function cycleCard(i) {
   if (!B || B.cycles <= 0 || !B.hand[i]) return;
   relicCycle(i);
-  if (tsOldT("hourglass") && B.cycles === 0 && !B.relicCycle) {
-    B.relicCycle = true;
-    B.energy++;
-    addLog("The Stolen Moment grants 1 energy.");
-    renderBattle();
-  }
 }
 function loreCaptainPortrait(c, k, cls = "captain-art") {
   const id = CAPTAIN_KEYS[c][k];

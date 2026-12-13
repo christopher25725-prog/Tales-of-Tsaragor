@@ -7,7 +7,7 @@
    ════════════════════════════════════════════════════════════════════
    Pools: road (common / rare), company, shop (merchant only), boss
    (trophies, strong with a drawback), heirloom (killed elites), event,
-   contract and monster. Old per-trinket checks are switched off (tsOldT);
+   contract and monster. (The old per-trinket checks are gone.)
    everything below reads R.trinkets directly. */
 (function () {
   const own = (id) => !!R?.trinkets?.includes(id);
