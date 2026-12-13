@@ -2389,3 +2389,9 @@ html body #art-preview .captain-preview .captain-art { background: #120d09; bord
   html body.ts-battle-screen #music-dock #music-toggle[aria-pressed="false"] { color: #8f826a !important; }
 
 }
+
+/* ── the inn: while a scene is being told, the people wait their turn ── */
+body:has(> .tsb-talk) #app .tsbr .tsbr-person,
+body:has(> .tsb-talk) #app .tsbr .tsbr-who,
+body:has(> .tsb-talk) #app .tsbr .tsbr-guest,
+body:has(> .tsb-talk) #app .tsb-boar .tsb-seat { pointer-events: none; opacity: .55; filter: saturate(.6); transition: opacity .2s; }

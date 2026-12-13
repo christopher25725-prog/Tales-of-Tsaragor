@@ -335,6 +335,9 @@
   // run fn once no dialogue is showing (now, or when the current one closes)
   window.tsWhenDialogueIdle = (fn) => TS_EVENTS.waitFor(() => !document.querySelector(".tsb-talk"), ["dialogue:closed"], fn);
   window.tsBoarTalk = (who) => {
+    // a scene is already being told: wait for it to end, don't queue a chat behind it
+    // (it would look as if this person had started that scene)
+    if (talking && document.querySelector(".tsb-talk")) return;
     ST.talked[who] = (ST.talked[who] || 0) + 1;
     store();
     const l = lines(who);

@@ -20,13 +20,13 @@
   "elements": 188
  },
  "boar-talk@desktop": {
-  "styles": "0b1e5210b8d31b15",
-  "png": "029c9df282b4b8ce",
+  "styles": "24b742b8f5ba57ba",
+  "png": "396196ccb04af812",
   "elements": 195
  },
  "boar-talk@phone": {
-  "styles": "af5a37e9f72edbd1",
-  "png": "60638c5bb657c969",
+  "styles": "144b3beea4e8ef71",
+  "png": "3d56494d18c18a5b",
   "elements": 195
  },
  "company-select@desktop": {
@@ -191,12 +191,12 @@
  },
  "deck@desktop": {
   "styles": "16f8a5ffd4e59cc2",
-  "png": "83c84d59f045737b",
+  "png": "64d08ad0a7b03e35",
   "elements": 368
  },
  "deck@phone": {
   "styles": "9b1b3bcb95b680f3",
-  "png": "65f353829262eee2",
+  "png": "651d0aa0b36d1bfc",
   "elements": 368
  },
  "trinkets@desktop": {
@@ -340,7 +340,7 @@
   "elements": 203
  },
  "lair-spoils@desktop": {
-  "styles": "65d83a0309025165",
+  "styles": "8f6edaff4968720c",
   "png": "2b3af1f0e7b68f60",
   "elements": 215
  },

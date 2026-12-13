@@ -289,7 +289,13 @@
     waiting = b;
     window.tsWhenDialogueIdle(() => {
       if (screen !== "boar") { waiting = null; return; }
-      setTimeout(() => { waiting = null; say(b.q, b.done); }, 350);
+      setTimeout(() => {
+        waiting = null;
+        // you started talking to someone in the meantime: this beat waits for the next visit,
+        // instead of playing on as if it were part of that conversation
+        if (screen !== "boar" || document.querySelector(".tsb-talk")) return;
+        say(b.q, b.done);
+      }, 350);
     });
   });
   window.tsBoarRegulars = function () {
