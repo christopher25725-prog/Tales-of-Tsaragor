@@ -2361,3 +2361,13 @@ html body #modal .dialog .ts-codex-main .codex-tabs button.active:not(.cxt-b) { 
   html body #app .tsmp .campaign-map-heading { top: auto; bottom: 12px; left: 18px; }
   html body #app .tsmp .campaign-map-heading small { color: #e0b862; }
 }
+/* the bar keeps one height whatever the stop says: long text is cut to a few lines, March stays at the bottom */
+@media (min-width: 1100px) {
+  html body #app section.ts-campaign-layout.tsmc.tsmp { grid-template-rows: minmax(0, 1fr) 224px; }
+  .tsmp-bar { height: 224px; }
+  html body #app .tsmp .tsmp-bar .tsmc-next { display: flex; flex-direction: column; min-height: 0; overflow: hidden; box-sizing: border-box; }
+  html body #app .tsmp .tsmp-bar .tsmc-next p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; flex: none; }
+  html body #app .tsmp .tsmp-bar .tsmc-next p.tsmc-road { -webkit-line-clamp: 1; }
+  html body #app .tsmp .tsmp-bar .tsmc-next .tsmc-march { margin-top: auto; flex: none; }
+  .tsmp-roads, .tsmp-side { min-height: 0; overflow: hidden; }
+}

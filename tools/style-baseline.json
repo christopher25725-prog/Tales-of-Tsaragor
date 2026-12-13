@@ -60,8 +60,8 @@
   "elements": 139
  },
  "act-intro@desktop": {
-  "styles": "491069c571a5eac4",
-  "png": "1b6b91e4570d838b",
+  "styles": "15e5f69312c0a498",
+  "png": "957508aa3cb6128e",
   "elements": 531
  },
  "act-intro@phone": {
@@ -70,8 +70,8 @@
   "elements": 439
  },
  "map@desktop": {
-  "styles": "8b202cdd30bb4cc9",
-  "png": "3aea3455ac5b3a23",
+  "styles": "3162aab1cfd2261f",
+  "png": "2255fa9f9a8101b2",
   "elements": 536
  },
  "map@phone": {
@@ -191,7 +191,7 @@
  },
  "deck@desktop": {
   "styles": "c0c06ce1daa9c3d7",
-  "png": "64d08ad0a7b03e35",
+  "png": "d800d0d2b8928332",
   "elements": 368
  },
  "deck@phone": {
