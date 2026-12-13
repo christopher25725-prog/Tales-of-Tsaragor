@@ -128,7 +128,9 @@
 
   const priorMap = map;
   window.map = map = function () {
+    tsUnfogMarked(); // happenings' stops are never hidden in fog
     const r = priorMap.apply(this, arguments);
+    tsApplyMapMarks(); // the marks of happenings, contracts and strangers (10-map.js)
     try { build(); } catch (e) { console.error("Map chart:", e); }
     return r;
   };

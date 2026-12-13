@@ -768,26 +768,8 @@
     }
     return rows;
   };
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (!n.tsBrakkus || n.done || n.fog) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      const m = btn.querySelector(".campaign-marker"), nm = btn.querySelector(".campaign-node-name");
-      if (m) m.textContent = "ᛉ";
-      if (nm) nm.textContent = "Rune-Armed Stranger";
-      btn.title = "A rune-armed stranger hunts Skrall the Ravager";
-    }
-    return r;
-  };
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const a = R?.active;
-    if (a && a.tsBrakkus && a.type === "event" && !a.tsRite) return stranger();
-    return priorShow.apply(this, arguments);
-  };
+  tsMapMark({ when: (n) => !!n.tsBrakkus, glyph: "ᛉ", name: "Rune-Armed Stranger", title: "A rune-armed stranger hunts Skrall the Ravager" });
+  tsStopScene({ when: (a) => a.tsBrakkus && a.type === "event" && !a.tsRite, show: () => stranger() });
   function stranger() {
     const a = R.active;
     screen = "stop";

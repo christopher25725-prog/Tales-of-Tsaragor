@@ -1065,11 +1065,7 @@
     }
     return priorComplete.apply(this, arguments);
   };
-  const priorMap = window.map;
-  window.map = map = function () {
-    if (R?.route && has("ts_t_compass")) R.route.flat().forEach((n) => (n.fog = false));
-    return priorMap.apply(this, arguments);
-  };
+  // (the compass lifting the fog lives with the other trinkets, in 12-trinkets-hand.js)
 })();
 /* ── end ts-monsters-v1 ── */
 

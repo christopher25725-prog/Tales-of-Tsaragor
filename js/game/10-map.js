@@ -384,3 +384,50 @@
   }
 })();
 /* ── end ts-map-v2 ── */
+
+/* ── marked stops ──
+   Happenings, contracts and story strangers put a flag on a map stop (n.tsCrimsonCart,
+   n.tsJob, n.tsBrakkus…). Each one registers here how its stops look on the map and which
+   scene they open, instead of wrapping map() and showStop() itself:
+     tsMapMark({ when(n), cls, glyph, name, title, unfog })
+       when: is this stop one of mine. cls: class(es) for the button. glyph, name, title: text
+       for the marker, the name label and the tooltip, or functions of (node, current name).
+       null or undefined leaves the stop's own. unfog: true, or a test, keeps the stop out of
+       fog. Marks apply in the order they were registered (load order).
+     tsStopScene({ when(a), show(a) })
+       when the active stop matches, show() draws its scene. The last registered is asked first.
+   The map chart (36-map-chart.js) lifts fog before drawing and applies the marks just before
+   it builds the chart. */
+(function () {
+  const MARKS = [], SCENES = [];
+  window.tsMapMark = (m) => MARKS.push(m);
+  window.tsStopScene = (s) => SCENES.push(s);
+  window.tsUnfogMarked = function () {
+    for (const n of (R?.route || []).flat())
+      if (n.fog && !n.done && MARKS.some((m) => (typeof m.unfog === "function" ? m.unfog(n) : m.unfog && m.when(n)))) n.fog = false;
+  };
+  window.tsApplyMapMarks = function () {
+    for (const n of (R?.route || []).flat()) {
+      if (n.done || n.fog) continue;
+      const mine = MARKS.filter((m) => m.when(n));
+      if (!mine.length) continue;
+      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
+      if (!btn) continue;
+      const marker = btn.querySelector(".campaign-marker"), label = btn.querySelector(".campaign-node-name");
+      for (const m of mine) {
+        const val = (v) => (typeof v === "function" ? v(n, label ? label.textContent : "") : v);
+        const cls = val(m.cls), glyph = val(m.glyph), name = val(m.name), title = val(m.title);
+        if (cls) btn.classList.add(...[].concat(cls));
+        if (marker && glyph != null) marker.textContent = glyph;
+        if (label && name != null) label.textContent = name;
+        if (title != null) btn.title = title;
+      }
+    }
+  };
+  const priorShow = window.showStop;
+  window.showStop = showStop = function () {
+    const a = R?.active;
+    if (a) for (let i = SCENES.length - 1; i >= 0; i--) if (SCENES[i].when(a)) return SCENES[i].show(a);
+    return priorShow.apply(this, arguments);
+  };
+})();

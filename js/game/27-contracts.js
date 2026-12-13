@@ -76,21 +76,10 @@
     return n;
   }
   window.tsJobMark = mark;
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (n.done || n.fog || !n.tsJobMark) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      btn.classList.add("tsj-node", "tsj-" + (JOBS[n.tsJob]?.patron || "job"));
-      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
-      if (m) m.textContent = n.tsJobMark.icon;
-      if (name) name.textContent = n.tsJobMark.name;
-      btn.title = n.tsJobMark.title || "";
-    }
-    return r;
-  };
+  tsMapMark({
+    when: (n) => !!n.tsJobMark, cls: (n) => ["tsj-node", "tsj-" + (JOBS[n.tsJob]?.patron || "job")],
+    glyph: (n) => n.tsJobMark.icon, name: (n) => n.tsJobMark.name, title: (n) => n.tsJobMark.title || "",
+  });
 
   /* ── job stops and fights ── */
   function scene(art, label, title, paras, actions) {
@@ -105,12 +94,7 @@
   }
   window.tsJobScene = scene;
   const cont = `<button class="primary" onclick="completeStop()">Continue →</button>`;
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const a = R?.active;
-    if (a?.tsJob && a.type === "event" && !a.tsRite && JOBS[a.tsJob]?.stop) return JOBS[a.tsJob].stop(a);
-    return priorShow.apply(this, arguments);
-  };
+  tsStopScene({ when: (a) => a.tsJob && a.type === "event" && !a.tsRite && !!JOBS[a.tsJob]?.stop, show: (a) => JOBS[a.tsJob].stop(a) });
   const priorChoose = chooseEncounter;
   window.chooseEncounter = chooseEncounter = function () {
     const a = R?.active;

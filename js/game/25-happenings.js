@@ -193,23 +193,11 @@
     tsCellar: ["⌂", "A Locked Cellar", "Anders has a key for this"],
     tsGreyCloaks: ["☗", "The Grey Cloaks", "Men in grey cloaks wait on this road"],
   };
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (n.done || n.fog) continue;
-      const k = Object.keys(LABEL).find((k) => n[k]);
-      if (!k || (k === "tsCellar" && !withYou())) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      btn.classList.add("tsh-anders");
-      const m = btn.querySelector(".campaign-marker"), nm = btn.querySelector(".campaign-node-name");
-      if (m) m.textContent = LABEL[k][0];
-      if (nm) nm.textContent = LABEL[k][1];
-      btn.title = LABEL[k][2];
-    }
-    return r;
-  };
+  const andersKey = (n) => { const k = Object.keys(LABEL).find((k) => n[k]); return !k || (k === "tsCellar" && !withYou()) ? null : k; };
+  tsMapMark({
+    when: andersKey, cls: "tsh-anders", unfog: (n) => !!(n.tsAnders || n.tsCellar || n.tsGreyCloaks),
+    glyph: (n) => LABEL[andersKey(n)][0], name: (n) => LABEL[andersKey(n)][1], title: (n) => LABEL[andersKey(n)][2],
+  });
 
   /* ── stops ── */
   function scene(art, label, title, paras, actions) {
@@ -221,14 +209,10 @@
       `<div class="actions">${actions}</div></article></section>`;
   }
   const done = (a, art, label, title) => scene(art, label, title, [a.tsDone], `<button class="primary" onclick="completeStop()">Continue →</button>`);
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const a = R?.active;
-    if (a?.tsAnders && a.type === "event" && !a.tsRite) return meetStop();
-    if (a?.tsCellar && a.type === "event" && !a.tsRite) return cellarStop();
-    if (a?.tsGreyCloaks && a.type === "battle" && !a.tsGreyFight && (withYou() || a.tsDone)) return cloaksStop();
-    return priorShow.apply(this, arguments);
-  };
+  tsStopScene({
+    when: (a) => (a.tsAnders && a.type === "event" && !a.tsRite) || (a.tsCellar && a.type === "event" && !a.tsRite) || (a.tsGreyCloaks && a.type === "battle" && !a.tsGreyFight && (withYou() || a.tsDone)),
+    show: (a) => (a.tsAnders && a.type === "event" ? meetStop() : a.tsCellar && a.type === "event" ? cellarStop() : cloaksStop()),
+  });
 
   /* the ford */
   const WHO = {
@@ -642,24 +626,12 @@
     tsCrimsonLair: ["✹", "The Crimson One", "The plague god waits here"],
     tsRed: ["✚", null, "A red road: the fever got here first. Harder, and it pays"],
   };
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (n.done || n.fog) continue;
-      const k = Object.keys(LABEL).find((k) => n[k]);
-      if (!k) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      btn.classList.add("tsh-red");
-      const m = btn.querySelector(".campaign-marker"), nm = btn.querySelector(".campaign-node-name");
-      if (m) m.textContent = LABEL[k][0];
-      if (nm && LABEL[k][1]) nm.textContent = LABEL[k][1];
-      else if (nm && k === "tsRed" && !/^Red /.test(nm.textContent)) nm.textContent = "Red " + nm.textContent;
-      btn.title = LABEL[k][2];
-    }
-    return r;
-  };
+  const crimsonKey = (n) => Object.keys(LABEL).find((k) => n[k]);
+  tsMapMark({
+    when: crimsonKey, cls: "tsh-red", unfog: (n) => !!(n.tsCrimsonCart || n.tsCrimsonLair || n.tsRed),
+    glyph: (n) => LABEL[crimsonKey(n)][0], title: (n) => LABEL[crimsonKey(n)][2],
+    name: (n, now) => { const k = crimsonKey(n); return LABEL[k][1] || (k === "tsRed" && !/^Red /.test(now) ? "Red " + now : null); },
+  });
 
   /* ── the plague cart ── */
   function scene(art, label, title, paras, actions) {
@@ -670,12 +642,7 @@
       `<small>${esc(label)}</small><h1>${esc(title)}</h1>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}` +
       `<div class="actions">${actions}</div></article></section>`;
   }
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const a = R?.active;
-    if (a?.tsCrimsonCart && a.type === "event" && !a.tsRite) return cartStop();
-    return priorShow.apply(this, arguments);
-  };
+  tsStopScene({ when: (a) => a.tsCrimsonCart && a.type === "event" && !a.tsRite, show: () => cartStop() });
   function cartStop() {
     const a = R.active;
     if (a.tsDone)
@@ -1025,23 +992,12 @@
     tsBeast: ["ᚦ", null, "Her claw marks lead here: one of the beasts she made"],
     tsTigLair: ["ᚦ", "The Tiger's Road", "Tigress and her pack"],
   };
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (n.done || n.fog) continue;
-      const k = Object.keys(LABEL).find((k) => n[k]);
-      if (!k) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      btn.classList.add("tsh-claw");
-      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
-      if (m) m.textContent = LABEL[k][0];
-      if (name) name.textContent = LABEL[k][1] || window.tsMonsters[n.monster]?.name || name.textContent;
-      btn.title = LABEL[k][2];
-    }
-    return r;
-  };
+  const tigressKey = (n) => Object.keys(LABEL).find((k) => n[k]);
+  tsMapMark({
+    when: tigressKey, cls: "tsh-claw", unfog: (n) => !!(n.tsTigressMeet || n.tsBeast || n.tsTigLair),
+    glyph: (n) => LABEL[tigressKey(n)][0], title: (n) => LABEL[tigressKey(n)][2],
+    name: (n, now) => LABEL[tigressKey(n)][1] || window.tsMonsters[n.monster]?.name || now,
+  });
 
   /* ── the meeting ── */
   function scene(art, label, title, paras, actions) {
@@ -1055,7 +1011,6 @@
   const priorShow = showStop;
   window.showStop = showStop = function () {
     const a = R?.active;
-    if (a?.tsTigressMeet && a.type === "event" && !a.tsRite) return meetStop();
     // inns: if she is hunting you, she takes a card in the night
     if (a?.type === "camp" && TG()?.stalk && !a.tsStalked && !TG().joined) {
       a.tsStalked = true;
@@ -1072,6 +1027,7 @@
     }
     return priorShow.apply(this, arguments);
   };
+  tsStopScene({ when: (a) => a.tsTigressMeet && a.type === "event" && !a.tsRite, show: () => meetStop() });
   function meetStop() {
     const a = R.active;
     if (a.tsDone) return scene(ART.road, "ROADSIDE ENCOUNTER", "Claw marks", [a.tsDone], `<button class="primary" onclick="completeStop()">Continue →</button>`);
@@ -1332,21 +1288,11 @@
     if (R && pendingHelion) R.tsHelion = pendingHelion;
     pendingHelion = null;
   });
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (n.done || n.fog || !(n.tsGold || n.tsGoldOffer)) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      btn.classList.add("tsh-gold");
-      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
-      if (m) m.textContent = "☀";
-      if (name) name.textContent = n.tsGoldOffer ? "Helion's Banner" : n.tsGold === "elite" ? "Bought by Helion" : "A Golden Banner";
-      btn.title = n.tsGoldOffer ? "Helion waits under his own banner" : n.tsGold === "elite" ? "Helion has bought this elite. They fight in his colours" : "The Golden Guard waits on this road. They know you were coming";
-    }
-    return r;
-  };
+  tsMapMark({
+    when: (n) => !!(n.tsGold || n.tsGoldOffer), cls: "tsh-gold", unfog: true, glyph: "☀",
+    name: (n) => (n.tsGoldOffer ? "Helion's Banner" : n.tsGold === "elite" ? "Bought by Helion" : "A Golden Banner"),
+    title: (n) => (n.tsGoldOffer ? "Helion waits under his own banner" : n.tsGold === "elite" ? "Helion has bought this elite. They fight in his colours" : "The Golden Guard waits on this road. They know you were coming"),
+  });
 
   /* ── gold fights ── */
   // the elite Helion bought: one you recruited last run, if one belongs to this act
@@ -1413,12 +1359,7 @@
       `<small>${esc(label)}</small><h1>${esc(title)}</h1>${paras.map((p) => `<p>${esc(p)}</p>`).join("")}` +
       `<div class="actions">${actions}</div></article></section>`;
   }
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const a = R?.active;
-    if (a?.tsGoldOffer && a.type === "event" && !a.tsRite) return offerStop();
-    return priorShow.apply(this, arguments);
-  };
+  tsStopScene({ when: (a) => a.tsGoldOffer && a.type === "event" && !a.tsRite, show: () => offerStop() });
   // banners sit on different roads, so one missed banner is forgiven
   const allWon = () => HL() && HL().won >= 1 && HL().won >= HL().placed - 1;
   function offerStop() {
@@ -1631,23 +1572,11 @@
     tsShepCart: ["✥", "The Shepherd's Cart", "Her cart again. She has followed you. \"Let me ease your burden\""],
     tsShepGate: ["✥", "The Abbey Gate", "The Shepherd, and everyone you gave her"],
   };
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (n.done || n.fog) continue;
-      const k = Object.keys(LABEL).find((k) => n[k]);
-      if (!k) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      btn.classList.add("tsh-wax");
-      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
-      if (m) m.textContent = LABEL[k][0];
-      if (name) name.textContent = LABEL[k][1];
-      btn.title = LABEL[k][2];
-    }
-    return r;
-  };
+  const shepKey = (n) => Object.keys(LABEL).find((k) => n[k]);
+  tsMapMark({
+    when: shepKey, cls: "tsh-wax", unfog: (n) => !!(n.tsShepMeet || n.tsShepCart || n.tsShepGate),
+    glyph: (n) => LABEL[shepKey(n)][0], name: (n) => LABEL[shepKey(n)][1], title: (n) => LABEL[shepKey(n)][2],
+  });
 
   /* ── the stops ── */
   function scene(art, label, title, paras, actions) {
@@ -1661,12 +1590,7 @@
     const a = R?.active;
     if (a && !a.tsShepShown) { a.tsShepShown = true; TS_EVENTS.emit("stop:shown", { type: a.type, node: a }); }
   }
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const a = R?.active;
-    if (a?.type === "event" && (a.tsShepMeet || a.tsShepCart) && !a.tsRite) return cartStop();
-    return priorShow.apply(this, arguments);
-  };
+  tsStopScene({ when: (a) => a.type === "event" && (a.tsShepMeet || a.tsShepCart) && !a.tsRite, show: () => cartStop() });
   const uses = () => (SH() ? SH().blessed + SH().given.length : 0);
   const BLESS = (a) => {
     const unitsLeft = R.deck.some((id) => !isWax(id) && C[id]?.type === "unit" && id === baseCardId(id));
@@ -2021,28 +1945,13 @@
     tsMsgHorse: ["✉", "The Messenger", "His horse won't go much further"],
     tsMsgLetter: ["✉", "The Last Letter", "He has one more letter. It's addressed to you, in your own hand"],
   };
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (n.done || n.fog) continue;
-      const k = Object.keys(LABEL).find((k) => n[k]) || (n.tsWarned ? "warned" : null);
-      if (!k) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      btn.classList.add("tsh-msg");
-      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
-      if (k === "warned") {
-        if (name) name.textContent = "Warned: " + n.tsWarned;
-        btn.title = "The Messenger's order warns you off this fight";
-        continue;
-      }
-      if (m) m.textContent = LABEL[k][0];
-      if (name) name.textContent = LABEL[k][1];
-      btn.title = LABEL[k][2];
-    }
-    return r;
-  };
+  const msgKey = (n) => Object.keys(LABEL).find((k) => n[k]) || (n.tsWarned ? "warned" : null);
+  tsMapMark({
+    when: msgKey, cls: "tsh-msg", unfog: (n) => !!(n.tsMsgMeet || n.tsMsgHorse || n.tsMsgLetter),
+    glyph: (n) => (msgKey(n) === "warned" ? null : LABEL[msgKey(n)][0]),
+    name: (n) => (msgKey(n) === "warned" ? "Warned: " + n.tsWarned : LABEL[msgKey(n)][1]),
+    title: (n) => (msgKey(n) === "warned" ? "The Messenger's order warns you off this fight" : LABEL[msgKey(n)][2]),
+  });
 
   /* ── the stops ── */
   function scene(art, label, title, paras, actions) {
@@ -2055,16 +1964,10 @@
     const a = R?.active;
     if (a && !a.tsMsgShown) { a.tsMsgShown = true; TS_EVENTS.emit("stop:shown", { type: a.type, node: a }); }
   }
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const a = R?.active;
-    if (a?.type === "event" && !a.tsRite) {
-      if (a.tsMsgMeet) return meetStop();
-      if (a.tsMsgHorse) return horseStop();
-      if (a.tsMsgLetter) return letterStop();
-    }
-    return priorShow.apply(this, arguments);
-  };
+  tsStopScene({
+    when: (a) => a.type === "event" && !a.tsRite && !!(a.tsMsgMeet || a.tsMsgHorse || a.tsMsgLetter),
+    show: (a) => (a.tsMsgMeet ? meetStop() : a.tsMsgHorse ? horseStop() : letterStop()),
+  });
   const cont = `<button class="primary" onclick="completeStop()">Continue →</button>`;
   function meetStop() {
     const a = R.active;
@@ -2261,21 +2164,11 @@
     }
     return rows;
   };
-  const priorMap = window.map;
-  window.map = map = function () {
-    const r = priorMap.apply(this, arguments);
-    for (const n of (R?.route || []).flat()) {
-      if (n.done || n.fog || !n.tsGraveNode) continue;
-      const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
-      if (!btn) continue;
-      btn.classList.add("tsh-grave");
-      const m = btn.querySelector(".campaign-marker"), name = btn.querySelector(".campaign-node-name");
-      if (m) m.textContent = "✝";
-      if (name) name.textContent = n.tsGraveNode === 3 ? "A Grave With Your Name" : "A Fresh Grave";
-      btn.title = n.tsGraveNode === 3 ? "He's digging one more grave. He won't say whose" : "An old man digging by the road. He knows a name you've forgotten";
-    }
-    return r;
-  };
+  tsMapMark({
+    when: (n) => !!n.tsGraveNode, cls: "tsh-grave", unfog: true, glyph: "✝",
+    name: (n) => (n.tsGraveNode === 3 ? "A Grave With Your Name" : "A Fresh Grave"),
+    title: (n) => (n.tsGraveNode === 3 ? "He's digging one more grave. He won't say whose" : "An old man digging by the road. He knows a name you've forgotten"),
+  });
 
   /* ── the graves ── */
   function scene(art, label, title, paras, actions) {
@@ -2288,12 +2181,7 @@
     const a = R?.active;
     if (a && !a.tsGraveShown) { a.tsGraveShown = true; TS_EVENTS.emit("stop:shown", { type: a.type, node: a }); }
   }
-  const priorShow = showStop;
-  window.showStop = showStop = function () {
-    const a = R?.active;
-    if (a?.type === "event" && a.tsGraveNode && !a.tsRite) return a.tsGraveNode === 3 ? yourGrave() : graveStop();
-    return priorShow.apply(this, arguments);
-  };
+  tsStopScene({ when: (a) => a.type === "event" && a.tsGraveNode && !a.tsRite, show: (a) => (a.tsGraveNode === 3 ? yourGrave() : graveStop()) });
   const cont = `<button class="primary" onclick="completeStop()">Continue →</button>`;
   function graveStop() {
     const a = R.active;
@@ -2440,19 +2328,3 @@
   window.tsRegisterRisen = registerRisen;
 })();
 /* ── end ts-happening-gravedigger ── */
-
-/* ── happenings are never hidden in fog ──
-   A happening's stops are meant to be seen coming (a plague cart, a red road, a golden banner),
-   so fog lifts from them, including red roads marked later. This wrapper is the outermost of
-   the happenings' map() wrappers, so the fog is lifted before the map is drawn. */
-(function () {
-  const FLAGS = ["tsAnders", "tsCellar", "tsGreyCloaks", "tsCrimsonCart", "tsCrimsonLair", "tsRed", "tsTigressMeet", "tsBeast", "tsTigLair",
-    "tsGold", "tsGoldOffer", "tsShepMeet", "tsShepCart", "tsShepGate", "tsMsgMeet", "tsMsgHorse", "tsMsgLetter", "tsGraveNode"];
-  const prior = window.map;
-  window.map = map = function () {
-    try {
-      for (const n of (R?.route || []).flat()) if (n.fog && !n.done && FLAGS.some((f) => n[f])) n.fog = false;
-    } catch (e) {}
-    return prior.apply(this, arguments);
-  };
-})();
