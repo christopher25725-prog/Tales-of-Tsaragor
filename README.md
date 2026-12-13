@@ -49,6 +49,7 @@ A mercenary deckbuilding roguelike that runs in the browser. Pick a company and 
 | `js/game/53-art-fill.js` | Own pictures for things that borrowed someone else's: the nine regular fight commanders, the ration cards, Gravebound, Wolf Pup, Final Offering, Hold the Gate, Grey Cloak Knife, Striped Cub, the second trained form of Merra, Brannoc, Hale and Gorm, and the dialogue portraits of "A memory" and "A grey cloak". Loaded last, so it wins. |
 | `js/game/54-origin-endings.js` | The roads out of the loop: one ending per origin (give your voice, kill Helion, burn your page) and one for anyone (off the leash with Tigress). Each opens once a company's three captain stories are finished; the final screen, the Boar, the profile and the Messenger's letter count the stories |
 | `js/game/55-ui-scale.js` | The interface grows with big monitors: every screen but the battle board (which fits itself) is zoomed by the window's size against 1440×880, and the CSS's window units are written so the zoom doesn't stretch them |
+| `js/game/56-music.js` | The soundtrack: free tracks from OpenGameArt.org in the music slots (menu, Boar, inn, merchant, roads, fights, elites, lairs, bosses, victory, defeat, endings), with their credits in Options |
 | `assets/` | Card art, portraits, backgrounds and music. Files are named by a short content id. |
 
 **Events.** Features that only react to what happens (story, captions, records, achievements, the Horned Boar) listen to game events instead of wrapping functions: `TS_EVENTS.on("battle:won", (e) => …)`. The event list and payloads are documented at the top of `js/events.js`; the emitters are `js/game/23-events-emitters.js`, which must stay the last feature script (only the prologue comes after it). Prefer an event for new features. Dialogue (`tsStorySay`) is queued, so scenes play in the order they were asked for.
@@ -81,3 +82,17 @@ Set `CHROME_PATH` to use a specific Chrome instead of Playwright's bundled Chrom
 ## Shared data
 
 `js/data.js` holds names and story text used in several places: act names, captains, boss lines, monster lairs, and elite bios. Change them there. The smoke test fails if a retired name such as "Warlands" comes back.
+
+## Music credits
+
+Free music from [OpenGameArt.org](https://opengameart.org), loudness-matched and converted to MP3. The bard's songs were made for this game.
+
+- "Ashbringer" by William Hector (CC-BY 4.0)
+- "Darkness March" by Alexandr Zhelanov (CC-BY 4.0)
+- "Foreboding Ambiance" by Hitctrl (CC-BY 3.0)
+- "Dark Descent (Extended Cut)" and "Blackmoor Colossus" (Colossal Boss Battle Theme) by Matthew Pablo (CC-BY 3.0)
+- "Forging Flames" by Patrick Maney (CC-BY 3.0)
+- "Stone Guardian" and "For the Black Lord" by Ronhul Maggot (CC-BY 4.0)
+- "Taste My Blade", "Duel with the Angel Slayer", "Heart of the Swamp", "Destroy the Divine" and "Sacred Omen" from War of the Arcane by SketchyLogic (CC-BY 3.0)
+- "The Old Tower Inn", "The Bard's Tale", "Market Day", "Exploration", "Battle", "Victory Theme" and "Defeat Theme" by RandomMind (CC0)
+- "The Confrontation" by Umplix (CC0)

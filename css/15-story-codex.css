@@ -1911,3 +1911,11 @@ html body #modal .tsro2-info .actions button.primary:hover { background: #b93a30
 html body #app > .tsfx-in { animation: tsfxIn .32s ease-out both; }
 @media (prefers-reduced-motion: reduce) { html body #app > .tsfx-in { animation: none; } }
 html body.reduced-motion #app > .tsfx-in { animation: none; }
+
+/* ── ts-music: the music credits in Options ── */
+html body #modal details.tsmu-credits { margin: 10px 0 4px; font-size: 13px; color: #cdbf9f; }
+html body #modal details.tsmu-credits summary { cursor: pointer; color: #e0b862; font-weight: 600; }
+html body #modal details.tsmu-credits ul { margin: 8px 0 6px; padding-left: 18px; max-height: 220px; overflow: auto; }
+html body #modal details.tsmu-credits li { margin: 2px 0; line-height: 1.4; }
+html body #modal details.tsmu-credits a { color: #c9a86a; }
+html body #modal details.tsmu-credits p { margin: 4px 0 0; font-style: italic; color: #9b8e74; }
