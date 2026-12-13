@@ -114,12 +114,12 @@
     el.className = "tsr-ach-toast";
     el.innerHTML = `<span>${a[5]}</span><div><small>ACHIEVEMENT UNLOCKED</small><b>${esc(a[2])}</b><p>${esc(a[3])}</p></div>`;
     document.body.appendChild(el);
-    setTimeout(() => el.classList.add("out"), 3600);
+    setTimeout(() => el.classList.add("out"), 6000);
     setTimeout(() => {
       el.remove();
       showing = false;
       showUnlock();
-    }, 4200);
+    }, 6600);
   }
 
   /* ── tracking ────────────────────────────────────────────────────── */

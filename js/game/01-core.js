@@ -334,7 +334,9 @@ const TYPES = {
 function toast(t) {
   $("#toast").textContent = t;
   $("#toast").style.opacity = 1;
-  setTimeout(() => ($("#toast").style.opacity = 0), 2800);
+  // long enough to read: at least 4.5 seconds, more for longer messages
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => ($("#toast").style.opacity = 0), Math.min(9000, Math.max(4500, 1500 + String(t || "").split(/\s+/).length * 330)));
 }
 function tone(f = 160) {
   if (!O.sound) return;

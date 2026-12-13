@@ -317,8 +317,8 @@
     elc.className = "tsn-caption tsn-elite";
     elc.innerHTML = `${src ? `<img src="${src}" alt="">` : ""}<div><i>“${esc(text)}”</i><span>— ${esc(st?.short || eid)}</span></div>`;
     document.body.appendChild(elc);
-    setTimeout(() => elc.classList.add("tsn-out"), 4400);
-    setTimeout(() => elc.remove(), 5400);
+    if (window.tsFadeLater) window.tsFadeLater(elc, text);
+    else { setTimeout(() => elc.classList.add("tsn-out"), 7000); setTimeout(() => elc.remove(), 8000); }
     try { addLog((st?.short || eid) + ": “" + text + "”"); } catch (e) {}
   }
   window.tsEliteSay = captionAs;

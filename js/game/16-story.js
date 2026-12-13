@@ -484,11 +484,25 @@
     el.className = "tsn-caption";
     el.innerHTML = `<i>“${esc(text)}”</i><span>— the keeper</span>`;
     document.body.appendChild(el);
-    setTimeout(() => el.classList.add("tsn-out"), 4200);
-    setTimeout(() => el.remove(), 5200);
+    fadeLater(el, text);
     try { addLog("“" + text + "”"); } catch (e) {}
   }
   window.tsNarrate = caption;
+  // how long a line stays: long enough to read at an easy pace (about 3 words a second, at least
+  // 7 seconds, up to 16)
+  const readMs = (text) => Math.min(16000, Math.max(7000, 2500 + String(text || "").split(/\s+/).length * 330));
+  function fadeLater(el, text) {
+    let t1 = 0, t2 = 0;
+    const arm = (ms) => {
+      clearTimeout(t1); clearTimeout(t2);
+      el.classList.remove("tsn-out");
+      t1 = setTimeout(() => el.classList.add("tsn-out"), ms);
+      t2 = setTimeout(() => el.remove(), ms + 1000);
+    };
+    arm(readMs(text));
+  }
+  window.tsReadMs = readMs;
+  window.tsFadeLater = fadeLater;
   const LINES = {
     start: [
       ["Another road, another ambush. The road doesn't care which company it eats.", "Steel out. Coin later, if there is a later.", "Somebody's paying for this fight. Make sure it isn't you."],
