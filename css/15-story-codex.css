@@ -1729,3 +1729,77 @@ html body #app .tsbr button.tsbr-go:hover { background: #b93a30 !important; }
   .tsbr .tsbr-detail { flex-direction: column; align-items: stretch; }
 }
 /* ── end ts-boss-reward ── */
+
+/* ── ts-road-picks: choosing cards at road stops (js/game/52-road-picks.js) ── */
+#modal .dialog.tsrp-wide { width: min(1320px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px) !important; height: min(90vh, 860px); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden !important; padding: 0 !important; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; }
+#modal .dialog.tsrp-wide > .close { position: absolute; z-index: 6; }
+#modal .tsrp-k { font: 600 11px/1.2 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
+#modal .tsrp-k.blue { color: #9ec1e8; }
+#modal .tsrp-k.red { color: #e8a08a; }
+#modal .tsrp { flex: 1; min-height: 0; display: flex; }
+#modal .tsrp-stop { position: relative; width: 300px; flex: none; overflow: hidden; border-right: 1px solid rgba(184,134,46,.25); }
+#modal .tsrp-stop > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .6; }
+#modal .tsrp-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,12,9,.15), rgba(16,12,9,.97) 62%); }
+#modal .tsrp-say { position: absolute; left: 26px; right: 26px; bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+#modal .tsrp-say h2 { margin: 0; font: 400 28px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+#modal .tsrp-say p { margin: 0; font: 16px/1.4 "TS Crimson", Georgia, serif; color: #cdbd9c; }
+#modal .tsrp-box { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; padding: 12px 14px; border: 1px solid rgba(184,134,46,.35); border-radius: 6px; background: rgba(14,11,8,.7); }
+#modal .tsrp-box div, #modal .tsbn-info div { display: flex; justify-content: space-between; gap: 10px; font: 13.5px Inter, sans-serif; }
+#modal .tsrp-box span { color: #b8aa8c; }
+#modal .tsrp-box b { font-weight: 400; }
+#modal .tsrp-box b.cost { font-weight: 600; color: #f3d18a; }
+#modal .tsrp-box u { text-decoration: none; font-weight: 600; color: #f3d18a; }
+#modal button.tsrp-away { all: unset; cursor: pointer; font: 13px Inter, sans-serif; color: #e0b862; text-decoration: underline; align-self: flex-start; margin-top: 4px; }
+#modal .tsrp-main { flex: 1; min-width: 0; overflow-y: auto; padding: 30px 34px; display: flex; flex-direction: column; gap: 22px; }
+#modal .tsrp-main h1 { margin: 4px 0 0; font: 400 32px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+#modal .tsrp-note { margin: 4px 0 0; font: italic 16px "TS Crimson", Georgia, serif; color: #a89a80; }
+#modal .tsrp-cards { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 18px; padding-top: 12px; }
+#modal button.tsrp-pick { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform .18s; }
+#modal button.tsrp-pick > * { pointer-events: none; }
+#modal button.tsrp-pick:hover { transform: translateY(-6px); }
+#modal button.tsrp-pick.on { transform: translateY(-12px); }
+#modal button.tsrp-pick.on .card { box-shadow: 0 0 0 3px #e0b862, 0 24px 44px rgba(0,0,0,.7) !important; outline: 3px solid #e0b862; outline-offset: 2px; }
+#modal button.tsrp-pick:focus-visible { outline: 3px solid #e5bb67; outline-offset: 4px; border-radius: 10px; }
+#modal button.tsrp-pick > span { font: 600 10.5px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #8f826a; }
+#modal button.tsrp-pick.on > span { color: #e0b862; }
+html body #modal .tsrp-pick .card { width: 238px !important; min-height: 352px !important; margin: 0 !important; }
+#modal .tsrp-detail { display: flex; align-items: center; gap: 22px; padding: 16px 20px; min-height: 60px; border: 1px solid rgba(224,184,98,.5); border-radius: 8px; background: rgba(14,11,8,.9); }
+#modal .tsrp-what { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+#modal .tsrp-what p { margin: 0; font: 15px/1.45 Inter, sans-serif; color: #e6dac2; }
+#modal .tsrp-hint { margin: 0; font: italic 17px "TS Crimson", Georgia, serif; color: #a89a80; }
+html body #modal button.tsrp-go { all: unset; box-sizing: border-box; cursor: pointer; padding: 11px 22px !important; border-radius: 3px !important; background: #a3322a !important; border: 1px solid #f3d18a !important; color: #fff4e0 !important; font: 17px "TS Cardo", Georgia, serif !important; white-space: nowrap; }
+html body #modal button.tsrp-go:hover { background: #b93a30 !important; }
+/* giving a card: the fire screen, on a card table */
+#modal .tsbn.tsbn-table, #modal .tsbn.tsbn-trade { background: linear-gradient(180deg, rgba(10,8,6,.85), rgba(10,8,6,.55) 40%, rgba(10,8,6,.92)), var(--tsrp-bg) center / cover no-repeat #0b0908; }
+#modal .tsbn-table .tsbn-glow { background: radial-gradient(ellipse 380px 260px at 50% 52%, rgba(255,190,90,.26), rgba(10,8,6,0) 75%); }
+#modal .tsbn-table .tsbn-card { filter: drop-shadow(0 0 26px rgba(255,190,90,.35)); transform: rotate(2deg); }
+#modal .tsrp-odd { display: flex; gap: 12px; align-items: baseline; margin: 0 !important; font: 14px/1.4 Inter, sans-serif !important; color: #e6dac2 !important; }
+#modal .tsrp-odd b { font: 400 26px "TS Cardo", Georgia, serif; width: 54px; flex: none; }
+#modal .tsrp-odd.ok b { color: #98c873; }
+#modal .tsrp-odd.bad b { color: #e8705f; }
+/* the trade: their offers on top, your deck along the bottom */
+#modal .tsbn-trade { grid-template-columns: minmax(320px, 400px) 1fr; grid-template-rows: auto 1fr auto; }
+#modal .tsbn-trade .tsbn-head { grid-column: 1; grid-row: 1; }
+#modal .tsrp-offer { grid-column: 2; grid-row: 1 / 3; position: relative; padding: 28px 32px 0 8px; display: flex; flex-direction: column; gap: 20px; }
+html body #modal .tsrp-offer .tsrp-pick .card { width: 196px !important; min-height: 292px !important; }
+#modal .tsrp-deal { grid-column: 1; grid-row: 2; align-self: start; margin: 22px 0 0 32px !important; border-color: rgba(224,184,98,.5) !important; gap: 12px !important; }
+#modal .tsrp-side { justify-content: flex-start !important; align-items: center; gap: 12px !important; }
+#modal .tsrp-side span { width: 66px; font-size: 12px; }
+#modal .tsrp-side.give span { color: #e8a08a !important; }
+#modal .tsrp-side.take span { color: #98c873 !important; }
+#modal .tsrp-side img, #modal .tsrp-side i { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; border: 1px solid rgba(184,134,46,.5); background: #2a2016; }
+#modal .tsrp-side b { font: 400 18px "TS Cardo", Georgia, serif !important; font-variant: small-caps; color: #fbf2dc; }
+#modal .tsrp-dealacts { display: flex !important; justify-content: flex-start !important; gap: 10px !important; }
+#modal .tsrp-dealacts button.tsbn-go[disabled] { opacity: .45; cursor: default; }
+#modal .tsrp-give { flex-direction: column; align-items: center; gap: 12px; }
+#modal .tsrp-give > div { display: flex; gap: 12px; max-width: 100%; overflow-x: auto; justify-content: safe center; padding-top: 10px; }
+#modal .tsbn-mini.giving .tsbn-mc { border: 2px solid #e0b862; transform: translateY(-8px); box-shadow: 0 0 0 3px rgba(224,184,98,.3), 0 8px 18px rgba(0,0,0,.6); }
+#modal .tsbn-mini.giving small { color: #e0b862 !important; }
+@media (max-width: 860px) {
+  #modal .dialog.tsrp-wide { height: auto; display: block; overflow-y: auto !important; }
+  #modal .tsrp { flex-direction: column; }
+  #modal .tsrp-stop { width: auto; height: 340px; }
+  #modal .tsrp-detail { flex-direction: column; align-items: stretch; }
+  #modal .tsbn-trade { display: flex; flex-direction: column; }
+}
+/* ── end ts-road-picks ── */

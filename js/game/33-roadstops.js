@@ -131,6 +131,12 @@
           const other = rnd([0, 1, 2, 3].filter((c) => c !== R.company));
           const ids = shuffle(REWARDS[other].filter((id) => C[id] && !tsNamedOwned?.(id))).slice(0, 3);
           if (!ids.length) return toast("They've nothing to trade.");
+          // 52-road-picks shows both sides at once; the old two-step pickers stay as the fallback
+          if (window.tsTradeView?.(`${CO[other].name}`, ids, (i, id) => {
+            const gone = R.deck.splice(i, 1)[0];
+            addCard(id);
+            done(`${C[gone].name} for ${C[id].name}. A fair trade, by mercenary standards.`);
+          })) return;
           pickDeck("What do you give them?", (i) => {
             const gone = R.deck.splice(i, 1)[0];
             pick(`From ${CO[other].name}`, ids, (id) => { addCard(id); done(`${C[gone].name} for ${C[id].name}. A fair trade, by mercenary standards.`); }, "Choose what you take in return.");
