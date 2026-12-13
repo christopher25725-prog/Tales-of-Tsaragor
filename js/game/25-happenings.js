@@ -202,6 +202,7 @@
       if (!k || (k === "tsCellar" && !withYou())) continue;
       const btn = document.querySelector(`.campaign-node[onclick*="'${n.id}'"]`);
       if (!btn) continue;
+      btn.classList.add("tsh-anders");
       const m = btn.querySelector(".campaign-marker"), nm = btn.querySelector(".campaign-node-name");
       if (m) m.textContent = LABEL[k][0];
       if (nm) nm.textContent = LABEL[k][1];
@@ -594,8 +595,29 @@
 
   /* ── the map ── */
   const RED = () => R?.tsCrimson;
-  function markRed(rows, from, n) {
+  // stops you can still walk to from `at` (row, lane), going forward along the roads
+  function ahead(rows, at) {
+    let lanes = new Set([at.lane]);
+    const out = new Set();
+    for (let r = at.row + 1; r < rows.length; r++) {
+      const next = new Set();
+      for (const x of rows[r]) if ([...lanes].some((l) => routeConnected(l, x))) { out.add(x); next.add(x.lane); }
+      lanes = next;
+    }
+    return out;
+  }
+  function markRed(rows, from, n, at) {
     const pool = rows.slice(Math.max(1, from)).flat().filter((x) => x.type === "battle" && !x.dstop && !x.tsGreyCloaks && !x.tsRed && !x.done);
+    // the first red roads are ones you can actually walk into
+    if (at) {
+      const near = ahead(rows, at), mine = pool.filter((x) => near.has(x));
+      for (let i = 0; i < n && mine.length; i++) {
+        const x = mine.splice(Math.floor(Math.random() * mine.length), 1)[0];
+        x.tsRed = true;
+        pool.splice(pool.indexOf(x), 1);
+      }
+      n -= rows.flat().filter((x) => x.tsRed && near.has(x)).length;
+    }
     for (let i = 0; i < n && pool.length; i++) pool.splice(Math.floor(Math.random() * pool.length), 1)[0].tsRed = true;
   }
   const priorRoute = makeRoute;
@@ -672,7 +694,7 @@
     TS_STORE.update("story", (s) => { s.crimsonMet = (s.crimsonMet || 0) + 1; });
     const spite = opt === "drive";
     R.tsCrimson = { spite, cleared: 0 };
-    markRed(R.route, (a.row || 0) + 1, 1);
+    markRed(R.route, (a.row || 0) + 1, 2, { row: a.row || 0, lane: a.lane });
     if (spite) {
       a.tsDone = "He goes without a word. Where his cart stood, the grass is already turning red. Further down the road, so is everything else.";
       R.journal.push("Drove the red physician off the road. The fever went ahead of you anyway.");
@@ -2233,7 +2255,8 @@
     const rows = priorRoute.apply(this, arguments);
     const on = act === 0 ? window.tsHappening("gravedigger") : !!GR();
     if (on) {
-      const n = pickStop(rows, act === 2 ? 4 : 2, act === 2 ? 8 : 6);
+      // in Act I he waits further down the road, so there's a chance you carry something strong by then
+      const n = pickStop(rows, act === 1 ? 2 : 4, act === 1 ? 6 : 8);
       if (n) { n.type = "event"; n.tsGraveNode = act + 1; }
     }
     return rows;
@@ -2302,7 +2325,7 @@
     } else paras.push("The marker is blank. \"Nobody yet,\" he says. \"There will be.\"");
     const can = who && R.deck.some(weighty);
     scene(ART.river, "THE RIVERBANK", "A Fresh Grave", paras,
-      (who ? `<button class="primary" ${can ? "" : "disabled"} onclick="tsGrave('dig')">Bury a strong card · ${esc(C[who].name)} rises, Forsaken, with Rise</button>` : "") +
+      (who ? `<button class="primary" ${can ? "" : "disabled"} onclick="tsGrave('dig')">Bury a strong card · ${esc(C[who].name)} rises, Forsaken, with Rise${can ? "" : " · you carry nothing strong enough (a rare or trained card)"}</button>` : "") +
       `<button onclick="tsGrave('leave')">Let them rest</button>`);
   }
   window.tsGrave = function (k) {
@@ -2417,3 +2440,19 @@
   window.tsRegisterRisen = registerRisen;
 })();
 /* ── end ts-happening-gravedigger ── */
+
+/* ── happenings are never hidden in fog ──
+   A happening's stops are meant to be seen coming (a plague cart, a red road, a golden banner),
+   so fog lifts from them, including red roads marked later. This wrapper is the outermost of
+   the happenings' map() wrappers, so the fog is lifted before the map is drawn. */
+(function () {
+  const FLAGS = ["tsAnders", "tsCellar", "tsGreyCloaks", "tsCrimsonCart", "tsCrimsonLair", "tsRed", "tsTigressMeet", "tsBeast", "tsTigLair",
+    "tsGold", "tsGoldOffer", "tsShepMeet", "tsShepCart", "tsShepGate", "tsMsgMeet", "tsMsgHorse", "tsMsgLetter", "tsGraveNode"];
+  const prior = window.map;
+  window.map = map = function () {
+    try {
+      for (const n of (R?.route || []).flat()) if (n.fog && !n.done && FLAGS.some((f) => n[f])) n.fog = false;
+    } catch (e) {}
+    return prior.apply(this, arguments);
+  };
+})();

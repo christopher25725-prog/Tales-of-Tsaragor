@@ -1919,3 +1919,16 @@ html body #modal details.tsmu-credits ul { margin: 8px 0 6px; padding-left: 18px
 html body #modal details.tsmu-credits li { margin: 2px 0; line-height: 1.4; }
 html body #modal details.tsmu-credits a { color: #c9a86a; }
 html body #modal details.tsmu-credits p { margin: 4px 0 0; font-style: italic; color: #9b8e74; }
+
+/* ── happenings on the map chart: their stops wear their own colour (25-happenings.js marks them) ── */
+html body #app .campaign-node[class*="tsh-"]:not(.visited) .campaign-marker { border: 0 !important; font-weight: 700; }
+html body #app .campaign-node.tsh-red:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #e0453a, #8e1a14 62%, #4a0806) !important; color: #ffe3dc !important; box-shadow: 0 0 0 2px #ffb3a6, 0 0 16px 6px rgba(220, 40, 30, .55), 0 3px 6px rgba(0, 0, 0, .7) !important; animation: tshPulseRed 2.4s ease-in-out infinite; }
+html body #app .campaign-node.tsh-gold:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #ffe08a, #c08a1e 62%, #6b4a08) !important; color: #3a2604 !important; box-shadow: 0 0 0 2px #fff1c2, 0 0 16px 6px rgba(240, 190, 70, .55), 0 3px 6px rgba(0, 0, 0, .7) !important; }
+html body #app .campaign-node.tsh-claw:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #f2a04a, #a3561a 62%, #4d2408) !important; color: #fff0dc !important; box-shadow: 0 0 0 2px #ffd6a3, 0 0 14px 5px rgba(240, 140, 40, .5), 0 3px 6px rgba(0, 0, 0, .7) !important; }
+html body #app .campaign-node.tsh-wax:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #fffaf0, #d8ccb0 62%, #8f8266) !important; color: #5a4c34 !important; box-shadow: 0 0 0 2px #fff, 0 0 14px 5px rgba(255, 248, 225, .5), 0 3px 6px rgba(0, 0, 0, .7) !important; }
+html body #app .campaign-node.tsh-msg:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #a9cdf0, #3f6f9e 62%, #18304a) !important; color: #f0f7ff !important; box-shadow: 0 0 0 2px #d6e9ff, 0 0 14px 5px rgba(120, 170, 230, .5), 0 3px 6px rgba(0, 0, 0, .7) !important; }
+html body #app .campaign-node.tsh-grave:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #a6b09a, #4f5a48 62%, #232a20) !important; color: #eef2e6 !important; box-shadow: 0 0 0 2px #d4dccb, 0 0 14px 5px rgba(160, 180, 150, .45), 0 3px 6px rgba(0, 0, 0, .7) !important; }
+@keyframes tshPulseRed { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
+@media (prefers-reduced-motion: reduce) { html body #app .campaign-node.tsh-red .campaign-marker { animation: none; } }
+html body.reduced-motion #app .campaign-node.tsh-red .campaign-marker { animation: none; }
+html body #app .campaign-node.tsh-anders:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #8fd0c8, #2f6f6a 62%, #12302e) !important; color: #effffc !important; box-shadow: 0 0 0 2px #c8efe9, 0 0 14px 5px rgba(110, 200, 190, .45), 0 3px 6px rgba(0, 0, 0, .7) !important; }

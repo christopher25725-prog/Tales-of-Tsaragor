@@ -23,6 +23,8 @@
     boss: "The act's finale. Beat it to open the road to the next act.",
   };
   function about(n, btn) {
+    // a happening's stop (red road, plague cart, gold, claw marks, wax, the Messenger, a grave) says its own line
+    if (!n.done && !n.fog && /\btsh-/.test(btn.className) && btn.title) return btn.title;
     if (n.monster && !n.done) return "A monster's lair. Hunt it down; it fights like nothing else on the road.";
     if (n.fog && !n.done) return "Hidden in fog. You'll only know what it is when you get there.";
     if (n.dstop && window.tsDStopInfo?.[n.dstop]) return "A stop on the road, with a choice of its own.";

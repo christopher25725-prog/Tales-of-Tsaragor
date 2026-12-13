@@ -55,6 +55,8 @@ const NAV = () => {
         if (n.type === 'battle') s += 1 + (n.mod === 'ambush' ? (r > 0.7 ? 0.5 : -1.5) : 0) + (n.mod === 'mend' ? 0.8 : 0);
         if (n.type === 'event') s += n.dstop ? 1.6 : 1.4;
         if (n.monster) s += r > 0.75 ? 1 : -3;
+        // HAP=id: head for that happening's stops
+        if (window.__hapSeek && Object.keys(n).some((k) => /^ts(Anders|Cellar|GreyCloaks|Crimson|Red|Tigress|Beast|TigLair|Gold|Shep|Msg|Grave)/.test(k) && n[k])) s += 8;
         return s;
       };
       const n = nodes.sort((a, b) => sc(b) - sc(a))[0];
@@ -149,8 +151,9 @@ const NAV = () => {
     await p.clock.runFor(1500);
     await p.evaluate(BOT); await p.evaluate(NAV);
     await p.evaluate(() => { window.__tsEvCount = {}; for (const n of ['battle:start', 'battle:won', 'unit:deployed', 'unit:died', 'run:end', 'dialogue:closed']) TS_EVENTS.on(n, () => (window.__tsEvCount[n] = (window.__tsEvCount[n] || 0) + 1)); });
-    await p.evaluate(([co, cap, guided, bells, elites, capstep]) => {
+    await p.evaluate(([co, cap, guided, bells, elites, capstep, hap]) => {
       window.__guided = !!guided; O.turnAnimations = false; O.motion = true; window.__autoKeep = true;
+      if (hap) { window.__tsHapForce = hap.split(','); window.__hapSeek = true; }
       M.unlocks = [3, 3, 3, 3];
       window.__end = null;
       const pf = finishRun; window.finishRun = finishRun = function () { window.__end = window.__end || { act: R.act, row: R.active?.row, at: R.active ? (R.active.monster ? 'lair' : R.active.dstop || R.active.type) + (R.active.encounter?.name ? ' ' + R.active.encounter.name : '') : '', hp: R.hp, won: !!arguments[0], args: [...arguments].map(String).slice(0, 2) }; return pf.apply(this, arguments); };
@@ -178,7 +181,7 @@ const NAV = () => {
       window.__tsBoarPass = true; newGame(); pickCompany(co); pickCaptain(cap); beginRun();
       // ELITES=id,id: start with these elite cards in the deck (to exercise the elite features)
       if (elites) R.deck.push(...elites.split(','));
-    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS, process.env.ELITES || '', process.env.CAPSTEP ?? '']);
+    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS, process.env.ELITES || '', process.env.CAPSTEP ?? '', process.env.HAP || '']);
     await p.clock.runFor(2000);
     let steps = 0, battleStarted = false, battles = [], cur = null, last = '', same = 0;
     const t0 = Date.now();
@@ -233,7 +236,7 @@ const NAV = () => {
     }
     const ev = await p.evaluate(() => ({ errors: window.__tsEventErrors || [], counts: window.__tsEvCount || {} }));
     for (const e of ev.errors) errs.push('event ' + e.event + ': ' + e.message);
-    const fin = await p.evaluate(() => ({ cap: TS_STORE.get('story').cap, fires: window.__fires || [], stalls: window.__stalls || [], battles: window.__battles, rescues: window.__rescue, end: window.__end, R: R && { act: R.act, hp: R.hp, max: R.max, gold: R.gold, deck: R.deck.length, wins: R.wins, trinkets: (R.trinkets || []).length, over: R.over }, log: __nav.log, dbg: { screen: typeof screen !== 'undefined' ? screen : null, B: B && { turn: B.turn, hp: B.hp, enemy: B.enemy, foes: B.foes.map((f) => f.id + ':' + f.hp), allies: B.allies.map((u) => u.id + ':' + u.hp + (u.ready ? 'R' : '')), hand: B.hand, energy: B.energy, name: B.name, keep: B.tsKeepMode }, modal: !document.getElementById('modal').classList.contains('hidden') && document.getElementById('modal').innerText.slice(0, 200), app: document.getElementById('app').innerText.slice(0, 300) }, hist: M.history?.[0] && { result: M.history[0].result, act: M.history[0].act, rec: M.history[0].rec && { where: M.history[0].rec.where, deck: M.history[0].rec.deck?.length, bosses: M.history[0].rec.bosses, minutes: M.history[0].rec.minutes } } }));
+    const fin = await p.evaluate(() => ({ hap: R && { list: R.tsHap, state: Object.fromEntries(Object.entries(R).filter(([k, v]) => /^ts(Anders|Crimson|Tigress|Helion|Shep|Msg|Grave|Gold)/.test(k) && v)) }, story: (({ crimsonMet, fever, tigress, gravedigger, shepherd, messenger, anders, helion }) => ({ crimsonMet, fever, tigress, gravedigger, shepherd, messenger, anders, helion }))(TS_STORE.get('story')), cap: TS_STORE.get('story').cap, fires: window.__fires || [], stalls: window.__stalls || [], battles: window.__battles, rescues: window.__rescue, end: window.__end, R: R && { act: R.act, hp: R.hp, max: R.max, gold: R.gold, deck: R.deck.length, wins: R.wins, trinkets: (R.trinkets || []).length, over: R.over }, log: __nav.log, dbg: { screen: typeof screen !== 'undefined' ? screen : null, B: B && { turn: B.turn, hp: B.hp, enemy: B.enemy, foes: B.foes.map((f) => f.id + ':' + f.hp), allies: B.allies.map((u) => u.id + ':' + u.hp + (u.ready ? 'R' : '')), hand: B.hand, energy: B.energy, name: B.name, keep: B.tsKeepMode }, modal: !document.getElementById('modal').classList.contains('hidden') && document.getElementById('modal').innerText.slice(0, 200), app: document.getElementById('app').innerText.slice(0, 300) }, hist: M.history?.[0] && { result: M.history[0].result, act: M.history[0].act, rec: M.history[0].rec && { where: M.history[0].rec.where, deck: M.history[0].rec.deck?.length, bosses: M.history[0].rec.bosses, minutes: M.history[0].rec.minutes } } }));
     results.push({ co, cap, seed, steps, fin, errs, recent: global.__recent }); global.__recent = [];
     process.stdout.write(`${co}/${cap} s${seed} cap ${JSON.stringify(fin.cap?.[co + ":" + cap] || null)}: ${JSON.stringify(fin.end)} wins ${fin.R?.wins} deck ${fin.R?.deck} steps ${steps} errs ${errs.length} events ${JSON.stringify(ev.counts)}\n`);
     await p.close();
