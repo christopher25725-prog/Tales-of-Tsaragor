@@ -616,6 +616,8 @@
     }
     for (const k of Object.keys(OLD[id])) if (!PATHS[id][k]) try { delete C["trained:" + id + ":" + k]; } catch (e) {}
   }
+  // the codex and the inn show upgrade cards that were built at load time: build the new ones now
+  for (const id of Object.keys(PATHS)) for (const key of Object.keys(PATHS[id])) try { registerTrainedCard(id, key); } catch (e) { console.warn("ts-wings-rework path", id, key, e); }
   window.tsWingsPaths = PATHS;
   const NEW = ["quartermaster", "field_orders", "hornblower", "combined_assault", "field_marshal", "field_kitchen", "alarm_bell", "pitchfork_mob", "strength_numbers", "levy_banner", "hold_position", "line_veteran", "spear_wall", "unbroken_line"];
   const PLACEHOLDER = { quartermaster: "ts_cap_4", field_orders: "orders", hornblower: "standard", combined_assault: "orders", field_marshal: "bannerknight", field_kitchen: "ts_cap_4", alarm_bell: "standard", pitchfork_mob: "recruit", strength_numbers: "reinforce", levy_banner: "standard", hold_position: "ts_cap_2", line_veteran: "pike", spear_wall: "pike", unbroken_line: "guard" };
