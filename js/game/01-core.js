@@ -412,8 +412,8 @@ function musicMenuBase() {
   targeting = null;
   closeModal();
   document.body.classList.add("menu-open");
-  $("#app").innerHTML =
-    `<section class="intro main-menu"><article><small>A DARK FANTASY MERCENARY ADVENTURE</small><h1><span>TALES OF</span>TSARAGOR</h1><p class="menu-caption">A company to lead. A contract to fulfil.<br>A road that asks what you can afford to lose.</p><div class="menu-buttons">${R && !R.over ? '<button class="primary" onclick="resume()">Continue <span>ACT ' + (R.act + 1) + " →</span></button>" : ""}<button class="primary" onclick="newGame()">Start Game <span>I →</span></button><button onclick="codex()">Codex <span>II →</span></button><button onclick="options()">Options <span>III →</span></button><button onclick="history()">Run History <span>IV →</span></button><button onclick="endGame()">End <span>V →</span></button></div><div class="menu-foot">FOUR COMPANIES · TWELVE CAPTAINS · THREE ACTS</div></article></section>`;
+  // an empty frame: the menu itself is drawn by 37-menu-doors.js
+  $("#app").innerHTML = `<section class="intro main-menu tsmd-on"></section>`;
 }
 function requestMenu() {
   if (B)

@@ -39,7 +39,6 @@
   }
   menu = function () {
     originalMenu();
-    let b = document.querySelector(".main-menu .menu-buttons");
     updateBar();
   };
   save = function () {

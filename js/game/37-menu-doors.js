@@ -2,8 +2,8 @@
    The title is centred over the campfire painting, with three large painted cards under it:
    with a run going, Continue (glowing), the Horned Boar and New contract; without one, the
    Horned Boar (glowing), the Chronicles of the Fallen and the Codex. Everything else is a row
-   of links along the bottom. The old menu is still built (and hidden): the profile button and
-   any later additions keep working through it. */
+   of links along the bottom. The game's own menu() only draws an empty frame
+   (section.main-menu); this fills it. */
 (function () {
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const ACT_ART = ["assets/2406e40da2a0.webp", "assets/1a7e804da608.webp", "assets/75eb0a304870.webp"];
@@ -59,7 +59,7 @@
     if (what === "codex") return codex();
     if (what === "options") return options();
     if (what === "end") return endGame();
-    if (what === "profile") return sec.querySelector(".ts-profile-menu-button")?.click();
+    if (what === "profile") return window.tsProfile?.();
   }
 
   function build() {
@@ -68,10 +68,11 @@
     sec.classList.add("tsmd-on");
     const list = cards();
     const shown = new Set(list.map((c) => c.go));
-    const prof = sec.querySelector(".tsp-active b")?.textContent?.trim();
+    let prof = "";
+    try { const P = TS_STORE.profiles(); prof = P.list.find((p) => p.id === P.active)?.name || ""; } catch (e) {}
     const links = [
       ["codex", "Codex"], ["history", "Chronicles of the Fallen"], ["options", "Options"],
-      sec.querySelector(".ts-profile-menu-button") ? ["profile", prof ? `Profile: ${prof}` : "Profile"] : null,
+      window.tsProfile ? ["profile", prof ? `Profile: ${prof}` : "Profile"] : null,
       ["end", "Leave the road"],
     ].filter((l) => l && !shown.has(l[0]));
     const box = document.createElement("div");
@@ -85,21 +86,17 @@
       if (b) go(b.dataset.go, sec);
     });
     sec.appendChild(box);
+    // the thin gold frame around the screen
+    if (!sec.querySelector(":scope > .tsu-frame")) sec.insertAdjacentHTML("beforeend", '<i class="tsu-frame" aria-hidden="true"></i>');
   }
 
   const priorMenu = menu;
   window.menu = menu = function () {
     const r = priorMenu.apply(this, arguments);
     try { build(); } catch (e) { console.error("Menu:", e); }
-    // the profile line can arrive a moment later
-    setTimeout(() => {
-      const sec = document.querySelector("#app section.main-menu");
-      const b = sec?.querySelector('.tsmd-links [data-go="profile"]'), n = sec?.querySelector(".tsp-active b")?.textContent?.trim();
-      if (b && n) b.textContent = `Profile: ${n}`;
-    }, 300);
     return r;
   };
-  // the first screen of all is the menu too, drawn before this file loaded
+  // the first screen of all is the menu too: its frame was drawn before this file loaded
   if (document.querySelector("#app section.main-menu")) try { build(); } catch (e) {}
 })();
 /* ── end ts-menu-doors ── */

@@ -1014,23 +1014,6 @@ function tsRewardClick(event, kind, id) {
       document.body.classList.contains("ts-dev-active") || !!window.tsDevActive || !!window.tsDeveloperMode
     );
   }
-  const oldMenu = menu;
-  menu = function () {
-    const result = oldMenu.apply(this, arguments);
-    const buttons = document.querySelector(".menu-buttons");
-    if (buttons && !buttons.querySelector(".ts-profile-menu-button")) {
-      const b = document.createElement("button");
-      b.className = "ts-profile-menu-button";
-      b.innerHTML = "Profile <span>IV →</span>";
-      b.onclick = () => window.tsProfile();
-      const historyButton = [...buttons.querySelectorAll("button")].find((el) =>
-        el.textContent.includes("Run History"),
-      );
-      if (historyButton) buttons.insertBefore(b, historyButton);
-      else buttons.appendChild(b);
-    }
-    return result;
-  };
   TS_EVENTS.on("run:start", ({ company, captain }) => {
     if (testing()) return;
     stats.runs++;

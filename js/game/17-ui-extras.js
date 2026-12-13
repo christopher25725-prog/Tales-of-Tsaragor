@@ -137,7 +137,6 @@
     confirming = null;
     draw();
     if (editing) document.getElementById("tsp-rename")?.select();
-    if (commit) menuLine();
   };
   window.tsProfileDelete = (id, sure) => {
     if (sure) { S.deleteProfile(id); confirming = null; }
@@ -145,18 +144,5 @@
     editing = resetting = null;
     draw();
   };
-  // "Playing as …" on the main menu
-  function menuLine() {
-    const art = document.querySelector("#app .main-menu article");
-    if (!art) return;
-    art.querySelector(".tsp-active")?.remove();
-    const P = S.profiles(), me = P.list.find((p) => p.id === P.active);
-    const foot = art.querySelector(".menu-foot");
-    const html = `<p class="tsp-active">Playing as <b>${esc(me?.name || "Default")}</b> · <button onclick="tsProfiles()">Switch profile</button></p>`;
-    if (foot) foot.insertAdjacentHTML("beforebegin", html);
-    else art.insertAdjacentHTML("beforeend", html);
-  }
-  TS_EVENTS.on("menu:shown", menuLine);
-  setTimeout(menuLine, 0); // the first menu is drawn before the event emitters load
 })();
 /* ── end ts-profiles ── */

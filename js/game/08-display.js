@@ -1096,63 +1096,6 @@
     }
   }
 
-  function mainMenu() {
-    const box = document.querySelector(".main-menu .menu-buttons");
-    if (!box) return;
-    const art = box.closest("article");
-    const sec = box.closest(".main-menu");
-    if (sec && !sec.querySelector(":scope > .tsu-frame")) {
-      const fr = document.createElement("i");
-      fr.className = "tsu-frame";
-      fr.setAttribute("aria-hidden", "true");
-      sec.appendChild(fr);
-    }
-    if (art && !art.dataset.tsu) {
-      art.dataset.tsu = "1";
-      art.querySelector(":scope > small")?.remove(); // no kicker above the title
-      const h1 = art.querySelector("h1");
-      if (h1) {
-        h1.innerHTML = "<span>Tales of</span><span>Tsaragor</span>";
-        const rule = document.createElement("div");
-        rule.className = "tsu-rule";
-        rule.setAttribute("aria-hidden", "true");
-        rule.innerHTML = "<i></i>" + ICON.diamond + "<i></i>";
-        h1.after(rule);
-        const sub = document.createElement("p");
-        sub.className = "tsu-subtitle";
-        sub.textContent = "The Bellless Abbey";
-        rule.after(sub);
-      }
-      const cap = art.querySelector(".menu-caption");
-      if (cap) cap.textContent = cap.innerHTML.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-      art.querySelector(".menu-foot")?.remove(); // no strapline at the bottom
-    }
-    const r = run();
-    const label = (b) => {
-      const fn = (b.getAttribute("onclick") || "").replace(/\(.*$/, "");
-      if (fn === "resume") return ["Continue the contract", r ? CO[r.company].name + " · Act " + ROMAN[r.act] + ", " + ACTS[r.act].name + " · " + r.hp + " health" : ""];
-      if (fn === "newGame") return ["New contract", r ? "replaces your run" : "choose a company"];
-      if (fn === "codex") return ["Codex", ""];
-      if (fn === "options") return ["Options", ""];
-      if (fn === "history") return ["Chronicles of the Fallen", ""];
-      if (fn === "endGame") return ["Leave the road", ""];
-      if (b.classList.contains("ts-profile-menu-button")) return ["Profile", ""];
-      return [b.textContent.replace(/\s*[IVX]+\s*→\s*$/, "").replace(/→/g, "").trim(), ""];
-    };
-    [...box.querySelectorAll(":scope > button")].forEach((b, i) => {
-      if (!b.dataset.tsu) {
-        const [name, hint] = label(b);
-        b.dataset.tsu = "1";
-        b.classList.add("tsu-item");
-        b.innerHTML = '<span class="tsu-num"></span><span class="tsu-nm-wrap"><span class="tsu-nm">' + esc(name) + "</span>" + (hint ? '<span class="tsu-hint">' + esc(hint) + "</span>" : "") + "</span>";
-      }
-      const num = b.querySelector(".tsu-num");
-      const want = i === 0 ? '<span class="tsu-seal">' + ROMAN[i] + "</span>" : ROMAN[i] || "";
-      if (num && num.innerHTML !== want) num.innerHTML = want;
-      b.classList.toggle("tsu-first", i === 0);
-    });
-  }
-
   // "Burn the ledger · gain 20 gold, lose 4 health" -> title + inked costs and gains
   function parseChoice(text) {
     const t = text.replace(/\s+/g, " ").replace(/\s*→\s*$/, "").trim();
@@ -1267,7 +1210,6 @@
     pending = false;
     try {
       headerBar();
-      mainMenu();
       choices();
       captainPanel();
       rewards();
