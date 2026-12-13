@@ -12,16 +12,16 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf {
   --vel-a: #d9cbab; --vel-b: #d9cbab; --vel-ink: #1d1710;
   --seal-a: #a3322a; --seal-b: #5c120c; --seal-c: #3a0805;
   border: 0 !important;
-  border-radius: 3px !important;
+  border-radius: 3px;
   background: #0c0b09 !important;
   color: var(--vel-ink) !important;
   box-shadow: 0 0 0 1px #000, 0 0 12px var(--ink-glow), 0 8px 18px rgba(0, 0, 0, .7) !important;
   position: relative !important;
   isolation: isolate;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-  min-height: 262px !important;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 262px;
 }
 /* rarity: the colour of the ink rules */
 html :is(#app, body) .card.tsf.tsf.tsf.tsf.ts-frame-uncommon { --ink: #9a9a94; }
@@ -39,15 +39,15 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf:is(.tsf-enemy, .tsf-fenemy) {
 }
 /* the art: the whole card, slightly muted, fading to black at the foot */
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > img {
-  position: absolute !important;
+  position: absolute;
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  max-height: none !important;
-  margin: 0 !important;
-  object-fit: cover !important;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
   object-position: 50% 22% !important;
-  z-index: 0 !important;
+  z-index: 0;
   border: 0 !important;
   border-radius: 0;
   box-shadow: none !important;
@@ -76,16 +76,16 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf > * { position: relative; z-index: 2;
 /* name: engraved small capitals set over the art */
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > h3 {
   order: 0;
-  margin: auto 0 0 !important;
-  min-height: 0 !important;
-  padding: 26px 10px 7px !important;
-  display: block !important;
+  margin: auto 0 0;
+  min-height: 0;
+  padding: 26px 10px 7px;
+  display: block;
   text-align: center;
   background: none !important;
   border: 0 !important;
   box-shadow: none !important;
   color: #f0e6d0 !important;
-  font: 400 var(--tsf-name, 17px)/1.02 "TS Cardo", "Cardo", Georgia, serif !important;
+  font: 400 var(--tsf-name, 17px)/1.02 "TS Cardo", "Cardo", Georgia, serif;
   font-variant-caps: small-caps !important;
   letter-spacing: .3px;
   text-shadow: 0 2px 3px #000, 0 0 10px #000, 0 0 2px #000;
@@ -94,19 +94,19 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-long > h3 { --tsf-name: 15px; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf.tsf-xlong > h3 { --tsf-name: 13px; }
 /* cost: a red wax seal */
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .cost {
-  position: absolute !important;
+  position: absolute;
   top: 8px !important; left: 8px !important;
   width: 30px !important; height: 30px !important;
   border: 0 !important;
-  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45% !important;
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
   clip-path: none !important;
   background: radial-gradient(circle at 40% 35%, var(--seal-a), var(--seal-b) 68%, var(--seal-c)) !important;
   color: #f3dfc6 !important;
-  font: 400 18px/1 "TS Cardo", "Cardo", Georgia, serif !important;
+  font: 400 18px/1 "TS Cardo", "Cardo", Georgia, serif;
   text-shadow: 0 1px 0 #2a0503;
   box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .22), inset 0 -2px 3px rgba(0, 0, 0, .35), 0 2px 3px rgba(0, 0, 0, .8) !important;
   filter: none !important;
-  z-index: 30 !important;
+  z-index: 30;
 }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .cost::before { content: none; }
 /* the vellum: type line, rules text and stats share one torn sheet */
@@ -114,8 +114,8 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf > .type,
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .ts-card-info,
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .power,
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .card-lore {
-  margin-left: 8px !important;
-  margin-right: 8px !important;
+  margin-left: 8px;
+  margin-right: 8px;
   background: linear-gradient(180deg, var(--vel-a), var(--vel-b)) !important;
   background-size: 100% 260px !important;
   color: var(--vel-ink) !important;
@@ -125,9 +125,9 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf > .type {
   order: 1;
   margin-top: 0;
   margin-bottom: 0;
-  padding: 11px 8px 3px !important;
+  padding: 11px 8px 3px;
   text-align: center;
-  font: 600 7px/1.2 Inter, Arial, sans-serif !important;
+  font: 600 7px/1.2 Inter, Arial, sans-serif;
   letter-spacing: 2px !important;
   text-transform: uppercase;
   color: #5d4c34 !important;
@@ -137,12 +137,12 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf > .type {
 }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .ts-card-info {
   order: 2;
-  flex: 0 0 auto !important;
+  flex: 0 0 auto;
   height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+  max-height: none;
+  overflow: visible;
   margin-top: -1px;
-  padding: 1px 9px 3px !important;
+  padding: 1px 9px 3px;
   font: italic 12.5px/1.22 "TS Crimson", "Crimson Text", Georgia, serif;
 }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-card-info p,
@@ -155,23 +155,23 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-card-info .ts-deploy-copy {
   font: inherit !important;
 }
 /* keywords: inked small capitals instead of coloured pills */
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keywords { display: flex !important; flex-wrap: wrap !important; justify-content: center !important;  text-align: center; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keywords { display: flex; flex-wrap: wrap; justify-content: center;  text-align: center; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keyword {
   border: 0 !important;
 }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-card-info .ts-keyword-deploy::after { content: none !important; }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf > .card-lore { order: 3; margin-top: -1px !important; margin-bottom: 0 !important; padding: 6px 10px 2px; border-top: 1px solid rgba(60, 45, 25, .3) !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-card-info .ts-keyword-deploy::after { content: none; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf > .card-lore { order: 3; margin-top: -1px; margin-bottom: 0; padding: 6px 10px 2px; border-top: 1px solid rgba(60, 45, 25, .3) !important; }
 /* stats: hand-inked numbers in the corners of the vellum */
 html :is(#app, body) .card.tsf.tsf.tsf.tsf > .power {
   order: 4;
-  display: flex !important;
+  display: flex;
   align-items: flex-end;
-  justify-content: space-between !important;
+  justify-content: space-between;
   min-height: 24px;
-  margin-top: -1px !important;
-  margin-bottom: 8px !important;
-  padding: 0 9px 5px !important;
-  font: 400 18px/1 "TS Cardo", "Cardo", Georgia, serif !important;
+  margin-top: -1px;
+  margin-bottom: 8px;
+  padding: 0 9px 5px;
+  font: 400 18px/1 "TS Cardo", "Cardo", Georgia, serif;
   box-shadow: none !important;
 }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-footer-stats { display: contents; }
@@ -182,7 +182,7 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk, html :is(#app, body) .card.
   color: var(--vel-ink) !important; text-shadow: none;
   font-size: inherit; -webkit-text-fill-color: currentColor;
 }
-html :is(#app, body) .card.tsf.tsf.tsf.tsf > .ts-card-info:empty { display: none !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf > .ts-card-info:empty { display: none; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk i, html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-hp i { font-style: normal; font-size: 11px; margin-right: 1px; opacity: .9; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-atk i { color: #2a2118; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .tsf-hp i { color: #7a1a10; }
@@ -208,7 +208,7 @@ html :is(#app, body) .formation-slot .card.tsf.tsf.tsf.tsf > .tsf-sigil { displa
 html :is(#app, body) .formation-slot .card.tsf.tsf.tsf.tsf > h3 { padding: 14px 8px 4px !important; --tsf-name: 15px; }
 html :is(#app, body) .formation-slot .card.tsf.tsf.tsf.tsf > .type { padding: 9px 6px 2px !important; }
 html :is(#app, body) .formation-slot .card.tsf.tsf.tsf.tsf > .power {
-  min-height: 0 !important; padding: 1px 7px 4px !important; align-items: center !important; font-size: 15px !important;
+  min-height: 0 !important; padding: 1px 7px 4px !important; align-items: center; font-size: 15px !important;
 }
 html :is(#app, body) .formation-slot .card.tsf.tsf.tsf.tsf .ts-footer-stats { display: inline-flex; gap: 8px; margin-left: auto; }
 html :is(#app, body) .hand .card.tsf.tsf.tsf.tsf,
@@ -276,12 +276,12 @@ html body #art-preview .card.tsf.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size
   body.ts-battle-screen #ts-dev-toolbar { display: none; }
   #app section.battle.tsx { padding-bottom: 78px; }
   .tsx-energy, #app section.battle.tsx .battle-actions > button.primary {
-    position: fixed; bottom: 0 !important; z-index: 40; margin: 0 !important; height: 64px !important; min-height: 0;
+    position: fixed; bottom: 0 !important; z-index: 40; margin: 0; height: 64px !important; min-height: 0;
   }
   .tsx-energy { left: 0 !important; width: calc(36 * var(--vw, 1vw)) !important; box-sizing: border-box; padding: 8px 8px; gap: 6px; }
   .tsx-energy .tsx-gems i { width: 13px !important; height: 13px !important; }
   .tsx-energy small { display: none; }
-  #app section.battle.tsx .battle-actions > button.primary { right: 0; left: auto !important; width: calc(42 * var(--vw, 1vw)) !important; font-size: 16px !important; }
+  #app section.battle.tsx .battle-actions > button.primary { right: 0; left: auto !important; width: calc(42 * var(--vw, 1vw)) !important; font-size: 16px; }
   /* Battle log / Menu tabs sit in the bottom bar */
   .tsx-tabs {
     position: fixed; top: auto !important; right: auto; bottom: 0 !important; left: calc(36 * var(--vw, 1vw)) !important;
@@ -300,15 +300,15 @@ html body #art-preview .card.tsf.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size
   /* piles row: trinkets · war prep · discard · deck */
   #app section.battle.tsx { position: relative !important; }
   #app section.battle.tsx .war-preparations-control {
-    position: absolute !important; left: 12px !important; right: auto; top: auto !important; bottom: 96px !important;
-    transform: none !important; margin: 0 !important; z-index: 6;
+    position: absolute; left: 12px !important; right: auto; top: auto !important; bottom: 96px !important;
+    transform: none !important; margin: 0; z-index: 6;
   }
   #app section.battle.tsx > .ts-pile-rail { justify-self: end; }
-  #app section.battle.tsx .battle-actions > button[onclick^="showTrinkets"] { justify-self: start; align-self: center; margin: 0 0 0 88px !important; padding: 6px 8px !important; font-size: 11px !important; }
-  #app section.battle.tsx > .ts-pile-rail { padding: 18px 4px 10px !important; }
+  #app section.battle.tsx .battle-actions > button[onclick^="showTrinkets"] { justify-self: start; align-self: center; margin: 0 0 0 88px; padding: 6px 8px !important; font-size: 11px; }
+  #app section.battle.tsx > .ts-pile-rail { padding: 18px 4px 10px; }
   #app section.battle.tsx > .ts-pile-rail > .ts-pile-dock > button { width: 64px !important; height: 92px !important; }
   #app section.battle.tsx .war-preparations-control { width: 66px !important; height: 92px !important; }
-  #app section.battle.tsx .war-preparations-button small { font-size: 8.5px !important; }
+  #app section.battle.tsx .war-preparations-button small { font-size: 8.5px; }
   #app section.battle.tsx > .hand > .hand-card { zoom: .9; }
   /* units on the board become compact tiles: art, name and stats */
   #app section.battle.tsx .formation-slot > .unit-button { zoom: 1; position: relative; inset: auto !important; width: 100% !important; height: 96px !important; max-height: 96px !important; min-height: 0 !important; display: block; margin: 0; padding: 0; }
@@ -316,7 +316,7 @@ html body #art-preview .card.tsf.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size
     width: 100% !important; height: 96px !important; max-height: 96px !important; min-height: 0 !important; display: flex !important; flex-direction: column !important;
     border-width: 0 !important; box-sizing: border-box !important; border-radius: 3px !important;
   }
-  #app section.battle.tsx .formation-slot .card.tsf.tsf.tsf.tsf > h3 { flex: 0 0 auto !important; margin: auto 0 0 !important; min-height: 0 !important; padding: 0 6px 24px !important; font-size: 12px !important; line-height: 1.1 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block !important; text-align: center !important; }
+  #app section.battle.tsx .formation-slot .card.tsf.tsf.tsf.tsf > h3 { flex: 0 0 auto !important; margin: auto 0 0 !important; min-height: 0 !important; padding: 0 6px 24px !important; font-size: 12px !important; line-height: 1.1 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block !important; text-align: center; }
   #app section.battle.tsx .formation-slot .card.tsf.tsf.tsf.tsf > .cost { width: 18px !important; height: 18px !important; font-size: 11px !important; top: 4px !important; left: 4px !important; }
   #app section.battle.tsx .formation-slot .card.tsf.tsf.tsf.tsf > .type,
   #app section.battle.tsx .formation-slot .card.tsf.tsf.tsf.tsf > .ts-card-info,
@@ -327,7 +327,7 @@ html body #art-preview .card.tsf.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size
   }
   #app section.battle.tsx .formation-slot .card.tsf.tsf.tsf.tsf .ts-footer-stats { display: flex; width: 100%; justify-content: space-between; }
   #app section.battle.tsx .formation-slot .unit-button + button,
-  #app section.battle.tsx .formation-slot button.withdraw { font-size: 9px !important; padding: 1px 4px !important; }
+  #app section.battle.tsx .formation-slot button.withdraw { font-size: 9px; padding: 1px 4px; }
   #app section.battle.tsx .formation-slot { position: relative; }
   .tsx-intent { position: absolute !important; left: 3px !important; right: 3px !important; bottom: 25px !important; top: auto !important; z-index: 5 !important;
     font-size: 9px !important; padding: 1px 3px !important; line-height: 1.15 !important; margin: 0 !important; opacity: .95; }

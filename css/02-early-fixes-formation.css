@@ -345,7 +345,7 @@
 }
 .battle.act-battle .formation-slot .card .card-lore,
 .battle.act-battle .formation-slot .card .flavour {
-  display: none !important;
+  display: none;
 }
 .battle.act-battle .formation-slot .card h3 {
   flex-shrink: 0;
@@ -375,15 +375,15 @@
     flex-shrink: 0;
   }
   .battle.act-battle .battlebar .player-vitals>.owned-relics {
-    position: static !important;
+    position: static;
     display: flex;
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
+    flex-wrap: wrap;
+    justify-content: flex-start;
     align-items: center;
-    gap: 6px !important;
-    margin: 10px 0 0 !important;
-    padding: 8px 0 0 !important;
-    border-top: 1px solid #8d795b70 !important;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px solid #8d795b70;
     max-width: 100%;
     pointer-events: auto;
     z-index: auto;
@@ -414,9 +414,9 @@
     object-position: center 45% !important;
   }
   body.ts-battle-screen .battle.act-battle .formation-slot .card p {
-    -webkit-line-clamp: 4 !important;
+    -webkit-line-clamp: 4;
     line-clamp: 4;
-    max-height: 52px !important;
+    max-height: 52px;
   }
   body.ts-battle-screen .battle.act-battle .enemy-formation-label .ts-attack-commander {
     width: min(78%,620px) !important;

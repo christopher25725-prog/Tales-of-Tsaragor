@@ -150,7 +150,7 @@
 }
 @media(max-width:950px) {
   .ts-campaign-layout {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: 1fr;
   }
   
   .campaign-sidebar {
@@ -163,7 +163,7 @@
 }
 @media(max-width:520px) {
   .ts-campaign-map {
-    padding: 14px 9px !important;
+    padding: 14px 9px;
   }
   .campaign-parchment {
     border-width: 5px;
@@ -400,13 +400,13 @@ body .selection .hv-choices>button {
 }
 .card .ts-card-info .ts-keywords {
   flex-wrap: wrap;
-  padding: 0 !important;
-  line-height: 1.1 !important;
+  padding: 0;
+  line-height: 1.1;
 }
 .card .ts-card-info .ts-keyword {
   display: inline-flex;
-  gap: 4px !important;
-  align-items: center !important;
+  gap: 4px;
+  align-items: center;
   font-family: Georgia,serif;
   font-size: 11px;
   font-weight: 700;

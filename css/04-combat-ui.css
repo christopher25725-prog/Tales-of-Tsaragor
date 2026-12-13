@@ -514,8 +514,8 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   padding: 2px 4px;
   min-height: 23px;
   height: 23px !important;
-  text-align: right !important;
-  white-space: nowrap !important;
+  text-align: right;
+  white-space: nowrap;
 }
 .battle .formation-slot .card .power .ts-footer-buffs {
   display: flex !important;
@@ -988,10 +988,10 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
 /* ── ts-trinkets-endturn-same-row-fix ── */
 body.ts-battle-screen .battle.act-battle .battle-actions {
   display: flex;
-  flex-wrap: nowrap !important;
+  flex-wrap: nowrap;
   align-items: center;
-  justify-content: center !important;
-  position: relative !important;
+  justify-content: center;
+  position: relative;
   min-height: 32px;
 }
 body.ts-battle-screen .battle.act-battle .battle-actions>.ts-cancel-placeholder {
@@ -999,7 +999,7 @@ body.ts-battle-screen .battle.act-battle .battle-actions>.ts-cancel-placeholder 
   width: 0 !important;
   min-width: 0;
   height: 0 !important;
-  padding: 0 !important;
+  padding: 0;
   margin: 0;
   border: 0 !important;
   overflow: hidden;

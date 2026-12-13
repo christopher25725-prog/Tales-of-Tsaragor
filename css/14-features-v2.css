@@ -105,7 +105,7 @@ html body #app .campaign-sidebar .tsm-ahead { display: flex; flex-direction: col
 .tsm-roadcard i { font: italic 14px/1.3 "TS Crimson", Georgia, serif; color: #4e3f2a; }
 .tsm-roadcard span { font: 14px/1.35 "TS Crimson", Georgia, serif; color: #2e2418; }
 html body #app .campaign-sidebar .tsm-note, html body #app .campaign-sidebar .tsm-final { font: italic 14px/1.35 "TS Crimson", Georgia, serif !important; color: #4e3f2a !important; margin: 0 !important; }
-html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1320px !important; min-height: 1320px !important; }
+html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1320px !important; min-height: 1320px; }
 @media (max-width: 700px) {
   html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1180px !important; min-height: 1180px !important; }
   .tsm-road-label { font-size: 10px; letter-spacing: .2px; padding: 2px 7px 1px; max-width: calc(29 * var(--vw, 1vw)); overflow: hidden; text-overflow: ellipsis; }
@@ -117,7 +117,7 @@ html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1320px !imp
 html body #app .ts-contract-offer .tsc-patron { margin: 2px 0 0; font: 400 15px/1.2 "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps; font-style: normal !important; color: #5c1810 !important; }
 html body #app .ts-contract-offer .tsc-quote { font: italic 15px/1.35 "TS Crimson", Georgia, serif !important; color: #4e3f2a !important; }
 html body #app .ts-contract-offer .tsc-ally { display: block; width: 100%; height: 120px; object-fit: cover; object-position: 50% 25%; margin: 4px 0 2px; filter: sepia(.25) saturate(.8) contrast(1.1); box-shadow: 0 0 0 1px #1d1710, 0 0 0 3px #e6dbc0, 0 0 0 3.6px rgba(29, 23, 16, .5); }
-html body #app .ts-contract-offer .tsc-chain { font: 15px/1.35 "TS Crimson", Georgia, serif !important; font-style: normal !important; color: #2e2418 !important; border-top: 1px solid rgba(60, 45, 25, .25); padding-top: 8px; }
+html body #app .ts-contract-offer .tsc-chain { font: 15px/1.35 "TS Crimson", Georgia, serif; font-style: normal !important; color: #2e2418 !important; border-top: 1px solid rgba(60, 45, 25, .25); padding-top: 8px; }
 html body #app .ts-contract-offer.tsc-stage { background: #e9d9b4 !important; box-shadow: 0 6px 16px rgba(0, 0, 0, .5), inset 0 0 0 2px rgba(138, 33, 22, .35) !important; }
 html body #app .ts-contract-offer.tsc-stage::before { width: 26px; height: 26px; top: -13px; }
 /* ── end contracts v2 ── */
@@ -158,21 +158,21 @@ html body #app .campaign-node.tsr-node .campaign-marker { background: #2b2011 !i
 /* ── end ts-elites-v2 ── */
 
 /* ── ts-keyword-seals: keywords as coloured wax seals by family ── */
-html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keywords { gap: 3px !important; margin-bottom: 4px !important; }
+html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keywords { gap: 3px; margin-bottom: 4px !important; }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-keyword,
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kwref {
-  display: inline-block !important;
-  padding: 1px 6px 2px !important;
-  border-radius: 2px !important;
+  display: inline-block;
+  padding: 1px 6px 2px;
+  border-radius: 2px;
   background: #6b1a12 !important;
   color: #f1e4c8 !important;
   -webkit-text-fill-color: #f1e4c8;
-  font: 600 12px/1.15 "TS Crimson", "Crimson Text", Georgia, serif !important;
+  font: 600 12px/1.15 "TS Crimson", "Crimson Text", Georgia, serif;
   font-variant-caps: small-caps !important;
   font-style: normal !important;
   letter-spacing: .3px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 1px 0 rgba(0, 0, 0, .35) !important;
-  text-shadow: none !important;
+  text-shadow: none;
 }
 html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kwref { padding: 0 4px 1px !important; font-size: .92em !important; line-height: 1.1 !important; vertical-align: 1px; }
 /* every keyword its own colour */
@@ -295,9 +295,9 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-retain, .ts-manual-kw.ts-kw-re
 
 /* ── ts-keyword-row: several badges sit side by side ── */
 html :is(#app, body) .card .ts-card-info .ts-keywords {
-  flex-direction: row !important;
+  flex-direction: row;
   flex-wrap: wrap;
-  align-items: center !important;
+  align-items: center;
   gap: 3px 5px;
 }
 
