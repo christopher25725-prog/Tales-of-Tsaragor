@@ -37,7 +37,7 @@
   }
 
   /* ════════ Cards: the binder ════════ */
-  const FILT = { co: "all", types: new Set(), costs: new Set(), rars: new Set(), found: false, q: "", sort: "cost", pick: null };
+  const FILT = { co: "all", types: new Set(), costs: new Set(), rars: new Set(), found: false, q: "", sort: "cost", pick: null, page: 0 };
   function factionOf(id) {
     const c = C[id];
     if (!c) return -1;
@@ -108,6 +108,9 @@
     }[FILT.sort];
     return ids.sort(by);
   }
+  let binderFill = null;
+  window.addEventListener("tsz:change", () => binderFill?.());
+  window.addEventListener("resize", () => binderFill?.());
   function binder() {
     const st = stage("cxt-binder");
     if (!st) return;
@@ -118,9 +121,10 @@
       const pct = ids.length ? Math.round((100 * have) / ids.length) : 0;
       return `<button type="button" class="cxt-b cxt-co${FILT.co === k ? " on" : ""}" data-co="${k}" style="--c:${col}"><span class="cxt-co-top"><i>${esc(icon)}</i><b>${esc(name)}</b><em>${have}/${ids.length}</em></span><span class="cxt-bar"><span style="width:${pct}%"></span></span></button>`;
     };
-    const chip = (group, v, label) => {
+    // filters are stamps, cost coins and rarity gems: game pieces, not web chips
+    const chip = (group, v, label, cls = "") => {
       const on = FILT[group].has(v);
-      return `<button type="button" class="cxt-b cxt-chip${on ? " on" : ""}" data-chip="${group}" data-v="${esc(v)}" aria-pressed="${on}">${esc(label)}</button>`;
+      return `<button type="button" class="cxt-b cxt-chip ${cls}${on ? " on" : ""}" data-chip="${group}" data-v="${esc(v)}" aria-pressed="${on}"${cls === "cxt-coin" ? ` aria-label="Cost ${esc(v)}"` : ""}>${cls === "cxt-gem" ? `<i class="g-${esc(v)}"></i>` : ""}${esc(label)}</button>`;
     };
     const coName = FILT.co === "all" ? "All cards" : FILT.co === "neutral" ? "Neutral cards" : CO[+FILT.co].name;
     const coIds = all.filter((id) => inCo(id, FILT.co));
@@ -129,27 +133,66 @@
     page.innerHTML =
       `<aside class="cxt-filters"><small>COMPANY</small>` +
       coRow("all", "All cards", "◈", "#e0b862") + CO.map((c, i) => coRow(String(i), c.name, c.icon || "", COL[i])).join("") + coRow("neutral", "Neutral", "◇", "#b8aa8c") +
-      `<small>TYPE</small><div class="cxt-chips">${chip("types", "unit", "Units")}${chip("types", "ritual", "Rituals")}</div>` +
-      `<small>COST</small><div class="cxt-chips">${["0", "1", "2", "3", "4", "5+"].map((v) => chip("costs", v, v)).join("")}</div>` +
-      `<small>RARITY</small><div class="cxt-chips">${["common", "uncommon", "rare", "legendary"].map((v) => chip("rars", v, v[0].toUpperCase() + v.slice(1))).join("")}</div>` +
-      `<label class="cxt-found"><input type="checkbox" ${FILT.found ? "checked" : ""}> Only cards I have found</label></aside>` +
+      `<small>TYPE</small><div class="cxt-chips">${chip("types", "unit", "Units", "cxt-stamp")}${chip("types", "ritual", "Rituals", "cxt-stamp")}</div>` +
+      `<small>ENERGY COST</small><div class="cxt-chips cxt-coins">${["0", "1", "2", "3", "4", "5+"].map((v) => chip("costs", v, v, "cxt-coin")).join("")}</div>` +
+      `<small>RARITY</small><div class="cxt-chips">${["common", "uncommon", "rare", "legendary"].map((v) => chip("rars", v, v[0].toUpperCase() + v.slice(1), "cxt-gem")).join("")}</div>` +
+      `</aside>` +
       `<section class="cxt-mid"><div class="cxt-bar-top"><h3>${esc(coName)}</h3><span>${coIds.filter(seen).length} of ${coIds.length} found${list.length !== coIds.length ? ` · ${list.length} shown` : ""}</span><span class="cxt-sp"></span>` +
-      `<label class="cxt-search"><span aria-hidden="true">⌕</span><input type="search" placeholder="Search cards" aria-label="Search cards" value="${esc(FILT.q)}"></label>` +
-      `<label class="cxt-sort">Sort <select aria-label="Sort cards">${[["cost", "Cost"], ["name", "Name"], ["rarity", "Rarity"]].map(([v, l]) => `<option value="${v}"${FILT.sort === v ? " selected" : ""}>${l}</option>`).join("")}</select></label></div>` +
-      `<div class="cxt-grid">${list.length ? list.map(tile).join("") : `<p class="cxt-hint">No cards match. Clear a filter to see more.</p>`}</div></section>` +
+      `<div class="cxt-seg" role="radiogroup" aria-label="Sort cards">${[["cost", "Cost"], ["name", "Name"], ["rarity", "Rarity"]].map(([v, l]) => `<button type="button" class="cxt-b${FILT.sort === v ? " on" : ""}" role="radio" aria-checked="${FILT.sort === v}" data-sort="${v}">${l}</button>`).join("")}</div></div>` +
+      `<div class="cxt-bar-find"><button type="button" class="cxt-b cxt-found" role="switch" aria-checked="${FILT.found}"><span class="cxt-lever${FILT.found ? " on" : ""}"><i></i></span>Found only</button><label class="cxt-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 4 9 15l-3 5 5-3L22 6z"/><path d="M4 20h7"/></svg><input type="search" placeholder="Find a card by name" aria-label="Find a card by name" value="${esc(FILT.q)}"></label></div>` +
+      `<div class="cxt-grid">${list.length ? "" : `<p class="cxt-hint">No cards match. Clear a filter to see more.</p>`}</div>` +
+      `<div class="cxt-pager"${list.length ? "" : " hidden"}><button type="button" class="cxt-b cxt-pg" data-pg="-1" aria-label="Previous page">◀</button><span></span><button type="button" class="cxt-b cxt-pg" data-pg="1" aria-label="Next page">▶</button></div></section>` +
       `<aside class="cxt-detail" aria-live="polite">${binderDetail(FILT.pick)}</aside>`;
     // events
     page.querySelector(".cxt-filters").addEventListener("click", (e) => {
       const co = e.target.closest("[data-co]");
-      if (co) { FILT.co = co.dataset.co; FILT.pick = null; return binder2(); }
+      if (co) { FILT.co = co.dataset.co; FILT.pick = null; FILT.page = 0; return binder2(); }
       const ch = e.target.closest("[data-chip]");
-      if (ch) { const s = FILT[ch.dataset.chip]; s.has(ch.dataset.v) ? s.delete(ch.dataset.v) : s.add(ch.dataset.v); return binder2(); }
+      if (ch) { const s = FILT[ch.dataset.chip]; s.has(ch.dataset.v) ? s.delete(ch.dataset.v) : s.add(ch.dataset.v); FILT.page = 0; return binder2(); }
     });
-    page.querySelector(".cxt-found input").addEventListener("change", (e) => { FILT.found = e.target.checked; binder2(); });
-    page.querySelector(".cxt-sort select").addEventListener("change", (e) => { FILT.sort = e.target.value; binder2(); });
+    page.querySelector(".cxt-found").addEventListener("click", () => { FILT.found = !FILT.found; FILT.page = 0; binder2(); });
+    page.querySelector(".cxt-seg").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sort]");
+      if (b) { FILT.sort = b.dataset.sort; FILT.page = 0; binder2(); }
+    });
     const search = page.querySelector(".cxt-search input");
-    search.addEventListener("input", (e) => { FILT.q = e.target.value; binder2(true); });
-    page.querySelector(".cxt-grid").addEventListener("click", (e) => {
+    search.addEventListener("input", (e) => { FILT.q = e.target.value; FILT.page = 0; binder2(true); });
+    // the cards come in pages that fit the space: no scrolling
+    const grid = page.querySelector(".cxt-grid"), pager = page.querySelector(".cxt-pager");
+    const fill = () => {
+      if (!list.length || !grid.isConnected) return;
+      const cs = getComputedStyle(grid), gap = parseFloat(cs.columnGap) || 12, rowGap = parseFloat(cs.rowGap) || 12;
+      const cols = Math.max(1, Math.floor((grid.clientWidth + gap) / (122 + gap)));
+      // a phone stacks the columns and the grid has no height of its own: four rows a page
+      const rows = grid.clientHeight < 176 ? 4 : Math.max(1, Math.floor((grid.clientHeight + rowGap) / (176 + rowGap)));
+      const per = cols * rows, pages = Math.max(1, Math.ceil(list.length / per));
+      if (FILT.page == null || FILT.page < 0) FILT.page = Math.max(0, Math.floor(list.indexOf(FILT.pick) / per));
+      FILT.page = Math.min(FILT.page, pages - 1);
+      grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0, 1fr))`;
+      grid.innerHTML = list.slice(FILT.page * per, FILT.page * per + per).map(tile).join("");
+      pager.querySelector("span").textContent = `Page ${FILT.page + 1} of ${pages}`;
+      pager.querySelector('[data-pg="-1"]').disabled = FILT.page === 0;
+      pager.querySelector('[data-pg="1"]').disabled = FILT.page >= pages - 1;
+      pager.classList.toggle("one", pages === 1);
+    };
+    const turn = (d) => { const before = FILT.page; FILT.page = Math.max(0, FILT.page + d); fill(); return FILT.page !== before; };
+    pager.addEventListener("click", (e) => { const b = e.target.closest("[data-pg]"); if (b && !b.disabled) turn(+b.dataset.pg); });
+    let wheelAt = 0;
+    grid.addEventListener("wheel", (e) => {
+      if (Math.abs(e.deltaY) < 4) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - wheelAt < 260) return;
+      wheelAt = now;
+      turn(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+    grid.addEventListener("keydown", (e) => {
+      if (e.key === "PageDown" || e.key === "PageUp") { turn(e.key === "PageDown" ? 1 : -1); e.preventDefault(); }
+    });
+    binderFill = fill;
+    requestAnimationFrame(fill);
+    fill();
+    grid.addEventListener("click", (e) => {
       const t = e.target.closest(".cxt-tile");
       if (!t) return;
       FILT.pick = t.dataset.id;
@@ -158,10 +201,9 @@
       page.querySelector(".cxt-detail").innerHTML = binderDetail(FILT.pick);
     });
   }
-  // redraw in place, keeping the grid's scroll and, after typing, the search box focus
+  // redraw in place, keeping the page and, after typing, the search box focus
   function binder2(keepFocus) {
     const old = document.querySelector("#modal .cxt-binder");
-    const scroll = old?.querySelector(".cxt-grid")?.scrollTop || 0;
     const caret = old?.querySelector(".cxt-search input")?.selectionStart;
     const store = document.querySelector("#modal .cxt-store");
     old?.remove();
@@ -170,7 +212,6 @@
     if (!dialog) return;
     binder();
     const now = document.querySelector("#modal .cxt-binder");
-    if (now) now.querySelector(".cxt-grid").scrollTop = keepFocus ? 0 : scroll;
     if (keepFocus) { const s = now?.querySelector(".cxt-search input"); if (s) { s.focus(); if (caret != null) s.setSelectionRange(caret, caret); } }
   }
 
