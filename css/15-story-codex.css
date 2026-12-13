@@ -1836,3 +1836,10 @@ html body #modal .tstk-c em { display: block; margin-top: 8px; padding-top: 8px;
 html body #modal .tstk-c > b { margin-top: auto; padding-top: 10px; font: 500 11.5px/1.4 Inter, sans-serif; color: #8fc07a; }
 html body #modal .tstk-none { margin-top: 16px; font-style: italic; color: #b9a98a; }
 html body #modal .tstk-foot { margin-top: 16px; display: flex; justify-content: flex-end; }
+
+/* ── the keeper's and elites' lines as a subtitle along the bottom (placed by tsPlaceLine) ── */
+html body .tsn-caption { top: auto !important; bottom: 34px; max-width: min(760px, 86vw); padding: 9px 24px 10px; background: linear-gradient(90deg, rgba(12, 9, 6, 0), rgba(12, 9, 6, .86) 14%, rgba(12, 9, 6, .86) 86%, rgba(12, 9, 6, 0)) !important; border: 0 !important; border-top: 1px solid rgba(201, 168, 106, .35) !important; border-bottom: 1px solid rgba(201, 168, 106, .35) !important; box-shadow: none !important; animation: tsnUp .35s ease-out; }
+html body .tsn-caption i { font-size: 18px; text-shadow: 0 1px 2px #000; }
+html body .tsn-caption span { font-size: 11px; margin-top: 2px; }
+html body .tsn-caption.tsn-elite img { width: 38px; height: 38px; flex-basis: 38px; }
+@keyframes tsnUp { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }

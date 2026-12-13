@@ -491,7 +491,15 @@
   // how long a line stays: long enough to read at an easy pace (about 3 words a second, at least
   // 7 seconds, up to 16)
   const readMs = (text) => Math.min(16000, Math.max(7000, 2500 + String(text || "").split(/\s+/).length * 330));
+  // a subtitle along the bottom: just above the hand in a battle, near the bottom elsewhere
+  function placeLine(el) {
+    const hand = document.querySelector("section.battle .hand");
+    const top = hand && hand.getBoundingClientRect().height ? hand.getBoundingClientRect().top : 0;
+    el.style.bottom = (top ? Math.max(24, window.innerHeight - top + 14) : 34) + "px";
+  }
+  window.tsPlaceLine = placeLine;
   function fadeLater(el, text) {
+    placeLine(el);
     let t1 = 0, t2 = 0;
     const arm = (ms) => {
       clearTimeout(t1); clearTimeout(t2);
