@@ -52,5 +52,8 @@
     sec.classList.add("tsfx-in");
     setTimeout(() => sec.classList.remove("tsfx-in"), 400);
   }).observe(app, { childList: true });
+
+  // this is the last script: every screen is in its finished form now, so show the page
+  requestAnimationFrame(() => document.documentElement.classList.remove("ts-booting"));
 })();
 /* ── end ts-ui-scale ── */

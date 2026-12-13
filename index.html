@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tales of Tsaragor: The Bellless Abbey</title>
+<!doctype html><html lang="en" class="ts-booting"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tales of Tsaragor: The Bellless Abbey</title>
 <meta name="theme-color" content="#131110">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -22,6 +22,10 @@
 <link rel="stylesheet" href="css/13-woodcut-ui.css">
 <link rel="stylesheet" href="css/14-features-v2.css">
 <link rel="stylesheet" href="css/15-story-codex.css">
+<!-- nothing shows until every script has loaded (55-ui-scale.js lifts this), so the old first
+     drafts of screens never flash up before the finished ones; a timer lifts it anyway -->
+<style>html.ts-booting body > * { visibility: hidden !important; } html.ts-booting body { background: #131110; }</style>
+<script>setTimeout(function () { document.documentElement.classList.remove("ts-booting"); }, 6000);</script>
 </head>
 <body>
 <header><div class="brand">✣ <span>TALES OF TSARAGOR<small>A MERCENARY CHRONICLE</small></span></div><div id="stats"></div><nav><button onclick="showDeck()">Bindings</button><button onclick="journal()">Journal</button><button onclick="help()">How to play</button><button id="sound" onclick="toggleSound()">♫ Music</button></nav></header><main id="app"></main><div id="modal" class="overlay hidden"></div><div id="toast"></div>
