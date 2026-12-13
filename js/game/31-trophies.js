@@ -94,7 +94,8 @@
     const r = priorBoar.apply(this, arguments);
     try {
       const col = document.querySelector("#app .tsb-boar .tsb-col");
-      if (col && !col.querySelector(".tsb-trophies")) {
+      // the wall shows at the Boar only once it's bought on the Keeper's tab
+      if (col && owned("wall") && !col.querySelector(".tsb-trophies")) {
         const list = TROPHIES.map(([id]) => T[id]);
         const up = list.filter(hung), ready = list.filter((t) => earned(t) && !hung(t)).length;
         const html =
