@@ -121,7 +121,7 @@
   border: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-family: "TS Cardo",Georgia,serif;
   font-size: clamp(12px,calc(.85 * var(--vw, 1vw)),15px);
   font-variant: small-caps;
   letter-spacing: .045em !important;
@@ -536,7 +536,7 @@ body.ts-battle-screen .battle.act-battle .card .ts-keyword {
   pointer-events: none;
 }
 .ts-undiscovered-card h3 {
-  font-family: 'Cormorant Garamond',Georgia,serif;
+  font-family: "TS Cardo",Georgia,serif;
   text-align: center;
   font-size: 18px;
   margin: 8px 4px;

@@ -290,7 +290,7 @@
 @keyframes tsFxBannerArt { 0% { transform: translateX(-30px); opacity: 0; } 15% { transform: none; opacity: 1; } }
 .ts-fx-banner-text { display: grid; gap: 2px; text-align: left; position: static; }
 .ts-fx-banner-text small { font: 700 12px/1.2 Inter, Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--gold, #c2a36a); }
-.ts-fx-banner-text strong { font: 700 clamp(26px, calc(4 * var(--vw, 1vw)), 42px)/1.05 'Cormorant Garamond', Georgia, serif; color: #f4ead3; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
+.ts-fx-banner-text strong { font: 400 clamp(26px, calc(4 * var(--vw, 1vw)), 42px)/1.05 "TS Cardo", Georgia, serif; color: #f4ead3; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
 .ts-fx-banner-text span { font: italic 15px/1.35 Georgia, serif; color: #cdbf9f; max-width: 60ch; }
 .ts-fx-banner.iron { border-color: rgba(170, 195, 225, .85); }
 .ts-fx-banner.iron .ts-fx-banner-text small { color: #b7cbe3; }

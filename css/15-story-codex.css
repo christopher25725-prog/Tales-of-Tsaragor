@@ -90,10 +90,10 @@ html body #app .battle-actions button[onclick^="tsCancelDeployment"], html body 
 .cx{--cx-line:rgba(201,162,92,.28);--cx-gold:#c9a25c;--cx-ink:#e9dcc2;--cx-dim:#a89a80;color:var(--cx-ink)}
 .cx-intro{margin:18px 0 6px;color:var(--cx-dim);font-size:15px;line-height:1.55;max-width:900px}
 .cx-sub{margin:-4px 0 12px;color:var(--cx-dim);font-size:13.5px}
-.cx-h{font-family:Cinzel,Georgia,serif;font-variant:small-caps;letter-spacing:.06em;color:var(--cx-gold);font-size:21px;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--cx-line)}
-.cx-h4{font-family:Cinzel,Georgia,serif;font-variant:small-caps;letter-spacing:.08em;color:var(--cx-dim);font-size:14px;margin:18px 0 10px}
+.cx-h{font-family:"TS Cardo",Georgia,serif;font-variant:small-caps;letter-spacing:.06em;color:var(--cx-gold);font-size:21px;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--cx-line)}
+.cx-h4{font-family:"TS Cardo",Georgia,serif;font-variant:small-caps;letter-spacing:.08em;color:var(--cx-dim);font-size:14px;margin:18px 0 10px}
 .cx small{display:block;text-transform:uppercase;letter-spacing:.14em;font-size:10.5px;color:var(--cx-gold);margin-bottom:3px}
-.cx h3,.cx h4,.cx h5{margin:0;color:#f3e6c9;font-family:Cinzel,Georgia,serif;font-weight:600}
+.cx h3,.cx h4,.cx h5{margin:0;color:#f3e6c9;font-family:"TS Cardo",Georgia,serif;font-weight:400;font-variant-caps:small-caps}
 .cx h4{font-size:17px}.cx h5{font-size:14px}
 .cx p{margin:6px 0;font-size:13.5px;line-height:1.5}
 .cx b{color:#f0d9a6;font-weight:600}
@@ -2247,3 +2247,22 @@ html body #modal .dialog .cxg-secs .cxg-sec.cxg-sec.cxg-sec.cxg-sec.on { backgro
 #modal .cxt-binder .cxt-tile.cxt-blank span { display: none; }
 #modal .cxt-binder .cxt-tile.cxt-blank i { padding: 3px 10px; border-radius: 3px; background: rgba(12, 9, 6, .8); border: 1px solid rgba(224, 184, 98, .35); font: italic 13px "TS Crimson", Georgia, serif; }
 #modal .cxt-binder .cxt-dblank { color: transparent; text-shadow: none; }
+
+/* ── ts-warm-palette: the last of the old green theme, moved to the game's browns and golds ──
+   The first stylesheet (01-core) was green-grey; most of it is overridden, but its body,
+   backdrop, plain buttons, the codex tab bar, the hand's Cycle buttons and the map's base
+   still showed through. */
+body { background: #0e0b09; }
+.overlay { background: rgba(8, 6, 4, .86); }
+button { background: #241c15; }
+button:hover:not(:disabled) { background: #3a2c1f; }
+.withdraw { background: #241c15; }
+html body .ts-campaign-map { background-color: #120e0b !important; }
+#modal .ts-codex-dialog .ts-codex-main { background: transparent; padding: 4px 0 12px; border-bottom: 1px solid rgba(184, 134, 46, .25); margin-bottom: 14px; }
+html body #modal .dialog .ts-codex-main .codex-tabs button.active:not(.cxt-b) { background: #e0b862 !important; color: #1a120a !important; border-color: #e0b862 !important; }
+#app section.battle .hand .hand-card > .cycle, .cycle {
+  background: #241a12 !important; border: 1px solid rgba(224, 184, 98, .55) !important; color: #e9d9b4 !important; border-radius: 3px;
+}
+#app section.battle .hand .hand-card > .cycle:hover:not(:disabled) { background: #3a2a1c !important; border-color: #f3d18a !important; color: #fff4e0 !important; }
+/* Cardo has no bold: a bold Cardo is the browser smearing the regular. Names and titles stay regular. */
+.tsb-talk b, .tsr-ach-toast b, #modal .tstk-c h3, #modal .tst-tile b { font-weight: 400; }

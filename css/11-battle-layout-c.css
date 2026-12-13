@@ -122,7 +122,7 @@ body.ts-battle-screen { overflow: hidden; }
 #app section.battle.tsx .enemy-vitals { display: grid; gap: 5px; justify-items: end; text-align: right;
   padding: 0; background: none !important; border: 0 !important; min-width: 0;
 }
-#app section.battle.tsx .enemy-vitals > small { order: 1; font: 700 22px/1 'Cormorant Garamond', Georgia, serif; letter-spacing: 0 !important; text-transform: none; color: #e3d7be !important; }
+#app section.battle.tsx .enemy-vitals > small { order: 1; font: 400 22px/1 "TS Cardo", Georgia, serif; letter-spacing: 0 !important; text-transform: none; color: #e3d7be !important; }
 #app section.battle.tsx .enemy-vitals > button {
   order: 3; min-height: 30px; height: auto !important; padding: 4px 12px; width: auto !important;
   font: 600 12.5px Inter, Arial, sans-serif; border-radius: 999px;
@@ -136,7 +136,7 @@ body.ts-battle-screen { overflow: hidden; }
 .tsx-bar { order: 2; height: 12px; border-radius: 6px; background: #2a2219; border: 1px solid #514738; overflow: hidden; width: 100%; }
 .tsx-bar > i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #7e2f27, #c0584c); transition: width .4s ease; }
 .tsx-bar.foe > i { margin-left: auto; background: linear-gradient(270deg, #a3501f, #ffa35a); }
-.tsx-name { order: 1; font: 700 22px/1 'Cormorant Garamond', Georgia, serif; color: #e3d7be; }
+.tsx-name { order: 1; font: 400 22px/1 "TS Cardo", Georgia, serif; color: #e3d7be; }
 .tsx-passive { order: 3; font-size: 12px; line-height: 1.35; color: #e3d7be; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .tsx-passive b { color: #c2a36a; font-weight: 600; }
 
@@ -146,7 +146,7 @@ body.ts-battle-screen { overflow: hidden; }
   display: grid; justify-items: center; gap: 3px; text-align: center; pointer-events: none; width: 320px;
 }
 .tsx-mid small { font-size: 12px; color: #a99e8c !important; letter-spacing: 0 !important; text-transform: none; }
-.tsx-mid strong { font: 700 26px/1 'Cormorant Garamond', Georgia, serif; color: #c2a36a; }
+.tsx-mid strong { font: 400 26px/1 "TS Cardo", Georgia, serif; color: #c2a36a; }
 .tsx-mid .tsx-pips { display: flex; gap: 5px; margin-top: 2px; }
 .tsx-mid .tsx-pips i { width: 40px; height: 5px; border-radius: 3px; background: #3a3026; }
 .tsx-mid .tsx-pips i.on { background: #ffa35a; }
@@ -333,7 +333,7 @@ body.ts-battle-screen { overflow: hidden; }
   position: fixed; top: 0; right: 0; bottom: 0; width: 340px; z-index: 45;
   background: rgba(12, 10, 8, .97); border-left: 1px solid #514738; box-shadow: -12px 0 30px rgba(0, 0, 0, .5);
 }
-.tsx-drawer h3 { margin: 18px 22px 0; font: 700 22px/1 'Cormorant Garamond', Georgia, serif; color: #e3d7be; }
+.tsx-drawer h3 { margin: 18px 22px 0; font: 400 22px/1 "TS Cardo", Georgia, serif; color: #e3d7be; }
 #app section.battle.tsx.tsx-open-menu .ts-battle-navigation {
   display: grid !important; position: fixed; top: 60px; right: 20px; width: 300px; z-index: 46;
   grid-template-columns: 1fr; gap: 8px; padding: 0 !important; background: none !important; border: 0 !important;
