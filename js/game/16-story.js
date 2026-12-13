@@ -120,6 +120,8 @@
       return `${name} took ${comp} up to the abbey and never came down. On a still night you can hear them from the north window, if you know what you're listening for. Bells. They're still ringing.`;
     if (h.win && h.ending === "helion")
       return `${name} walked out of the abbey beside Helion, and ${comp} walked behind them, singing. Iron songs. The caravans pay a new toll on the Riverside road now. I don't sell that story twice.`;
+    const tale = h.win && window.tsEndingTales?.[h.ending];
+    if (tale) return tale(name, comp);
     if (h.win && h.ending === "sell")
       return `${name} brought ${comp} home richer. They drank here for a week and never once said what was in those pages. Wren paid for every round.`;
     if (h.win)

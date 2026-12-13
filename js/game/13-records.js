@@ -301,6 +301,7 @@
   const date = (t) => (t ? new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "");
   function whereText(r) {
     const w = r.rec?.where;
+    if (r.win && window.tsEndingSummary?.[r.ending]) return window.tsEndingSummary[r.ending];
     if (r.win) return r.ending === "expose" ? "Completed the contract and exposed the evidence." : r.ending === "sell" ? "Completed the contract and sold their silence." : r.ending === "helion" ? "Took Helion's bargain. Serves Draghul now." : r.ending === "bells" ? "Rang the abbey's bells. Still ringing." : "Completed the contract.";
     if (!w) return "Fell in Act " + r.act + ".";
     if (w.abandoned) return "Abandoned the contract in Act " + w.act + ".";

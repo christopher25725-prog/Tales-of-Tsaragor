@@ -150,11 +150,11 @@
     if (win) {
       const custom = !ENDINGS[ending] && h1 && !/^Your company returns\.?$/.test(h1);
       const head = custom ? h1 : `${name} came back.`;
-      const endName = ENDINGS[ending] || "";
+      const endName = ENDINGS[ending] || window.tsEndingNames?.[ending] || "";
       const sealHtml = seals(s.started);
       html =
         `<div class="tsre-top"><small>THE ROAD IS WALKED · ALL THREE ACTS</small>${faceHtml}<h1>${esc(head)}</h1><p class="tsre-sub">${sub}</p>` +
-        `${endName ? `<p class="tsre-ending">Ending: <b>${esc(endName)}</b></p>` : ""}${text ? `<p class="tsre-text">${esc(text)}</p>` : ""}</div>` +
+        `${endName && head.replace(/\.$/, "") !== endName ? `<p class="tsre-ending">Ending: <b>${esc(endName)}</b></p>` : ""}${text ? `<p class="tsre-text">${esc(text)}</p>` : ""}</div>` +
         road(true, 3, 0) +
         `<div class="tsre-cols"><div class="tsre-col">` +
         (sealHtml || newCap ? `<div class="tsre-box"><small>EARNED ON THIS ROAD</small>${sealHtml ? `<div class="tsre-seals">${sealHtml}</div>` : ""}${newCap}</div>` : "") +

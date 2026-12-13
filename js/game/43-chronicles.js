@@ -33,7 +33,7 @@
     return id ? cardArt(id) : "";
   }
   const ENDINGS = { expose: "The Truth Told", sell: "Silence Bought", helion: "Helion's Bargain", bells: "Ring the Bells", iron: "Draghul's Own" };
-  const endName = (e) => ENDINGS[e] || "";
+  const endName = (e) => ENDINGS[e] || window.tsEndingNames?.[e] || "";
   function cause(r) {
     const w = r.rec?.where;
     if (r.win) return `Came back${endName(r.ending) ? " · " + endName(r.ending) : ""}`;
@@ -43,6 +43,7 @@
   }
   function whereLong(r) {
     const w = r.rec?.where;
+    if (r.win && window.tsEndingSummary?.[r.ending]) return window.tsEndingSummary[r.ending];
     if (r.win) return r.ending === "expose" ? "Completed the contract and exposed the evidence." : r.ending === "sell" ? "Completed the contract and sold their silence." : r.ending === "helion" ? "Took Helion's bargain. Serves Draghul now." : r.ending === "bells" ? "Rang the abbey's bells. Still ringing." : r.ending === "iron" ? "Claimed the iron, and made Helion kneel." : "Completed the contract.";
     if (!w) return `Fell in Act ${ROMAN[r.act - 1] || r.act}.`;
     if (w.abandoned) return `Abandoned the contract in Act ${ROMAN[w.act - 1] || w.act}.`;

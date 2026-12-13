@@ -2126,6 +2126,7 @@
       "It's in your hand. It's from a run where you won. The ink is fresh.",
       `"${h[0]}"`,
       `"${h[1]} I've done it once. I don't remember how it felt, only that it was the end. Don't let him carry this for ever."`,
+      ...(window.tsRoadOutLetterLine ? [window.tsRoadOutLetterLine(who || "free")] : []),
       "\"That's the last one,\" the Messenger says. \"I don't have any more. I think that means it's nearly over.\"",
     ], cont);
   }

@@ -1803,3 +1803,9 @@ html body #modal .tsrp-offer .tsrp-pick .card { width: 196px !important; min-hei
   #modal .tsbn-trade { display: flex; flex-direction: column; }
 }
 /* ── end ts-road-picks ── */
+
+/* ── ts-origin-endings: your road out, in the profile ── */
+html body #app .tspf .tsro-chip { display: table; margin-top: 6px; padding: 1px 8px; white-space: nowrap; border: 1px solid color-mix(in srgb, var(--tsro, #e0b862) 55%, transparent); border-radius: 999px; font: 600 11px/1.6 var(--sans, Inter, sans-serif); letter-spacing: .04em; color: var(--tsro, #e0b862); vertical-align: middle; text-transform: none; }
+html body #app .tspf .tsro-chip.open { background: color-mix(in srgb, var(--tsro, #e0b862) 18%, transparent); }
+html body #app .tspf .tspf-cap.tsro-told { position: relative; }
+html body #app .tspf .tspf-cap.tsro-told::after { content: "✦"; position: absolute; left: 4px; top: 2px; font-size: 12px; color: #e0b862; text-shadow: 0 1px 3px #000; }
