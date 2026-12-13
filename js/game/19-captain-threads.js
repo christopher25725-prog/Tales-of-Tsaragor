@@ -38,7 +38,7 @@
       const modalOpen = !document.getElementById("modal")?.classList.contains("hidden");
       const board = !!document.querySelector("#app [onclick*='tsAcceptContract'], #app .tsc-board, #app .contract-board");
       return R && screen === "map" && !modalOpen && !board && !document.querySelector(".tsb-talk");
-    }, ["map:shown", "modal:closed", "dialogue:closed"], fn);
+    }, ["map:shown", "modal:closed", "dialogue:closed"], fn, 6 * 60 * 60 * 1000); // the contract board can take a while: keep waiting (the run id check drops it if the run ends)
 
   // a captain whose ending belongs to a boss gets that boss in the run where the ending is due
   function forceBoss(act) {

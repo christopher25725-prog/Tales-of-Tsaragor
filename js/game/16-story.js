@@ -538,7 +538,9 @@
       const board = !!document.querySelector("#app [onclick*='Accept'], #app .tsc-board, #app .contract-board");
       return R && screen === "map" && !modalOpen && !board && !document.querySelector(".tsb-talk");
     };
-    TS_EVENTS.waitFor(clear, ["map:shown", "modal:closed", "dialogue:closed"], fn);
+    // no short time limit: the contract board can take a while. Only for the run that asked.
+    const run = R;
+    TS_EVENTS.waitFor(() => R === run && clear(), ["map:shown", "modal:closed", "dialogue:closed"], fn, 6 * 60 * 60 * 1000);
   }
   TS_EVENTS.on("act:intro", ({ act }) => {
     if (act === 1 && !found("ch3")) whenMapClear(() => discover(3));
