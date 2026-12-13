@@ -266,7 +266,7 @@
   display: flex;
   justify-content: center;
   gap: 14px;
-  max-width: 92vw;
+  max-width: calc(92 * var(--vw, 1vw));
   pointer-events: none;
 }
 #ts-cinematic-stage .ts-enemy-arrival-card {
@@ -585,7 +585,7 @@
   display: none;
   position: absolute;
   width: 340px;
-  max-width: min(340px,calc(100vw - 340px));
+  max-width: min(340px,calc(calc(100 * var(--vw, 1vw)) - 340px));
   background: #211d19;
   border: 1px solid #b18e57;
   border-radius: 7px;

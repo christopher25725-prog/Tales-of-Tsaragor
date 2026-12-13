@@ -495,7 +495,8 @@
   function placeLine(el) {
     const hand = document.querySelector("section.battle .hand");
     const top = hand && hand.getBoundingClientRect().height ? hand.getBoundingClientRect().top : 0;
-    el.style.bottom = (top ? Math.max(24, window.innerHeight - top + 14) : 34) + "px";
+    const zz = window.tsZoomOf?.(el) || 1;
+    el.style.bottom = (top ? Math.max(24, window.innerHeight - top + 14) : 34 * zz) / zz + "px";
   }
   window.tsPlaceLine = placeLine;
   function fadeLater(el, text) {

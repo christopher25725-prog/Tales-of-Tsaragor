@@ -294,7 +294,7 @@ html body #app .campaign-sidebar button { color: #5c1810 !important; border-bott
 /* ── spoils, merchant and other card screens ───────────────────────── */
 html body #app section.selection.tsu-spoils {
   background: linear-gradient(180deg, rgba(12, 11, 9, .7), rgba(12, 11, 9, .82) 60%, rgba(12, 11, 9, .95)), url("../assets/d9cb21fcdd72.webp") center / cover no-repeat !important;
-  min-height: calc(100vh - 61px); box-sizing: border-box; max-width: none !important; width: 100% !important; margin: 0 !important; padding: 46px 24px 60px !important;
+  min-height: calc(calc(100 * var(--vh, 1vh)) - 61px); box-sizing: border-box; max-width: none !important; width: 100% !important; margin: 0 !important; padding: 46px 24px 60px !important;
 }
 html body #app section.selection.tsu-spoils { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; gap: 14px !important; }
 html body #app section.selection.tsu-spoils > h1 { font-size: 46px !important; margin: 4px 0 0 !important; }

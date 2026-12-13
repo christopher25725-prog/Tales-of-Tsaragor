@@ -10,11 +10,11 @@
 /* ── ts-living-campaign-map-v1 ── */
 .ts-campaign-layout {
   grid-template-columns: minmax(0,1fr) 290px !important;
-  min-height: calc(100vh - 72px);
+  min-height: calc(calc(100 * var(--vh, 1vh)) - 72px);
   background: #161a16;
 }
 .ts-campaign-map {
-  padding: 18px clamp(16px,3vw,45px) 22px !important;
+  padding: 18px clamp(16px,calc(3 * var(--vw, 1vw)),45px) 22px !important;
   min-width: 0;
 }
 .campaign-map-heading {
@@ -33,7 +33,7 @@
 }
 .campaign-map-heading h2 {
   margin: 4px 0 !important;
-  font-size: clamp(25px,3vw,42px);
+  font-size: clamp(25px,calc(3 * var(--vw, 1vw)),42px);
   text-shadow: 0 3px 8px #000;
 }
 .campaign-map-heading p {
@@ -361,10 +361,10 @@ body .selection .grid>button.unit-button:focus-visible {
   background-position: center !important;
 }
 .campaign-parchment {
-  height: clamp(550px,70vh,800px) !important;
+  height: clamp(550px,calc(70 * var(--vh, 1vh)),800px) !important;
 }
 .campaign-node {
-  width: clamp(65px,7vw,94px) !important;
+  width: clamp(65px,calc(7 * var(--vw, 1vw)),94px) !important;
   height: 62px !important;
 }
 .campaign-node .campaign-marker {

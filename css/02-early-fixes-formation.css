@@ -453,8 +453,8 @@
     max-height: none !important;
   }
   body.ts-battle-screen .battle.act-battle .allied-formation .formation-slot .card img {
-    height: clamp(118px,15.5vh,154px) !important;
-    flex: 0 0 clamp(118px,15.5vh,154px) !important;
+    height: clamp(118px,calc(15.5 * var(--vh, 1vh)),154px) !important;
+    flex: 0 0 clamp(118px,calc(15.5 * var(--vh, 1vh)),154px) !important;
     object-fit: cover !important;
     object-position: center 45% !important;
   }
@@ -498,8 +498,8 @@
     grid-template-rows: var(--ts-battle-grid-rows) !important;
   }
   body.ts-battle-screen .battle.act-battle .allied-formation .formation-slot .card img {
-    height: clamp(96px,14vh,128px) !important;
-    flex-basis: clamp(96px,14vh,128px) !important;
+    height: clamp(96px,calc(14 * var(--vh, 1vh)),128px) !important;
+    flex-basis: clamp(96px,calc(14 * var(--vh, 1vh)),128px) !important;
   }
 }
 

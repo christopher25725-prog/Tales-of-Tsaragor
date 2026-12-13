@@ -8,7 +8,7 @@ body.ts-battle-screen { overflow: hidden; }
 #app section.battle.act-battle.tsx {
   position: relative;
   box-sizing: border-box;
-  height: 100vh !important;
+  height: calc(100 * var(--vh, 1vh)) !important;
   min-height: 640px !important;
   max-height: none !important;
   margin: 0;
@@ -359,7 +359,7 @@ body.ts-battle-screen { overflow: hidden; }
   body.ts-battle-screen { overflow: auto !important; }
   body.ts-battle-screen > header { display: none !important; }
   #app section.battle.act-battle.tsx {
-    height: auto !important; min-height: 100vh !important; overflow: visible; padding: 8px 10px 0 !important;
+    height: auto !important; min-height: calc(100 * var(--vh, 1vh)) !important; overflow: visible; padding: 8px 10px 0 !important;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
     grid-template-rows: none !important;
     grid-auto-rows: auto;
@@ -410,10 +410,10 @@ body.ts-battle-screen { overflow: hidden; }
     margin-left: 0 !important; margin-top: 0 !important; height: auto !important; min-height: 58px; border-radius: 0 !important;
     padding: 0 12px !important; box-shadow: none !important; 
   }
-  .tsx-drawer { width: min(340px, 92vw); }
+  .tsx-drawer { width: min(340px, calc(92 * var(--vw, 1vw))); }
   #app section.battle.tsx.tsx-open-menu .ts-battle-navigation,
   #app section.battle.tsx.tsx-open-menu .battle-head,
   #app section.battle.tsx.tsx-open-log > .combatlog,
-  #app section.battle.tsx.tsx-open-log > p.hint { width: min(300px, calc(92vw - 40px)) !important; }
+  #app section.battle.tsx.tsx-open-log > p.hint { width: min(300px, calc(calc(92 * var(--vw, 1vw)) - 40px)) !important; }
 }
 

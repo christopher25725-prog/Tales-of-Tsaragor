@@ -157,7 +157,7 @@
     const stage = sec?.querySelector(".tsbr-stage");
     if (!stage) return;
     const r = sec.getBoundingClientRect();
-    sec.style.setProperty("--tsbr-top", Math.max(0, r.top + window.scrollY) + "px");
+    sec.style.setProperty("--tsbr-top", Math.max(0, r.top + window.scrollY) / (window.tsZoomOf?.(sec) || 1) + "px");
     if (window.matchMedia("(max-width: 900px)").matches) {
       stage.removeAttribute("style");
       return;

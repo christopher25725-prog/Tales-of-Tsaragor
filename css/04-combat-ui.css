@@ -446,7 +446,7 @@
   top: 14%;
   left: 50%;
   transform: translateX(-50%);
-  max-width: 80vw;
+  max-width: calc(80 * var(--vw, 1vw));
   padding: 9px 20px;
   background: #160e0de8;
   border: 1px solid #c69b64;
@@ -573,7 +573,7 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   padding: 14px 24px;
   box-shadow: 0 8px 35px #000;
   text-align: center;
-  max-width: 85vw;
+  max-width: calc(85 * var(--vw, 1vw));
 }
 #ts-player-cinematic .ts-pc-card {
   position: fixed;
@@ -903,7 +903,7 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   position: absolute;
   z-index: 200;
   width: 320px;
-  max-width: calc(100vw - 24px);
+  max-width: calc(calc(100 * var(--vw, 1vw)) - 24px);
   padding: 14px 16px;
   background: #211b17;
   border: 1px solid #c49a61;
@@ -938,7 +938,7 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   left: calc(100% + 10px) !important;
   right: auto !important;
   top: 0 !important;
-  max-height: 75vh;
+  max-height: calc(75 * var(--vh, 1vh));
   overflow: auto;
   pointer-events: none;
 }

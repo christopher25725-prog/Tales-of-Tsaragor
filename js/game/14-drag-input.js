@@ -47,12 +47,14 @@
     g.classList.add("tsr-drag-ghost");
     g.removeAttribute("data-inspect");
     const set = (k, v) => g.style.setProperty(k, v, "important");
+    // the ghost lives in #app, which may be zoomed (55-ui-scale.js): positions on screen ÷ zoom
+    const zz = (d.zz = window.tsZoomOf?.(document.getElementById("app")) || 1);
     set("position", "fixed");
-    set("width", r.width + "px");
-    set("height", r.height + "px");
+    set("width", r.width / zz + "px");
+    set("height", r.height / zz + "px");
     set("max-width", "none");
-    set("left", d.x + "px");
-    set("top", d.y + "px");
+    set("left", d.x / zz + "px");
+    set("top", d.y / zz + "px");
     set("margin", "0");
     (document.getElementById("app") || document.body).appendChild(g);
     d.g = g;
@@ -62,8 +64,8 @@
     return true;
   }
   function move(x, y) {
-    d.g.style.setProperty("left", x + "px", "important");
-    d.g.style.setProperty("top", y + "px", "important");
+    d.g.style.setProperty("left", x / (d.zz || 1) + "px", "important");
+    d.g.style.setProperty("top", y / (d.zz || 1) + "px", "important");
     const t = d.mode === "free" ? null : dropAt(x, y);
     if (t !== d.hover) {
       d.hover?.classList.remove("tsr-drop-hover");
@@ -232,10 +234,12 @@
   }
   function move(x, y) {
     const l = d.svg.querySelector("line");
-    l.setAttribute("x1", d.ox);
-    l.setAttribute("y1", d.oy);
-    l.setAttribute("x2", x);
-    l.setAttribute("y2", y);
+    // the arrow lives in #app, which may be zoomed (55-ui-scale.js)
+    const zz = window.tsZoomOf?.(document.getElementById("app")) || 1;
+    l.setAttribute("x1", d.ox / zz);
+    l.setAttribute("y1", d.oy / zz);
+    l.setAttribute("x2", x / zz);
+    l.setAttribute("y2", y / zz);
     const t = targetAt(x, y);
     if (t !== d.hover) {
       d.hover?.classList.remove("tsr-drop-hover");

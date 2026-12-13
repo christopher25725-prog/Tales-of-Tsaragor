@@ -11,7 +11,7 @@
   box-shadow: 0 25px 90px #000a;
 }
 .ts-contract-board h1 {
-  font: clamp(30px,4vw,52px) Georgia,serif;
+  font: clamp(30px,calc(4 * var(--vw, 1vw)),52px) Georgia,serif;
   color: #f1d6a0;
   margin: 10px 0;
 }
@@ -128,7 +128,7 @@
   background: transparent !important;
   box-shadow: none !important;
   font-family: 'Cormorant Garamond',Georgia,serif !important;
-  font-size: clamp(12px,.85vw,15px) !important;
+  font-size: clamp(12px,calc(.85 * var(--vw, 1vw)),15px) !important;
   font-variant: small-caps !important;
   letter-spacing: .045em !important;
   white-space: nowrap !important;
@@ -262,8 +262,8 @@
 /* ── ts-codex-final-layout-repair ── */
 #modal .dialog.ts-codex-dialog {
   box-sizing: border-box;
-  width: min(1100px,calc(100vw - 32px));
-  max-width: calc(100vw - 32px);
+  width: min(1100px,calc(calc(100 * var(--vw, 1vw)) - 32px));
+  max-width: calc(calc(100 * var(--vw, 1vw)) - 32px);
   overflow-x: hidden;
 }
 #modal .ts-codex-dialog .ts-codex-main {
@@ -625,11 +625,11 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card img {
   width: 100% !important;
 }
 body.ts-battle-screen .battle.act-battle .hand .card img {
-  height: clamp(78px,10vh,100px) !important;
+  height: clamp(78px,calc(10 * var(--vh, 1vh)),100px) !important;
   max-height: 100px !important;
 }
 body.ts-battle-screen .battle.act-battle .formation-slot .card img {
-  height: clamp(76px,10vh,100px) !important;
+  height: clamp(76px,calc(10 * var(--vh, 1vh)),100px) !important;
   max-height: 100px !important;
 }
 
@@ -1008,7 +1008,7 @@ body.ts-battle-screen .battle.act-battle .card .ts-keyword {
   left: 50%;
   transform: translateX(-50%);
   min-width: 280px;
-  max-width: 80vw;
+  max-width: calc(80 * var(--vw, 1vw));
   text-align: center;
   background: rgba(17,13,12,.96);
   border: 1px solid #b99b64;
@@ -1396,7 +1396,7 @@ body.ts-battle-screen .battle.act-battle .ts-pile-dock button {
   right: auto !important;
   top: 0 !important;
   bottom: auto !important;
-  max-height: min(75vh,560px);
+  max-height: min(calc(75 * var(--vh, 1vh)),560px);
   overflow-y: auto;
   z-index: 99999 !important;
 }

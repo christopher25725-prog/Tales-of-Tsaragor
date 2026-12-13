@@ -120,7 +120,7 @@
   function fit() {
     const sec = document.querySelector("#app section.tsmc");
     if (!sec) return;
-    sec.style.setProperty("--tsmc-top", Math.max(0, sec.getBoundingClientRect().top + window.scrollY) + "px");
+    sec.style.setProperty("--tsmc-top", Math.max(0, sec.getBoundingClientRect().top + window.scrollY) / (window.tsZoomOf?.(sec) || 1) + "px");
   }
   window.addEventListener("resize", fit);
 

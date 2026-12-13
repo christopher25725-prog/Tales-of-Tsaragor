@@ -266,7 +266,7 @@
   align-items: center;
   justify-content: center;
   gap: 22px;
-  padding: 18px 5vw;
+  padding: 18px calc(5 * var(--vw, 1vw));
   background: linear-gradient(90deg, transparent, rgba(14, 11, 8, .92) 18%, rgba(14, 11, 8, .92) 82%, transparent);
   border-top: 1px solid rgba(194, 163, 106, .75);
   border-bottom: 1px solid rgba(194, 163, 106, .75);
@@ -290,7 +290,7 @@
 @keyframes tsFxBannerArt { 0% { transform: translateX(-30px); opacity: 0; } 15% { transform: none; opacity: 1; } }
 .ts-fx-banner-text { display: grid; gap: 2px; text-align: left; position: static; }
 .ts-fx-banner-text small { font: 700 12px/1.2 Inter, Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--gold, #c2a36a); }
-.ts-fx-banner-text strong { font: 700 clamp(26px, 4vw, 42px)/1.05 'Cormorant Garamond', Georgia, serif; color: #f4ead3; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
+.ts-fx-banner-text strong { font: 700 clamp(26px, calc(4 * var(--vw, 1vw)), 42px)/1.05 'Cormorant Garamond', Georgia, serif; color: #f4ead3; text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
 .ts-fx-banner-text span { font: italic 15px/1.35 Georgia, serif; color: #cdbf9f; max-width: 60ch; }
 .ts-fx-banner.iron { border-color: rgba(170, 195, 225, .85); }
 .ts-fx-banner.iron .ts-fx-banner-text small { color: #b7cbe3; }
@@ -306,13 +306,13 @@
 .ts-fx-banner.phase { top: 22%; }
 
 @media (max-width: 600px) {
-  .ts-fx-banner { gap: 12px; padding: 12px 4vw; }
+  .ts-fx-banner { gap: 12px; padding: 12px calc(4 * var(--vw, 1vw)); }
   .ts-fx-banner-art { width: 56px; height: 56px; }
   .ts-fx-banner-text span { font-size: 13px; }
   .ts-fx-label { font-size: 11px; }
 }
-.ts-fx-banner.callout { top: 14%; padding: 10px 5vw; }
-.ts-fx-banner.callout .ts-fx-banner-text strong { font-size: clamp(22px, 3vw, 32px); }
+.ts-fx-banner.callout { top: 14%; padding: 10px calc(5 * var(--vw, 1vw)); }
+.ts-fx-banner.callout .ts-fx-banner-text strong { font-size: clamp(22px, calc(3 * var(--vw, 1vw)), 32px); }
 .reduced-motion .ts-fx-layer { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .ts-fx-layer { display: none; }

@@ -273,7 +273,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 
 /* ── ts-landscape-route-clarity-v5 ── */
 .ts-campaign-map .campaign-parchment {
-  height: clamp(740px,105vh,1100px) !important;
+  height: clamp(740px,calc(105 * var(--vh, 1vh)),1100px) !important;
   min-height: 740px !important;
   background-size: cover !important;
   background-position: center center !important;
@@ -283,7 +283,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   pointer-events: none !important;
 }
 .ts-campaign-map .campaign-node {
-  width: clamp(57px,5.4vw,76px) !important;
+  width: clamp(57px,calc(5.4 * var(--vw, 1vw)),76px) !important;
   height: 53px !important;
   transform: translate(-50%,-50%) !important;
 }
@@ -421,8 +421,8 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 .journey-stop.ts-illustrated-encounter {
   box-sizing: border-box !important;
   width: 100% !important;
-  min-height: calc(100svh - 88px) !important;
-  padding: clamp(24px,4vw,64px) !important;
+  min-height: calc(calc(100 * var(--vh, 1svh)) - 88px) !important;
+  padding: clamp(24px,calc(4 * var(--vw, 1vw)),64px) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
@@ -436,17 +436,17 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   box-sizing: border-box !important;
   width: min(100%,650px) !important;
   max-width: 650px !important;
-  padding: clamp(20px,2.7vw,40px) !important;
+  padding: clamp(20px,calc(2.7 * var(--vw, 1vw)),40px) !important;
   background: rgba(8,9,11,.88) !important;
   border: 1px solid rgba(184,151,94,.48) !important;
   box-shadow: 0 16px 50px rgba(0,0,0,.45) !important;
 }
 .journey-stop.ts-illustrated-encounter h1 {
-  font-size: clamp(30px,3.4vw,54px) !important;
+  font-size: clamp(30px,calc(3.4 * var(--vw, 1vw)),54px) !important;
   line-height: 1.14 !important;
 }
 .journey-stop.ts-illustrated-encounter p {
-  font-size: clamp(14px,1.15vw,17px) !important;
+  font-size: clamp(14px,calc(1.15 * var(--vw, 1vw)),17px) !important;
   line-height: 1.65 !important;
 }
 .journey-stop.ts-illustrated-encounter .actions {
@@ -490,7 +490,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   box-shadow: 0 5px 25px #000b;
   color: #e8d3a4;
   font: 12px Georgia,serif;
-  max-width: calc(100vw - 24px);
+  max-width: calc(calc(100 * var(--vw, 1vw)) - 24px);
 }
 #ts-dev-toolbar button {
   font: 12px Georgia,serif;
@@ -511,7 +511,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   color: #e5d6bc;
 }
 .ts-dev-hub h1 {
-  font: normal clamp(36px,5vw,65px) Georgia,serif;
+  font: normal clamp(36px,calc(5 * var(--vw, 1vw)),65px) Georgia,serif;
   margin: 8px 0 14px;
 }
 .ts-dev-hub h2 {
@@ -589,7 +589,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 
 /* ── ts-encounter-crop-clarity-v2 ── */
 .journey-stop.ts-illustrated-encounter:not(.ts-named-portrait-scene) {
-  background-size: 100% 100%,auto min(82vh,756px) !important;
+  background-size: 100% 100%,auto min(calc(82 * var(--vh, 1vh)),756px) !important;
   background-position: center,right center !important;
   background-repeat: no-repeat !important;
   background-color: #080a0a !important;
@@ -607,7 +607,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 }
 @media(max-width:900px) {
   .journey-stop.ts-illustrated-encounter:not(.ts-named-portrait-scene) {
-    background-size: 100% 100%,auto 65vh !important;
+    background-size: 100% 100%,auto calc(65 * var(--vh, 1vh)) !important;
   }
 }
 

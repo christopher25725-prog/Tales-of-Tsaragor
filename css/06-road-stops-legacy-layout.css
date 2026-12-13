@@ -26,12 +26,12 @@
   var(--road-stop-art);
   background-position: top right;
   background-repeat: no-repeat;
-  background-size: 100% 56.3vw, 100% 56.3vw, 100% auto;
-  min-height: calc(100svh - 88px);
+  background-size: 100% calc(56.3 * var(--vw, 1vw)), 100% calc(56.3 * var(--vw, 1vw)), 100% auto;
+  min-height: calc(calc(100 * var(--vh, 1svh)) - 88px);
 }
 .road-stop-inn article {
   width: min(100%, 610px);
-  padding: clamp(18px, 3vw, 42px);
+  padding: clamp(18px, calc(3 * var(--vw, 1vw)), 42px);
   background: #0c100edb;
   border: 1px solid #b095645e;
 }
@@ -47,7 +47,7 @@
 }
 @media (max-width: 700px) {
   .road-stop-scene {
-    padding-top: min(42vw, 245px);
+    padding-top: min(calc(42 * var(--vw, 1vw)), 245px);
     background-image: linear-gradient(0deg, #0c100e, transparent),
    linear-gradient(90deg, #0c100e80, transparent), var(--road-stop-art);
   }
@@ -173,7 +173,7 @@ html {
   background-position: center top,center top,center top !important;
   background-repeat: no-repeat !important;
   background-color: #171813;
-  min-height: calc(100vh - 88px);
+  min-height: calc(calc(100 * var(--vh, 1vh)) - 88px);
 }
 .battle .formation-board {
   grid-template-rows: 270px !important;

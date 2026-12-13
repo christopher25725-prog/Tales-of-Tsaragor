@@ -320,7 +320,7 @@
     width: 100% !important;
     padding: 10px 22px 6px !important;
     box-sizing: border-box !important;
-    min-height: calc(100dvh - 70px) !important;
+    min-height: calc(calc(100 * var(--vh, 1dvh)) - 70px) !important;
   }
   .battle.act-battle>.battle-head {
     grid-column: 1/-1 !important;
@@ -655,9 +655,9 @@
     display: none !important;
   }
   .battle.act-battle .hand>.hand-card {
-    width: clamp(142px,10.5vw,184px) !important;
+    width: clamp(142px,calc(10.5 * var(--vw, 1vw)),184px) !important;
     max-width: 184px !important;
-    flex: 0 0 clamp(142px,10.5vw,184px) !important;
+    flex: 0 0 clamp(142px,calc(10.5 * var(--vw, 1vw)),184px) !important;
   }
   .battle.act-battle .hand .card p {
     font-size: 11px !important;
@@ -882,8 +882,8 @@ body.ts-battle-screen main#app {
 @media(min-width:1100px) {
   body.ts-battle-screen .battle.act-battle {
     --ts-formation-card-height: calc(100% - 27px);
-    --ts-formation-art-height: clamp(82px,12vh,125px);
-    min-height: 100vh !important;
+    --ts-formation-art-height: clamp(82px,calc(12 * var(--vh, 1vh)),125px);
+    min-height: calc(100 * var(--vh, 1vh)) !important;
     box-sizing: border-box !important;
     --ts-battle-grid-rows: 42px 31px minmax(202px,1fr) 23px minmax(202px,1fr) 248px 0 0;
     grid-template-rows: var(--ts-battle-grid-rows) !important;

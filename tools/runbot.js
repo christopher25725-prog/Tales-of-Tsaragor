@@ -138,7 +138,7 @@ const NAV = () => {
   const b = await chromium.launch(launchOpts());
   const results = [];
   for (const [co, cap, seed] of jobs) {
-    const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+    const p = await b.newPage({ viewport: { width: +(process.env.VW || 1440), height: +(process.env.VH || 900) } });
     const errs = [];
     p.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
     p.on('dialog', (d) => d.accept());
@@ -216,7 +216,7 @@ const NAV = () => {
       if (process.env.SHOTS) {
         const sig = await p.evaluate(() => {
           const m = document.getElementById('modal'), mo = m && !m.classList.contains('hidden');
-          const roots = ['tsbr-stage', 'tsba', 'tsmd', 'tscs', 'tsre', 'tssp', 'tsm-sign', 'tsdk', 'tsj', 'tsen', 'tstr', 'tsbn', 'tsef', 'tsrp', 'tsbr-cards', 'tspf', 'tsc-board', 'tsr-chronicles'];
+          const roots = ['tsbr-stage', 'tsba', 'tsmd', 'tscs', 'tsre', 'tssp', 'tsm-sign', 'tsdk', 'tsj', 'tsen', 'tstr', 'tsbn', 'tsef', 'tsrp', 'tsbw-cards', 'tspf', 'tsc-board', 'tsr-chronicles'];
           const has = roots.filter((c) => document.querySelector('.' + c));
           const kind = (typeof screen !== 'undefined' ? screen : '?') + (R?.active?.type ? '-' + R.active.type : '') + (mo ? '+modal:' + ((m.querySelector('small')?.textContent || m.querySelector('h2')?.textContent || '').trim().slice(0, 24)) : '');
           return { kind, has, talk: !!document.querySelector('.tsb-talk') };

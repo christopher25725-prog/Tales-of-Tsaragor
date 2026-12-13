@@ -108,7 +108,7 @@ html body #app .campaign-sidebar .tsm-note, html body #app .campaign-sidebar .ts
 html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1320px !important; min-height: 1320px !important; }
 @media (max-width: 700px) {
   html body #app .ts-campaign-map.tsm-v2 .campaign-parchment { height: 1180px !important; min-height: 1180px !important; }
-  .tsm-road-label { font-size: 10px; letter-spacing: .2px; padding: 2px 7px 1px; max-width: 29vw; overflow: hidden; text-overflow: ellipsis; }
+  .tsm-road-label { font-size: 10px; letter-spacing: .2px; padding: 2px 7px 1px; max-width: calc(29 * var(--vw, 1vw)); overflow: hidden; text-overflow: ellipsis; }
   html body #app .campaign-node .tsm-stake { font-size: 10px; }
 }
 /* ── end ts-map-v2 ── */
@@ -130,7 +130,7 @@ html body #app .ts-contract-offer .tsc-monster { filter: sepia(.35) saturate(.7)
 /* ── end contracts v3 ── */
 
 /* ── ts-elites-v2: rites, pickers, chips ── */
-html body #app .tsr-pick { position: fixed; left: 50%; bottom: 210px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(92vw, 760px); padding: 12px 18px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
+html body #app .tsr-pick { position: fixed; left: 50%; bottom: 210px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(calc(92 * var(--vw, 1vw)), 760px); padding: 12px 18px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
 html body #app .tsr-pick b { font-family: "TS Cardo", Georgia, serif; font-size: 17px; }
 html body #app .tsr-pick button { background: #1d1710 !important; color: #efe2c8 !important; border: 0 !important; padding: 7px 14px !important; font-family: "TS Cardo", Georgia, serif; font-variant: small-caps; letter-spacing: .04em; cursor: pointer; }
 html body #app .tsr-chip { position: absolute; left: 50%; top: 2px; transform: translate(-50%, -60%); white-space: nowrap; z-index: 5; font: 600 10.5px/1 "TS Crimson", Georgia, serif; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; background: #1d1710; color: #e8d6b2; border: 1px solid #8a6a3c; }
@@ -218,7 +218,7 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-vulnerable, .ts-manual-kw.ts-k
 /* ── end ts-trinkets-v2 ── */
 
 /* ── ts-hand-v2: keep cards at end of turn ── */
-html body #app .tsr-keep-bar { position: fixed; left: 50%; bottom: 300px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(94vw, 720px); padding: 8px 16px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
+html body #app .tsr-keep-bar { position: fixed; left: 50%; bottom: 300px; transform: translateX(-50%); z-index: 60; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; justify-content: center; max-width: min(calc(94 * var(--vw, 1vw)), 720px); padding: 8px 16px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #1d1710, 0 14px 34px rgba(0,0,0,.55); font-family: "TS Crimson", Georgia, serif; }
 html body #app .tsr-keep-bar b { font-family: "TS Cardo", Georgia, serif; font-size: 17px; font-variant: small-caps; }
 html body #app .tsr-keep-bar span { font-size: 15px; }
 html body #app .tsr-keep-bar i { font-size: 13px; opacity: .7; }
@@ -313,7 +313,7 @@ body.tsr-drop-free .tsr-drag-ghost { box-shadow: 0 0 0 3px #e7c873, 0 18px 40px 
 
 /* ── ts-drag-attack ── */
 html body #app .allied-formation .unit-button { touch-action: none; }
-.tsr-attack-arrow { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9999; pointer-events: none; overflow: visible; }
+.tsr-attack-arrow { position: fixed; inset: 0; width: calc(100 * var(--vw, 1vw)); height: calc(100 * var(--vh, 1vh)); z-index: 9999; pointer-events: none; overflow: visible; }
 .tsr-attack-arrow line { stroke: #e7c873; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 2 11; filter: drop-shadow(0 0 4px rgba(0,0,0,.8)); }
 .tsr-attack-arrow.on-target line { stroke: #ff7a5c; stroke-dasharray: none; }
 .tsr-attack-arrow.on-target path { fill: #ff7a5c; }

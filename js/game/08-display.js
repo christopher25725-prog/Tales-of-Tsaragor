@@ -867,7 +867,7 @@
     const handBox = sec.querySelector(":scope > .hand");
     if (handBox && window.innerWidth > 900 && n) {
       const need = n * 104 + 70;
-      const hz = Math.max(0.6, Math.min(1.25, handBox.clientWidth / need, window.innerHeight / 960)).toFixed(3);
+      const hz = Math.max(0.6, Math.min(1.25, handBox.clientWidth / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / 960)).toFixed(3);
       if (sec.style.getPropertyValue("--tsx-hand-zoom") !== hz) sec.style.setProperty("--tsx-hand-zoom", hz);
     }
 

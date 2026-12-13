@@ -3470,11 +3470,13 @@ function showArtPreview(source) {
   panel.innerHTML = contents;
   panel.querySelectorAll("[tabindex]").forEach((el) => el.removeAttribute("tabindex"));
   panel.hidden = false;
+  // positions are worked out on screen; the panel itself may be zoomed (55-ui-scale.js)
+  const zz = window.tsZoomOf?.(panel) || 1;
   const r = source.getBoundingClientRect(),
     margin = 12,
-    width = Math.min(kind === "trinket" ? 320 : 390, window.innerWidth - 24);
-  panel.style.width = width + "px";
-  const height = Math.min(panel.scrollHeight, window.innerHeight - 24);
+    width = Math.min((kind === "trinket" ? 320 : 390) * zz, window.innerWidth - 24);
+  panel.style.width = width / zz + "px";
+  const height = Math.min(panel.getBoundingClientRect().height, window.innerHeight - 24);
   let x = r.right + margin;
   if (x + width > window.innerWidth - margin) x = r.left - width - margin;
   if (x < margin)
@@ -3482,9 +3484,9 @@ function showArtPreview(source) {
       r.right + margin + width <= window.innerWidth
         ? r.right + margin
         : Math.max(margin, window.innerWidth - width - margin);
-  panel.style.left = Math.round(x) + "px";
+  panel.style.left = Math.round(x) / zz + "px";
   panel.style.top =
-    Math.round(Math.max(margin, Math.min(r.top, window.innerHeight - height - margin))) + "px";
+    Math.round(Math.max(margin, Math.min(r.top, window.innerHeight - height - margin))) / zz + "px";
   previewSource = source;
 }
 function queueArtPreview(source) {
