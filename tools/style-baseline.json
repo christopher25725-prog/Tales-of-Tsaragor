@@ -120,64 +120,64 @@
   "elements": 128
  },
  "battle-start@desktop": {
-  "styles": "437f3965bc5d497d",
-  "png": "65c5d7c2d1a9473e",
-  "elements": 330
+  "styles": "1bd90389a68f7f05",
+  "png": "2df8edc6c32d3ac3",
+  "elements": 343
  },
  "battle-start@phone": {
-  "styles": "b086bd5479bb4c9b",
+  "styles": "401f92f14a51cad6",
   "png": "690a4ff7d732a3bc",
-  "elements": 330
+  "elements": 343
  },
  "battle-deployed@desktop": {
-  "styles": "f4d2e32b92ce170e",
-  "png": "78b7057d5d31b855",
-  "elements": 334
+  "styles": "7a9783aaf65ebb5d",
+  "png": "9594302deb35333a",
+  "elements": 350
  },
  "battle-deployed@phone": {
-  "styles": "b610c901576eed54",
+  "styles": "ae07a3afeb588816",
   "png": "d9e913943521bec1",
-  "elements": 334
+  "elements": 350
  },
  "battle-boss-act1@desktop": {
-  "styles": "dccfb0bbcda84fa9",
-  "png": "a1d9a439111a9a25",
-  "elements": 328
+  "styles": "766d2d1495294f8b",
+  "png": "6a74d579bb88796b",
+  "elements": 341
  },
  "battle-boss-act1@phone": {
-  "styles": "70eb91c2f7f82863",
+  "styles": "1e185659dd7c8130",
   "png": "820b4f3909756813",
-  "elements": 328
+  "elements": 341
  },
  "battle-boss-act3@desktop": {
-  "styles": "c9746f6487c4109d",
-  "png": "b714e7de7417d2c0",
-  "elements": 359
+  "styles": "11455ca19ee3f25d",
+  "png": "57edc6d2684f9cfe",
+  "elements": 372
  },
  "battle-boss-act3@phone": {
-  "styles": "acab6ba73450fbfb",
+  "styles": "1f0859ef94994c4c",
   "png": "028f0155cdfbe7c9",
-  "elements": 359
+  "elements": 372
  },
  "battle-elite@desktop": {
-  "styles": "e54ad97b35e31100",
-  "png": "a5b6f3c73322fde4",
-  "elements": 325
+  "styles": "746752b7c9402652",
+  "png": "0f06555e72d2ddec",
+  "elements": 340
  },
  "battle-elite@phone": {
-  "styles": "f4ef5764f549b5bd",
+  "styles": "69492460706a3630",
   "png": "ca7d0513609632cb",
-  "elements": 325
+  "elements": 340
  },
  "battle-low-health@desktop": {
-  "styles": "65f818216239adfc",
-  "png": "8f306b350a94e54d",
-  "elements": 317
+  "styles": "6ec0e3caf20ee960",
+  "png": "690f5938b835128e",
+  "elements": 333
  },
  "battle-low-health@phone": {
-  "styles": "805b1e92d5e773ff",
+  "styles": "548141a7cc04740a",
   "png": "2f32a35225628192",
-  "elements": 317
+  "elements": 333
  },
  "reward@desktop": {
   "styles": "d65301388070f929",
@@ -300,14 +300,14 @@
   "elements": 180
  },
  "pact@desktop": {
-  "styles": "5acffb2615b3f62a",
-  "png": "21c3679f26de085c",
-  "elements": 332
+  "styles": "45c7f9badff37ddf",
+  "png": "4fccf69181881066",
+  "elements": 345
  },
  "pact@phone": {
-  "styles": "bf1256988b56b1b6",
+  "styles": "582de2836e22d142",
   "png": "6bdc8d4c7ac72ad9",
-  "elements": 332
+  "elements": 345
  },
  "journal@desktop": {
   "styles": "37f44e447c613a99",

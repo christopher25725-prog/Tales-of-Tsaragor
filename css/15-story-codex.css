@@ -2378,9 +2378,9 @@ html body #art-preview .captain-preview small { font: 600 10.5px Inter, system-u
 html body #art-preview .captain-preview p { font: 14px/1.5 Inter, system-ui, sans-serif; color: #e6dac2; }
 html body #art-preview .captain-preview .captain-lore { font: italic 15px/1.5 "TS Crimson", Georgia, serif; color: #cdbd9c; }
 html body #art-preview .captain-preview .captain-art { background: #120d09; border-radius: 4px; }
-/* battle: the music switch is a third tab under Battle log and Menu, instead of floating over the active ability */
+/* battle: the music switch lives in the pause board on wide screens (below); this styling is kept for reference */
 @media (min-width: 901px) {
-  html body.ts-battle-screen #music-dock { position: fixed !important; inset: auto 0 auto auto !important; top: 340px !important; z-index: 50 !important; display: block !important; padding: 0 !important; margin: 0 !important; background: none !important; border: none !important; box-shadow: none !important; }
+  html body.ts-battle-screen #music-dock { position: fixed !important; inset: auto 0 auto auto !important; top: 340px !important; z-index: 50 !important; display: none !important; padding: 0 !important; margin: 0 !important; background: none !important; border: none !important; box-shadow: none !important; }
   html body.ts-battle-screen #music-dock #music-now { display: none !important; }
   html body.ts-battle-screen #music-dock #music-toggle {
     width: 40px; padding: 14px 0 !important; border-radius: 10px 0 0 10px !important; border: 1px solid #514738 !important; border-right: 0 !important;
@@ -2395,3 +2395,77 @@ body:has(> .tsb-talk) #app .tsbr .tsbr-person,
 body:has(> .tsb-talk) #app .tsbr .tsbr-who,
 body:has(> .tsb-talk) #app .tsbr .tsbr-guest,
 body:has(> .tsb-talk) #app .tsb-boar .tsb-seat { pointer-events: none; opacity: .55; filter: saturate(.6); transition: opacity .2s; }
+
+/* ══ Battle, option C: icons in the top bar, a log ticker under "versus", a pause board ══ */
+.tsx-icons { display: none; }
+@media (min-width: 901px) {
+  html body .tsx-tabs { display: none !important; }
+  /* the enemy captain keeps clear of the icons, however long his name */
+  #app section.battle.tsx > .enemy-plan { padding-right: 136px !important; box-sizing: border-box; }
+  #app section.battle.tsx > .enemy-plan > .portrait { margin-left: auto !important; margin-right: 0 !important; justify-self: end; }
+  #app section.battle.tsx > .tsx-icons { display: flex; gap: 5px; position: absolute; right: 24px; top: 32px; z-index: 6; }
+  #app section.battle.tsx > .tsx-icons > button.tsx-icons, #app section.battle.tsx > .tsx-icons > button {
+    width: 38px !important; height: 38px !important; min-height: 0 !important; padding: 0 !important; border-radius: 50% !important; display: grid !important; place-items: center;
+    background: radial-gradient(circle at 40% 35%, #3a2e22, #14100b) !important; border: 1.5px solid rgba(224, 184, 98, .6) !important; color: #e9dcbc !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .5) !important; cursor: pointer; transition: border-color .15s, color .15s, transform .15s;
+  }
+  #app section.battle.tsx > .tsx-icons > button:hover, #app section.battle.tsx > .tsx-icons > button:focus-visible { border-color: #e0b862 !important; color: #f3d18a !important; transform: translateY(-1px); }
+  /* the ticker */
+  .tsx-mid .tsx-ticker {
+    pointer-events: auto; display: grid; gap: 1px; justify-self: start; width: 100%; margin-top: 3px; padding: 0 !important; min-height: 0 !important; height: auto !important;
+    background: none !important; border: 0 !important; box-shadow: none !important; cursor: pointer; text-align: center; text-shadow: 0 1px 3px #000;
+  }
+  .tsx-mid .tsx-ticker span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 14.5px/19px "TS Crimson", Georgia, serif; color: #f0e6d0; }
+  .tsx-mid .tsx-ticker span.older { font-size: 13.5px; line-height: 17px; opacity: .5; }
+  .tsx-mid .tsx-ticker:hover span { color: #f3d18a; }
+  .tsx-mid:has(.tsx-pips) .tsx-ticker span.older, .tsx-mid:has(.tsx-danger) .tsx-ticker span.older { display: none; }
+  .tsx-mid:has(.tsx-ticker):has(.tsx-pips, .tsx-danger) { gap: 2px; }
+  .tsx-mid:has(.tsx-ticker) .tsx-danger { margin-top: 0; padding: 2px 10px; }
+}
+@media (min-width: 901px) and (max-height: 760px) { .tsx-mid .tsx-ticker span.older { display: none; } }
+/* the full log */
+.tsx-drawer { background: linear-gradient(#1e1610, #120d09) !important; border-left: 1px solid rgba(224, 184, 98, .45) !important; }
+#app section.battle.tsx.tsx-open-log > .combatlog, #app section.battle.tsx.tsx-open-log > p.hint { display: none !important; }
+.tsx-logbook { display: flex; flex-direction: column; height: 100%; padding: 20px 22px; box-sizing: border-box; }
+.tsx-loghead { display: flex; align-items: baseline; justify-content: space-between; }
+.tsx-drawer .tsx-loghead h3 { margin: 0; font: 400 28px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #f6ecd4; }
+.tsx-loghead button { padding: 6px 12px !important; min-height: 0 !important; height: auto !important; width: auto !important; border-radius: 3px !important; background: none !important; border: 1px solid rgba(224, 184, 98, .5) !important; color: #e9dcbc !important; font: 15px "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps; cursor: pointer; }
+.tsx-lognote { margin: 6px 0 10px; font: italic 14px "TS Crimson", Georgia, serif; color: #b8a888; }
+.tsx-loglist { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.tsx-loglist li { padding: 8px 0; border-top: 1px solid rgba(224, 184, 98, .16); font: 15px/1.4 "TS Crimson", Georgia, serif; color: #d9ccb2; }
+.tsx-loglist li.new { color: #f6ecd4; }
+/* the pause board */
+.tsx-pause { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(8, 6, 4, .62); backdrop-filter: blur(3px); }
+.tsx-board {
+  width: min(480px, 92vw); box-sizing: border-box; padding: 24px 32px 18px; border-radius: 6px; color: #2a1d10; text-align: center;
+  background: radial-gradient(ellipse at 50% 30%, #f3e9cd, #e2d3ae 85%); box-shadow: 0 0 0 10px #3a2414, 0 0 0 12px #5c3a1e, 0 30px 70px rgba(0, 0, 0, .7);
+}
+.tsx-board > small { font: 700 11px Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a6a3c; }
+.tsx-board > h2 { margin: 4px 0 16px; font: 400 40px/1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d10; }
+.tsx-pbs { display: grid; gap: 7px; }
+html body .tsx-board button.tsx-pb {
+  display: flex !important; align-items: center; gap: 12px; width: 100% !important; height: 46px !important; min-height: 0 !important; padding: 0 16px !important; margin: 0 !important; border-radius: 4px !important;
+  text-align: left; font: 19px "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps; letter-spacing: 0 !important; text-transform: none !important;
+  background: rgba(255, 255, 255, .38) !important; color: #2a1d10 !important; border: 1px solid rgba(90, 69, 48, .45) !important; box-shadow: none !important; cursor: pointer;
+}
+html body .tsx-board button.tsx-pb:hover { background: rgba(255, 255, 255, .6) !important; border-color: #8a6a3c !important; }
+html body .tsx-board button.tsx-pb.primary { background: radial-gradient(circle at 40% 35%, #a3322a, #5c120c 80%) !important; color: #f3dfc6 !important; border-color: #5c120c !important; }
+.tsx-pb .ic { display: grid; place-items: center; color: #7a1e18; }
+.tsx-pb.primary .ic, .tsx-pb.primary em { color: #f3dfc6; }
+.tsx-pb .tx { flex: 1; }
+.tsx-pb em { font: 600 12px Inter, sans-serif; font-style: normal; color: #8a6a3c; }
+.tsx-levers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; margin: 12px 0 4px; padding-top: 10px; border-top: 1px solid rgba(90, 69, 48, .3); }
+html body .tsx-levers button {
+  display: flex !important; align-items: center; justify-content: space-between; gap: 8px; width: 100% !important; height: 40px !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important;
+  background: none !important; border: 0 !important; box-shadow: none !important; color: #2a1d10 !important; font: 17px "TS Cardo", Georgia, serif !important; font-variant-caps: small-caps; letter-spacing: 0 !important; text-transform: none !important; cursor: pointer;
+}
+.tsx-sw { position: relative; flex: none; width: 46px; height: 24px; border-radius: 12px; background: #cbbb96; border: 1px solid #8a6a3c; }
+.tsx-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f3ead6, #9c8a6c); transition: left .15s; }
+.tsx-sw.on { background: #7a1e18; }
+.tsx-sw.on::after { left: 24px; background: radial-gradient(circle at 40% 35%, #f3d68a, #b8862e); }
+.tsx-outs { display: flex; justify-content: center; gap: 22px; margin-top: 6px; }
+html body .tsx-outs button {
+  width: auto !important; height: auto !important; min-height: 0 !important; padding: 8px 6px !important; margin: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important;
+  font: italic 15.5px "TS Crimson", Georgia, serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #5a4530 !important; text-decoration: underline; cursor: pointer;
+}
+html body .tsx-outs button.bad { color: #7a1e18 !important; }

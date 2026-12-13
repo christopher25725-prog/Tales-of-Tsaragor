@@ -802,14 +802,27 @@
     const act = typeof R !== "undefined" && R && typeof ACTS !== "undefined" && ACTS[R.act] ? ACTS[R.act].name : "";
     const kind = typeof R !== "undefined" && R && R.active ? R.active.type : "";
     const phaseIx = B.tsBoss ? Number(B.tsBoss.phase) || 0 : -1;
-    const mid = put(sec, "tsx-mid", () => el("div", "tsx-mid"));
+    const mid = put(sec, "tsx-mid", () => {
+      const m = el("div", "tsx-mid");
+      m.addEventListener("click", (e) => {
+        if (!e.target.closest(".tsx-ticker")) return;
+        open = open === "log" ? null : "log";
+        apply();
+      });
+      return m;
+    });
+    // the last two moves, under "versus" (click for the whole log)
+    const plain = (h) => { const d = document.createElement("div"); d.innerHTML = String(h == null ? "" : h); return d.textContent.replace(/\s+/g, " ").trim(); };
+    const recent = (B.log || []).slice(0, 2).map(plain).filter(Boolean);
     setHTML(
       mid,
-      `<small>${esc(act)}${act ? " · " : ""}Turn ${esc(B.turn)}${kind === "boss" ? " · Boss" : kind === "elite" ? " · Elite" : ""}${typeof R !== "undefined" && R ? " · " + esc(R.gold) + " gold" : ""}</small>` +
+      // with the ticker below, a boss's phase name moves up into the first line to keep the header short
+      `<small>${esc(act)}${act ? " · " : ""}Turn ${esc(B.turn)}${phaseName && recent.length ? " · " + esc(phaseName) : kind === "boss" ? " · Boss" : kind === "elite" ? " · Elite" : ""}${typeof R !== "undefined" && R ? " · " + esc(R.gold) + " gold" : ""}</small>` +
         `<strong>versus</strong>` +
-        (phaseIx >= 0 ? `<span class="tsx-pips">${[0, 1, 2].map((i) => `<i class="${i <= phaseIx ? "on" : ""}"></i>`).join("")}</span>` : "") +
-        (phaseName ? `<span class="tsx-phase">${esc(phaseName)}</span>` : "") +
-        (danger ? `<span class="tsx-danger">${esc(danger)}</span>` : ""),
+        (phaseIx >= 0 ? `<span class="tsx-pips" title="${esc(phaseName)}">${[0, 1, 2].map((i) => `<i class="${i <= phaseIx ? "on" : ""}"></i>`).join("")}</span>` : "") +
+        (phaseName && !recent.length ? `<span class="tsx-phase">${esc(phaseName)}</span>` : "") +
+        (danger ? `<span class="tsx-danger">${esc(danger)}</span>` : "") +
+        (recent.length ? `<button type="button" class="tsx-ticker" title="Open the battle log">${recent.map((t, i) => `<span class="${i ? "older" : ""}">${esc(t)}</span>`).join("")}</button>` : ""),
     );
 
     // ── energy gems
@@ -898,19 +911,120 @@
     }
     tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(open === b.dataset.tsx)));
     let drawer = document.querySelector("body > .tsx-drawer");
-    if (open && !drawer) {
+    const drawn = open === "log" || open === "menu";
+    if (drawn && !drawer) {
       drawer = el("div", "tsx-drawer");
+      drawer.addEventListener("click", (e) => {
+        if (e.target.closest("[data-tsx-close]")) { open = null; apply(); }
+      });
       document.body.appendChild(drawer);
     }
     if (drawer) {
-      if (!open) drawer.remove();
-      else setHTML(drawer, `<h3>${open === "log" ? "Battle log" : "Menu"}</h3>`);
+      if (!drawn) drawer.remove();
+      else if (open === "menu") setHTML(drawer, `<h3>Menu</h3>`);
+      else {
+        const all = (B.log || []).map(plain).filter(Boolean);
+        const hint = plain(sec.querySelector(":scope > p.hint")?.textContent || "");
+        setHTML(drawer,
+          `<div class="tsx-logbook"><div class="tsx-loghead"><h3>Battle log</h3><button type="button" data-tsx-close>Close</button></div>` +
+          `<p class="tsx-lognote">Newest first.${hint ? " " + esc(hint.split("·").slice(0, 2).join("·").trim()) + "." : ""}</p>` +
+          `<ol class="tsx-loglist">${all.map((t, i) => `<li class="${i ? "" : "new"}">${esc(t)}</li>`).join("") || "<li>Nothing has happened yet.</li>"}</ol></div>`);
+      }
     }
+
+    // the ticker fits between the two captains' names and bars
+    const tick = mid.querySelector(".tsx-ticker");
+    const you = sec.querySelector(".player-vitals"), foeBox = sec.querySelector(".enemy-commander");
+    if (tick && you && foeBox && tick.offsetParent) {
+      const z = (window.tsZoomOf && window.tsZoomOf(sec)) || 1;
+      const m = mid.getBoundingClientRect(), c = (m.left + m.right) / 2;
+      const room = Math.min(c - you.getBoundingClientRect().right, foeBox.getBoundingClientRect().left - c) - 12;
+      const w = Math.max(160, Math.min(420, Math.floor((2 * room) / z))) + "px";
+      if (tick.style.width !== w) tick.style.setProperty("width", w, "important");
+      const ml = Math.round((m.width / z - parseFloat(w)) / 2) + "px"; // centred under "versus", even when wider
+      if (tick.style.marginLeft !== ml) tick.style.marginLeft = ml;
+    }
+
+    // ── C: three round icons in the top bar's free corner (wide screens)
+    const icons = put(sec, "tsx-icons", () => {
+      const e = el("div", "tsx-icons",
+        `<button type="button" data-tsx="journal" aria-label="Journal" title="Journal">${ICON.journal}</button>` +
+        `<button type="button" data-tsx="guide" aria-label="How to Play" title="How to Play">${ICON.guide}</button>` +
+        `<button type="button" data-tsx="pause" aria-label="Pause menu" title="Pause menu (Esc)">${ICON.gear}</button>`);
+      e.addEventListener("click", (ev) => {
+        const b = ev.target.closest("button[data-tsx]");
+        if (!b) return;
+        if (b.dataset.tsx === "journal") return void (typeof journal === "function" && journal());
+        if (b.dataset.tsx === "guide") return void (typeof help === "function" && help());
+        open = open === "pause" ? null : "pause";
+        apply();
+      });
+      return e;
+    });
+    // sits beside the enemy captain, centred on his portrait
+    const face = sec.querySelector(".enemy-leader-portrait");
+    if (face && icons.offsetParent) {
+      const z = (window.tsZoomOf && window.tsZoomOf(sec)) || 1;
+      const s = sec.getBoundingClientRect(), f = face.getBoundingClientRect();
+      const top = Math.round((f.top + f.height / 2 - s.top) / z - 19) + "px";
+      if (icons.style.top !== top) icons.style.top = top;
+    }
+
+    // ── the pause board
+    let pause = document.querySelector("body > .tsx-pause");
+    if (open === "pause") {
+      if (!pause) {
+        pause = el("div", "tsx-pause");
+        pause.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-act]");
+          if (!b) { if (!e.target.closest(".tsx-board")) { open = null; apply(); } return; }
+          const act = b.dataset.act;
+          if (act === "music") { if (typeof toggleMusic === "function") toggleMusic(); return apply(); }
+          if (act === "anim") {
+            O.turnAnimations = O.turnAnimations === false;
+            try { persist(OPT_KEY, O); prefs(); } catch (err) {}
+            return apply();
+          }
+          open = null;
+          apply();
+          const go = { deck: () => showDeck(), journal: () => journal(), trinkets: () => showTrinkets(), guide: () => help(), options: () => options(), menu: () => requestMenu(), abandon: () => abandon() }[act];
+          if (go) try { go(); } catch (err) { console.error("Pause menu:", err); }
+        });
+        document.body.appendChild(pause);
+      }
+      const t = (R && R.trinkets) ? R.trinkets.length : 0;
+      const sw = (on) => `<i class="tsx-sw${on ? " on" : ""}" aria-hidden="true"></i>`;
+      const btn = (act, ic, label, extra, cls) => `<button type="button" class="tsx-pb${cls ? " " + cls : ""}" data-act="${act}"><span class="ic">${ICON[ic]}</span><span class="tx">${label}</span>${extra ? `<em>${extra}</em>` : ""}</button>`;
+      setHTML(pause,
+        `<div class="tsx-board" role="dialog" aria-label="Paused">` +
+        `<small>${esc(typeof R !== "undefined" && R && ACTS?.[R.act] ? ACTS[R.act].name : "The road")} · Turn ${esc(B.turn)}</small><h2>Paused</h2>` +
+        `<div class="tsx-pbs">` +
+        btn("resume", "play", "Back to the battle", "Esc", "primary") +
+        btn("deck", "deck", "Your deck", (R && R.deck ? R.deck.length : 0) + " cards") +
+        btn("journal", "journal", "Journal") +
+        btn("trinkets", "trinket", "Trinkets", t ? String(t) : "") +
+        btn("guide", "guide", "How to Play") +
+        btn("options", "gear", "Options") + `</div>` +
+        `<div class="tsx-levers">` +
+        `<button type="button" data-act="music" role="switch" aria-checked="${!!O.music}">Music ${sw(!!O.music)}</button>` +
+        `<button type="button" data-act="anim" role="switch" aria-checked="${O.turnAnimations !== false}">Battle animations ${sw(O.turnAnimations !== false)}</button></div>` +
+        `<div class="tsx-outs"><button type="button" data-act="menu">Main menu</button><button type="button" data-act="abandon" class="bad">Abandon the run…</button></div>` +
+        `</div>`);
+    } else if (pause) pause.remove();
   }
+  const SV = 'fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  const ICON = {
+    journal: `<svg width="20" height="20" viewBox="0 0 24 24" ${SV}><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>`,
+    guide: `<svg width="20" height="20" viewBox="0 0 24 24" ${SV}><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg>`,
+    gear: `<svg width="20" height="20" viewBox="0 0 24 24" ${SV}><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>`,
+    deck: `<svg width="20" height="20" viewBox="0 0 24 24" ${SV}><rect x="7" y="4" width="11" height="15" rx="1.5"/><path d="M5 7v12a2 2 0 0 0 2 2h9"/></svg>`,
+    trinket: `<svg width="20" height="20" viewBox="0 0 24 24" ${SV}><circle cx="12" cy="14" r="6"/><path d="M9 4h6l-1 4h-4z"/></svg>`,
+    play: `<svg width="20" height="20" viewBox="0 0 24 24" ${SV}><path d="M8 5v14l11-7z"/></svg>`,
+  };
 
   function clear() {
     // Leaving battle: remove the battle-only pieces that live outside the board.
-    document.querySelectorAll("body > .tsx-tabs, body > .tsx-drawer").forEach((e) => e.remove());
+    document.querySelectorAll("body > .tsx-tabs, body > .tsx-drawer, body > .tsx-pause").forEach((e) => e.remove());
     document.body.classList.remove("tsx-menu-open");
     open = null;
   }
@@ -926,10 +1040,19 @@
   }
   window.addEventListener("resize", schedule);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && open) {
+    if (e.key !== "Escape") return;
+    if (open) {
       open = null;
       schedule();
+      return;
     }
+    // Escape in a quiet moment of the battle opens the pause board (wide screens)
+    const sec = document.querySelector("#app section.battle.act-battle");
+    const modalOpen = !document.getElementById("modal")?.classList.contains("hidden");
+    const busy = typeof B !== "undefined" && B && ((typeof tsDeployChoice !== "undefined" && tsDeployChoice !== null) || (typeof targeting !== "undefined" && targeting) || (typeof attack !== "undefined" && attack !== null) || B.tsKeepMode);
+    if (!sec || modalOpen || busy || document.querySelector(".tsb-talk, #art-preview:not([hidden])") || !window.matchMedia("(min-width: 901px)").matches) return;
+    open = "pause";
+    schedule();
   });
   const app = document.getElementById("app");
   if (app) new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
