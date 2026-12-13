@@ -210,12 +210,12 @@
   "elements": 190
  },
  "codex-cards@desktop": {
-  "styles": "6abeee9e6d59d225",
-  "png": "c5daf5185022dc46",
+  "styles": "8b62ff730aca258a",
+  "png": "621f056fabd0c1f8",
   "elements": 255
  },
  "codex-cards@phone": {
-  "styles": "eb9e95ef966fc88a",
+  "styles": "19259d24858ec64a",
   "png": "041bdda3f322eeba",
   "elements": 249
  },
@@ -340,7 +340,7 @@
   "elements": 202
  },
  "lair-spoils@desktop": {
-  "styles": "84343ea83759528c",
+  "styles": "48f2f867e9a228de",
   "png": "b0412d2c8a38fada",
   "elements": 214
  },
