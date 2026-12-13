@@ -247,7 +247,7 @@
   animation: tsFxWash var(--ms, 1600ms) ease-out both;
 }
 @keyframes tsFxWash { 0% { opacity: 0; } 18% { opacity: 1; } 65% { opacity: .85; } 100% { opacity: 0; } }
-.ts-fx-wash.iron { background: radial-gradient(ellipse at 50% 30%, rgba(160, 185, 215, .18), rgba(10, 14, 22, .55) 80%); }
+.ts-fx-wash.iron { background: radial-gradient(ellipse at 50% 30%, rgba(160, 185, 215, .18), rgba(22, 18, 15, .55) 80%); }
 .ts-fx-wash.blood { background: radial-gradient(ellipse at 50% 30%, rgba(170, 20, 20, .22), rgba(25, 4, 4, .6) 80%); }
 .ts-fx-wash.ash { background: radial-gradient(ellipse at 50% 30%, rgba(255, 130, 40, .18), rgba(25, 18, 14, .6) 80%); }
 .ts-fx-wash.offering { background: radial-gradient(ellipse at 50% 35%, rgba(255, 120, 40, .22), rgba(8, 6, 5, .78) 75%); }

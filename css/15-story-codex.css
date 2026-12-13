@@ -1922,7 +1922,7 @@ html body #app .campaign-node.tsh-gold:not(.visited) .campaign-marker { backgrou
 html body #app .campaign-node.tsh-claw:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #f2a04a, #a3561a 62%, #4d2408) !important; color: #fff0dc !important; box-shadow: 0 0 0 2px #ffd6a3, 0 0 14px 5px rgba(240, 140, 40, .5), 0 3px 6px rgba(0, 0, 0, .7) !important; }
 html body #app .campaign-node.tsh-wax:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #fffaf0, #d8ccb0 62%, #8f8266) !important; color: #5a4c34 !important; box-shadow: 0 0 0 2px #fff, 0 0 14px 5px rgba(255, 248, 225, .5), 0 3px 6px rgba(0, 0, 0, .7) !important; }
 html body #app .campaign-node.tsh-msg:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #a9cdf0, #3f6f9e 62%, #18304a) !important; color: #f0f7ff !important; box-shadow: 0 0 0 2px #d6e9ff, 0 0 14px 5px rgba(120, 170, 230, .5), 0 3px 6px rgba(0, 0, 0, .7) !important; }
-html body #app .campaign-node.tsh-grave:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #a6b09a, #4f5a48 62%, #232a20) !important; color: #eef2e6 !important; box-shadow: 0 0 0 2px #d4dccb, 0 0 14px 5px rgba(160, 180, 150, .45), 0 3px 6px rgba(0, 0, 0, .7) !important; }
+html body #app .campaign-node.tsh-grave:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #a6b09a, #4f5a48 62%, #2a231d) !important; color: #eef2e6 !important; box-shadow: 0 0 0 2px #d4dccb, 0 0 14px 5px rgba(160, 180, 150, .45), 0 3px 6px rgba(0, 0, 0, .7) !important; }
 @keyframes tshPulseRed { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
 @media (prefers-reduced-motion: reduce) { html body #app .campaign-node.tsh-red .campaign-marker { animation: none; } }
 html body.reduced-motion #app .campaign-node.tsh-red .campaign-marker { animation: none; }
@@ -2370,4 +2370,22 @@ html body #modal .dialog .ts-codex-main .codex-tabs button.active:not(.cxt-b) { 
   html body #app .tsmp .tsmp-bar .tsmc-next p.tsmc-road { -webkit-line-clamp: 1; }
   html body #app .tsmp .tsmp-bar .tsmc-next .tsmc-march { margin-top: auto; flex: none; }
   .tsmp-roads, .tsmp-side { min-height: 0; overflow: hidden; }
+}
+/* the captain and commander hover cards in battle */
+html body #art-preview .captain-preview { background: linear-gradient(#1e1610, #120d09) !important; border: 1px solid rgba(224, 184, 98, .6) !important; border-radius: 6px; }
+html body #art-preview .captain-preview h3 { font: 400 26px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #f6ecd4; }
+html body #art-preview .captain-preview small { font: 600 10.5px Inter, system-ui, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #e0b862; }
+html body #art-preview .captain-preview p { font: 14px/1.5 Inter, system-ui, sans-serif; color: #e6dac2; }
+html body #art-preview .captain-preview .captain-lore { font: italic 15px/1.5 "TS Crimson", Georgia, serif; color: #cdbd9c; }
+html body #art-preview .captain-preview .captain-art { background: #120d09; border-radius: 4px; }
+/* battle: the music switch is a third tab under Battle log and Menu, instead of floating over the active ability */
+@media (min-width: 901px) {
+  html body.ts-battle-screen #music-dock { position: fixed !important; inset: auto 0 auto auto !important; top: 340px !important; z-index: 50 !important; display: block !important; padding: 0 !important; margin: 0 !important; background: none !important; border: none !important; box-shadow: none !important; }
+  html body.ts-battle-screen #music-dock #music-now { display: none !important; }
+  html body.ts-battle-screen #music-dock #music-toggle {
+    width: 40px; padding: 14px 0 !important; border-radius: 10px 0 0 10px !important; border: 1px solid #514738 !important; border-right: 0 !important;
+    background: rgba(16, 14, 11, .92) !important; color: #e3d7be !important; font: 600 12px Inter, Arial, sans-serif !important; writing-mode: vertical-rl; white-space: nowrap; cursor: pointer; box-shadow: none !important;
+  }
+  html body.ts-battle-screen #music-dock #music-toggle[aria-pressed="false"] { color: #8f826a !important; }
+
 }

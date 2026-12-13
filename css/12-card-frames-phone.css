@@ -244,7 +244,7 @@ html body #art-preview .card.tsf.tsf.tsf.tsf.tsf.tsf-tactic > .power { font-size
   body > header nav button { flex: 0 0 auto; padding: 7px 10px; font-size: 12px; min-height: 34px; }
   main { min-height: 0; }
   /* music: a small round button in the corner */
-  #music-dock { right: 10px; left: auto !important; bottom: 10px !important; padding: 0; border-radius: 50%; gap: 0; background: rgba(17, 23, 15, .92) !important; }
+  #music-dock { right: 10px; left: auto !important; bottom: 10px !important; padding: 0; border-radius: 50%; gap: 0; background: rgba(23, 19, 16, .92) !important; }
   #music-dock #music-now { display: none; }
   #music-dock button { width: 42px; height: 42px; padding: 0; border-radius: 50%; font-size: 0; border: 0 !important; background: transparent !important; }
   #music-dock button::before { content: "♫"; font-size: 18px; color: #e3d7be; }

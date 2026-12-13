@@ -174,7 +174,7 @@ html body #app .selection .company-tile {
 }
 html body #app .selection .company-tile:nth-child(2) { background: linear-gradient(180deg, #4a1714, #220807) !important; }
 html body #app .selection .company-tile:nth-child(3) { background: linear-gradient(180deg, #34343e, #18181d) !important; }
-html body #app .selection .company-tile:nth-child(4) { background: linear-gradient(180deg, #273a1e, #111a0d) !important; }
+html body #app .selection .company-tile:nth-child(4) { background: linear-gradient(180deg, #273a1e, #1a1612) !important; }
 html body #app .selection .company-tile.selected-company { box-shadow: inset 0 0 0 1.5px var(--tsu-gold), inset 0 0 0 4px rgba(12, 11, 9, .55), inset 0 0 0 4.6px rgba(195, 154, 69, .6) !important; }
 html body #app .selection .company-tile .company-sigil { font: 400 24px/1 Georgia, serif !important; color: var(--tsu-parch) !important; background: none !important; border: 0 !important; box-shadow: none !important; }
 html body #app .selection .company-tile h3 { margin: 0 !important; font: 400 20px/1.05 var(--tsu-display) !important; font-variant-caps: small-caps !important; letter-spacing: .4px; color: var(--tsu-ivory) !important; }

@@ -47,7 +47,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   pointer-events: auto;
 }
 .battle.act-battle .ts-pile-dock button {
-  background: linear-gradient(145deg,#342e24,#171d17);
+  background: linear-gradient(145deg,#342e24,#1d1814);
   border: 1px solid #a28a5c;
   border-radius: 5px;
   color: #e9d7ac;
@@ -361,15 +361,15 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
 
 /* ── ts-portrait-act-backgrounds-v1 ── */
 .road.ts-campaign-map.ts-act-1 {
-  background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/2406e40da2a0.webp") !important;
+  background-image: linear-gradient(180deg,rgba(13,11,9,.18),rgba(13,11,9,.12) 45%,rgba(13,11,9,.35)),url("../assets/2406e40da2a0.webp") !important;
   background-repeat: no-repeat !important;
 }
 .road.ts-campaign-map.ts-act-2 {
-  background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/1a7e804da608.webp") !important;
+  background-image: linear-gradient(180deg,rgba(13,11,9,.18),rgba(13,11,9,.12) 45%,rgba(13,11,9,.35)),url("../assets/1a7e804da608.webp") !important;
   background-repeat: no-repeat !important;
 }
 .road.ts-campaign-map.ts-act-3 {
-  background-image: linear-gradient(180deg,rgba(8,12,13,.18),rgba(8,12,13,.12) 45%,rgba(8,12,13,.35)),url("../assets/75eb0a304870.webp") !important;
+  background-image: linear-gradient(180deg,rgba(13,11,9,.18),rgba(13,11,9,.12) 45%,rgba(13,11,9,.35)),url("../assets/75eb0a304870.webp") !important;
   background-repeat: no-repeat !important;
 }
 
@@ -407,7 +407,7 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  background-color: #11130f !important;
+  background-color: #13100d !important;
   background-image: linear-gradient(90deg,rgba(7,9,10,.97) 0%,rgba(7,9,10,.87) 31%,rgba(7,9,10,.32) 62%,rgba(7,9,10,.05) 100%),var(--ts-encounter-scene) !important;
   background-size: 100% 100%,auto 100% !important;
   background-position: center,right center !important;

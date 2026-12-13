@@ -13,14 +13,14 @@
 }
 body {
   margin: 0;
-  background: #101310;
+  background: #13100d;
   color: var(--bone);
   font: 14px Inter,Arial,sans-serif;
 }
 button {
   font: inherit;
   color: var(--bone);
-  background: #252721;
+  background: #27211b;
   border: 1px solid #655943;
   padding: 10px 17px;
   cursor: pointer;
@@ -75,7 +75,7 @@ header {
   align-items: center;
   justify-content: space-between;
   padding: 16px 30px;
-  background: #121510;
+  background: #15120e;
   border-bottom: 1px solid var(--line);
   gap: 20px;
 }
@@ -110,7 +110,7 @@ main {
 }
 .intro {
   min-height: calc(calc(100 * var(--vh, 1vh)) - 88px);
-  background: linear-gradient(90deg,#101310 0%,#101310d9 35%,#10131015 100%),url(../assets/788017654222.jpg) center/cover;
+  background: linear-gradient(90deg,#13100d 0%,#101310d9 35%,#10131015 100%),url(../assets/788017654222.jpg) center/cover;
   display: flex;
   align-items: center;
   padding: calc(7 * var(--vw, 1vw));
@@ -202,7 +202,7 @@ main {
 }
 
 .sidebar {
-  background: #181c16;
+  background: #1c1813;
   padding: 29px 24px;
   border-left: 1px solid var(--line);
 }
@@ -240,7 +240,7 @@ main {
   width: 780px;
   max-height: calc(90 * var(--vh, 1vh));
   overflow: auto;
-  background: #1b1f18;
+  background: #1f1a15;
   border: 1px solid #76684f;
   padding: 35px;
   box-shadow: 0 25px 100px #000;
@@ -331,7 +331,7 @@ main {
 }
 .battle {
   padding: 22px 35px;
-  background: radial-gradient(ellipse at top,#353829,#111510 70%);
+  background: radial-gradient(ellipse at top,#353829,#15120e 70%);
   min-height: calc(calc(100 * var(--vh, 1vh)) - 88px);
 }
 .battle-head {
@@ -417,7 +417,7 @@ main {
   left: 50%;
   transform: translateX(-50%);
   background: #d8c8a5;
-  color: #25291e;
+  color: #29221c;
   padding: 12px 25px;
   z-index: 60;
   opacity: 0;
@@ -580,7 +580,7 @@ button:focus-visible {
   place-items: center;
   text-align: center;
   padding: 30px;
-  background: radial-gradient(ellipse at center,#242b20,#0b100c);
+  background: radial-gradient(ellipse at center,#2b241d,#100d0b);
 }
 .end-screen article {
   max-width: 550px;
@@ -624,7 +624,7 @@ button:focus-visible {
 .captain-tile {
   text-align: left;
   padding: 23px;
-  background: #1b2119;
+  background: #211c16;
   border: 1px solid #4c5543;
   min-width: 0;
 }
@@ -650,7 +650,7 @@ button:focus-visible {
 }
 .captain-panel {
   padding: 28px;
-  background: #161c15;
+  background: #1c1813;
   border: 1px solid #4a513e;
 }
 .captain-grid {
@@ -668,7 +668,7 @@ button:focus-visible {
 }
 .road {
   padding: 30px calc(5 * var(--vw, 1vw));
-  background: radial-gradient(ellipse at center,#303726,#101610);
+  background: radial-gradient(ellipse at center,#303726,#16120f);
   min-width: 0;
 }
 .road h2 {
@@ -678,7 +678,7 @@ button:focus-visible {
 .journey-stop {
   padding: calc(10 * var(--vh, 1vh)) calc(9 * var(--vw, 1vw));
   min-height: calc(calc(100 * var(--vh, 1svh)) - 88px);
-  background: radial-gradient(ellipse at top right,#3a402c,#111810 65%);
+  background: radial-gradient(ellipse at top right,#3a402c,#181410 65%);
 }
 .journey-stop article {
   max-width: 820px;
@@ -854,10 +854,10 @@ header nav {
 }
 .cycle {
   border-color: #7e8c62;
-  background: #233022;
+  background: #302821;
 }
 .withdraw {
-  background: #26281e;
+  background: #28221b;
   color: #c9bd9e;
 }
 .battle-actions {
@@ -874,7 +874,7 @@ header nav {
 .trinket-card {
   text-align: left;
   padding: 24px;
-  background: radial-gradient(ellipse at top,#39402a,#1a2017);
+  background: radial-gradient(ellipse at top,#39402a,#201b16);
   border: 1px solid #b19a64;
   min-height: 235px;
   height: 100%;
@@ -908,7 +908,7 @@ header nav {
   color: #cfb16d;
 }
 .act-battle {
-  background: radial-gradient(ellipse at top,#48402b,#171910 75%);
+  background: radial-gradient(ellipse at top,#48402b,#191511 75%);
 }
 body[data-act="1"] .road,
 body[data-act="1"] .act-battle {
@@ -999,7 +999,7 @@ body[data-act="2"] .act-atmosphere {
   width: 100%;
   height: 190px;
   object-fit: contain;
-  background: #11140f;
+  background: #14110e;
   border-bottom: 1px solid #514738;
   margin: 14px 0;
 }
@@ -1036,7 +1036,7 @@ body[data-act="2"] .act-atmosphere {
   width: 44px;
   height: 44px;
   border-color: #8b774a;
-  background: #11140f;
+  background: #14110e;
 }
 .owned-relics img {
   width: 100%;
@@ -1163,7 +1163,7 @@ body[data-act="2"] .act-atmosphere {
 }
 #art-preview .trinket-card,
 #art-preview .captain-preview {
-  background: #1b2119;
+  background: #211c16;
   color: #e3d7be;
   border: 1px solid #bfa263;
   padding: 16px;
@@ -1187,7 +1187,7 @@ body[data-act="2"] .act-atmosphere {
   height: clamp(100px,calc(32 * var(--vh, 1vh)),260px);
   object-fit: contain;
   margin: 12px 0;
-  background: #10130f;
+  background: #13100d;
   filter: none;
 }
 #art-preview p {
@@ -1339,7 +1339,7 @@ body[data-act="2"] .act-atmosphere {
   flex: 0 0 auto;
   padding: 0;
   border: 2px solid #9e5e52;
-  background: #151713;
+  background: #171310;
   overflow: hidden;
   border-radius: 4px;
   box-shadow: 0 4px 16px #0008;
@@ -1441,12 +1441,12 @@ body[data-act="2"] .act-atmosphere {
 .battle.ts-act-1 .board,
 .battle.ts-act-2 .board,
 .battle.ts-act-3 .board {
-  background: rgba(9,13,12,.22);
+  background: rgba(13,11,9,.22);
   border-radius: 8px;
 }
 .battle .portrait,
 .battle .battlebar {
-  background-color: rgba(12,16,15,.66);
+  background-color: rgba(16,13,11,.66);
   border-radius: 6px;
   padding: 12px;
 }

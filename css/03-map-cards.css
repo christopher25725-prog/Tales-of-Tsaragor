@@ -4,14 +4,14 @@
 #art-preview .card img {
   object-fit: cover !important;
   object-position: center 29% !important;
-  background: #11140f;
+  background: #14110e;
 }
 
 /* ── ts-living-campaign-map-v1 ── */
 .ts-campaign-layout {
   grid-template-columns: minmax(0,1fr) 290px;
   min-height: calc(calc(100 * var(--vh, 1vh)) - 72px);
-  background: #161a16;
+  background: #1a1612;
 }
 .ts-campaign-map {
   padding: 18px clamp(16px,calc(3 * var(--vw, 1vw)),45px) 22px;
@@ -134,7 +134,7 @@
 }
 .campaign-sidebar {
   border-left: 2px solid #765b39;
-  background: linear-gradient(140deg,#292820,#141a17) !important;
+  background: linear-gradient(140deg,#292820,#1a1612) !important;
 }
 .campaign-legend {
   margin-top: 25px;
@@ -189,7 +189,7 @@ body .selection .grid>button.unit-button:focus-visible {
 
 /* ── ts-illustrated-campaign-map-v2 ── */
 .ts-campaign-map {
-  background-color: #101610 !important;
+  background-color: #16120f !important;
 }
 .campaign-parchment {
   background-image: linear-gradient(180deg,rgba(12,13,13,.13),rgba(12,13,13,.03) 38%,rgba(12,13,13,.18)),url("../assets/aaed7867165f.jpg") !important;

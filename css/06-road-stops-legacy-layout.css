@@ -172,7 +172,7 @@ html {
   background-size: 100% 100%,100% 100%,100% auto !important;
   background-position: center top,center top,center top !important;
   background-repeat: no-repeat !important;
-  background-color: #171813;
+  background-color: #181410;
   min-height: calc(calc(100 * var(--vh, 1vh)) - 88px);
 }
 .battle .formation-board {
