@@ -806,8 +806,7 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   overflow: auto;
   pointer-events: none;
 }
-.battle .battle-head,
-.battle .player-panel {
+.battle .battle-head {
   overflow: visible;
 }
 
@@ -817,28 +816,6 @@ body.ts-battle-screen .battle.act-battle .formation-slot .card .power,
   color: #d6c39f;
   opacity: .85;
   margin: 3px 0;
-}
-
-/* ── ts-siege-charge-cinematic-style ── */
-#ts-cinematic-stage .ts-cinematic-actor.ts-siege-loading {
-  border-color: #b2c5ce;
-  box-shadow: 0 0 20px #668fa1,0 0 38px #304956;
-  transition: transform .5s ease,box-shadow .5s ease;
-}
-#ts-cinematic-stage .ts-cinematic-actor.ts-siege-loading.ts-siege-loaded {
-  transform: translate(-50%,-50%) scale(1.12) !important;
-  box-shadow: 0 0 24px #f4c66c,0 0 55px #c17e37;
-  border-color: #f4c66c;
-}
-#ts-cinematic-stage .ts-siege-load-label {
-  position: fixed;
-  transform: translateX(-50%);
-  font: 700 16px Georgia,serif;
-  letter-spacing: 2px;
-  color: #f5d39a;
-  text-shadow: 0 2px 8px #000,0 0 15px #d39340;
-  white-space: nowrap;
-  z-index: 5;
 }
 
 /* ── ts-permanent-selected-board-layout ── */

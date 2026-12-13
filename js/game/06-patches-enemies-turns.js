@@ -427,24 +427,6 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
   const oldEndTurn = window.endTurn;
   let busy = false;
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  const center = (el) => {
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  };
-  const slotCenter = (kind, slot) => {
-    const board = document.querySelector(kind === "enemy" ? ".enemy-formation" : ".allied-formation");
-    const slots = board?.querySelectorAll(".formation-slot");
-    return (
-      center(slots?.[slot]) || {
-        x: innerWidth * (0.24 + slot * 0.1),
-        y: innerHeight * (kind === "enemy" ? 0.23 : 0.62),
-      }
-    );
-  };
-  function unitArt(id) {
-    return (typeof CARD_ART !== "undefined" && CARD_ART[id]) || "";
-  }
   function capture() {
     if (!B) return [];
     if (typeof assignEnemySlots === "function") assignEnemySlots();
@@ -466,17 +448,14 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
             : null;
         const fslot = Number.isInteger(f.slot) ? f.slot : B.foes.indexOf(f);
         const tslot = target ? (Number.isInteger(target.slot) ? target.slot : simulated.indexOf(target)) : -1;
-        const commander = document.querySelector(
-          ".player-panel .commander-portrait, .player-panel img, .player-panel .card",
-        );
         actions.push({
           id: f.id,
           name: C[f.id]?.name || f.id,
-          from: slotCenter("enemy", fslot),
-          to: target ? slotCenter("ally", tslot) : center(commander) || { x: 120, y: 180 },
           targetName: target ? C[target.id]?.name || target.id : "your commander",
           attack,
           action: f.id === "arbalest" ? (charging ? "charge" : "fire") : "attack",
+          fslot,
+          tslot,
         });
         if (target) {
           // Predict damage and deaths before choosing the NEXT enemy's target.
@@ -488,7 +467,12 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
           remaining -= blocked;
           target.hp -= remaining;
           if (remaining > 0 && C[f.id]?.erase) target.hp = 0;
-          if (target.hp <= 0) actions[actions.length - 1].fatal = true;
+          const last = actions[actions.length - 1];
+          last.blocked = blocked;
+          last.dealt = remaining;
+          last.hpAfter = Math.max(0, target.hp);
+          last.max = target.max ?? C[target.id]?.hp ?? target.hp;
+          if (target.hp <= 0) last.fatal = true;
         }
       }
     } finally {
@@ -496,152 +480,127 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
     }
     return actions;
   }
+  /* The enemy's own cards strike: each attacker lifts out of its slot, lunges at its target
+     and slides back. The hit lands on the target card at once (the number, its health, a
+     fallen stamp), the next attacker is marked, and only the hand waits. Speed 1x / 2x, or
+     Skip to your turn; the speed is remembered (O.enemySpeed). The real turn resolves after
+     the last blow, on the same numbers the forecast showed. */
+  let skip = false;
+  const speed = () => (skip ? 0 : O.enemySpeed === 2 ? 0.5 : 1);
+  const pause = (ms) => (speed() ? wait(ms * speed()) : Promise.resolve());
+  const slotEl = (kind, slot) =>
+    document.querySelectorAll((kind === "enemy" ? ".enemy-formation" : ".allied-formation") + " .formation-slot")[slot] || null;
+  const cardIn = (slot) => slot?.querySelector(".card") || null;
+  const zoomOf = (el) => (window.tsZoomOf ? window.tsZoomOf(el) : 1);
+  function controls() {
+    const box = document.createElement("div");
+    box.className = "tset";
+    box.innerHTML =
+      '<div class="tset-block" aria-hidden="true"></div>' +
+      '<div class="tset-banner" role="status" aria-live="polite"><small></small><b></b></div>' +
+      '<div class="tset-speed"><small>Enemy turn speed</small><div>' +
+      '<button type="button" data-sp="1">1×</button><button type="button" data-sp="2">2×</button>' +
+      '<button type="button" data-sp="skip">Skip</button></div></div>';
+    const mark = () => box.querySelectorAll("[data-sp]").forEach((b) => b.classList.toggle("on", !skip && String(O.enemySpeed === 2 ? 2 : 1) === b.dataset.sp));
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sp]");
+      if (!b) return;
+      if (b.dataset.sp === "skip") skip = true;
+      else { O.enemySpeed = +b.dataset.sp; try { save(); } catch (err) {} }
+      mark();
+    });
+    mark();
+    document.body.appendChild(box);
+    layer = box;
+    document.body.classList.add("tset-on");
+    return {
+      say(top, line) { box.querySelector(".tset-banner small").textContent = top; box.querySelector(".tset-banner b").textContent = line; },
+      remove() { box.remove(); layer = null; document.body.classList.remove("tset-on"); },
+    };
+  }
+  // numbers and stamps sit in a layer above the board, over the card they belong to
+  let layer = null;
+  function float(host, text, cls, y = 0.38) {
+    if (!host || !layer) return null;
+    const n = document.createElement("span");
+    n.className = "tset-float " + (cls || "");
+    n.textContent = text;
+    const r = host.getBoundingClientRect(), z = document.body.classList.contains("tsz-on") && window.tsZoom ? window.tsZoom() : 1;
+    n.style.left = (r.left + r.width / 2) / z + "px";
+    n.style.top = (r.top + r.height * y) / z + "px";
+    layer.appendChild(n);
+    return n;
+  }
+  async function strike(a, next, ui, i, total) {
+    const from = cardIn(slotEl("enemy", a.fslot));
+    const nextCard = next ? cardIn(slotEl("enemy", next.fslot)) : null;
+    layer?.querySelectorAll(".tset-next").forEach((n) => n.remove());
+    if (nextCard) float(nextCard, "Next", "tset-next", 0.13);
+    document.body.style.setProperty("--tset-t", String(speed() || 0.01)); // CSS transitions follow the speed
+    const loading = a.action === "charge", heavy = a.action === "fire";
+    ui.say("Enemy turn · " + (i + 1) + " of " + total,
+      a.name + (loading ? " loads its Heavy Shot" : (heavy ? " fires a Heavy Shot at " : " hits ") + a.targetName + (heavy || loading ? "" : " for " + a.attack)));
+    if (!from) return;
+    if (loading) {
+      from.classList.add("tset-lift");
+      const l = float(from, "Loading…", "tset-label", 0.62);
+      await pause(900);
+      from.classList.remove("tset-lift");
+      l?.remove();
+      return;
+    }
+    const toSlot = a.tslot >= 0 ? slotEl("ally", a.tslot) : null;
+    const to = toSlot ? cardIn(toSlot) : (document.querySelector(".player-commander .player-portrait") || document.querySelector(".player-commander"));
+    from.closest(".formation-slot")?.classList.add("tset-acting");
+    from.classList.add("tset-lift");
+    await pause(170);
+    if (to) {
+      const f = from.getBoundingClientRect(), t = to.getBoundingClientRect(), z = zoomOf(from);
+      const dx = (t.left + t.width / 2 - (f.left + f.width / 2)) / z;
+      const dy = (t.top + t.height * 0.35 - (f.top + f.height / 2)) / z;
+      // the board's own card rules pin transform with !important, so this one is too
+      from.style.setProperty("transform", `translate(${dx * 0.62}px, ${dy * 0.62}px) rotate(${dx > 0 ? -6 : 6}deg) scale(1.06)`, "important");
+    }
+    await pause(300);
+    if (to) {
+      to.classList.add("tset-hit");
+      if (a.fatal) to.classList.add("tset-fallen");
+      const hp = to.querySelector(".tsf-hp");
+      if (hp && a.hpAfter !== undefined) hp.innerHTML = "<i>♥</i>" + a.hpAfter + "/" + a.max;
+      float(to, a.dealt === 0 && a.blocked ? "Blocked" : "−" + (a.dealt ?? a.attack), a.fatal ? "tset-big" : "");
+      if (a.blocked && a.dealt) float(to, "Armor −" + a.blocked, "tset-label", 0.64);
+      if (a.fatal) float(to, "Fallen", "tset-stamp", 0.56);
+    }
+    await pause(480);
+    from.style.removeProperty("transform");
+    from.classList.remove("tset-lift");
+    await pause(260);
+    from.closest(".formation-slot")?.classList.remove("tset-acting");
+    to?.classList.remove("tset-hit");
+    layer?.querySelectorAll(".tset-float:not(.tset-stamp):not(.tset-next)").forEach((n) => n.remove());
+    await pause(120);
+  }
   async function cinematic(actions, arrivals) {
     if (!actions.length && !arrivals.length) return;
-    const stage = document.createElement("div");
-    stage.id = "ts-cinematic-stage";
-    stage.setAttribute("role", "status");
-    stage.setAttribute("aria-label", "Enemy attack animations");
-    const banner = document.createElement("div");
-    banner.className = "ts-action-banner";
-    stage.appendChild(banner);
-    const footer = document.createElement("div");
-    footer.className = "ts-action-footer";
-    footer.textContent = "Enemy actions resolve after the animation · Toggle in Options";
-    stage.appendChild(footer);
-    document.body.appendChild(stage);
+    const ui = controls();
     try {
-      for (let i = 0; i < actions.length; i++) {
-        const a = actions[i];
-        const loading = a.action === "charge",
-          heavy = a.action === "fire";
-        banner.innerHTML =
-          '<span class="ts-action-counter">ENEMY TURN · ' +
-          (i + 1) +
-          " / " +
-          actions.length +
-          "</span>" +
-          a.name +
-          (loading
-            ? " loads its Heavy Shot"
-            : heavy
-              ? " fires a Heavy Shot at " + a.targetName
-              : " attacks " + a.targetName);
-        const target = document.createElement("div");
-        target.className = "ts-cinematic-target";
-        if (!loading) {
-          target.style.left = a.to.x + "px";
-          target.style.top = a.to.y + "px";
-          stage.appendChild(target);
-        }
-        const actor = document.createElement("div");
-        actor.className = "ts-cinematic-actor";
-        actor.style.left = a.from.x + "px";
-        actor.style.top = a.from.y + "px";
-        const img = unitArt(a.id);
-        if (img) {
-          const picture = document.createElement("img");
-          picture.src = img;
-          actor.appendChild(picture);
-        }
-        const name = document.createElement("div");
-        name.className = "ts-actor-name";
-        name.textContent = a.name;
-        actor.appendChild(name);
-        stage.appendChild(actor);
-        if (loading) {
-          // A charging Arbalest does not attack or move toward the player.
-          actor.classList.add("ts-siege-loading");
-          const charge = document.createElement("div");
-          charge.className = "ts-siege-load-label";
-          charge.textContent = "LOADING";
-          charge.style.left = a.from.x + "px";
-          charge.style.top = a.from.y - 125 + "px";
-          stage.appendChild(charge);
-          await wait(220);
-          actor.classList.add("ts-siege-loaded");
-          charge.textContent = "HEAVY SHOT READY";
-          await wait(750);
-          actor.remove();
-          charge.remove();
-        } else {
-          await wait(270);
-          actor.style.left = a.to.x + "px";
-          actor.style.top = a.to.y - 30 + "px";
-          actor.style.transform = "translate(-50%,-50%) scale(1.18) rotate(-5deg)";
-          await wait(470);
-          const hit = document.createElement("div");
-          hit.className = "ts-cinematic-hit";
-          hit.style.left = a.to.x + "px";
-          hit.style.top = a.to.y + "px";
-          hit.textContent = (heavy ? "💥 " : "⚔ ") + a.attack;
-          stage.appendChild(hit);
-          target.style.background = "rgba(220,67,40,.4)";
-          if (a.fatal) {
-            target.classList.add("ts-fatal-target");
-            hit.textContent = "✕ FALLEN";
-            hit.classList.add("ts-fatal-hit");
-          }
-          await wait(540);
-          actor.remove();
-          target.remove();
-          hit.remove();
-        }
-        await wait(160);
-      }
+      for (let i = 0; i < actions.length; i++) await strike(actions[i], actions[i + 1], ui, i, actions.length);
+      layer?.querySelectorAll(".tset-next").forEach((n) => n.remove());
       if (arrivals.length) {
-        banner.innerHTML =
-          '<span class="ts-action-counter">ENEMY DEPLOYMENT</span>Reinforcements enter the battlefield';
-        const row = document.createElement("div");
-        row.className = "ts-enemy-arrival-row";
-        stage.appendChild(row);
-        for (let i = 0; i < arrivals.length; i++) {
-          const id = arrivals[i],
-            c = C[id];
-          if (!c) continue;
-          const tile = document.createElement("div");
-          tile.className = "ts-enemy-arrival-card";
-          const pic = document.createElement("img");
-          pic.src = unitArt(id) || EMBEDDED_ASSETS[c.img] || "";
-          pic.alt = "";
-          const title = document.createElement("strong");
-          title.textContent = c.name;
-          const tag = document.createElement("small");
-          tag.textContent = "DEPLOYED";
-          tile.append(pic, title, tag);
-          row.appendChild(tile);
-          await wait(160);
-          tile.classList.add("ts-arrival-visible");
-          // Charge is a deployment-time attack: give it a separate readable beat.
-          // This is a visual replay only; the real combat has already resolved.
-          const chargeText = [c.keywords, c.keyword, c.text, c.effect, c.ability, c.desc]
-            .filter(Boolean)
-            .join(" ");
-          const charges = /(^|[^a-z])charge([^a-z]|$)/i.test(chargeText);
-          if (charges) {
-            tag.textContent = "CHARGE";
-            tag.classList.add("ts-arrival-charge-label");
-            await wait(350);
-            tile.classList.add("ts-arrival-charge");
-            const impact = document.createElement("div");
-            impact.className = "ts-arrival-charge-impact";
-            impact.textContent = "⚔ CHARGE";
-            stage.appendChild(impact);
-            await wait(520);
-            tile.classList.remove("ts-arrival-charge");
-            impact.remove();
-          }
+        // new enemies are already in their slots (the turn has resolved): they drop in
+        ui.say("Enemy reinforcements", arrivals.length === 1 ? (C[arrivals[0].id]?.name || "A new enemy") + " takes the field" : arrivals.length + " enemies take the field");
+        for (const u of arrivals) {
+          const card = cardIn(slotEl("enemy", Number.isInteger(u.slot) ? u.slot : B.foes.indexOf(u)));
+          if (!card) continue;
+          card.classList.add("tset-arrive");
+          const c = C[u.id] || {};
+          if (/(^|[^a-z])charge([^a-z]|$)/i.test([c.keywords, c.keyword, c.text, c.effect, c.ability].filter(Boolean).join(" "))) float(card, "Charge!", "tset-label", 0.62);
+          await pause(220);
         }
-        await wait(850);
-        row.classList.add("ts-arrival-out");
-        await wait(270);
-        row.remove();
+        await pause(650);
       }
-      banner.innerHTML =
-        '<span class="ts-action-counter">ENEMY TURN COMPLETE</span>Resolving combat and deployment…';
-      await wait(220);
     } finally {
-      stage.remove();
+      ui.remove();
     }
   }
   window.endTurn = async function () {
@@ -652,6 +611,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
       !O.motion;
     if (!enabled) return oldEndTurn.apply(this, arguments);
     busy = true;
+    skip = false; // Skip lasts the whole enemy turn, reinforcements included
     let resolved = false;
     try {
       const actions = capture();
@@ -671,7 +631,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
       // Compare actual battlefield objects after the real enemy turn. The old
       // intent forecast missed charge units, scripted spawns, and phase changes.
       const arrivals =
-        B && Array.isArray(B.foes) ? B.foes.filter((u) => !before.has(u) && u.hp > 0).map((u) => u.id) : [];
+        B && Array.isArray(B.foes) ? B.foes.filter((u) => !before.has(u) && u.hp > 0) : [];
       if (arrivals.length) await cinematic([], arrivals);
     } catch (err) {
       console.error("Enemy cinematic failed:", err);

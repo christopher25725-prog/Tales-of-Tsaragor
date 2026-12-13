@@ -1927,3 +1927,35 @@ html body #app .campaign-node.tsh-grave:not(.visited) .campaign-marker { backgro
 @media (prefers-reduced-motion: reduce) { html body #app .campaign-node.tsh-red .campaign-marker { animation: none; } }
 html body.reduced-motion #app .campaign-node.tsh-red .campaign-marker { animation: none; }
 html body #app .campaign-node.tsh-anders:not(.visited) .campaign-marker { background: radial-gradient(circle at 40% 35%, #8fd0c8, #2f6f6a 62%, #12302e) !important; color: #effffc !important; box-shadow: 0 0 0 2px #c8efe9, 0 0 14px 5px rgba(110, 200, 190, .45), 0 3px 6px rgba(0, 0, 0, .7) !important; }
+
+/* ── the enemy's turn: their own cards strike (06 ts-turn-cinematics) ── */
+.tset-block { position: fixed; inset: 0; z-index: 900; }
+.tset-banner { position: fixed; left: 50%; top: calc(86px * var(--tsz, 1)); transform: translateX(-50%); z-index: 902; min-width: 360px; padding: 8px 18px; text-align: center; background: rgba(14, 11, 8, .92); border: 1px solid rgba(224, 184, 98, .55); border-radius: 4px; box-shadow: 0 10px 24px rgba(0, 0, 0, .5); pointer-events: none; }
+.tset-banner small { display: block; font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #d9a85a; }
+.tset-banner b { display: block; margin-top: 2px; font: 400 19px/1.25 "TS Crimson", Georgia, serif; color: #fbf2dc; }
+.tset-speed { position: fixed; right: 40px; bottom: calc(210px * var(--tsz, 1)); z-index: 902; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+body.tsz-on .tset-banner, body.tsz-on .tset-speed, body.tsz-on .tset-float { zoom: var(--tsz, 1); }
+body.tsz-on .tset-banner { top: 86px; }
+body.tsz-on .tset-speed { bottom: 210px; right: 32px; }
+.tset-speed small { font: 600 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #b3a58a; text-shadow: 0 1px 2px #000; }
+.tset-speed div { display: flex; gap: 8px; }
+.tset-speed button { min-width: 56px; height: 44px; padding: 0 14px; border-radius: 4px; cursor: pointer; font: 600 14px Inter, system-ui, sans-serif; color: #e6dac2; background: rgba(14, 11, 8, .88); border: 1px solid rgba(184, 134, 46, .6); }
+.tset-speed button:hover { border-color: #e0b862; color: #fff4e0; }
+.tset-speed button.on { background: #a3322a; color: #fff4e0; border-color: #f3d18a; }
+body.tset-on #app .hand { opacity: .42; filter: grayscale(.5); transition: opacity .25s; }
+body.tset-on #app button[onclick*="endTurn"] { visibility: hidden; }
+body.tset-on #app .enemy-formation, body.tset-on #app .allied-formation, body.tset-on #app .formation-slot { overflow: visible !important; }
+html body #app .formation-slot.tset-acting { z-index: 60; position: relative; }
+html body #app .formation-slot .card.tset-lift { position: relative; z-index: 61; transition: transform calc(300ms * var(--tset-t, 1)) cubic-bezier(.3, .7, .3, 1) !important; filter: drop-shadow(0 0 3px #e8705f) drop-shadow(0 0 22px rgba(232, 112, 95, .75)) drop-shadow(0 16px 24px rgba(0, 0, 0, .6)) !important; }
+html body #app .formation-slot .card.tset-hit { filter: drop-shadow(0 0 3px #e8705f) drop-shadow(0 0 24px rgba(232, 112, 95, .7)) !important; animation: tsetShake calc(380ms * var(--tset-t, 1)) ease-out !important; }
+#app .card.tset-hit::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgba(220, 67, 40, .3); pointer-events: none; }
+html body #app .formation-slot .card.tset-fallen { filter: grayscale(1) brightness(.62) !important; }
+@keyframes tsetShake { 0% { translate: 0 0; } 25% { translate: -6px 2px; } 50% { translate: 5px -2px; } 75% { translate: -3px 1px; } 100% { translate: 0 0; } }
+.tset .tset-float { position: fixed; z-index: 903; transform: translate(-50%, -50%); pointer-events: none; font: 400 54px/1 "TS Cardo", Georgia, serif; color: #ffd9cc; text-shadow: 0 0 16px #c0392b, 0 2px 0 #3a0d08; animation: tsetRise calc(700ms * var(--tset-t, 1)) ease-out both; }
+.tset .tset-float.tset-big { font-size: 66px; }
+.tset .tset-float.tset-label { padding: 3px 10px; border-radius: 10px; font: 700 12px/1.3 Inter, system-ui, sans-serif; letter-spacing: .06em; color: #fff4e0; background: rgba(122, 30, 24, .92); text-shadow: none; }
+.tset .tset-float.tset-stamp { padding: 4px 18px; font: 400 24px/1.2 "TS Cardo", Georgia, serif; font-variant: small-caps; letter-spacing: 2px; color: #fff4e0; background: rgba(122, 30, 24, .94); border: 1px solid #e8705f; text-shadow: none; transform: translate(-50%, -50%) rotate(-8deg); animation: none; }
+@keyframes tsetRise { from { opacity: 0; margin-top: 14px; } 20% { opacity: 1; } to { opacity: 1; margin-top: -10px; } }
+.tset .tset-float.tset-next { padding: 3px 10px; border-radius: 10px; background: #e0b862; color: #2a1d10; font: 700 12px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-shadow: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .6); animation: none; }
+#app .card.tset-arrive { animation: tsetArrive calc(450ms * var(--tset-t, 1)) cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes tsetArrive { from { opacity: 0; transform: translateY(-40px) scale(.92); } to { opacity: 1; transform: none; } }
