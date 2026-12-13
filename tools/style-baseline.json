@@ -191,7 +191,7 @@
  },
  "deck@desktop": {
   "styles": "2e9a6a736e107b87",
-  "png": "fda05d0fe3eebd5b",
+  "png": "94d4f4d40bf80206",
   "elements": 366
  },
  "deck@phone": {
@@ -240,14 +240,14 @@
   "elements": 660
  },
  "codex-trinkets@desktop": {
-  "styles": "ccada507c6087943",
+  "styles": "57fd2803a55569d2",
   "png": "57449c3b6f2b8198",
-  "elements": 588
+  "elements": 296
  },
  "codex-trinkets@phone": {
-  "styles": "60c96edc6e3d7c82",
+  "styles": "a28e130c2d7bd8b5",
   "png": "b627556ca3095f2d",
-  "elements": 588
+  "elements": 296
  },
  "codex-enemies@desktop": {
   "styles": "391ada97ac2e6d6d",
@@ -340,7 +340,7 @@
   "elements": 201
  },
  "lair-spoils@desktop": {
-  "styles": "e872787bd175a720",
+  "styles": "b5c33a0de41f7356",
   "png": "b0412d2c8a38fada",
   "elements": 213
  },

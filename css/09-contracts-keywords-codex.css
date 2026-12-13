@@ -285,11 +285,7 @@
   white-space: nowrap;
   flex: 0 0 auto;
 }
-#modal .ts-codex-dialog .hv-list {
-  max-width: 100%;
-  min-width: 0;
-  overflow: visible;
-}
+
 #modal .ts-codex-dialog .ts-codex-content {
   max-width: 100%;
   min-width: 0;

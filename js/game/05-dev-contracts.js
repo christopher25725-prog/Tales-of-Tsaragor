@@ -1073,7 +1073,6 @@ CARD_ART["veska_thorn"] = "assets/a1948a43475c.jpg";
    ts-codex-final-navigation-repair
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  const prior = codex;
   const tabs = [
     ["cards", "Cards"],
     ["companies", "Companies & Captains"],
@@ -1081,13 +1080,12 @@ CARD_ART["veska_thorn"] = "assets/a1948a43475c.jpg";
     ["trinkets", "Trinkets"],
     ["enemies", "Enemies"],
   ];
-  // These codex tabs are drawn by 21-codex.js and 42-codex-tabs.js into this shell. The
-  // trinkets tab and the "world" view still come from the older pages below (the codex home
-  // counts trinkets from that page).
-  const VIEW_TABS = { cards: "Codex · Cards", companies: "Codex", heroes: "Codex", enemies: "Codex" };
+  // The codex tabs are drawn by 21-codex.js and 42-codex-tabs.js into this shell, and the
+  // overview by 38-codex-home.js. Anything else opens the overview.
+  const VIEW_TABS = { cards: "Codex · Cards", companies: "Codex", heroes: "Codex", trinkets: "Codex · Trinkets", enemies: "Codex" };
   codex = function (tab = "cards") {
-    if (VIEW_TABS[tab]) modal(`<small>TALES OF TSARAGOR</small><h2>${VIEW_TABS[tab]}</h2><div class="codex-tabs"></div>`, true);
-    else prior(tab);
+    if (!VIEW_TABS[tab]) return window.codex("home");
+    modal(`<small>TALES OF TSARAGOR</small><h2>${VIEW_TABS[tab]}</h2><div class="codex-tabs"></div>`, true);
     const dialog = document.querySelector("#modal .dialog");
     if (!dialog) return;
     dialog.classList.add("ts-codex-dialog");

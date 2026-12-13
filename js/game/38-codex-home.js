@@ -19,13 +19,13 @@
 
   /* how much of each part is written down: drawn once, counted from what it shows */
   function count(prior, tab) {
+    if (tab === "cards") return cardCounts().all;
+    if (tab === "trinkets") { const ids = Object.keys(T); return [ids.filter((id) => (M.seenTrinkets || []).includes(id)).length, ids.length]; }
     prior(tab);
     const m = document.querySelector("#modal");
     const q = (s) => m.querySelectorAll(s).length;
-    if (tab === "cards") return cardCounts().all;
     if (tab === "companies") { const caps = rec().captains || {}; return [Object.values(caps).filter((r) => r && r.runs > 0).length, q("article.cx-cap") || 12]; }
     if (tab === "heroes") { const all = q(".cx-heroes article"); return [all - q(".cx-heroes article.cx-unmet"), all]; }
-    if (tab === "trinkets") { const all = q("article.trinket-card"); return [all - q("article.trinket-card.locked-card"), all]; }
     if (tab === "enemies") { const all = q(".cx-enemies article"); return [all - q(".cx-enemies article.cx-unmet"), all]; }
     return [0, 0];
   }

@@ -957,34 +957,6 @@ function finishRun(win, ending = "") {
 // The Chronicles screen (43-chronicles.js) replaces this. The declaration has to stay: without it
 // `history` would be the browser's window.history, which can't be overwritten.
 function history() {}
-function codexBase(tab = "cards") {
-  let html = "";
-  if (tab === "cards")
-    html = `<p>${M.seen.length} discovered cards · Full card catalogue. Discoveries persist across runs.</p><div class="grid">${Object.keys(
-      C,
-    )
-      .filter((id) => id !== "free_recruit")
-      .map((id) => card(id))
-      .join("")}</div>`;
-  if (tab === "companies")
-    html = CO.map(
-      (c, i) =>
-        `<h3>${c.name}</h3><p>${c.desc}</p>${c.caps.map((cap, k) => `<div class="captain-codex">${captainPortrait(i, k)}<p><b>${cap[0]}</b> · ${k < M.unlocks[i] ? "Unlocked" : "Win with " + c.caps[k - 1][0]}<br>${cap[1]}</p></div>`).join("")}`,
-    ).join("");
-  if (tab === "world")
-    html =
-      "<h3>From your stories</h3><p><b>Faraday & Riverside:</b> trading towns linked by a dangerous road. The Horned Boar is a tavern in Faraday.</p><p><b>Brakkus & Skrall:</b> former members of a mercenary family. Brakkus hunts his former comrades; Skrall’s axes fuse with his hands through his connection to Draghul. Their story remains independent of this expedition.</p><p><b>Stravos:</b> a carpet merchant from Riverside who survived Skrall’s attack.</p><p><b>Basharra:</b> Khaled al-Kazim investigates the cult of Ca’lestra. Braz is the Keeper of Gates; Ca’lestra is an exiled goddess of silence.</p><p><b>Hashrama:</b> the southern desert from which the Kahíf came. His blood-red jewels are sought beneath Basharra.</p><h3>Game additions · provisional</h3><p>The abandoned abbey, its contract, its enemies, the company identities beyond their chosen names, and captain titles are draft game material. Brakkus’s runes and unresolved story mysteries are left unexplained.</p>";
-  modal(
-    `<small>TALES OF TSARAGOR</small><h2>Codex</h2><div class="codex-tabs">${[
-      ["cards", "Cards"],
-      ["companies", "Companies & Captains"],
-      ["world", "World"],
-    ]
-      .map(([id, name]) => `<button onclick="codex('${id}')">${name}</button>`)
-      .join("")}</div>${html}`,
-    true,
-  );
-}
 function musicOptionsBase() {
   modal(
     `<small>GAME SETTINGS</small><h2>Options</h2>${[
@@ -2499,55 +2471,6 @@ function relicHelp() {
     );
 }
 
-function loreCodex(tab = "cards") {
-  if (tab === "cards") {
-    modal(
-      `<small>TALES OF TSARAGOR</small><h2>Codex · Cards</h2><div class="codex-tabs"><button onclick="codex('cards')">Cards</button><button onclick="codex('companies')">Companies & Captains</button><button onclick="codex('world')">World</button><button onclick="codex('trinkets')">Trinkets</button><button onclick="codex('enemies')">Enemies</button></div><p>Discoveries persist between runs. Gold borders identify rare cards.</p><div class="grid">${Object.keys(
-        C,
-      )
-        .filter((id) => id !== "free_recruit" && !C[id].enemy)
-        .map((id) => card(id))
-        .join("")}</div>`,
-      true,
-    );
-    return;
-  }
-  if (tab === "trinkets" || tab === "enemies") {
-    modal(
-      `<small>TALES OF TSARAGOR</small><h2>Codex · ${tab === "trinkets" ? "Trinkets" : "Enemies"}</h2><button onclick="codex()">Back to cards</button>${
-        tab === "trinkets"
-          ? '<div class="trinket-grid">' +
-            Object.keys(T)
-              .map((id) =>
-                (M.seenTrinkets || []).includes(id)
-                  ? trinketCard(id)
-                  : '<article class="trinket-card locked-card"><h3>Undiscovered trinket</h3><p>Defeat elites or visit a quartermaster.</p></article>',
-              )
-              .join("") +
-            "</div>"
-          : ENCOUNTERS.map(
-              (list, i) =>
-                "<h3>" +
-                ACTS[i].name +
-                "</h3>" +
-                list
-                  .concat(ELITES[i], BOSSES[i])
-                  .map((e) => '<div class="codex-entry"><b>' + e.name + "</b><p>" + e.rule + "</p></div>")
-                  .join(""),
-            ).join("")
-      }`,
-      true,
-    );
-    return;
-  }
-  codexBase(tab);
-  document
-    .querySelector(".codex-tabs")
-    ?.insertAdjacentHTML(
-      "beforeend",
-      "<button onclick=\"codex('trinkets')\">Trinkets</button><button onclick=\"codex('enemies')\">Enemies</button>",
-    );
-}
 migrateRun();
 
 document.querySelector("nav").innerHTML =
@@ -3089,46 +3012,10 @@ function selection() {
   });
 }
 
+// The codex is built by later files: 05-dev-contracts.js opens the dialog, 21-codex.js and
+// 42-codex-tabs.js draw the tabs, and 38-codex-home.js the overview.
 function codex(tab = "cards") {
   hideArtPreview();
-  if (tab === "enemies") {
-    modal(
-      `<small>TALES OF TSARAGOR</small><h2>Codex · Enemies</h2><button onclick="codex()">Back to cards</button><p>Hover over an enemy to study its artwork and lore.</p>${[
-        ["cutpurse", "slinger", "tollguard", "marauder"],
-        ["ashpike", "asharcher", "warhound", "bannerman"],
-        ["choir", "penitent", "abomination", "shade"],
-      ]
-        .map(
-          (ids, i) =>
-            `<h3>${ACTS[i].name}</h3><div class="grid">${ids.map((id) => card(id, "codex-enemy")).join("")}</div><div class="encounter-notes">${ENCOUNTERS[
-              i
-            ]
-              .concat(ELITES[i], BOSSES[i])
-              .map((e) => `<div class="codex-entry"><b>${e.name}</b><p>${e.rule}</p></div>`)
-              .join("")}</div>`,
-        )
-        .join("")}`,
-      true,
-    );
-    return;
-  }
-  loreCodex(tab);
-  if (tab === "companies") {
-    let index = 0;
-    document.querySelectorAll(".captain-codex").forEach((el) => {
-      const c = Math.floor(index / 3),
-        k = index % 3;
-      index++;
-      el.insertAdjacentHTML("beforeend", `<p class="captain-lore">${CAPTAIN_LORE[c][k]}</p>`);
-    });
-  }
-  if (tab === "cards" || tab === "trinkets")
-    document
-      .querySelector(".codex-tabs")
-      ?.insertAdjacentHTML(
-        "afterend",
-        '<p class="art-hint">Hover or focus an entry for a larger artwork and lore preview.</p>',
-      );
 }
 let artPreview = null,
   previewSource = null,

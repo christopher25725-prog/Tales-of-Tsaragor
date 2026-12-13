@@ -152,19 +152,6 @@ body[data-act="2"] .battle.act-battle.ts-act-3 {
   }
 }
 
-/* ── ts-character-portrait-framing-v2 ── */
-.hv-entry .hv-portrait {
-  height: auto !important;
-  aspect-ratio: 4/3;
-  background-size: contain !important;
-  background-repeat: no-repeat !important;
-  background-position: center center !important;
-  background-color: #151512 !important;
-  border: 1px solid #594536 !important;
-}
-.hv-entry {
-  overflow: hidden;
-}
 .card img {
   object-fit: cover;
   object-position: center 26%;

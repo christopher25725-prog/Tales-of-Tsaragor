@@ -366,12 +366,6 @@ body .selection .trinket-grid>button.trinket-choice {
 body .selection .trinket-grid>button.trinket-choice * {
   pointer-events: none !important;
 }
-body .selection .hv-choices>button {
-  pointer-events: auto !important;
-  position: relative !important;
-  z-index: 3 !important;
-  cursor: pointer !important;
-}
 
 /* ── ts-engraved-keyword-insignia-v1 ── */
 .ts-keyword>span[aria-hidden="true"] {

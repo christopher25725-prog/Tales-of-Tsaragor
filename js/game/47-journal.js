@@ -173,7 +173,7 @@
   }
 
   journal = function () {
-    if (!R) return codex("world");
+    if (!R) return codex();
     ACT = Math.min(2, Math.max(0, R.act));
     modal(`<small>CONTRACT JOURNAL</small><h2>The road so far</h2><div class="tsj"></div>`, true);
     const dialog = document.querySelector("#modal .dialog");
