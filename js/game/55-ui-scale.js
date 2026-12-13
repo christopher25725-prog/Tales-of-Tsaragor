@@ -47,7 +47,8 @@
     if (now === lastScreen) return;
     lastScreen = now;
     const sec = app.firstElementChild;
-    if (!sec || document.body.classList.contains("ts-dev-active")) return;
+    // not with reduced motion (the game's option or the device's), nor in dev mode
+    if (!sec || document.body.classList.contains("ts-dev-active") || (typeof O !== "undefined" && O.motion)) return;
     sec.classList.add("tsfx-in");
     setTimeout(() => sec.classList.remove("tsfx-in"), 400);
   }).observe(app, { childList: true });

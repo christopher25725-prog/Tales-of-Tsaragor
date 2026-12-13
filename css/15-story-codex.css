@@ -1910,3 +1910,4 @@ html body #modal .tsro2-info .actions button.primary:hover { background: #b93a30
 @keyframes tsfxIn { from { opacity: 0; } to { opacity: 1; } }
 html body #app > .tsfx-in { animation: tsfxIn .32s ease-out both; }
 @media (prefers-reduced-motion: reduce) { html body #app > .tsfx-in { animation: none; } }
+html body.reduced-motion #app > .tsfx-in { animation: none; }
