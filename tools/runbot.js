@@ -212,6 +212,19 @@ const NAV = () => {
           return __nav.other();
         });
       } catch (e) { errs.push('step ' + e.message.slice(0, 150)); r = 'err'; }
+      // SHOTS=dir: a screenshot the first time each kind of screen shows up, named by what's on it
+      if (process.env.SHOTS) {
+        const sig = await p.evaluate(() => {
+          const m = document.getElementById('modal'), mo = m && !m.classList.contains('hidden');
+          const roots = ['tsbr-stage', 'tsba', 'tsmd', 'tscs', 'tsre', 'tssp', 'tsm-sign', 'tsdk', 'tsj', 'tsen', 'tstr', 'tsbn', 'tsef', 'tsrp', 'tsbr-cards', 'tspf', 'tsc-board', 'tsr-chronicles'];
+          const has = roots.filter((c) => document.querySelector('.' + c));
+          const kind = (typeof screen !== 'undefined' ? screen : '?') + (R?.active?.type ? '-' + R.active.type : '') + (mo ? '+modal:' + ((m.querySelector('small')?.textContent || m.querySelector('h2')?.textContent || '').trim().slice(0, 24)) : '');
+          return { kind, has, talk: !!document.querySelector('.tsb-talk') };
+        });
+        const key = sig.kind.replace(/[^a-z0-9+:-]+/gi, '_') + '__' + (sig.has.join('.') || 'OLD');
+        global.__shots ||= new Set();
+        if (!sig.talk && !global.__shots.has(key) && global.__shots.size < 80) { global.__shots.add(key); await p.screenshot({ path: require('path').join(process.env.SHOTS, String(global.__shots.size).padStart(2, '0') + '_' + key.slice(0, 90) + '.jpg'), type: 'jpeg', quality: 55 }); }
+      }
       if (r === 'END') break;
       if (r === last && /stuck|other|m:close/.test(r)) { if (++same > 30) { errs.push('stuck at ' + r); break; } } else same = 0;
       last = r; (global.__recent ||= []).push(r); if (global.__recent.length > 25) global.__recent.shift();

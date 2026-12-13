@@ -69,5 +69,8 @@
     if (R?.reward?.stage === "ts-elite-fate") draw();
     return r;
   };
+  // after a won elite fight the old screen is drawn straight away, without rewards(): watch for it
+  const app = document.getElementById("app");
+  if (app) new MutationObserver(() => { if (R?.reward?.stage === "ts-elite-fate" && app.querySelector(":scope > .ts-fate-screen:not(.tsef)")) draw(); }).observe(app, { childList: true });
 })();
 /* ── end ts-elite-fate ── */
