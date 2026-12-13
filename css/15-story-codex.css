@@ -1539,3 +1539,104 @@ html body #app .tsm .tsm-ware .card { width: var(--w) !important; min-height: ca
   .tsen .tsen-more { left: 16px; right: 16px; bottom: 16px; min-width: 0; }
 }
 /* ── end ts-ending ── */
+
+/* ── ts-train-burn: training, burning and retiring cards (js/game/49-train-burn.js) ── */
+#modal .dialog.tstr-wide, #modal .dialog.tsbn-wide { width: min(1320px, calc(100vw - 32px)) !important; max-width: calc(100vw - 32px) !important; height: min(90vh, 880px); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden !important; color: #f0e6d0; font-family: Inter, system-ui, sans-serif; }
+#modal .tstr-k { font: 600 11px/1.2 Inter, sans-serif !important; letter-spacing: .2em !important; text-transform: uppercase !important; color: #d9a85a !important; }
+#modal .tstr-top { display: flex; align-items: flex-end; gap: 20px; padding-right: 56px; }
+#modal .tstr-top > div { flex: 1; }
+#modal .tstr-top h2, #modal .tsbn-head h2 { margin: 4px 0 0; font: 400 34px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+#modal .tstr-top p { margin: 4px 0 0; font: 17px/1.35 "TS Crimson", Georgia, serif; color: #cdbd9c; }
+#modal .tstr-count { font: 600 12px Inter, sans-serif; color: #98c873; padding: 6px 12px; border: 1px solid rgba(152,200,115,.35); border-radius: 14px; white-space: nowrap; }
+#modal .tstr { flex: 1; min-height: 0; display: flex; gap: 22px; margin-top: 18px; }
+#modal .tstr-list { width: 380px; flex: none; overflow-y: auto; padding: 12px; box-sizing: border-box; border: 1px solid rgba(184,134,46,.35); border-radius: 8px; background: rgba(14,11,8,.7); display: flex; flex-direction: column; gap: 4px; }
+#modal .tstr-lk { font: 600 11px Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #b8aa8c; padding: 10px 10px 6px; }
+#modal .tstr-lk.ok { color: #98c873; padding-top: 2px; }
+#modal .tstr-row { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 7px 10px; border-radius: 6px; cursor: pointer; }
+#modal .tstr-row:hover { background: rgba(224,184,98,.07); }
+#modal .tstr-row.on { background: rgba(224,184,98,.14); box-shadow: inset 0 0 0 1px #e0b862; }
+#modal .tstr-row:focus-visible { outline: 2px solid #e5bb67; outline-offset: 1px; }
+#modal .tstr-row.wait { cursor: default; padding: 5px 10px; }
+#modal .tstr-row.wait:hover { background: none; }
+#modal .tstr-row img, #modal .tstr-noart { width: 42px; height: 42px; flex: none; border-radius: 6px; object-fit: cover; border: 1px solid rgba(184,134,46,.45); background: #2a2016; }
+#modal .tstr-row.wait img, #modal .tstr-row.wait .tstr-noart { width: 34px; height: 34px; filter: grayscale(.4) brightness(.75); }
+#modal .tstr-nm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#modal .tstr-nm b { font: 400 17px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#modal .tstr-row.wait .tstr-nm b { font-size: 15px; color: #cdbd9c; }
+#modal .tstr-nm small { font: 11px Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #8f826a !important; }
+#modal .tstr-ok { font: 600 10.5px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #98c873; white-space: nowrap; }
+#modal .tstr-bar { width: 140px; flex: none; display: flex; flex-direction: column; gap: 3px; }
+#modal .tstr-bar > span { display: flex; justify-content: space-between; gap: 6px; font: 10.5px Inter, sans-serif; color: #b8aa8c; }
+#modal .tstr-bar i { font-style: normal; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#modal .tstr-bar b { font-weight: 400; }
+#modal .tstr-bar s { display: block; height: 4px; border-radius: 2px; background: rgba(255,255,255,.1); text-decoration: none; overflow: hidden; }
+#modal .tstr-bar u { display: block; height: 100%; background: #d9a85a; text-decoration: none; }
+#modal .tstr-none { font: italic 15px "TS Crimson", Georgia, serif; color: #a89a80; padding: 8px 10px; margin: 0; }
+#modal .tstr-main { flex: 1; min-width: 0; overflow-y: auto; border: 1px solid rgba(184,134,46,.35); border-radius: 8px; background: rgba(14,11,8,.62); padding: 22px 28px; box-sizing: border-box; display: flex; flex-direction: column; }
+#modal .tstr-ph { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; }
+#modal .tstr-ph h3 { margin: 0; font: 400 28px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #fbf2dc; }
+#modal .tstr-who { font: italic 16px "TS Crimson", Georgia, serif; color: #e6c79a; }
+#modal .tstr-done { font: 13px Inter, sans-serif; color: #98c873; }
+#modal .tstr-hint { font: 13px Inter, sans-serif; color: #b3a58a; }
+#modal .tstr-gap { flex: 1; }
+#modal .tstr-roads { flex: 1; display: flex; align-items: center; justify-content: space-around; gap: 18px; margin: 16px 0; }
+#modal .tstr-now, #modal .tstr-path { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#modal .tstr-now > span { font: 600 11px Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8f826a; }
+#modal .tstr-fork { flex: none; }
+#modal .tstr-fork path { stroke: #e0b862; stroke-width: 2; fill: none; }
+html body #modal .tstr-card .card { width: 200px !important; min-height: 300px !important; margin: 0 !important; }
+html body #modal .tstr-path .tstr-card .card { width: 214px !important; min-height: 320px !important; }
+#modal .tstr-chips { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 6px; max-width: 240px; min-height: 26px; }
+#modal .tstr-chips em { font: 600 11.5px Inter, sans-serif; font-style: normal; padding: 3px 9px; border-radius: 12px; white-space: nowrap; }
+#modal .tstr-chips em.up { color: #98c873; border: 1px solid rgba(152,200,115,.35); background: rgba(152,200,115,.09); }
+#modal .tstr-chips em.down { color: #e8a08a; border: 1px solid rgba(232,160,138,.35); background: rgba(232,160,138,.09); }
+#modal button.tstr-go, #modal button.tsbn-go { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 20px; border-radius: 3px; background: #a3322a; border: 1px solid #f3d18a; color: #fff4e0; font: 17px "TS Cardo", Georgia, serif; white-space: nowrap; text-align: center; }
+#modal button.tstr-go:hover, #modal button.tsbn-go:hover { background: #b93a30; }
+#modal button.tstr-x, #modal button.tsbn-back { all: unset; box-sizing: border-box; cursor: pointer; padding: 10px 20px; border-radius: 3px; border: 1px solid rgba(184,134,46,.6); color: #e6dac2; font: 17px "TS Cardo", Georgia, serif; white-space: nowrap; }
+#modal button.tstr-x:hover, #modal button.tsbn-back:hover { background: rgba(224,184,98,.1); }
+#modal .tstr-go:focus-visible, #modal .tstr-x:focus-visible, #modal .tsbn-go:focus-visible, #modal .tsbn-back:focus-visible, #modal .tsbn-mini:focus-visible { outline: 3px solid #e5bb67; outline-offset: 3px; }
+#modal .tstr-foot { display: flex; align-items: center; gap: 14px; border-top: 1px solid rgba(184,134,46,.25); padding-top: 14px; margin-top: auto; }
+#modal .tstr-foot > span:first-child { font: italic 15px "TS Crimson", Georgia, serif; color: #a89a80; }
+#modal .tstr-empty { flex: 1; display: grid; place-items: center; font: italic 18px "TS Crimson", Georgia, serif; color: #a89a80; text-align: center; }
+
+/* burning and retiring: one card held over the fire */
+#modal .dialog.tsbn-wide > .close { position: absolute; z-index: 6; }
+#modal .tsbn { position: relative; flex: 1; min-height: 0; margin: -8px; border-radius: 6px; overflow: hidden; display: grid; grid-template-columns: 1fr minmax(260px, 300px); grid-template-rows: auto 1fr auto; background: linear-gradient(180deg, rgba(10,8,6,.85), rgba(10,8,6,.5) 40%, rgba(10,8,6,.92)), url("../assets/d9cb21fcdd72.webp") center / cover no-repeat #0b0908; }
+#modal .tsbn-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 360px 250px at 50% 56%, rgba(255,120,40,.4), rgba(120,40,10,.18) 55%, rgba(10,8,6,0) 80%); }
+#modal .tsbn-head { grid-column: 1; grid-row: 1; position: relative; padding: 28px 32px 0; max-width: 440px; }
+#modal .tsbn-head h2 { font-size: 44px; }
+#modal .tsbn-head p { margin: 8px 0 0; font: 17px/1.4 "TS Crimson", Georgia, serif; color: #cdbd9c; }
+#modal .tsbn-info { grid-column: 2; grid-row: 1; position: relative; margin: 52px 32px 0 0; align-self: start; padding: 16px 18px; border: 1px solid rgba(184,134,46,.35); border-radius: 8px; background: rgba(14,11,8,.84); display: flex; flex-direction: column; gap: 10px; }
+#modal .tsbn-info div { display: flex; justify-content: space-between; font: 14.5px Inter, sans-serif; }
+#modal .tsbn-info span { color: #b8aa8c; }
+#modal .tsbn-info b { font-weight: 400; }
+#modal .tsbn-info u { text-decoration: none; font-weight: 600; color: #f3d18a; }
+#modal .tsbn-info p { margin: 2px 0 0; font: 12.5px/1.4 Inter, sans-serif; color: #b8aa8c; }
+#modal .tsbn-info p.ok { color: #cfe5bd; }
+#modal .tsbn-stage { grid-column: 1 / -1; grid-row: 2; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 0; margin-top: -60px; }
+#modal .tsbn-card { transform: rotate(-3deg); filter: drop-shadow(0 0 30px rgba(255,130,50,.45)); }
+html body #modal .tsbn-card .card { width: 220px !important; min-height: 330px !important; margin: 0 !important; }
+#modal .tsbn-acts { display: flex; gap: 12px; }
+#modal .tsbn-who { margin: 0; font: italic 15px "TS Crimson", Georgia, serif; color: #e6c79a; }
+#modal .tsbn-hint { font: italic 20px "TS Crimson", Georgia, serif; color: #e6c79a; padding: 24px; }
+#modal .tsbn-row { grid-column: 1 / -1; grid-row: 3; position: relative; display: flex; gap: 12px; overflow-x: auto; padding: 18px 28px 20px; justify-content: safe center; background: linear-gradient(180deg, rgba(10,8,6,0), rgba(10,8,6,.9) 40%); }
+#modal button.tsbn-mini { all: unset; box-sizing: border-box; cursor: pointer; flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: transform .15s; }
+#modal button.tsbn-mini:hover { transform: translateY(-4px); }
+#modal .tsbn-mc { width: 86px; height: 118px; border-radius: 7px; overflow: hidden; background: #e9dcbc; display: flex; flex-direction: column; border: 1px solid #a8a49a; box-shadow: 0 8px 18px rgba(0,0,0,.6); }
+#modal .tsbn-mc img { width: 100%; height: 78px; object-fit: cover; }
+#modal .tsbn-mc b { padding: 5px 6px; font: 400 11.5px/1.05 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #2a1d10; }
+#modal .tsbn-mini small { font: 10px Inter, sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #8f826a !important; }
+#modal .tsbn-mini.held { opacity: .4; }
+#modal .tsbn-mini.held .tsbn-mc { border-color: #e8705f; }
+#modal .tsbn-mini.held small { color: #e8705f !important; }
+@media (max-width: 860px) {
+  #modal .dialog.tstr-wide, #modal .dialog.tsbn-wide { height: auto; display: block; overflow-y: auto !important; }
+  #modal .tstr { flex-direction: column; }
+  #modal .tstr-list { width: auto; }
+  #modal .tstr-roads { flex-wrap: wrap; }
+  #modal .tstr-fork { display: none; }
+  #modal .tsbn { display: flex; flex-direction: column; }
+  #modal .tsbn-info { margin: 12px 16px 0; }
+  #modal .tsbn-stage { margin-top: 12px; }
+}
+/* ── end ts-train-burn ── */
