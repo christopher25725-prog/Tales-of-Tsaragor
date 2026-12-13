@@ -611,7 +611,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
       !O.motion;
     if (!enabled) return oldEndTurn.apply(this, arguments);
     busy = true;
-    skip = false; // Skip lasts the whole enemy turn, reinforcements included
+    skip = O.enemySpeed === 0; // Skip lasts the whole enemy turn, reinforcements included; Options can make it the default
     let resolved = false;
     try {
       const actions = capture();

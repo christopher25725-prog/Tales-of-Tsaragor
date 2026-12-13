@@ -24,10 +24,15 @@
 
   /* ── captains ── */
   const CAPTAINS = TS_DATA.captains.map((co) => co.map((c) => [c.who, c.why, c.reckoning]));
+  // one company at a time: four banners along the top pick it (the run's own company first)
+  let coAt = null;
+  window.tsCodexCompany = (i) => { coAt = i; codex("companies"); };
   function companies() {
     const S = rec(), caps = S.captains || {};
-    return `<p class="cx-intro">Four companies sign on at the Horned Boar. Each is led by one of three captains, and every captain has a reason to be on Wren's road. Lead a captain into Act II to learn what is waiting for them there.</p>` +
-      CO.map((co, i) => `<section class="cx-company">
+    if (coAt == null) coAt = typeof R !== "undefined" && R && Number.isInteger(R.company) ? R.company : 0;
+    const crest = (i) => window.tsCompanyHeraldry?.[i];
+    return `<nav class="cx-banners" aria-label="Companies">${CO.map((co, i) => `<button type="button" class="cx-banner cx-co${i} ${i === coAt ? "on" : ""}" onclick="tsCodexCompany(${i})">${crest(i) ? `<span class="cx-banner-crest" style="background-image:url('${esc(crest(i))}')"></span>` : ""}<b>${esc(co.name)}</b></button>`).join("")}</nav>` +
+      CO.map((co, i) => i !== coAt ? "" : `<section class="cx-company">
         <div class="cx-co-head">${img(window.tsCompanyHeraldry?.[i], "cx-crest")}<div><small>Mercenary company</small><h3>${esc(co.name)}</h3><em>${esc(co.pitch || "")}</em><p>${esc(co.desc || "")}</p></div></div>
         <div class="cx-caps">${co.caps.map((cap, k) => {
           const r = caps[i + ":" + k] || { runs: 0, wins: 0, bestAct: 0 };

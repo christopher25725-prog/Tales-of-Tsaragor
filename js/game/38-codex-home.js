@@ -21,10 +21,10 @@
   function count(prior, tab) {
     if (tab === "cards") return cardCounts().all;
     if (tab === "trinkets") { const ids = Object.keys(T); return [ids.filter((id) => (M.seenTrinkets || []).includes(id)).length, ids.length]; }
+    if (tab === "companies") { const caps = rec().captains || {}; return [Object.values(caps).filter((r) => r && r.runs > 0).length, CO.reduce((n, co) => n + co.caps.length, 0) || 12]; }
     prior(tab);
     const m = document.querySelector("#modal");
     const q = (s) => m.querySelectorAll(s).length;
-    if (tab === "companies") { const caps = rec().captains || {}; return [Object.values(caps).filter((r) => r && r.runs > 0).length, q("article.cx-cap") || 12]; }
     if (tab === "heroes") { const all = q(".cx-heroes article"); return [all - q(".cx-heroes article.cx-unmet"), all]; }
     if (tab === "enemies") { const all = q(".cx-enemies article"); return [all - q(".cx-enemies article.cx-unmet"), all]; }
     return [0, 0];
@@ -93,7 +93,10 @@
     });
   }
 
-  /* ════════ Heroes & Villains as a portrait gallery ════════ */
+  /* ════════ Heroes & Villains as a portrait gallery ════════
+     Sections with their counts on the left, one section's faces in the middle, the picked
+     face on the right. */
+  let secAt = 0;
   function gallery() {
     const box = document.querySelector("#modal .cx.cx-heroes");
     if (!box || box.querySelector(".cxg")) return;
@@ -111,8 +114,13 @@
     while (box.firstChild) hide.appendChild(box.firstChild);
     const faceOf = (a) => (a.querySelector(".cx-face")?.getAttribute("style") || "").match(/url\('([^']+)'\)/)?.[1] || "";
     const frames = [];
-    const html = groups.filter((g) => g.items.length).map((g) => {
+    const shown = groups.filter((g) => g.items.length);
+    // the sections are a list with counts; the wall shows one section's faces
+    const nav = shown.map((g, gi) => {
       const met = g.items.filter((a) => !a.classList.contains("cx-unmet")).length;
+      return `<button type="button" class="cxg-sec" data-g="${gi}"><b>${esc(g.title.replace(/^Elites of Act (\w+) · .*$/, "Act $1 elites"))}</b><i>${met} / ${g.items.length}</i></button>`;
+    }).join("");
+    const walls = shown.map((g, gi) => {
       const tiles = g.items.map((a) => {
         const i = frames.push(a) - 1;
         const locked = a.classList.contains("cx-unmet");
@@ -122,9 +130,11 @@
           (locked || !face ? `<span class="cxg-pic cxg-q">?</span>` : `<span class="cxg-pic" style="background-image: url('${esc(face)}')"></span>`) +
           `<span class="cxg-plate">${esc(locked ? hint : name)}</span></button>`;
       }).join("");
-      return `<section class="cxg-group"><h3>${esc(g.title)} <i>${met} of ${g.items.length}</i></h3>${g.sub ? `<p>${esc(g.sub)}</p>` : ""}<div class="cxg-wall">${tiles}</div></section>`;
+      return `<section class="cxg-group" data-g="${gi}" hidden><h3>${esc(g.title)}</h3>${g.sub ? `<p>${esc(g.sub)}</p>` : ""}<div class="cxg-wall">${tiles}</div></section>`;
     }).join("");
-    box.insertAdjacentHTML("afterbegin", `<div class="cxg"><div class="cxg-left">${intro ? `<p class="cxg-intro">${esc(intro)}</p>` : ""}${html}</div><aside class="cxg-detail" aria-live="polite"></aside></div>`);
+    const met = frames.filter((a) => !a.classList.contains("cx-unmet")).length;
+    box.insertAdjacentHTML("afterbegin", `<div class="cxg cxg-3"><nav class="cxg-secs" aria-label="Sections"><small>${met} of ${frames.length} met</small>${nav}</nav><div class="cxg-left">${walls}</div><aside class="cxg-detail" aria-live="polite"></aside></div>`);
+    if (intro) box.querySelector(".cxg-secs").setAttribute("title", intro);
     box.appendChild(hide);
     const detail = box.querySelector(".cxg-detail");
     const pick = (i) => {
@@ -140,8 +150,19 @@
       const f = e.target.closest(".cxg-frame");
       if (f) pick(+f.dataset.i);
     });
-    const first = frames.findIndex((a) => !a.classList.contains("cx-unmet"));
-    pick(first < 0 ? 0 : first);
+    const open = (gi) => {
+      secAt = gi;
+      box.querySelectorAll(".cxg-sec").forEach((b) => b.classList.toggle("on", +b.dataset.g === gi));
+      box.querySelectorAll(".cxg-group").forEach((g) => (g.hidden = +g.dataset.g !== gi));
+      const tiles = [...box.querySelectorAll(`.cxg-group[data-g="${gi}"] .cxg-frame`)];
+      const first = tiles.find((t) => !t.classList.contains("cxg-unmet")) || tiles[0];
+      if (first) pick(+first.dataset.i);
+    };
+    box.querySelector(".cxg-secs").addEventListener("click", (e) => {
+      const b = e.target.closest(".cxg-sec");
+      if (b) open(+b.dataset.g);
+    });
+    open(Math.min(secAt, shown.length - 1));
   }
 
   const priorCodex = window.codex;

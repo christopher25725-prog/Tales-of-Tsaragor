@@ -1959,3 +1959,235 @@ html body #app .formation-slot .card.tset-fallen { filter: grayscale(1) brightne
 .tset .tset-float.tset-next { padding: 3px 10px; border-radius: 10px; background: #e0b862; color: #2a1d10; font: 700 12px/1.3 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; text-shadow: none; box-shadow: 0 2px 8px rgba(0, 0, 0, .6); animation: none; }
 #app .card.tset-arrive { animation: tsetArrive calc(450ms * var(--tset-t, 1)) cubic-bezier(.2, .8, .3, 1) both; }
 @keyframes tsetArrive { from { opacity: 0; transform: translateY(-40px) scale(.92); } to { opacity: 1; transform: none; } }
+
+/* ── ts-pages: the Keeper's Tab, How to Play and Options as books (57-pages.js) ──
+   Parchment pages in a leather cover; nothing scrolls. The selectors repeat .tsbk / .tsop to
+   outrank the woodcut dialog rules (13-woodcut-ui), which style every dialog button. */
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk {
+  box-sizing: border-box; width: min(1240px, calc(100 * var(--vw, 1vw) - 40px)) !important; max-width: none !important;
+  height: min(880px, calc(100 * var(--vh, 1vh) - 56px)); max-height: none; display: flex; flex-direction: column;
+  padding: 0 !important; background: none !important; border: none !important; box-shadow: none !important; overflow: visible !important; color: #2a1d10 !important;
+}
+.tsbk-tabs { flex: none; display: flex; gap: 4px; height: 40px; padding: 0 40px; position: relative; z-index: 2; margin-bottom: -2px; overflow: hidden; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-tabs button {
+  height: 40px; padding: 0 16px; border-radius: 6px 6px 0 0; font: 15px/1 "TS Cardo", Georgia, serif; font-variant: small-caps; letter-spacing: .5px; white-space: nowrap;
+  background: #3a2a1c !important; color: #d8c8a6 !important; border: 1px solid #5a4530 !important; border-bottom: none !important; cursor: pointer;
+}
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-tabs button.on { background: #efe3c4 !important; color: #2a1d10 !important; border-color: #efe3c4 !important; box-shadow: inset 0 -3px 0 #b8862e !important; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-tabs button:hover:not(.on) { color: #f3e6c4 !important; border-color: #b8862e !important; }
+.tsbk-book { flex: 1; min-height: 0; position: relative; box-sizing: border-box; padding: 14px; border-radius: 10px; background: #3a2414; box-shadow: 0 30px 60px rgba(0, 0, 0, .6), inset 0 0 0 2px #5c3a1e; }
+.tsbk-paper { height: 100%; display: flex; flex-direction: column; border-radius: 4px; overflow: hidden; background: linear-gradient(90deg, #e9dcbc 0%, #f1e6c8 46%, #d8c8a2 50%, #f1e6c8 54%, #e9dcbc 100%); color: #2a1d10; }
+.tsbk-head { flex: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 20px 46px 12px; border-bottom: 1px solid rgba(90, 69, 48, .25); }
+.tsbk-head small { display: block; font: 700 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a6a3c; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-head h2 { margin: 4px 0 0; font: 400 32px/1.05 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d10 !important; }
+.tsbk-right { text-align: right; }
+.tsbk-spread { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--tsbk-per, 2), minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+.tsbk-toc .tsbk-spread { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.tsbk-page { min-height: 0; overflow: hidden; box-sizing: border-box; padding: 16px 46px 8px; }
+.tsbk-foot { flex: none; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; border-top: 1px solid rgba(90, 69, 48, .25); }
+.tsbk-at { font: italic 15px "TS Crimson", Georgia, serif; color: #5a4530; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-foot button {
+  min-width: 120px; height: 44px; padding: 0 12px; font: 16px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #7a1e18 !important;
+  background: none !important; border: none !important; cursor: pointer;
+}
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-foot .tsbk-prev { text-align: left; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-foot .tsbk-next { text-align: right; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-foot button:hover { color: #a3322a !important; text-decoration: underline; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-foot button:disabled { visibility: hidden; }
+/* the page corners turn pages too */
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-corner {
+  position: absolute; bottom: 14px; width: 44px; height: 44px; padding: 0; border: none !important; cursor: pointer; z-index: 2;
+  background: linear-gradient(45deg, #c9b48a 0 49%, rgba(58, 36, 20, .35) 50%, transparent 54%) !important; box-shadow: none !important;
+}
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-corner-l { left: 14px; border-radius: 0 0 0 4px; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-corner-r { right: 14px; border-radius: 0 0 4px 0; background: linear-gradient(-45deg, #c9b48a 0 49%, rgba(58, 36, 20, .35) 50%, transparent 54%) !important; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-corner:hover { filter: brightness(1.08); }
+html body #modal .dialog .tsbk-corner[hidden] { display: none; }
+.tsbk-backrow { flex: none; display: flex; justify-content: center; padding-top: 12px; }
+html body #modal .dialog:is(.tsbk, .tsop) .tsbk-backrow .tsbk-back.tsbk-back.tsbk-back {
+  height: 44px; padding: 0 24px; border-radius: 3px; font: 17px "TS Cardo", Georgia, serif; font-variant: small-caps; color: #f0e6d0 !important;
+  background: rgba(14, 11, 8, .9) !important; border: 1px solid rgba(224, 184, 98, .6) !important; cursor: pointer;
+}
+html body #modal .dialog:is(.tsbk, .tsop) .tsbk-backrow .tsbk-back.tsbk-back.tsbk-back:hover { border-color: #e0b862 !important; color: #fff6e0 !important; }
+
+/* the Keeper's Tab on its pages */
+.tsbk-tales { display: flex; align-items: baseline; justify-content: flex-end; gap: 10px; }
+.tsbk-tales span, .tsbk-tales i { font: italic 15px "TS Crimson", Georgia, serif; color: #5a4530; }
+.tsbk-tales b { font: 400 30px/1 "TS Cardo", Georgia, serif; font-variant: small-caps; color: #7a1e18; }
+.tsbk-how { margin: 4px 0 0 auto; max-width: 470px; font: italic 14px/1.3 "TS Crimson", Georgia, serif; color: #5a4530; }
+html body #modal .tsbk .tsbk-page h3 { margin: 0 0 6px; font: 400 30px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d10; }
+html body #modal .tsbk .tsbk-page .tsk-intro { margin: 0 0 10px; max-width: none; font: italic 16px/1.38 "TS Crimson", Georgia, serif; color: #5a4530; opacity: 1; }
+html body #modal .tsbk .tsbk-page .tsbk-quote { font-size: 17px; color: #2a1d10; }
+html body #modal .tsbk .tsbk-page :is(.tsk-item, .tsk-guest).tsk-item, html body #modal .tsbk .tsbk-page .tsk-guest {
+  display: flex; align-items: center; gap: 16px; padding: 12px 0; margin: 0; border: none; border-top: 1px solid rgba(90, 69, 48, .22); border-radius: 0; background: none; opacity: 1;
+}
+html body #modal .tsbk .tsbk-page .tsk-item > .tsk-card { flex: none; width: auto; display: flex; gap: 6px; filter: none; }
+html body #modal .tsbk .tsbk-page .tsk-item > .tsk-card .card { zoom: .42; width: 156px; margin: 0 !important; transform: none !important; }
+html body #modal .tsbk .tsbk-page .tsk-item.locked > .tsk-card { filter: grayscale(.8) brightness(.8); }
+html body #modal .tsbk .tsbk-page .tsk-item > img { flex: none; width: 84px; height: 84px; object-fit: cover; border-radius: 5px; border: 1px solid #8a6a3c; box-shadow: 0 4px 10px rgba(0, 0, 0, .25); }
+html body #modal .tsbk .tsbk-page .tsk-item[data-id^="back:"] > img { width: 72px; height: 106px; }
+html body #modal .tsbk .tsbk-page .tsk-item[data-id^="stop:"] > img { width: 112px; height: 76px; }
+html body #modal .tsbk .tsbk-page :is(.tsk-item, .tsk-guest) > div:not(.tsk-card) { flex: 1; min-width: 0; }
+html body #modal .tsbk .tsbk-page :is(.tsk-item, .tsk-guest) b { display: block; font: 400 20px/1.1 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d10; }
+html body #modal .tsbk .tsbk-page :is(.tsk-item, .tsk-guest) p { margin: 3px 0 0; max-width: none; font: 14px/1.38 Inter, system-ui, sans-serif; color: #2a1d10; opacity: 1; }
+html body #modal .tsbk .tsbk-page .tsk-item.owned { opacity: 1; }
+html body #modal .tsbk .tsbk-page .tsk-face { width: 64px; height: 64px; border-color: #8a6a3c; }
+/* the price is a wax seal */
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-page .tsk-item:not(.owned) > button {
+  flex: none; width: 78px; height: 78px; padding: 6px; border-radius: 50%; white-space: normal; font: 600 13px/1.1 Inter, system-ui, sans-serif; letter-spacing: 0; font-variant: normal;
+  background: radial-gradient(circle at 40% 35%, #b23a2c, #6e1912 70%) !important; color: #fff4e0 !important; border: 2px solid #5c120c !important; box-shadow: 0 3px 6px rgba(0, 0, 0, .35) !important; cursor: pointer;
+}
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-page .tsk-item:not(.owned) > button:hover:not(:disabled) { filter: brightness(1.12); }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-page .tsk-item:not(.owned) > button:disabled { filter: saturate(.3) brightness(.95); opacity: .7; cursor: default; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-page :is(.tsk-item.owned, .tsk-guest) > button {
+  flex: none; max-width: 150px; min-height: 40px; padding: 6px 12px; white-space: normal; font: 15px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps;
+  background: rgba(90, 69, 48, .08) !important; color: #2a1d10 !important; border: 1px solid #8a6a3c !important; border-radius: 3px; cursor: pointer;
+}
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-page :is(.tsk-item.owned, .tsk-guest) > button:is(:hover, .tsk-on) { border-color: #7a1e18 !important; color: #7a1e18 !important; }
+html body #modal .tsbk .tsbk-page .tsk-owned { flex: none; width: 78px; height: 78px; display: grid; place-items: center; box-sizing: border-box; padding: 6px; border-radius: 50%; border: 2px dashed rgba(90, 69, 48, .45); text-align: center; white-space: normal; font: 600 12px/1.15 Inter, system-ui, sans-serif; color: #5a4530; }
+html body #modal .tsbk .tsbk-page .tsk-owned.tsk-lock { width: 132px; height: auto; border-radius: 4px; border-style: dotted; font: italic 14px/1.25 "TS Crimson", Georgia, serif; }
+html body #modal .tsbk .tsbk-page .tsk-guest .tsk-owned { width: auto; height: auto; border-radius: 4px; }
+
+/* How to Play: contents on the left, one chapter on the right */
+.tsbk-contents { display: flex; flex-direction: column; gap: 1px; padding: 16px 36px 8px 40px; overflow: hidden; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-contents button {
+  display: flex; align-items: baseline; gap: 10px; min-height: 33px; padding: 3px 10px; text-align: left; border-radius: 3px; cursor: pointer;
+  background: none !important; border: none !important; color: #2a1d10 !important; font: 400 17px/1.2 "TS Cardo", Georgia, serif; font-variant: small-caps;
+}
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-contents button.on { background: rgba(122, 30, 24, .1) !important; box-shadow: inset 3px 0 0 #7a1e18 !important; color: #7a1e18 !important; }
+html body #modal .dialog.tsbk.tsbk.tsbk.tsbk .tsbk-contents button:hover:not(.on) { color: #7a1e18 !important; }
+.tsbk-contents i { flex: none; width: 40px; font-style: normal; font-size: 15px; color: #8a6a3c; }
+.tsbk-contents b { font-weight: 400; }
+.tsbk-contents span { flex: 1; min-width: 12px; border-bottom: 1px dotted rgba(90, 69, 48, .45); transform: translateY(-4px); }
+.tsbk-contents em { font: 15px "TS Crimson", Georgia, serif; color: #5a4530; }
+.tsbk-manual .tsbk-page:not(.tsbk-contents) { border-left: 1px solid rgba(90, 69, 48, .12); }
+.tsbk-chap small { display: block; font: 700 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a6a3c; }
+html body #modal .tsbk .tsbk-page .tsbk-chap h3 { margin: 4px 0 10px; font-size: 32px; }
+html body #modal .tsbk.tsbk-manual .tsbk-page p { margin: 0 0 10px; max-width: none; font: 17px/1.42 "TS Crimson", Georgia, serif; color: #2a1d10; }
+html body #modal .tsbk .tsbk-page .tsbk-art { display: block; width: 100%; height: 210px; object-fit: cover; margin: 0 0 12px; border-radius: 4px; border: 1px solid #8a6a3c; }
+html body #modal .tsbk .tsbk-page .tsbk-kw { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid rgba(90, 69, 48, .18); }
+html body #modal .tsbk.tsbk-manual .tsbk-page .tsbk-kw p { margin: 0; font-size: 16px; line-height: 1.35; }
+html body #modal .tsbk .tsbk-page .tsbk-kw .ts-manual-kw { justify-self: start; }
+.tsbk-anatomy { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto auto; gap: 10px 18px; align-items: center; margin: 0 0 14px; }
+.tsbk-anat-card { grid-column: 2; grid-row: 1 / 3; pointer-events: none; }
+html body #modal .tsbk .tsbk-anat-card .card { zoom: .82; margin: 0 !important; transform: none !important; }
+.tsbk-anatomy figcaption { font: 14px/1.3 "TS Crimson", Georgia, serif; color: #5a4530; }
+.tsbk-anatomy figcaption b { display: block; font: 400 17px "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #7a1e18; }
+.tsbk-anatomy .a-cost { grid-column: 1; grid-row: 1; text-align: right; align-self: start; }
+.tsbk-anatomy .a-text { grid-column: 3; grid-row: 1; }
+.tsbk-anatomy .a-atk { grid-column: 3; grid-row: 2; align-self: end; }
+
+/* Options: three columns on a parchment board */
+html body #modal .dialog.tsop.tsop.tsop.tsop {
+  box-sizing: border-box; width: min(1010px, calc(100 * var(--vw, 1vw) - 40px)) !important; max-width: none !important; max-height: calc(100 * var(--vh, 1vh) - 40px);
+  padding: 0 !important; background: none !important; border: none !important; box-shadow: none !important; overflow: visible !important; color: #2a1d10 !important;
+}
+.tsop-board { margin: 16px; padding: 28px 44px 24px; border-radius: 6px; background: radial-gradient(ellipse at 50% 30%, #f3e9cd, #e2d3ae 85%); color: #2a1d10; box-shadow: 0 0 0 14px #3a2414, 0 0 0 16px #5c3a1e, 0 30px 70px rgba(0, 0, 0, .7); }
+.tsop-board > small { display: block; text-align: center; font: 700 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #8a6a3c; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-board > h2 { margin: 4px 0 18px; text-align: center; font: 400 40px/1.05 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d10 !important; }
+.tsop-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+.tsop-cols h3 { margin: 0 0 2px; font: 700 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #7a1e18; }
+.tsop-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(90, 69, 48, .2); }
+.tsop-row b { display: block; font: 400 19px/1.15 "TS Cardo", Georgia, serif; font-variant-caps: small-caps; color: #2a1d10; }
+.tsop-row span { display: block; font: 14px/1.3 "TS Crimson", Georgia, serif; color: #5a4530; }
+.tsop-row:is(.tsop-vol, .tsop-seg-row) { flex-direction: column; align-items: stretch; gap: 8px; }
+.tsop-vol > div:first-child { display: flex; justify-content: space-between; align-items: baseline; }
+.tsop-vol #music-volume-label { font-size: 15px; color: #7a1e18; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-lever {
+  flex: none; position: relative; width: 60px; height: 32px; padding: 0; border-radius: 16px; cursor: pointer;
+  background: #cbbb96 !important; border: 1px solid #8a6a3c !important; box-shadow: inset 0 2px 4px rgba(42, 29, 16, .25) !important;
+}
+.tsop-lever i { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #f3ead6, #9c8a6c); box-shadow: 0 2px 4px rgba(0, 0, 0, .4); transition: left .15s; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-lever.on { background: #7a1e18 !important; border-color: #5c120c !important; }
+.tsop-lever.on i { left: 31px; background: radial-gradient(circle at 40% 35%, #f3d68a, #b8862e); }
+.tsop-pips { display: flex; gap: 5px; align-items: flex-end; height: 32px; outline-offset: 4px; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-pips button {
+  flex: 1; min-width: 0; height: calc(12px + var(--i, 0) * 2px); padding: 0; border-radius: 2px; cursor: pointer;
+  background: rgba(90, 69, 48, .14) !important; border: 1px solid rgba(90, 69, 48, .35) !important;
+}
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-pips button.on { background: #b8862e !important; border-color: #8a6a3c !important; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-pips button:hover { border-color: #7a1e18 !important; }
+.tsop-seg { display: flex; border: 1px solid #8a6a3c; border-radius: 4px; overflow: hidden; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-seg button {
+  flex: 1; height: 42px; padding: 0; border-radius: 0; cursor: pointer; font: 17px "TS Cardo", Georgia, serif; font-variant: small-caps;
+  background: transparent !important; color: #2a1d10 !important; border: none !important; border-left: 1px solid rgba(138, 106, 60, .6) !important;
+}
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-seg button:first-child { border-left: none !important; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-seg button.on { background: #7a1e18 !important; color: #fff4e0 !important; }
+.tsop-now { margin: 12px 0 0; font: italic 15px "TS Crimson", Georgia, serif; color: #5a4530; }
+.tsop-now b { font-style: normal; font-weight: 400; color: #2a1d10; }
+.tsop-links { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-links button {
+  display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 16px; border-radius: 4px; cursor: pointer; font: 18px "TS Cardo", Georgia, serif; font-variant: small-caps;
+  background: rgba(255, 255, 255, .28) !important; color: #2a1d10 !important; border: 1px solid rgba(90, 69, 48, .4) !important;
+}
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-links button:hover { border-color: #7a1e18 !important; color: #7a1e18 !important; }
+.tsop-links span { color: #7a1e18; }
+html body #modal .dialog.tsop .tsop-note { max-width: none; margin: 22px 0 0; text-align: center; font: italic 14px "TS Crimson", Georgia, serif; color: #6a5540; }
+html body #modal .dialog.tsop.tsop.tsop.tsop .tsop-note .tsop-dev {
+  display: inline; margin-left: 8px; padding: 0; min-height: 0; font: 12px Inter, system-ui, sans-serif; font-variant: normal; letter-spacing: 0; cursor: pointer;
+  background: none !important; border: none !important; color: #8a6a3c !important; text-decoration: underline;
+}
+.tsop-credits { columns: 2; column-gap: 36px; margin: 0; padding: 0; list-style: none; }
+.tsop-credits li { break-inside: avoid; padding: 4px 0; font: 15px/1.35 "TS Crimson", Georgia, serif; color: #2a1d10; }
+.tsop-credits li b { font-weight: 600; }
+.tsop-credits a { color: #7a1e18; }
+@media (max-width: 760px) { .tsop-cols { grid-template-columns: 1fr; gap: 8px; } .tsop-credits { columns: 1; } }
+html body #modal .tsbk .tsbk-page > :first-child { border-top: none; }
+
+/* ── ts-pages: Codex companies and heroes fit one screen (21-codex, 38-codex-home) ── */
+html body #modal .dialog.ts-codex-dialog:has(.cx-companies, .cx-heroes) {
+  width: min(1320px, calc(100 * var(--vw, 1vw) - 40px)); max-width: none; height: min(900px, calc(100 * var(--vh, 1vh) - 56px)); max-height: none;
+  display: flex; flex-direction: column; overflow: hidden; padding-top: 24px; padding-bottom: 20px;
+}
+html body #modal .dialog.ts-codex-dialog:has(.cx-companies, .cx-heroes) > .cx { flex: 1; min-height: 0; overflow: hidden; }
+.cx-banners { display: flex; gap: 10px; margin: 6px 0 12px; }
+html body #modal .dialog .cx-banners .cx-banner.cx-banner.cx-banner.cx-banner {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 60px; padding: 0 14px; cursor: pointer; text-align: left;
+  background: rgba(255, 255, 255, .03) !important; border: 2px solid rgba(184, 134, 46, .22) !important; border-radius: 6px; color: #cdbd9c !important;
+  font: 400 19px/1.1 "TS Cardo", Georgia, serif; font-variant: small-caps;
+}
+html body #modal .dialog .cx-banners .cx-banner.cx-banner.cx-banner.cx-banner:hover { border-color: rgba(224, 184, 98, .6) !important; color: #f3e6c4 !important; }
+html body #modal .dialog .cx-banners .cx-banner.cx-banner.cx-banner.cx-banner.on { background: #2a1d10 !important; color: #f6ecd4 !important; box-shadow: 0 6px 14px rgba(0, 0, 0, .35) !important; border-color: var(--cxb, #e0b862) !important; }
+.cx-banner.cx-co0 { --cxb: #c9a227; } .cx-banner.cx-co1 { --cxb: #a3322a; } .cx-banner.cx-co2 { --cxb: #3d6a9e; } .cx-banner.cx-co3 { --cxb: #4d7a3a; }
+.cx-banner-crest { flex: none; width: 40px; height: 48px; border-radius: 3px 3px 20px 20px; border: 1px solid var(--cxb, #b8862e); background: center / cover no-repeat; }
+.cx-banner b { font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#modal .cx-companies .cx-company { margin-top: 0; }
+#modal .cx-companies .cx-co-head { padding: 10px 18px; }
+#modal .cx-companies .cx-co-head .cx-crest { display: none; }
+#modal .cx-companies .cx-co-head small { display: none; }
+#modal .cx-companies .cx-co-head > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
+#modal .cx-companies .cx-co-head p { margin: 0; flex-basis: 100%; }
+#modal .cx-companies .cx-cap-art img { height: 112px; }
+#modal .cx-companies .cx-cap-body { padding: 10px 14px 12px; }
+#modal .cx-companies .cx-cap-body :is(p, .cx-rules p) { margin: 0 0 5px; font-size: 14px; line-height: 1.35; }
+#modal .cx-companies .cx-cap-body h4 { margin: 0 0 4px; }
+/* heroes: sections, faces, the picked one */
+#modal .cxg.cxg-3 { grid-template-columns: 250px minmax(0, 1fr) 340px; gap: 24px; height: 100%; align-items: stretch; }
+.cxg-secs { display: flex; flex-direction: column; gap: 3px; min-height: 0; overflow: hidden; padding-right: 16px; border-right: 1px solid rgba(184, 134, 46, .25); }
+.cxg-secs small { margin: 2px 0 8px; font: 600 11px/1.3 Inter, system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #b8862e; }
+html body #modal .dialog .cxg-secs .cxg-sec.cxg-sec.cxg-sec.cxg-sec {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 4px 12px; text-align: left; cursor: pointer;
+  background: none !important; border: 1px solid transparent !important; border-radius: 4px; color: #d9cbab !important; font: 400 16px/1.15 "TS Cardo", Georgia, serif; font-variant: small-caps;
+}
+html body #modal .dialog .cxg-secs .cxg-sec.cxg-sec.cxg-sec.cxg-sec:hover { border-color: rgba(224, 184, 98, .45) !important; }
+html body #modal .dialog .cxg-secs .cxg-sec.cxg-sec.cxg-sec.cxg-sec.on { background: #2a1d10 !important; border-color: rgba(224, 184, 98, .6) !important; color: #f6ecd4 !important; }
+.cxg-sec b { font-weight: 400; }
+.cxg-sec i { flex: none; font: normal 12px Inter, system-ui, sans-serif; color: #b8862e; }
+#modal .cxg-3 .cxg-left { min-height: 0; overflow: hidden; }
+#modal .cxg-3 .cxg-group h3 { font-size: 22px; }
+#modal .cxg-3 .cxg-detail { position: static; min-height: 0; overflow-y: auto; }
+#modal .cxg-3 .cxg-big { height: 250px; }
+@media (max-width: 900px) {
+  html body #modal .dialog.ts-codex-dialog:has(.cx-companies, .cx-heroes) { height: auto; display: block; overflow-y: auto; }
+  .cx-banners { flex-wrap: wrap; } html body #modal .dialog .cx-banners .cx-banner.cx-banner.cx-banner.cx-banner { flex-basis: 45%; }
+  #modal .cxg.cxg-3 { grid-template-columns: 1fr; height: auto; } .cxg-secs { border-right: none; padding-right: 0; }
+}
+@media (max-width: 760px) {
+  .tsbk-head { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 18px 8px; }
+  .tsbk-right { text-align: left; } .tsbk-tales { justify-content: flex-start; } .tsbk-how { display: none; }
+  .tsbk-page { padding: 12px 18px 6px; } .tsbk-foot { padding: 0 8px; }
+  .tsbk-tabs { overflow-x: auto; padding: 0 12px; scrollbar-width: none; }
+  html body #modal .dialog.tsop.tsop.tsop.tsop { overflow-y: auto !important; }
+  .tsop-board { padding: 20px 18px; }
+}
