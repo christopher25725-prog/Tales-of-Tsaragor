@@ -186,10 +186,23 @@
     });
   };
   window.journal = journal;
-  // the Trinkets button opens the same book; the trinkets are on its right side
+  // the Trinkets button: the trinkets you carry as medallions, each with its effect, its lore
+  // and where it was found
   window.showTrinkets = showTrinkets = function () {
-    journal();
-    document.querySelector("#modal .tsj-side .tsj-tr")?.scrollIntoView?.({ block: "nearest" });
+    if (!R) return codex("trinkets");
+    const tr = R.trinkets || [];
+    const lore = (id) => (typeof RELIC_LORE !== "undefined" && RELIC_LORE[id]) || "";
+    const cards = tr.map((id) => {
+      const t = T[id] || {}, a = (typeof PORTRAIT_ART !== "undefined" && PORTRAIT_ART["t_" + id]) || "";
+      const co = t.company === undefined || t.company === null ? "Any company" : CO[t.company]?.name || "Any company";
+      return `<div class="tstk-c${t.rare ? " rare" : ""}"><small>${t.rare ? "Rare" : "Common"} · ${esc(co)}</small>` +
+        `<span class="tstk-disc">${a ? `<img src="${esc(a)}" alt="">` : `<i>${esc((t.name || "?")[0])}</i>`}</span>` +
+        `<h3>${esc(t.name || id)}</h3><p>${esc(t.text || "")}</p>${lore(id) ? `<em>${esc(lore(id))}</em>` : ""}<b>${esc(foundAt(id))}</b></div>`;
+    }).join("");
+    modal(`<small>WHAT THE COMPANY CARRIES</small><h2>Trinkets · ${tr.length}</h2>` +
+      (tr.length ? `<div class="tstk">${cards}</div>` : `<p class="tstk-none">No trinkets yet. Elites and act finales always offer one, and the merchant sells a few.</p>`) +
+      `<div class="tstk-foot"><button onclick="journal()">Open the journal →</button></div>`, true);
+    document.querySelector("#modal .dialog")?.classList.add("tstk-wide");
   };
   window.tsJournalSync = sync;
 })();

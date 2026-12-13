@@ -3455,7 +3455,10 @@ function showArtPreview(source) {
     id = source.dataset.entry,
     panel = getArtPreview();
   let contents = "";
-  if (kind === "card" || kind === "trinket") {
+  if (kind === "trinket" && !source.matches("article")) {
+    // a medallion or small icon (journal, merchant, battle): show the whole trinket, not its picture blown up
+    contents = T[id] ? trinketCard(id) : "";
+  } else if (kind === "card" || kind === "trinket") {
     contents = source.outerHTML;
   } else if (kind === "captain") {
     const [c, k] = id.split(":").map(Number);
@@ -3469,7 +3472,7 @@ function showArtPreview(source) {
   panel.hidden = false;
   const r = source.getBoundingClientRect(),
     margin = 12,
-    width = Math.min(390, window.innerWidth - 24);
+    width = Math.min(kind === "trinket" ? 320 : 390, window.innerWidth - 24);
   panel.style.width = width + "px";
   const height = Math.min(panel.scrollHeight, window.innerHeight - 24);
   let x = r.right + margin;
