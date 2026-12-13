@@ -1081,8 +1081,13 @@ CARD_ART["veska_thorn"] = "assets/a1948a43475c.jpg";
     ["trinkets", "Trinkets"],
     ["enemies", "Enemies"],
   ];
+  // These codex tabs are drawn by 21-codex.js and 42-codex-tabs.js into this shell. The
+  // trinkets tab and the "world" view still come from the older pages below (the codex home
+  // counts trinkets from that page).
+  const VIEW_TABS = { cards: "Codex · Cards", companies: "Codex", heroes: "Codex", enemies: "Codex" };
   codex = function (tab = "cards") {
-    prior(tab);
+    if (VIEW_TABS[tab]) modal(`<small>TALES OF TSARAGOR</small><h2>${VIEW_TABS[tab]}</h2><div class="codex-tabs"></div>`, true);
+    else prior(tab);
     const dialog = document.querySelector("#modal .dialog");
     if (!dialog) return;
     dialog.classList.add("ts-codex-dialog");
@@ -1151,79 +1156,6 @@ CARD_ART["veska_thorn"] = "assets/a1948a43475c.jpg";
       html += '<p class="ts-card-rules">' + description + "</p>";
     }
     return html + "</div>";
-  };
-  const previousCodex = codex;
-  codex = function (tab = "cards") {
-    if (tab !== "companies") {
-      previousCodex(tab);
-      return;
-    }
-    const nav =
-      '<div class="ts-codex-main"><div class="codex-tabs">' +
-      [
-        ["cards", "Cards"],
-        ["companies", "Companies & Captains"],
-        ["heroes", "Heroes & Villains"],
-        ["trinkets", "Trinkets"],
-        ["enemies", "Enemies"],
-      ]
-        .map(
-          ([id, label]) =>
-            '<button class="' +
-            (id === tab ? "active" : "") +
-            '" onclick="codex(\'' +
-            id +
-            "')\">" +
-            label +
-            "</button>",
-        )
-        .join("") +
-      "</div></div>";
-    const gallery = CO.map((co, i) => {
-      const hero =
-        '<img class="ts-company-portrait" alt="' +
-        co.name +
-        ' heraldry" src="' +
-        window.tsCompanyHeraldry[i] +
-        '">';
-      const caps = co.caps
-        .map(
-          (cap, k) =>
-            '<div class="ts-company-captain">' +
-            captainPortrait(i, k, "") +
-            "<div><b>" +
-            cap[0] +
-            "</b><small>" +
-            cap[1] +
-            "</small></div></div>",
-        )
-        .join("");
-      return (
-        '<article class="ts-company-profile">' +
-        hero +
-        '<div class="ts-company-body"><small style="letter-spacing:.1em;color:' +
-        co.color +
-        '">MERCENARY COMPANY</small><h3>' +
-        co.name +
-        '</h3><p class="ts-company-motto">' +
-        co.pitch +
-        "</p><p>" +
-        co.desc +
-        '</p><div class="ts-company-captains">' +
-        caps +
-        "</div></div></article>"
-      );
-    }).join("");
-    modal(
-      "<small>TALES OF TSARAGOR</small><h2>Codex · Companies & Captains</h2>" +
-        nav +
-        '<p>Four mercenary companies, each led by three captains with distinct battlefield doctrines.</p><div class="ts-company-gallery">' +
-        gallery +
-        "</div>",
-      true,
-    );
-    const dialog = document.querySelector("#modal .dialog");
-    if (dialog) dialog.classList.add("ts-codex-dialog");
   };
 })();
 

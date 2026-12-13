@@ -854,7 +854,6 @@ function tsRewardClick(event, kind, id) {
     "assets/42648a34f851.jpg",
     "assets/ed112219a565.jpg",
   ];
-  const previousCodex = codex;
   const tabs = [
     ["cards", "Cards"],
     ["companies", "Companies & Captains"],
@@ -903,26 +902,6 @@ function tsRewardClick(event, kind, id) {
   }
   window.codexCardsFaction = function (f) {
     cards(f);
-  };
-  codex = function (tab = "cards") {
-    if (tab === "cards") {
-      cards();
-      return;
-    }
-    previousCodex(tab);
-    const dialog = document.querySelector("#modal .dialog");
-    if (!dialog) return;
-    const existing = dialog.querySelector(".codex-tabs");
-    if (existing) {
-      existing.outerHTML = nav(tab);
-    } else {
-      const back = [...dialog.querySelectorAll("button")].find(
-        (b) => b.textContent.trim() === "Back to cards",
-      );
-      if (back) back.remove();
-      const title = dialog.querySelector("h2");
-      if (title) title.insertAdjacentHTML("afterend", nav(tab));
-    }
   };
 })();
 

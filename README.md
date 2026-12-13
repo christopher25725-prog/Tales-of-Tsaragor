@@ -78,6 +78,7 @@ The game needs no build. The tests use Playwright (`npm install` once).
 - **CSS cascade survey**: `node tools/css-cascade.js out.json` opens every snapshot screen at ten window sizes with hover, focus and active forced, and records for each `!important` whether it already wins without it (and for each declaration whether it ever wins). Split it over workers with `node tools/css-cascade.js out.json 0 2` and `... 1 2`.
 - **Happenings check**: `node tools/happenings-check.js out.json` forces each happening on, with fixed randomness, and records every map stop's look and every marked stop's scene in all three acts. Run it before and after touching the map or the stops; the two files should be identical.
 - **Step trace**: `TRACE=trace.txt GUIDED=1 JOBS='[[2,2,9]]' node tools/runbot.js index.html out.json` writes the game state after every bot step. Runs without happenings are repeatable, so two versions can be compared step by step (`cmp`).
+- **Codex check**: `node tools/codex-check.js out.json` opens every codex tab (and the codex home) on a fresh profile and on one with progress, and records everything visible. Compare before and after a codex change.
 - `npm run css:coverage`: lists the CSS rules that match nothing on those screens (`css-coverage.md`). Candidates to check by hand, not to delete blindly.
 - `npm run test:all`: all of the above.
 

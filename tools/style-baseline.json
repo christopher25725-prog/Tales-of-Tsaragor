@@ -191,7 +191,7 @@
  },
  "deck@desktop": {
   "styles": "2e9a6a736e107b87",
-  "png": "94d4f4d40bf80206",
+  "png": "fda05d0fe3eebd5b",
   "elements": 366
  },
  "deck@phone": {
@@ -210,14 +210,14 @@
   "elements": 189
  },
  "codex-cards@desktop": {
-  "styles": "b124ddca7071e88b",
+  "styles": "45837cf513740c4a",
   "png": "8b8726c63f909215",
-  "elements": 2383
+  "elements": 933
  },
  "codex-cards@phone": {
-  "styles": "bc5699ead89b55ac",
+  "styles": "92df9a42dbbd3485",
   "png": "b8f86e8724baf6e0",
-  "elements": 2383
+  "elements": 933
  },
  "codex-companies@desktop": {
   "styles": "53633e4453a10425",
@@ -340,7 +340,7 @@
   "elements": 201
  },
  "lair-spoils@desktop": {
-  "styles": "b5c33a0de41f7356",
+  "styles": "e872787bd175a720",
   "png": "b0412d2c8a38fada",
   "elements": 213
  },

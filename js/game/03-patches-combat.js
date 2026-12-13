@@ -1101,33 +1101,6 @@
   }
   });
   // Show specialization support cards in the companies gallery, even before discovery.
-  const oldCodex = codex;
-  codex = function (tab = "cards") {
-    if (tab !== "companies") return oldCodex.apply(this, arguments);
-    oldCodex.apply(this, arguments);
-    const d = document.querySelector("#modal .dialog, .dialog");
-    if (!d) return;
-    const area = document.createElement("section");
-    area.className = "ts-cap-panel";
-    area.innerHTML =
-      "<h3>Captain-specific card packages · 36 new cards</h3><p>Each captain has two specialized units and one tactical ritual. All nine cards in a company can appear as rewards, allowing cross-captain combinations.</p>" +
-      Array.from(
-        { length: 12 },
-        (_, k) =>
-          "<details><summary>" +
-          CO[Math.floor(k / 3)].caps[k % 3][0] +
-          " — " +
-          PASSIVES[k] +
-          "</summary><p><strong>Captain ability:</strong> " +
-          ABILITIES[k] +
-          "</p>" +
-          CARDS.filter((x) => x.cap * 3 + x.slot === k)
-            .map((x) => "<p><b>" + C[x.id].name + "</b> · " + C[x.id].cost + " energy · " + C[x.id].text + "</p>")
-            .join("") +
-          "</details>",
-      ).join("");
-    d.append(area);
-  };
 })();
 
 /* ════════════════════════════════════════════════════════════════════

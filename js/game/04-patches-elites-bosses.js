@@ -817,25 +817,6 @@
     }
     if (R.tsEliteAllies >= 0) renderBattle();
   };
-  // Show the entire elite roster in the existing Heroes & Villains codex, with per-run outcomes.
-  const oldCodex = codex;
-  codex = function (tab = "cards") {
-    if (tab !== "heroes") return oldCodex(tab);
-    screen = "codex";
-    header();
-    const html =
-      `<p>Eight named elite commanders per act. Their fate is exclusive: recruit, spare or kill. Recruitment unlocks a personal obligation; sparing grants future aid; killing yields a unique relic.</p>` +
-      [0, 1, 2]
-        .map(
-          (act) =>
-            `<h3>Act ${act + 1}</h3><div class="ts-roster-grid">${pools[act].map((e) => `<article><small>${R?.tsEliteFates?.[e.id] || M.tsHeroes?.[e.id] || "Undiscovered"}</small><h4>${e.name}</h4><div class="ts-elite-faction">${e.faction || "Unaffiliated"}</div><p class="ts-elite-lore">${e.lore}</p><p><b>Connection:</b> ${e.link}</p><div class="ts-elite-mechanics"><span class="ts-elite-deploy-label">Deploy</span><span class="ts-elite-mechanics-text">${e.effect.replace(/^Deploy:\s*/, "")}</span></div><p class="ts-elite-heirloom"><b>Heirloom · ${e.heirloom}</b><span>${e.heirloomEffect}</span></p><div class="ts-elite-deck"><b>Enemy deployment</b>${(e.deck || e.plan || []).map((wave, i) => "<p>Wave " + (i + 1) + ": " + wave.map((id) => C[id]?.name || id).join(" · ") + "</p>").join("")}</div><p><small>Recruit: unique unit + personal obligation · Spare: future aid · Kill: heirloom</small></p></article>`).join("")}</div>`,
-        )
-        .join("");
-    modal(
-      `<small>TALES OF TSARAGOR</small><h2>Heroes & Villains</h2><div class="codex-tabs"><button onclick="codex('cards')">Cards</button><button onclick="codex('companies')">Companies & Captains</button><button onclick="codex('heroes')">Heroes & Villains</button></div>${html}`,
-      true,
-    );
-  };
 })();
 
 /* ════════════════════════════════════════════════════════════════════
