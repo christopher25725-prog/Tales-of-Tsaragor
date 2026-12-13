@@ -1909,51 +1909,12 @@
     }
     return success;
   };
-  const oldVictory = victory;
-  victory = function () {
-    const ch = B && B.encounter && champions.find((c) => c.id === B.encounter.champion);
-    if (!ch) return oldVictory();
-    oldVictory();
-    if (!R || !R.reward) return;
-    R.reward.champion = ch.id;
-    R.reward.stage = "champion";
-    R.reward.trinkets = [];
-    M.tsHeroes = M.tsHeroes || {};
-    M.tsHeroes[ch.id] = "defeated";
-    save();
-    championReward();
-  };
-  function championReward() {
-    const ch = champions.find((c) => c.id === R?.reward?.champion);
-    if (!ch) return rewards();
-    screen = "reward";
-    header();
-    $("#app").innerHTML =
-      `<section class="selection"><small>ELITE DEFEATED · A FATE TO DECIDE</small><h1>${ch.name}</h1><p>${ch.lore}</p><p><strong>Connection:</strong> ${ch.link}</p><p>With their followers scattered, the defeated commander awaits your judgement. You may take them into your company or claim a unique heirloom. The choice is permanent for this victory.</p><div class="hv-choices"><button class="primary" onclick="resolveChampion('recruit')"><b>Recruit ${ch.short}</b><small>Gain their unique unit card · ${ch.ability}</small></button><button onclick="resolveChampion('trinket')"><b>Claim ${ch.trinket}</b><small>${ch.trinketText}</small></button></div></section>`;
-  }
-  window.resolveChampion = function (choice) {
-    const ch = champions.find((c) => c.id === R?.reward?.champion);
-    if (!ch || R.reward.stage !== "champion" || !["recruit", "trinket"].includes(choice)) return;
-    if (choice === "recruit") {
-      R.deck.push(ch.card);
-      discover(ch.card);
-      R.journal.push(ch.name + " joined the company after their defeat.");
-    } else {
-      if (!R.trinkets.includes(ch.relic)) R.trinkets.push(ch.relic);
-      M.seenTrinkets = M.seenTrinkets || [];
-      if (!M.seenTrinkets.includes(ch.relic)) M.seenTrinkets.push(ch.relic);
-      R.journal.push("Claimed " + ch.trinket + " after defeating " + ch.short + ".");
-    }
-    M.tsHeroes = M.tsHeroes || {};
-    M.tsHeroes[ch.id] = choice === "recruit" ? "recruited" : "relic claimed";
-    R.reward.champion = null;
-    R.reward.stage = "card";
-    save();
-    rewards();
-  };
+  // Garran, Sereth and Veska were the first recruitable elites and had a reward screen of their
+  // own. They are in the 24-elite roster now and get the same fate screen as everyone else; a
+  // save that stopped on the old screen picks up there.
   const oldRewards = rewards;
   rewards = function () {
-    if (R?.reward?.stage === "champion") return championReward();
+    if (R?.reward?.stage === "champion") R.reward.stage = "ts-elite-fate";
     return oldRewards();
   };
   const oldCodex = codex;
