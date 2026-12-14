@@ -177,10 +177,10 @@
   const FRAME = {
     none: ["{a} and {b} end up on the same bench by the fire. Neither of them chose it.", "The fire burns low. {a} passes {b} the bottle without asking."],
     bond: ["{a} and {b} sit shoulder to shoulder, the way old comrades do.", "{a} saves {b} the warm side of the fire. Nobody says anything about it."],
-    rival: ["{a} and {b} sit at opposite ends of the fire. Neither of them leaves first.", "{a} and {b} share the fire the way two dogs share a bone: watchfully."],
+    rival: ["{a} and {b} sit at opposite ends of the fire. Neither of them leaves first.", "{a} and {b} share the fire the way two dogs share a bone. Watchfully."],
     peace: ["{a} and {b} share the fire. Whatever was between them has been said.", "{a} and {b} talk late, low, about nothing much."],
   };
-  const CLOSE = ["Nobody remembers what was said, by morning. Everybody remembers that it was.", "The fire goes out on its own. Somebody covers them both with a cloak.", "Somewhere around midnight, one of them laughs. It doesn't happen often, on this road."];
+  const CLOSE = ["By morning nobody remembers what was said. Everybody remembers that it was.", "The fire goes out on its own. Somebody covers them both with a cloak.", "Somewhere around midnight, one of them laughs. Doesn't happen often, on this road."];
   function talkOf(id) {
     const st = STORY[id], pools = st?.talk || [];
     const sg = Math.min(Math.max(0, stage(id) - 1), pools.length - 1);
@@ -415,11 +415,11 @@
   S.garran = {
     short: "Garran Vale", doing: "paying exactly, to the copper",
     deploy: ["Toll's two. Pay or bleed.", "Nobody passes without paying. Not today."],
-    s1: [["keeper", "Garran Vale. Held the Blackroad toll for twenty years. Pays his tab to the copper, which makes him the strangest man in here."], ["me", "Every road has a price, captain. I just collect it."], ["captain", "And the ear?"], ["me", "Paid that one too. Long story. Buy me a drink and I still won't tell it."]],
+    s1: [["keeper", "Garran Vale. Held the Blackroad toll for twenty years. Pays his tab to the copper. Strangest man in here."], ["me", "Every road has a price, captain. I just collect it."], ["captain", "And the ear?"], ["me", "Paid that one too. Long story. Buy me a drink and I still won't tell it. Buy me two and we'll see."]],
     s2: [["me", "You've been asking about my ear. Fine."], ["me", "Ten years ago the toll needed its quota. Wren's men counted heads, not coin, and we were short."], ["me", "Mara Vesk's company came through with their wounded on carts. I sold the wounded to the Collector to make the count."], ["me", "I told myself they'd have died anyway. They didn't. That's the part I can't forgive."], ["keeper", "Mara took the ear. He let her."]],
     s3: {
       oath: [["me", "I found her. Mara. At the river ford."], ["me", "I held out my knife, handle first, and turned my head. Offered her the other one."], ["elite:mara", "Keep it. I want you listening for the rest of your life."], ["keeper", "Oath renewed, he calls it. I call it the first honest toll on that road."]],
-      paid: [["me", "Every coin I ever took at that toll. Twenty years of it."], ["me", "I carried it to the families. Some of them spat on it. Most of them took it. Debts don't care who pays."], ["keeper", "Paid in full, he says. He's still poorer than his conscience."]],
+      paid: [["me", "Every coin I ever took at that toll. Twenty years of it."], ["me", "I carried it to the families. Some of them spat on it. Most of them took it. Debts don't care who pays."], ["keeper", "Paid in full, he says. He's still poorer than his conscience. So's half the room."]],
       living: [["me", "I tried giving it up. The road went bad without me. Worse men took the post."], ["me", "So I'm the toll again. Only now I know exactly what I'm charging for."], ["keeper", "The living toll. Every road needs one, and he's the one who knows what it costs."]],
     },
     talk: [["Every road has a price. I just collect it.", "Mara's still out there with my ear. I'd like it back. Attached or not."], ["I hear their carts at night. Squeaky wheels. Wounded don't stop groaning just because you sold them.", "Wren counted heads at my toll. I never asked why. That's the whole sin, captain. I never asked."], ["Paid what I could. The rest I'll pay standing in the road.", "Some debts don't close. You just keep paying."]],
@@ -428,10 +428,10 @@
   S.maela = {
     short: "Maela", doing: "laughing at something nobody else heard",
     deploy: ["Watch your feet. Not you, them.", "Wire's down. Now we wait."],
-    s1: [["me", "Captain! Maela Blackroad. You've heard of me, or you will have by morning."], ["keeper", "She runs the Black Road. Smugglers, snares, and nobody asks what's in the carts."], ["me", "I sell to whoever pays. Today that's you. Tomorrow, who knows?"], ["captain", "What do your smugglers carry?"], ["me", "People, mostly. Out of Wren's books. For a price. Freedom isn't free, captain, it's just cheaper than the alternative."]],
+    s1: [["me", "Captain! Maela Blackroad. You've heard of me, or you will have by morning."], ["keeper", "She runs the Black Road. Smugglers. Snares. Nobody asks what's in the carts. Nobody who wants to keep asking."], ["me", "I sell to whoever pays. Today that's you. Tomorrow, who knows?"], ["captain", "What do your smugglers carry?"], ["me", "People, mostly. Out of Wren's books. For a price. Freedom isn't free, captain, it's just cheaper than the alternative."]],
     s2: [["me", "You want to know why I charge? Fair question."], ["me", "My little brother. I owed a man money, years back. Couldn't pay. He took Tobin instead and sold him on, up the abbey road."], ["me", "Every person I smuggle out, I look at their face first. Hoping. Then I take their coin anyway, because buying people back is expensive."], ["keeper", "She's bought back forty-one. None of them was Tobin."]],
     s3: {
-      queen: [["me", "I've stopped charging. Don't tell anyone, it'll ruin my name."], ["me", "Black Road's open to anyone who runs. If Tobin ever comes down it, he'll find it free."], ["keeper", "Queen of the Black Road. First smuggler I've known who went broke on purpose."]],
+      queen: [["me", "I've stopped charging. Don't tell anyone, it'll ruin my name."], ["me", "Black Road's open to anyone who runs. If Tobin ever comes down it, he'll find it free."], ["keeper", "Queen of the Black Road. First smuggler I've known who went broke on purpose. Still pays her tab. Somehow."]],
       snare: [["me", "I stopped smuggling the sold. I started snaring the buyers."], ["me", "Three of the Collector's agents are hanging by their ankles on the Black Road tonight. They'll be found. Eventually."], ["keeper", "The Snare Queen. Not kinder. Just aimed better."]],
       turncoat: [["me", "I sold them, captain. My smugglers. Every route, every safe house, to Wren."], ["me", "He promised me Tobin's name. His real whereabouts."], ["keeper", "And he kept his word. Sent her to Mother Wax. She came back with a candle."], ["me", "It's still warm. That's something, isn't it? That's something."]],
     },
@@ -441,11 +441,11 @@
   S.orric = {
     short: "Orric", doing: "praying under his breath to Braz",
     deploy: ["Behind me. All of you.", "Braz keep the gate."],
-    s1: [["keeper", "Orric Ironhand. Prays to Braz, the Keeper of Gates, and drinks like he's apologising."], ["me", "I check every gate twice now, captain. Yours included."], ["captain", "Why twice?"], ["me", "Because once, I only checked it once."]],
+    s1: [["keeper", "Orric Ironhand. Prays to Braz, the Keeper of Gates. Drinks like he's apologising."], ["me", "I check every gate twice now, captain. Yours included."], ["captain", "Why twice?"], ["me", "Because once, I only checked it once."]],
     s2: [["me", "I was the Castellan's second at Riverside. I opened that gate for every caravan with the right seal."], ["me", "One night Wren's order came: keep it shut, whatever you hear."], ["me", "Torren Grey's company was outside. Fleeing something. I heard them die against my gate for an hour."], ["me", "I've prayed to Braz every night since. He's the god of gates. He must have heard it too. He's never answered."]],
     s3: {
       gate: [["me", "I don't open gates any more, captain. I am one."], ["me", "Nothing gets past me to your people. Not this year, not ever."], ["keeper", "The Unbroken Gate. Penance, with a shield."]],
-      keeper: [["me", "Garran and I argued over tolls for ten years. Today we stand the gate together."], ["elite:garran", "He still thinks his gate was worse than my toll."], ["me", "It was."], ["keeper", "Two old sinners holding one door. It's almost sweet."]],
+      keeper: [["me", "Garran and I argued over tolls for ten years. Today we stand the gate together."], ["elite:garran", "He still thinks his gate was worse than my toll."], ["me", "It was."], ["keeper", "Two old sinners holding one door. Almost sweet. Don't tell either of them I said so."]],
       revenant: [["me", "Third time I've woken in the mud."], ["me", "Braz answered, captain. I finally heard him. He said: you don't get to die."], ["keeper", "The Iron Revenant. Some prayers get answered in the cruellest possible way."]],
     },
     talk: [["I check every gate twice now.", "Braz keep the door, and keep me on the right side of it."], ["I still hear them. Fists on the wood.", "Torren Grey's alive, they say. I don't know how to look at him."], ["The gate's mine now. All of it.", "Braz is quiet tonight. I've learned not to mind."]],
@@ -454,11 +454,11 @@
   S.rusk = {
     short: "Rusk", doing: "staring at a ledger he can't read",
     deploy: ["Levy, form up! Yes, you. All three of you.", "Pay's late again. Fight anyway."],
-    s1: [["me", "Rusk. Sergeant of the levy. The levy's mostly dead, but I'm still the sergeant."], ["reiner", "He's been waiting on his wages since the war. He'll be waiting at his own funeral."], ["me", "Still waiting on my wages, captain. I'm a patient man. My knife isn't."]],
+    s1: [["me", "Rusk. Sergeant of the levy. The levy's mostly dead, but I'm still the sergeant."], ["reiner", "Waiting on his wages since the war. He'll be waiting at his own funeral. With his hand out."], ["me", "Still waiting on my wages, captain. I'm a patient man. My knife isn't."]],
     s2: [["me", "You know what this is? My levy roll. Every name of my men."], ["me", "The paymaster, Tamsin Bloodledger, said sign here for the wages. I can't read, so I made my X."], ["me", "It wasn't a wage sheet. It was a debt bond. I sold my whole levy to the Collector with my own hand."], ["keeper", "Forty men. One X."]],
     s3: {
       paid: [["me", "Every coin you paid me, I carried to their widows. Every one."], ["me", "Some of them couldn't read the receipt either. I read it to them. I can read now, a little."], ["keeper", "Paid at last. Not him; them."]],
-      sergeant: [["me", "New levy. Fresh recruits. And every one of them learns their letters before they learn the pike."], ["me", "Nobody makes an X in my levy. Not ever again."], ["keeper", "Levy Sergeant. Teaching boys to read so they can read their own debts. That's progress, around here."]],
+      sergeant: [["me", "New levy. Fresh recruits. And every one of them learns their letters before they learn the pike."], ["me", "Nobody makes an X in my levy. Not ever again."], ["keeper", "Levy Sergeant. Teaching boys to read so they can read their own debts. That's progress, round here."]],
       last: [["me", "I carry them now. In the ledger. Every name I sold."], ["me", "When one of ours falls, I write it in. And I make the enemy pay for the ink."], ["keeper", "The Last Levy. A man and a list, and the list keeps getting longer."]],
     },
     talk: [["Still waiting on my wages, captain.", "A sergeant's only as good as his levy. Mine's in a ledger."], ["One X. That's all it took.", "If you see Tamsin Bloodledger, tell him Rusk is learning to read."], ["Every name's paid or written. That's the most I can do.", "The levy marches. Somebody has to remember why."]],
@@ -467,7 +467,7 @@
   S.hessa = {
     short: "Hessa", doing: "feeding crumbs to a crow on the windowsill",
     deploy: ["My crows say left. Go left.", "Quiet now. They can't hit what they can't find."],
-    s1: [["keeper", "Hessa Crowmark. Scout. Talks to her birds more than to people, and I don't blame her."], ["me", "My crows saw the abbey road last night. Quiet up there. Too quiet for birds."], ["captain", "You scouted for Wren?"], ["me", "I scouted for anyone. Wren paid best. I saw where his escort really went, captain. I just didn't say it out loud."]],
+    s1: [["keeper", "Hessa Crowmark. Scout. Talks to her birds more than to people. Can't blame her. I've met the people."], ["me", "My crows saw the abbey road last night. Quiet up there. Too quiet for birds."], ["captain", "You scouted for Wren?"], ["me", "I scouted for anyone. Wren paid best. I saw where his escort really went, captain. I just didn't say it out loud."]],
     s2: [["me", "My crows won't fly over the abbey. They circle the walls and come back."], ["me", "My sister went in two winters ago. A pilgrim. Brave and stupid, the way pilgrims are."], ["me", "Her crow came back without her. It sat on my shoulder for a week and wouldn't eat."]],
     s3: {
       crows: [["me", "I sent them all in. Every crow I have. Seven came back."], ["me", "One brought this. Her hair ribbon. Blue. She always wore blue."], ["keeper", "Mistress of Crows. She doesn't know if it's proof her sister's alive or dead. She wears it either way."]],
@@ -480,7 +480,7 @@
   S.bram = {
     short: "Bram", doing: "sitting nearest the door, as always",
     deploy: ["Right. Front line. Lovely.", "I'm here. Don't make me regret it."],
-    s1: [["me", "Bram Redknife. Deserter. I prefer 'early leaver'."], ["keeper", "He always takes the seat nearest the door. Pays first, too. In case he has to leave."], ["me", "Every army I've served ran out of reasons before I ran out of road, captain. You'll be different, I'm sure."]],
+    s1: [["me", "Bram Redknife. Deserter. I prefer 'early leaver'."], ["keeper", "Always the seat nearest the door. Pays first, too. In case he has to leave in a hurry."], ["me", "Every army I've served ran out of reasons before I ran out of road, captain. You'll be different, I'm sure."]],
     s2: [["me", "You want the story? Fine. No jokes in this one."], ["me", "My regiment was marched to the Collector's camp. Sold, wholesale. I heard the sergeant counting the night before."], ["me", "I left. I didn't wake anyone. I didn't warn a single one of them."], ["me", "Somebody had to live to remember them. I just wish it hadn't been the coward."]],
     s3: {
       sworn: [["me", "You won the bet. Fine. I'm not running any more."], ["me", "I sit in the middle of the room now, captain. Have you noticed?"], ["keeper", "Sworn Blade. First time I've seen him with his back to the door."]],
@@ -493,12 +493,12 @@
   S.ysolda = {
     short: "Ysolda", doing: "counting the Boar's spoons",
     deploy: ["Eat after. Fight now.", "Rations are packed. Don't waste them by dying."],
-    s1: [["me", "Ysolda. Quartermaster. Rations, rope and receipts, captain. Keep all three and you'll outlive most heroes."], ["keeper", "He's counted my spoons twice. Found one missing. It was in Reiner's pocket."], ["reiner", "Lies."]],
+    s1: [["me", "Ysolda. Quartermaster. Rations, rope and receipts, captain. Keep all three and you'll outlive most heroes."], ["keeper", "He's counted my spoons twice. Found one missing. It was in Reiner's pocket. It's always in Reiner's pocket."], ["reiner", "Lies."]],
     s2: [["me", "I quartermastered Wren's escort. The one that went missing."], ["me", "Chains, wax, rations for forty, water for forty. I packed it all. I knew what wax in the ears meant."], ["me", "I fed them well, captain. Twice a day. Counted every one of them in and out. That's what I tell myself at night."]],
     s3: {
-      factor: [["me", "Wren's moving on. Faraday needs a new factor. I've applied."], ["me", "I'll run it honestly. Every caravan counted, every count true."], ["keeper", "He means it, too. The trouble is honest books are still books. I give it a year."]],
+      factor: [["me", "Wren's moving on. Faraday needs a new factor. I've applied."], ["me", "I'll run it honestly. Every caravan counted, every count true."], ["keeper", "He means it, too. Trouble is, honest books are still books. I give it a year."]],
       hoard: [["me", "Every coin I hoard buys somebody out of the ledger. I've bought eleven."], ["me", "I'll count them too. Eleven in, eleven out. That's the only sum I care about now."], ["keeper", "The Hoard-Keeper. Miser's habits, saint's arithmetic."]],
-      kitchen: [["me", "Ten pots a night. Nobody in this company goes hungry again."], ["me", "And I don't count. Not portions, not heads. Nobody's a number at my fire."], ["keeper", "Father of the Camp. He threw his tally book in the stew. Best stew I've had."]],
+      kitchen: [["me", "Ten pots a night. Nobody in this company goes hungry again."], ["me", "And I don't count. Not portions, not heads. Nobody's a number at my fire."], ["keeper", "Father of the Camp. Threw his tally book in the stew. Best stew I've had in years. Better than mine."]],
     },
     talk: [["Rations, rope and receipts.", "Eat. I mean it. Eat."], ["Forty in. I never counted them out.", "Wax for the ears. I ordered extra. Can you believe that? Extra."], ["Pots on. Nobody's counted tonight.", "Whatever's on your plate, you're worth more than it."]],
     react: { boss: { collector: "I've seen his ledgers. Neater than mine. That's what frightens me." }, bleed: "Blood's not a ration, captain. Don't spend it like one." },
@@ -506,7 +506,7 @@
   S.corven = {
     short: "Corven", doing: "polishing his boots, standing up",
     deploy: ["Line up. Straighter.", "By the drill. Advance."],
-    s1: [["me", "Corven Pike, Road Marshal. A road is only as safe as the last man hanged on it."], ["keeper", "Upright man. Sleeps well. Hangs deserters for a living and doesn't drink. I don't trust him, but I like his boots."], ["me", "I keep order, captain. Someone has to."]],
+    s1: [["me", "Corven Pike, Road Marshal. A road is only as safe as the last man hanged on it."], ["keeper", "Upright man. Sleeps well. Hangs deserters for a living and doesn't drink. I don't trust him. I like his boots."], ["me", "I keep order, captain. Someone has to."]],
     s2: [["me", "Wren paid me per neck. Deserters, caught on the road."], ["me", "Tonight I read the Collector's ledger. The men I hanged had already been sold. Paid for. Twice."], ["me", "I thought I was keeping order. I was keeping books."]],
     s3: {
       lord: [["me", "Three companies drilled. Call me Marshal."], ["me", "The road will be safe because I make it so. Honest, by force if it must be."], ["keeper", "Lord Marshal Corven. Same rope, new reasons. We'll see."]],
@@ -525,7 +525,7 @@
   S.sereth = {
     short: "Sereth", doing: "watching the fire as if it might confess",
     deploy: ["Burn bright. Burn clean.", "The Crimson One sees you."],
-    s1: [["me", "Sereth. Confessor of the Scarlet Plague. Fire cleans, captain."], ["keeper", "He burns villages. The ones that sell to the abbey."], ["me", "Before the silence takes them. A burned man can't be silenced. I give them a voice, at the very end. It's called screaming."]],
+    s1: [["me", "Sereth. Confessor of the Scarlet Plague. Fire cleans, captain."], ["keeper", "He burns villages. The ones that sell to the abbey. You can smell him before he comes through the door."], ["me", "Before the silence takes them. A burned man can't be silenced. I give them a voice, at the very end. It's called screaming."]],
     s2: [["me", "Isel told you about the choir, I suppose."], ["me", "They sang the old hymns, the ones that name the dead. Heresy, the elders said. Names belong to the Crimson One."], ["me", "I lit the chapel myself. Twenty voices."], ["me", "I kept one of their hymn sheets. I've never told anyone that. I don't know why I'm telling you."]],
     s3: {
       sole: [["me", "There is one choir now, and one voice in it."], ["me", "I've burned the hymn sheet. Doubt is a kind of silence, captain. I won't have it in me."], ["keeper", "Sole Confessor. Certain to the end. Certainty's the hottest fire there is."]],
@@ -538,7 +538,7 @@
   S.dorran = {
     short: "Dorran", doing: "standing, shield on his back, as if on watch",
     deploy: ["Shields locked.", "Behind me. Nobody passes."],
-    s1: [["keeper", "Dorran Ashshield. He doesn't sit down in taverns. Says it feels like surrender."], ["me", "Shields locked, captain. That's how Ashen Pike Square held."], ["me", "Nine days. Nine days we held that square."]],
+    s1: [["keeper", "Dorran Ashshield. Doesn't sit down in taverns. Says it feels like surrender. Drinks standing."], ["me", "Shields locked, captain. That's how Ashen Pike Square held."], ["me", "Nine days. Nine days we held that square."]],
     s2: [["me", "I found the deed. In the Collector's papers."], ["me", "Ashen Pike Square was sold to the enemy on the first day. A deal. Signed, sealed. We held it for nine days for nothing."], ["me", "Nine days we held for a deal signed on the first. My men's bones are on the Reliquary Warden's shelves."]],
     s3: {
       unmoving: [["me", "I don't yield ground. Not an inch. Not to anyone."], ["me", "If the ground was sold, then I'm the ground now."], ["keeper", "The Unmoving. He finally sat down. On a chair he nailed to the floor."]],
@@ -551,7 +551,7 @@
   S.kestrel = {
     short: "Kestrel", doing: "checking a fuse, then checking it again",
     deploy: ["Stand back. No, further.", "Fuse is lit. Probably."],
-    s1: [["me", "Kestrel Greyfield, sapper! Stand back. No, further. Further."], ["keeper", "Soot on her face, burnt fingertips, and she laughs before anything explodes."], ["me", "The Pitchmaster taught me. Best teacher in the March. Worst man."]],
+    s1: [["me", "Kestrel Greyfield, sapper! Stand back. No, further. Further."], ["keeper", "Soot on her face. Burnt fingertips. She laughs before anything explodes. Every time."], ["me", "The Pitchmaster taught me. Best teacher in the March. Worst man."]],
     s2: [["me", "I check now. I check everything. Twice."], ["me", "There was a granary. The Pitchmaster said the village wouldn't sell, so it had to burn. I laid the charges."], ["me", "I didn't check inside. I didn't check."], ["keeper", "Forty-three people were inside."]],
     s3: {
       powder: [["me", "I perfected it. Clean charges, measured, aimed. Nobody dies who shouldn't."], ["me", "I check every building. Every time. I knock on every door."], ["keeper", "Black Powder. The most careful explosion in Tsáragor."]],
@@ -564,7 +564,7 @@
   S.mirelle = {
     short: "Mirelle", doing: "holding an empty banner pole",
     deploy: ["Under the banner!", "Eyes up. Follow the colours."],
-    s1: [["me", "Mirelle. Of the Last Banner. The Marshal still carries my banner. I'll have it back."], ["keeper", "She carries the pole everywhere. Just the pole."], ["me", "A banner needs someone to hold it. And someone to hold it accountable."]],
+    s1: [["me", "Mirelle. Of the Last Banner. The Marshal still carries my banner. I'll have it back."], ["keeper", "She carries the pole everywhere. Just the pole. Leans it on my bar like a guest."], ["me", "A banner needs someone to hold it. And someone to hold it accountable."]],
     s2: [["me", "That night the Marshal marched his army into the Collector's camp, I raised the banner high."], ["me", "So they could see it in the dark. So they'd follow."], ["me", "They didn't follow him, captain. They followed me. That's how he got them all in."]],
     s3: {
       standard: [["me", "I took it back. From his own hand."], ["me", "Four fields and no one left behind. The banner flies again."], ["keeper", "Standard Reclaimed. Same banner. Different direction."]],
@@ -603,7 +603,7 @@
   S.halvek = {
     short: "Grond", doing: "taking up the whole hearth",
     deploy: ["(Grond rises onto his hind legs and roars.)", "(The ground shakes as Grond lumbers forward.)"],
-    s1: [["keeper", "Grond's back. He takes up the whole hearth. I charge him rent in fish."], ["cap:3:1", "Beastmasters healed him after the siege. He was full of spearheads. He's guarded our wounded ever since."], ["narrator", "Grond yawns, enormously."]],
+    s1: [["keeper", "Grond's back. Takes up the whole hearth. Smells like wet moss and old fish. I charge him rent in fish."], ["cap:3:1", "Beastmasters healed him after the siege. He was full of spearheads. He's guarded our wounded ever since."], ["narrator", "Grond yawns, enormously."]],
     s2: [["cap:3:1", "Look under the fur, here. Stitches. Old ones."], ["cap:3:1", "Othren had him strapped to a table, for the abbey's kennels. Was going to make him into something worse."], ["cap:3:1", "He broke the table. And the man holding the needle."], ["keeper", "Not Othren. Othren ran."]],
     s3: {
       awake: [["narrator", "Grond wakes from his long sleep enormous and starving. He eats the Boar's entire week of fish."], ["keeper", "Awakened. I've written it off as a gift."]],
@@ -616,7 +616,7 @@
   S.edris = {
     short: "Edris", doing: "arguing doctrine with an empty chair",
     deploy: ["Pikes down! Hold the line.", "Every soldier a pike."],
-    s1: [["me", "Edris Flint, Warden of the Pass. Every soldier a pike, captain. Every pike a wall."], ["keeper", "He'll argue drill doctrine with anyone. With the chair, if nobody's sitting in it."], ["me", "The chair agreed with me, for the record."]],
+    s1: [["me", "Edris Flint, Warden of the Pass. Every soldier a pike, captain. Every pike a wall."], ["keeper", "He'll argue drill doctrine with anyone. With the chair, if nobody's sitting in it. The chair usually loses."], ["me", "The chair agreed with me, for the record."]],
     s2: [["me", "I kept a tally. Of the wagons through my pass. Collectors' wagons."], ["me", "Three hundred and twelve. I lifted my pikes for every one. The papers were in order."], ["me", "Papers in order. Every one of them, captain. Every single one."]],
     s3: {
       pass: [["me", "Six turns in the pass and not a step back. The pikes remember."], ["me", "It's closed now. For good. Papers or no papers."], ["keeper", "Warden of the Pass. Three hundred and twelve wagons too late, and still: closed."]],
@@ -635,7 +635,7 @@
   S.veska = {
     short: "Veska", doing: "turning a silent bell over in her fingers",
     deploy: ["Bounty's posted. Hunt.", "Listen for the bell. You won't hear it."],
-    s1: [["me", "Veska Thorn. I hunt for bounty. Runaways, beasts. Whatever the abbey pays for."], ["keeper", "She wears a bell on her belt that never rings. Clapper's tied."], ["me", "Bells, captain. Somebody buried bells near that abbey. I'm going to find out who."]],
+    s1: [["me", "Veska Thorn. I hunt for bounty. Runaways, beasts. Whatever the abbey pays for."], ["keeper", "She wears a bell on her belt that never rings. Clapper's tied. Tap it and you get nothing."], ["me", "Bells, captain. Somebody buried bells near that abbey. I'm going to find out who."]],
     s2: [["me", "You know how the abbey pays? In bronze. Little coins."], ["me", "I had one tested. Bell-metal. They melt down the smallest bells to pay their hunters."], ["me", "I've been carrying the abbey's voice in my purse for years, captain. Spending it on ale."]],
     s3: {
       hunt: [["me", "Nara and I hunted these hills for six winters. Let's make it seven."], ["elite:nara", "No bounties this time."], ["me", "No bounties."], ["keeper", "The Old Hunt. Two hunters who stopped selling what they catch."]],
@@ -648,8 +648,8 @@
   S.motherwax = {
     short: "Mother Wax", doing: "lighting a candle, then another",
     deploy: ["(She lights a candle for you.)", "Hold still. The wax remembers."],
-    s1: [["keeper", "Mother Wax. She came down from the abbey road with a cart full of candles. Hasn't stopped lighting them."], ["me", "Hold still, captain. The wax remembers what the flesh forgets."], ["me", "Every candle is a voice. One the goddess took. Somebody has to keep them lit."]],
-    s2: [["me", "I was a chandler in Faraday. I sold candles to the abbey for thirty years."], ["me", "Then I owed. And the abbey takes payment in one coin only."], ["me", "One of the candles is mine. My own voice. I light the others so I won't have to look at it."], ["keeper", "That's why she whispers. It's all she's got left."]],
+    s1: [["keeper", "Mother Wax. Came down from the abbey road with a cart full of candles. Hasn't stopped lighting them. My ceiling's black with it."], ["me", "Hold still, captain. The wax remembers what the flesh forgets."], ["me", "Every candle is a voice. One the goddess took. Somebody has to keep them lit."]],
+    s2: [["me", "I was a chandler in Faraday. I sold candles to the abbey for thirty years."], ["me", "Then I owed. And the abbey takes payment in one coin only."], ["me", "One of the candles is mine. My own voice. I light the others so I won't have to look at it."], ["keeper", "That's why she whispers. It's all she's got left. So you lean in."]],
     s3: {
       effigy: [["me", "I make faces now. Wax faces, one for every candle. So somebody remembers what they looked like."], ["keeper", "The Effigy-Maker. Her room's full of faces. I don't go in there. She doesn't mind."]],
       choir: [["me", "Five candles for five voices. Sing."], ["narrator", "She lights them all at once. For a moment, every person in the Boar hears singing. Then it's gone."], ["keeper", "Mother of the Choir. Reiner cried. Don't tell him I told you."]],
@@ -661,7 +661,7 @@
   S.othren = {
     short: "Othren", doing: "mending a torn coat with tiny, perfect stitches",
     deploy: ["Every death adds a thread.", "Hold. I'll sew you up afterwards."],
-    s1: [["me", "Othren. I was the abbey's surgeon. I have gentle hands, captain. People always say that, at first."], ["keeper", "Gentle hands, terrible work. He stitches the sold into processions for the abbey."], ["me", "Every death adds a thread."]],
+    s1: [["me", "Othren. I was the abbey's surgeon. I have gentle hands, captain. People always say that, at first."], ["keeper", "Gentle hands. Terrible work. He stitches the sold into processions for the abbey. Neat little stitches."], ["me", "Every death adds a thread."]],
     s2: [["me", "My first stitching was my brother. He was dying."], ["me", "I sewed him to a stronger man who'd died that morning. It worked, after a fashion. He walked."], ["me", "He still walks. At the front of the procession. He doesn't know me."]],
     s3: {
       colossus: [["me", "Two lives, one body. The procession grows."], ["me", "I stitched myself into a fortress. Nothing gets through to my brother now."], ["keeper", "The Stitched Colossus. A man built himself a wall around his only sin."]],
@@ -674,7 +674,7 @@
   S.sistervale = {
     short: "Sister Vale", doing: "writing on a slate, then wiping it clean",
     deploy: ["(Her lips move. The enemy goes still.)", "(She writes on her slate: SING.)"],
-    s1: [["keeper", "Sister Vale. A cantor who sings without sound. Her lips move and the enemy stops."], ["narrator", "She writes on her slate and turns it towards you: YOU ARE LOUD. I LIKE THAT."], ["keeper", "That's a compliment, captain. She doesn't give many."]],
+    s1: [["keeper", "Sister Vale. A cantor who sings without sound. Her lips move and the enemy stops."], ["narrator", "She writes on her slate and turns it towards you: YOU ARE LOUD. I LIKE THAT."], ["keeper", "That's a compliment, captain. She doesn't hand out many."]],
     s2: [["narrator", "She writes for a long time. Then she shows you."], ["narrator", "I GAVE MY VOICE SO THEY WOULD FREE MY SISTERS. THE ABBOT TOOK THE VOW HIMSELF. HE KEPT THEM ANYWAY."], ["narrator", "She wipes it, and writes one more line: SILENCE IS A PROMISE ONLY ONE SIDE KEEPS."]],
     s3: {
       hymn: [["narrator", "She turns the silence against its makers. Wherever she sings, the abbey's servants cannot speak either."], ["keeper", "The Hollow Hymn. Fair's fair."]],
@@ -687,7 +687,7 @@
   S.pale = {
     short: "The Confessor", doing: "listening to someone who isn't speaking",
     deploy: ["Kneel. Confess.", "Every sin has a price."],
-    s1: [["me", "I take confessions, captain. Before the silencing. The abbey wants to know what each voice is worth."], ["keeper", "The Pale Confessor. Bloodless and polite. I've never seen him eat."], ["me", "Six confessions. The seventh is already kneeling."]],
+    s1: [["me", "I take confessions, captain. Before the silencing. The abbey wants to know what each voice is worth."], ["keeper", "The Pale Confessor. Bloodless. Polite. Never seen him eat. Never seen him pay, either."], ["me", "Six confessions. The seventh is already kneeling."]],
     s2: [["me", "I confessed my mother. Took her last words, wrote down her price, signed it."], ["me", "She forgave me. In her confession. She forgave me while I wrote."], ["me", "That was the hardest sin I ever had to record."]],
     s3: {
       absolver: [["me", "I don't record any more. I forgive."], ["me", "I don't know if that's in my power. I do it anyway."], ["keeper", "The Pale Absolver. The abbey's going to miss its accountant."]],
@@ -700,10 +700,10 @@
   S.rhett = {
     short: "Rhett", doing: "grinning, slightly grey around the edges",
     deploy: ["Back again. Did you miss me?", "Can't die. Might as well fight."],
-    s1: [["me", "Rhett! Rhett the Gravebound. Pleasure. I'm dead, by the way. Don't let it put you off."], ["keeper", "He was one of the paid. Walked back out of his grave."], ["me", "The Saint found my voice too coarse. Imagine that. Rejected by a goddess."]],
+    s1: [["me", "Rhett! Rhett the Gravebound. Pleasure. I'm dead, by the way. Don't let it put you off."], ["keeper", "He was one of the paid. Walked back out of his grave. Smells like a fish market in summer. Don't mention it."], ["me", "The Saint found my voice too coarse. Imagine that. Rejected by a goddess."]],
     s2: [["me", "My whole company's in a grave on the abbey road. Unmarked. Sold together."], ["me", "Twenty-two of us went in. One came back out. Me. Because I sang badly."], ["me", "Funny thing about being rejected by a goddess. Ruins your confidence."]],
     s3: {
-      peace: [["me", "They're at rest now. I'll stand watch for the living."], ["me", "Marked the grave myself. Twenty-two names. I spelled two of them wrong. They won't mind."], ["keeper", "At Peace. He sleeps now. Snores, too. Dead men shouldn't snore."]],
+      peace: [["me", "They're at rest now. I'll stand watch for the living."], ["me", "Marked the grave myself. Twenty-two names. I spelled two of them wrong. They won't mind."], ["keeper", "At Peace. He sleeps now. Snores, too. Dead men shouldn't snore. This one does."]],
       lord: [["me", "Up, brothers. The watch isn't over."], ["narrator", "Behind him, two grey shapes in old company colours."], ["keeper", "The Grave-Lord. I've set three places. They don't eat. It's polite."]],
       risen: [["me", "The grave keeps sending me back. I've stopped arguing."], ["me", "Seventh time this month. I've started keeping a tally on my arm."], ["keeper", "The Grave-Risen. He's not counting the deaths any more. Just the jokes."]],
     },
@@ -713,7 +713,7 @@
   S.alwen = {
     short: "Alwen", doing: "polishing a finger bone with a soft cloth",
     deploy: ["Pick a relic. Any relic.", "Saints on our side, captain. Small ones."],
-    s1: [["me", "Alwen. Relics, captain. Saints' bones, holy fingers, very reasonable prices."], ["keeper", "She sells them to Faraday's council. Charms against the plague."], ["me", "Every relic was somebody's bone once. I keep that in mind when I sell them. It helps with the pricing."]],
+    s1: [["me", "Alwen. Relics, captain. Saints' bones, holy fingers, very reasonable prices."], ["keeper", "She sells them to Faraday's council. Charms against the plague. They don't work. They sell."], ["me", "Every relic was somebody's bone once. I keep that in mind when I sell them. It helps with the pricing."]],
     s2: [["me", "I sold a reliquary last spring. Fine work. A saint's finger, the label said."], ["me", "There was a ring on the finger. My mother's ring. I'd know it anywhere."], ["me", "I bought it back at triple the price. I'm a terrible merchant."]],
     s3: {
       saint: [["me", "A true relic is given, never kept."], ["me", "I'm giving them away. To the families, when I can find them."], ["keeper", "Relic-Saint. Faraday's council is furious. I've never liked her more."]],
@@ -758,7 +758,7 @@
   S.isel = {
     short: "Isel", doing: "humming names under her breath",
     deploy: ["Sing their names.", "I'll remember you. All of you."],
-    s1: [["me", "Isel, of the Ash Choir. What's left of it."], ["me", "We sang the old hymns, the ones that name the dead. Sing their names and they're not gone yet."], ["keeper", "She knows the hymns the abbey's trying to forget. Remember that, captain."]],
+    s1: [["me", "Isel, of the Ash Choir. What's left of it."], ["me", "We sang the old hymns, the ones that name the dead. Sing their names and they're not gone yet."], ["keeper", "She knows the hymns the abbey's trying to forget. Remember that, captain. I'll remind you."]],
     s2: [["me", "Sereth burned my choir. Twenty voices."], ["me", "I was outside, singing to the sick in the next village. I saw the smoke from the road."], ["me", "I sing all twenty names every night. It takes a long time. I don't mind."]],
     s3: {
       voice: [["me", "Every time I burn, the choir sings louder."], ["me", "There are forty of us now. New voices. They learned the names."], ["keeper", "Voice of the Choir. The choir came back. Not the same one. A new one, singing the old names."]],
@@ -784,7 +784,7 @@
   S.nara = {
     short: "Nara", doing: "sharing her meat with whatever beast is nearest",
     deploy: ["Easy, easy. Now — go!", "Run with them. They know the way."],
-    s1: [["me", "Nara Fen. Wolf-sister. Show me beasts are more than tools, captain, and I'll follow you anywhere."], ["keeper", "Only person in Tsáragor who can't be bought. Wren hates her. I like her very much."], ["me", "Coin's for people who've forgotten what's worth having."]],
+    s1: [["me", "Nara Fen. Wolf-sister. Show me beasts are more than tools, captain, and I'll follow you anywhere."], ["keeper", "Only person in Tsáragor who can't be bought. Wren hates her. I like her a great deal."], ["me", "Coin's for people who've forgotten what's worth having."]],
     s2: [["me", "The Black-Maw Matriarch. You've fought her."], ["me", "My mother's handlers raised her. A cub, all paws. The collectors took her and fed her on abbey corpses until she became that."], ["me", "I've been hunting my own family's wolf for three years."]],
     s3: {
       hunt: [["me", "Veska and I hunt together again. No bounties."], ["me", "Six winters, then a seventh. We'll see about the eighth."], ["keeper", "The Hunt. Two women who stopped selling what they love."]],
@@ -824,7 +824,7 @@
       ["elite:ysolda", "Every crate I packed for your escort. Signed in your hand, counted in mine."],
       ["wren", "Thank you, Ysolda. You were always accurate. It's why I hired you."],
       ["wren", "I'll keep this copy, if you don't mind. Mine has a few errors."],
-      ["keeper", "He thanked him. That's the worst thing I've heard said at that table, and I've heard plenty."]] },
+      ["keeper", "He thanked him. Worst thing I've heard said at that table. And I've heard plenty."]] },
     { key: "tamsin+wren", a: "tamsin", when: (s) => wrenHere() && !!(s.links || {})["tamsin+ysolda"], lines: [
       ["narrator", "Tamsin waits until the Boar is half empty. Then he lays Ysolda's copy of the bond on Factor Wren's table, seal up."],
       ["wren", "Ah. Ysolda kept copies. Of course he did."],
@@ -838,13 +838,13 @@
       ["narrator", "Sister Vale writes on her slate: HE SPOKE IT TO ME. EVERY NIGHT. AT VESPERS. HE PRAYED FOR YOU."],
       ["cap:1:2", "…He never told me."],
       ["narrator", "She writes: HE WAS SILENT. THAT WAS THE POINT. AND THE CRUELTY."],
-      ["keeper", "Loud daughter, quiet daughter. Same father, same grave to visit. They go together, in the spring."]] },
+      ["keeper", "Loud daughter. Quiet daughter. Same father. Same grave to visit. They go together, in the spring."]] },
     { key: "rhett+mercy", a: "rhett", when: () => ledCaptain(2, 2), lines: [
       ["elite:rhett", "They say the Saint wouldn't take you either, Old Mercy."],
       ["cap:2:2", "Three times I walked into her plague pits. Three times I walked out. Didn't even get a cough."],
       ["elite:rhett", "She let me sing to the dead for a year, then sent me home. Said my voice was too ugly for heaven."],
       ["cap:2:2", "Rejected by a goddess. There's a club for that, you know. It meets here, it seems."],
-      ["keeper", "Two men the abbey didn't want. I'll take them. The Boar isn't picky."]] },
+      ["keeper", "Two men the abbey didn't want. I'll take them. The Boar isn't picky. Never has been."]] },
     { key: "brakkus+helion", a: "brakkus", when: (s) => !!s.brakkusHelion, lines: [
       ["brakkus", "He remembered me, keeper. At the gates. Helion. I told him who I was, and he smiled."],
       ["brakkus", "He said: 'You learned to swim, then.' Like we were back at the river and nothing had happened in between."],
@@ -866,7 +866,7 @@
     get lines() {
       const fallen = (window.tsFallenCompanies?.() || []).slice(0, 4);
       return [
-        ["narrator", "Mother Wax has cleared a shelf at the back of the Boar. The keeper didn't argue."],
+        ["narrator", "Mother Wax has cleared a shelf at the back of the Boar. I didn't argue."],
         ["elite:motherwax", "I keep a candle for every voice she takes, dear. I always have. I just didn't know whose they were."],
         ["elite:motherwax", "Now I do. The keeper read me the pages."],
         ...fallen.map((f, i) => ["elite:motherwax", i === 0 ? `This one is ${f.name}. It gutters when the door opens, as if someone's coming back.` : i === 1 ? `${f.name}. ${f.companyName}. Still warm.` : `${f.name}.`]),

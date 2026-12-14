@@ -49,25 +49,25 @@
   window.tsBells = bells;
   const CHAPTERS = [
     { n: 1, title: "The Road", test: () => true,
-      text: "A caravan factor named Silas Wren pays well for a company to reopen the road to Riverside. Nobody else will take it: Stravos of Riverside has told every tavern in Faraday about a man with axes for hands." },
+      text: "Silas Wren, caravan factor, pays good silver to reopen the road to Riverside. Nobody will take it. Stravos of Riverside has told every tavern in Faraday about a man with axes for hands. Twice. With wine." },
     { n: 2, title: "The Count", test: () => beat(["castellan", "matriarch", "abbess"]) || (rec().bestAct || 0) >= 2,
-      text: "The toll fort's books don't count coin. They count people: so many from this caravan, so many from that, each with a small mark beside the name. An ear. Every page carries Wren's seal." },
+      text: "The toll fort's books don't count coin. They count people. So many from this caravan, so many from that. A small mark beside every name. An ear. And Wren's seal at the bottom of every page." },
     { n: 3, title: "The Escort", test: () => (rec().bestAct || 0) >= 2 || hist().some((h) => h.act >= 2),
-      text: "Wren's missing escort carried people, not goods: debtors, orphans, deserters, their ears stopped with wax. The sealed account book went with them, beyond the trade road, towards an abbey nobody remembers." },
+      text: "Wren's missing escort didn't carry goods. It carried people. Debtors, orphans, deserters, wax in their ears. The sealed account book went with them. Past the trade road, towards an abbey nobody remembers. Or nobody wants to." },
     { n: 4, title: "Paid to Enter", test: () => beat(["collector", "marshal", "pitchmaster"]) || (rec().bestAct || 0) >= 3,
-      text: "The Oath Collector buys the debts of deserters and sells the debtors on. His ledger matches the account book: names, prices, and one destination. The Abbey." },
+      text: "The Oath Collector buys a deserter's debts, then sells the deserter. His ledger matches the account book. Names. Prices. One destination. The Abbey." },
     { n: 5, title: "The Bells Came Down", test: () => (rec().bestAct || 0) >= 3 || hist().some((h) => h.act >= 3),
-      text: "The abbey has no bells and its monks have no tongues. The prayer cut into its walls is not to any saint. It is to Ca'lestra, the exiled goddess of silence. Mother Wax keeps a candle for every voice she has taken." },
+      text: "The abbey has no bells. Its monks have no tongues. The prayer cut into its walls isn't to any saint. It's to Ca'lestra, the exiled goddess of silence. Mother Wax keeps a candle for every voice she's taken. She has a lot of candles." },
     { n: 6, title: "The Missing Pages", test: () => winsCount() >= 1,
-      text: "The missing pages name Faraday's council as the sellers. Faraday stays clean of the plague because it pays the goddess in other people. Every company that walks out of the Horned Boar is part of the price." },
+      text: "The missing pages name the sellers. Faraday's council, every one of them. Faraday stays clean of the plague because it pays the goddess in other people. Every company that walks out of the Horned Boar is part of the price." },
     { n: 7, title: "Your Own Name", test: () => winsCount() >= 2 || lossesCount() >= 10,
-      text: "Read closely, the pages list mercenary companies, among them every company you led and lost. The contract was never about the road: Faraday hires the companies, the road wears them down, the abbey collects what's left. And the Horned Boar is where the companies are chosen." },
+      text: "Read them closely and the pages list mercenary companies. Every company you led and lost is there. The contract was never about the road. Faraday hires the companies. The road wears them down. The abbey collects what's left. And the companies are chosen at the Horned Boar." },
     { n: 8, title: "Ring the Bells", test: () => bells().ready,
-      text: "Veska Thorn found the abbey's bells, buried under the old ringing-house. Isel knows the hymn that names the dead, and Sereth sings it with her. Ring the bells and every voice Ca'lestra took cries out at once. Her silence breaks, and so does the bargain that keeps Faraday clean. The plague fears only one thing more than silence: a bell that never stops. Somebody will have to keep ringing." },
+      text: "Veska Thorn found the abbey's bells, buried under the old ringing-house. Isel knows the hymn that names the dead. Sereth sings it with her. Ring the bells and every voice Ca'lestra took cries out at once. Her silence breaks. So does the bargain that keeps Faraday clean. The plague fears one thing more than silence. A bell that never stops. Somebody will have to keep ringing." },
   ];
   // Chapter 9 (2026-12-12): time loops, and Reiner is the one looping it.
   CHAPTERS.push({ n: 9, title: "The Voice at the Bar", test: () => !!load()?.found?.bells,
-    text: "Before the abbey turned to Ca'lestra, it rang for Orsound of the Tolling. When the bells came down, his voice was buried with them. Then Helion sold his camp to the goddess: three hundred voices poured into the ground in one night, the ground cracked, and a sliver of Orsound slipped out. It sat down at the bar of the Horned Boar and called itself Reiner. All the power he had was enough to turn time back to the night you stumbled in, again and again. His list is every company he sent down the road to ring the bells for him. Yours was the one that did." });
+    text: "Before the abbey turned to Ca'lestra, it rang for Orsound of the Tolling. When the bells came down, his voice went into the ground with them. Then Helion sold his camp to the goddess. Three hundred voices in one night. The ground cracked, and a sliver of Orsound slipped out. It sat down at the bar of the Horned Boar and called itself Reiner. It had just enough power for one thing. Turning the night back to the one you stumbled in. Again. And again. His list is every company he sent down the road to ring the bells for him. Yours was the one that did." });
   const unlocked = () => CHAPTERS.filter((c) => c.test());
   window.tsStoryChapter = () => unlocked().length;
   // has a particular chapter been unlocked (and, with told, also told at the Boar)?
@@ -131,8 +131,8 @@
     const place = ["the Riverside road", "the Ashen March", "the road to the abbey"][(w?.act || h.act || 1) - 1] || "the road";
     if (w?.abandoned)
       return rnd([
-        `${name} gave up the contract somewhere on ${place} and sent ${comp} home. No shame in it. Well. Some shame.`,
-        `${name} turned ${comp} around on ${place}. Came back through that door without a word and drank alone. I didn't charge for the ale.`,
+        `${name} gave up the contract somewhere on ${place} and sent ${comp} home. No shame in it. Well. Some shame. Bad for business either way.`,
+        `${name} turned ${comp} around on ${place}. Came back through that door without a word. Drank alone. I didn't charge for the ale. Don't tell anyone.`,
       ]);
     // "the False Tollhouse", "the Roadside Cutpurses"; named people stay as they are
     const en = w?.enemy || "";
@@ -150,10 +150,10 @@
   // After chapter 7 the keeper points at whatever the bells still need, one thing at a time.
   function bellsHint() {
     const b = bells();
-    if (!b.bell) return "If anybody knows where the abbey's bells went, it's Veska Thorn. She's been hunting the thing that swallowed the great one for years. Help her catch it.";
-    if (!b.hymn) return "Isel sings the names of the dead. Sereth burned the choir that sang them. If those two ever share a fire, listen to what they sing.";
-    if (!b.sef) return "There's an antlered wildcaller with the Beastmasters who hears voices in running water. Sef. Let her finish listening.";
-    return "You've got everything you need, captain. You just haven't heard it all at once yet. Come back after your next contract.";
+    if (!b.bell) return "If anybody knows where the abbey's bells went, it's Veska Thorn. Years she's been hunting the thing that swallowed the great one. Help her catch it.";
+    if (!b.hymn) return "Isel sings the names of the dead. Sereth burned the choir that sang them. If those two ever share a fire, shut up and listen to what they sing.";
+    if (!b.sef) return "There's a girl with antlers riding with the Beastmasters. Hears voices in running water. Sef. Let her finish listening.";
+    return "You've got everything you need, captain. You just haven't heard it all at once. Come back after your next contract. I'll keep your stool warm.";
   }
 
   /* ── what each person says, by how far the story has come ── */
@@ -161,19 +161,19 @@
     const ch = unlocked().length, runs = hist().length, h = hist()[0];
     const L = {
       keeper: [
-        ...(runs === 0 ? [["keeper", "What can I do for you, weary traveller? Can't say I've seen you in my establishment before."], ["keeper", "A room, an ale, or some talk. Talk is five silver. Everything else is cheaper."]] : []),
-        ...(runs > 0 && lastStory() ? [["keeper", lastStory()], ["keeper", rnd(["That's five silver. I'll put it on your tab. Everyone's on a tab here.", "I tell it better when I'm paid. Most of it's even true.", "Sit. Drink. The road will still be there tomorrow, and so will Wren."])]] : []),
+        ...(runs === 0 ? [["keeper", "What can I do for you, weary traveller? Can't say I've seen you in my establishment before."], ["keeper", "A room, an ale, or some talk. Ale's two bronze. Talk's five silver. The room you don't want to see."]] : []),
+        ...(runs > 0 && lastStory() ? [["keeper", lastStory()], ["keeper", rnd(["That's five silver. I'll put it on your tab. Everyone's on a tab here.", "I tell it better when I'm paid. Most of it's even true.", "Drink. The road will still be there tomorrow. So will Wren. Wren's always there."])]] : []),
         ...(ch >= 2 ? [["keeper", rnd(["Tollbooks that count heads. I've heard worse stories. Not many.", "You've seen the marks in those books. Small ones, like a coin bitten in half. Or an ear."])]] : []),
-        ...(ch >= 5 ? [["keeper", "Say her name quietly in here. Ca'lestra. Some of my regulars don't come back after they hear it said aloud."]] : []),
-        ...(ch >= 6 ? [["keeper", "You read the pages, then. Now you know why the Boar has so many empty chairs. And why I'm the one who fills them."]] : []),
-        ...(seen7() ? [["keeper", rnd(["Thirty silver a company. I never said it was a good price.", "You're still drinking here. I can't decide if that's forgiveness or habit.", "I chose your company because you'd come back. I was right. I'm usually right. It's the worst thing about me."])]] : []),
+        ...(ch >= 5 ? [["keeper", "Say her name quietly in here. Ca'lestra. Some of my regulars don't come back after they hear it said out loud. Bad for business."]] : []),
+        ...(ch >= 6 ? [["keeper", "You read the pages, then. Now you know why the Boar has so many empty chairs. And who fills them."]] : []),
+        ...(seen7() ? [["keeper", rnd(["Thirty silver a company. Never said it was a good price.", "Still drinking here. Can't tell if that's forgiveness or habit. It's usually habit.", "I picked your company because you'd come back. I was right. I'm usually right. Worst thing about me."])]] : []),
         ...(seen7() && !ST?.seen?.[8] ? [["keeper", bellsHint()]] : []),
-        ...(load().found?.bells ? [["keeper", "Best story I ever sold. Shame none of them will hear me tell it."], ["keeper", "Listen. On a still night, from the north window. There. That's them."]] : []),
+        ...(load().found?.bells ? [["keeper", "Best story I ever sold. Shame none of them will hear me tell it."], ["keeper", "North window. Still night. Listen. There. That's them."]] : []),
       ],
       reiner: [
         ["reiner", rnd(runs === 0
-          ? ["You wanna get killed, boy? Just jump down the next well you find. No need to travel that far.", "Another one for the Riverside road! Somebody start a collection for the widows."]
-          : [`That's ${runs} compan${runs === 1 ? "y" : "ies"} I've watched walk out that door. ${runs === 1 ? "It" : "Not one of them"} came back the same.`, "Back again? The well's still there, you know. Cheaper and quicker.", "I'd buy you a drink, but I've learned not to get attached."])],
+          ? ["You wanna get killed, boy? Jump down the next well you find. No need to walk all that way to get sent to the great beyond.", "Another one for the Riverside road! Somebody pass a hat round for the widows."]
+          : [`That's ${runs} compan${runs === 1 ? "y" : "ies"} I've watched walk out that door. ${runs === 1 ? "It" : "Not one of them"} came back the same.`, "Back again? The well's still there, you know. Cheaper. Quicker.", "I'd buy you a drink, but I stopped getting attached. Also, no coin."])],
         ...(runs >= 1 && !load()?.found?.bells ? [["reiner", rnd(["I'd swear you've sat on that exact stool before. Same mud on your boots, too.", "Back already? You only just left. …Never mind. I'm drunk.", "Funny thing about the well. Whatever goes down it comes back up eventually. Usually here."])]] : []),
         ...(winsCount() >= 1 && !load()?.found?.bells ? [["reiner", "You won? Good. Now do it again. …Don't look at me like that. I don't know why I said it either."]] : []),
         ...(ch >= 3 ? [["reiner", "Wax in their ears, they say. Like cattle that mustn't hear the slaughter."]] : []),
@@ -184,19 +184,19 @@
         ...(ST?.seen?.[9] ? [["reiner", rnd(["Hear that? From the north window. That's me. Strange, listening to yourself from across town.", "I'm still keeping the list. It's shorter now. I like it shorter.", "Orsound. Say it once, so I know someone has. Then go back to calling me Reiner. I've grown fond of it."])]] : []),
       ],
       stravos: [
-        ["stravos", rnd(["You! Did you find my goods? A carpet, Thorian silk, worth more than everything you own. If you find it, it is mine.", "I go out with every company now. Someone has to sell you bandages at a fair price.", "Do not look at me like that. I am a merchant, not a coward. The two are often confused."])],
-        ...(ch >= 1 ? [["stravos", "He walked towards us down the road, an old fool, I thought. Then his hands were axes. I still see Adam's face. He wanted to be a merchant like me."]] : []),
-        ...(ch >= 4 ? [["stravos", "The Collector buys people. People! There is no dignity in it. No craftsmanship."]] : []),
-        ...(ch >= 6 ? [["stravos", "I found my carpet, you know. In the abbey. Someone had wrapped a body in it. I could not even bring myself to sell it."]] : []),
+        ["stravos", rnd(["You! Have you found my goods? A carpet. Thorian silk. Worth more than everything you own, and everything your mother owns. If you find it, it is mine. Mine, I say!", "I ride out with every company now. Someone has to sell you bandages at a fair price. Fair to me, at least.", "Do not look at me like that. I am a merchant, not a coward. The two are often confused. Usually by cowards."])],
+        ...(ch >= 1 ? [["stravos", "Some old fool, I thought. A hermit lost in the woods. Then his hands were axes. Adam taught himself sums, you know. Wanted to be a merchant like me. Well. That won't happen now, will it?"]] : []),
+        ...(ch >= 4 ? [["stravos", "The Collector buys people. People! No dignity in it. No craftsmanship. By Talora, a carpet at least has the decency to be beautiful."]] : []),
+        ...(ch >= 6 ? [["stravos", "I found my carpet, you know. In the abbey. Someone had wrapped a body in it. Thorian silk! Around a body! I could not bring myself to sell it. Not for less than forty silver."]] : []),
       ],
       wren: [
         ["wren", rnd(runs === 0
-          ? ["You'll be the new company. Silas Wren. I need the road to Riverside open and an escort's account book recovered. The pay is good, and paid on time."]
-          : ["Back at my table. Good. The road still needs opening, and I still pay on time.", "Another contract, captain. Same road, same terms. My terms don't change; only my companies do."])],
+          ? ["You'll be the new company. Silas Wren. I need the road to Riverside open and my escort's account book back. The pay is good, and it's paid on time. That's more than most in Faraday can say."]
+          : ["Back at my table. Good. The road still needs opening, and I still pay on time.", "Another contract, captain. Same road. Same terms. My terms don't change. My companies do."])],
         ...(ch >= 2 ? [["wren", "You've seen the tollbooks. Faraday is a careful town, captain. Careful towns keep counts."]] : []),
         ...(ch >= 4 ? [["wren", "Debts are owed. Somebody collects them. You'd rather it was me than him, I promise you."]] : []),
         ...(ch >= 6 ? [["wren", "The plague takes someone, captain. Better strangers than Faraday's children. You'd make the same choice. You've made worse ones on my road."]] : []),
-        ...(seen7() ? [["wren", "You've found your own name in the book. Most companies never read that far. I'll pay you extra now that you know the terms. Knowing costs more."]] : []),
+        ...(seen7() ? [["wren", "You've found your own name in the book. Most companies never read that far. I'll pay you extra now you know the terms. Knowing costs more."]] : []),
       ],
     };
     if (who.startsWith("elite:") && window.tsEliteTalk) {
@@ -226,11 +226,11 @@
 
   /* ── chapter reveal scenes (first visit after unlocking) ── */
   const REVEAL = {
-    2: [["keeper", "Your company brought back something heavier than coin. A tollbook from the Riverside fort."], ["stravos", "I read it! I can read, you know. It does not count money. It counts heads. Mine would have been worth, what, four silver?"], ["keeper", "And every page with the factor's seal at the bottom. Drink up. Wren will be in soon, and he'll smile at you."]],
-    3: [["reiner", "Heard your lot got past the river. Further than most."], ["keeper", "They found the escort's tracks. Chains in the wagon beds. Wax in the dead men's ears."], ["wren", "A tragedy. Bandits, I expect. The account book is what matters, captain. Bring it back and we'll say no more about it."]],
-    4: [["keeper", "The Oath Collector kept a ledger. Your company brought me a page of it."], ["keeper", "Debts bought, debtors sold, and one place at the bottom of every line: the Abbey."], ["stravos", "There is no dignity in it! A man should be robbed for his carpets, not for himself."]],
-    5: [["keeper", "So you've seen the abbey. No bells. No tongues. No names spoken."], ["keeper", "There's a name on those walls, though. I'll say it once, quietly. Ca'lestra."], ["reiner", "…don't."], ["keeper", "The goddess of silence. Thrown out of heaven for wanting the world quiet. Somebody up there let her back in."], ["keeper", "Before her, that abbey rang for someone else. Nobody remembers who. Bells don't keep names."], ["narrator", "Reiner puts his cup down very carefully, and doesn't laugh at anyone for the rest of the night."]],
-    6: [["keeper", "You've read the missing pages. Faraday's council, all of them, signing for heads like they're buying grain."], ["keeper", "The plague never comes here. You know why now. Every company that leaves my inn is part of the payment. So was yours."], ["wren", "Sit down, captain. You know what this town is. The question is what you'll do about it, and how much you'll want paying."]],
+    2: [["keeper", "Your company brought back something heavier than coin. A tollbook. From the Riverside fort."], ["stravos", "I read it! I can read, you know. I read contracts for breakfast. It does not count money. It counts heads. Mine would have been worth, what, four silver? Four! I am insulted."], ["keeper", "Every page sealed by the factor. Drink up. Wren will be in soon. He'll smile at you. Don't smile back."]],
+    3: [["reiner", "Heard your lot got past the river. Further than most. Further than me, and I've been everywhere."], ["keeper", "They found the escort's tracks. Chains in the wagon beds. Wax in the dead men's ears."], ["wren", "A tragedy. Bandits, I expect. The account book is what matters, captain. Bring it back and we'll say no more about it. We'll say nothing at all, in fact."]],
+    4: [["keeper", "The Oath Collector kept a ledger. Your company brought me a page of it. I've read worse. Not much worse."], ["keeper", "Debts bought, debtors sold, and one place at the bottom of every line: the Abbey."], ["stravos", "There is no dignity in it! A man should be robbed for his carpets, not for himself. Civilised people know that."]],
+    5: [["keeper", "So you've seen the abbey. No bells. No tongues. No names."], ["keeper", "There's a name on those walls, though. I'll say it once, quietly. Ca'lestra."], ["reiner", "…don't."], ["keeper", "The goddess of silence. Torn out of the pantheon for wanting the world quiet. Somebody let her back in."], ["keeper", "Before her, that abbey rang for someone else. Nobody remembers who. Bells don't keep names."], ["narrator", "Reiner puts his cup down. Carefully. He doesn't laugh at anyone for the rest of the night. First time in years."]],
+    6: [["keeper", "You've read the missing pages. Faraday's council. All of them. Signing for heads like they're buying grain."], ["keeper", "The plague never comes here. Now you know why. Every company that leaves my inn is part of the payment. So was yours."], ["wren", "Sit down, captain. You know what this town is now. The only question is what you'll do about it. And how much you'll want paying."]],
   };
   // Chapter 7 reads your own losses out of the account book, so it is built when it plays.
   REVEAL[7] = () => {
@@ -239,56 +239,56 @@
     const more = fallen.length > 5 ? [["narrator", `And on down the page in the same small, careful hand. ${fallen.length} companies in all. Every one of them yours.`]] : [];
     const none = [["narrator", "There is a blank line under the last entry. Your company's seal has already been pressed into the wax beside it."]];
     return [
-      ["keeper", "Sit down. Not that chair. This one, where I can see your hands."],
-      ["keeper", "I read the missing pages again last night. Properly, this time. A candle, a bottle, and nobody watching."],
+      ["keeper", "Sit down. Not that chair. This one. Where I can see your hands."],
+      ["keeper", "I read the missing pages again last night. Properly, this time. A candle, a bottle, nobody watching."],
       ["keeper", "They don't list caravans, captain. They list companies. Mercenary companies, hired in Faraday, walked down the Riverside road, and paid out at the abbey."],
       ...(fallen.length ? named : none),
       ...more,
-      ...(fallen.length ? [["keeper", "Your companies. Every one you led and lost. Somebody wrote them down before they ever left my inn."]] : [["keeper", "You haven't lost a company yet. The book is patient. It has the line ready."]]),
+      ...(fallen.length ? [["keeper", "Your companies. Every one you led and lost. Somebody wrote them down before they ever walked out of my inn."]] : [["keeper", "You haven't lost a company yet. The book is patient. It has the line ready."]]),
       ["reiner", "…I keep a list too. Mine's longer."],
-      ["keeper", "The contract was never about the road. Faraday hires a company. The road wears it down. The abbey collects whatever's left. Wren signs for the delivery."],
+      ["keeper", "The contract was never about the road. Faraday hires a company. The road wears it down. The abbey collects what's left. Wren signs for the delivery."],
       ["captain", "And who chooses the company?"],
       ["keeper", "I do."],
-      ["keeper", "Wren's agents sit at my corner table. I tell them who's hungry enough, who's desperate enough, who won't ask questions. Five silver a story. Thirty a company."],
+      ["keeper", "Wren's agents sit at my corner table. I tell them who's hungry enough. Who's desperate enough. Who won't ask questions. Five silver a story. Thirty a company."],
       ["captain", "You sold us."],
-      ["keeper", "I sold your story. The company you sold yourself, the day you took the contract. I only wrote the price down."],
-      ["keeper", "Hit me if you like. Most of them would have. I'll still be here when you come back. Somebody has to tell it right."],
-      ["narrator", "Reiner has his own list out on the bar. It's longer than the keeper's book. Some of the companies on it are yours, under captains you don't remember leading."],
-      ["reiner", "Don't ask me how. I'd tell you if I could. Something took my voice a long time ago, and it only left me enough for jokes."],
+      ["keeper", "I sold your story. The company you sold yourself, the day you signed. I only wrote down the price."],
+      ["keeper", "Hit me if you like. Most would. I'll still be here when you come back. Somebody has to tell it right."],
+      ["narrator", "Reiner has his own list out on the bar. It's longer than my book. Some of the companies on it are yours. Under captains you don't remember leading."],
+      ["reiner", "Don't ask me how. I'd tell you if I could. Something took my voice a long time ago. Left me just enough for jokes."],
     ];
   };
 
   // Chapter 9: after the bells are rung, Reiner can finally say who he was.
   REVEAL[9] = () => [
-    ["keeper", "His stool's empty. First time since I opened. Go on, he's waiting outside. He asked for you."],
-    ["narrator", "Reiner is standing in the yard, looking north. You've heard his voice a hundred times. You've never heard it like this: clear, low, and very old."],
+    ["keeper", "His stool's empty. First time since I opened. Go on. He's waiting outside. Asked for you."],
+    ["narrator", "Reiner stands in the yard, looking north. You've heard that voice a hundred times. Never like this. Clear. Low. Very old."],
     ["reiner", "Listen. That's them. That's me."],
-    ["reiner", "My name is Orsound. Orsound of the Tolling. The abbey rang for me once. When they turned to her, they took my bells down and buried them, and my voice went into the ground with them."],
-    ["reiner", "Then your Golden Captain sold his camp to her. Three hundred voices, poured into the ground in a single night. She'd never swallowed so much at once. The ground cracked, and a sliver of me slipped out through the crack."],
-    ["reiner", "That sliver sat down at a bar and drank. It had enough strength for one thing. It could turn the night back. Back to the night you stumbled through that door."],
-    ["reiner", "So I did. Every time your company fell, I turned it back and laughed at you, and sent you down the road again. That's my list. Every one of them was you, trying."],
-    ["narrator", "You ask him the only thing that matters. Why you."],
-    ["reiner", "I caught you in Helion's camp, the night the gate opened. Everyone else in that camp was screaming. You were listening. I needed someone who'd listen."],
-    ["reiner", "I'm sorry about the well jokes. They were the only true things I was allowed to say."],
+    ["reiner", "My name is Orsound. Orsound of the Tolling. The abbey rang for me once. When they turned to her, they took my bells down and buried them. My voice went into the ground with them."],
+    ["reiner", "Then your Golden Captain sold his camp to her. Three hundred voices in a single night. She'd never swallowed so much at once. The ground cracked. A sliver of me slipped out."],
+    ["reiner", "That sliver sat down at a bar and drank. It had strength for one thing. Turning the night back. Back to the night you stumbled through that door."],
+    ["reiner", "So I did. Every time your company fell, I turned it back. Laughed at you. Sent you down the road again. That's my list. Every one of them was you. Trying."],
+    ["narrator", "You ask him the only thing that matters. Why you?"],
+    ["reiner", "I caught you in Helion's camp, the night the gate opened. Everyone else was screaming. You were listening. I needed someone who'd listen."],
+    ["reiner", "Sorry about the well jokes. They were the only true things I was allowed to say."],
     ["reiner", "Ask Helion what he opened that night, if you ever see him again. I don't think he's ever asked himself."],
-    ["keeper", "He came back in afterwards and bought a round. For everyone. First time in all these years. Orsound, he says. I'm keeping Reiner."],
+    ["keeper", "He came back in after and bought a round. For everyone. First time in all these years. Orsound, he says. But he's keeping Reiner."],
   ];
 
   // Chapter 8 brings the three who know about the bells to one table.
   REVEAL[8] = () => {
     const b = bells();
     return [
-      ["keeper", "Three of your old hands have sat at my tables all week, and not one of them is drinking. That's how I know it's serious."],
-      ["elite:veska", "I found them. Under the old ringing-house, a fathom down. Seven bells, and the great one the Bell-Eater swallowed. It spat it out when it died."],
-      ["elite:isel", "And I know what to sing while they ring. The old hymn, the one that names the dead. Sereth knows the tune. He's sung it with me."],
+      ["keeper", "Three of your old hands have sat at my tables all week. Not one of them drinking. That's how I know it's serious."],
+      ["elite:veska", "I found them. Under the old ringing-house, a fathom down. Seven bells. And the great one the Bell-Eater swallowed. Spat it out when it died."],
+      ["elite:isel", "And I know what to sing while they ring. The old hymn. The one that names the dead. Sereth knows the tune. He's sung it with me."],
       ...(b.sef
         ? [["sef", "The water's been asking for this since before I had antlers. Ring them, and everyone down there gets their voice back. They'll tell you the order."]]
         : [["keeper", "You'll need someone who hears the water, though. Bells rung in the wrong order are just noise. There's an antlered girl with the Beastmasters who hears it. Sef."]]),
-      ["keeper", "Here's the verse they leave out of the hymn. Faraday is clean because the goddess is fed. Ring those bells and she starves, and the plague comes looking for the cleanest town on the road."],
+      ["keeper", "Here's the verse they leave out of the hymn. Faraday is clean because the goddess is fed. Ring those bells and she starves. Then the plague comes looking for the cleanest town on the road."],
       ["reiner", "…so Faraday dies."],
-      ["keeper", "Unless somebody keeps ringing. The plague fears one thing more than silence: a bell that never stops. Day and night, in shifts, for as long as the ringers live."],
+      ["keeper", "Unless somebody keeps ringing. The plague fears one thing more than silence. A bell that never stops. Day and night. In shifts. For as long as the ringers live."],
       ["keeper", "Whoever rings them doesn't come back here, captain. Think about that before you sign Wren's next contract."],
-      ["narrator", "Reiner hasn't stood up from his stool in all the time you've known him. He stands up now."],
+      ["narrator", "In all the time you've known him, Reiner hasn't once got up from that stool. He gets up now."],
       ["reiner", "Ring them."],
     ];
   };
@@ -363,12 +363,12 @@
     const last = ch[ch.length - 1];
     $("#app").innerHTML =
       `<section class="tsb-boar road-stop-scene road-stop-inn act-1"><div class="tsb-wrap">` +
-      `<div class="tsb-head"><small>FARADAY · AT THE HEAD OF THE TRADE ROAD</small><h1>The Horned Boar</h1><p>Rundown enough that nobody asks questions; not so rundown that somebody shanks you for your face.</p></div>` +
+      `<div class="tsb-head"><small>FARADAY · AT THE HEAD OF THE TRADE ROAD</small><h1>The Horned Boar</h1><p>Rundown enough that nobody asks questions. Not so rundown that somebody shanks you for your face.</p></div>` +
       `<div class="tsb-grid"><div class="tsb-col">` +
       `<article class="tsb-card tsb-story"><small>${story ? "THE KEEPER'S STORY · FIVE SILVER" : "THE KEEPER"}</small><p>${esc(story || "\"What can I do for you, weary traveller? A room, an ale, or some talk.\"")}</p></article>` +
       `<article class="tsb-card tsb-chapter"><small>WHAT THE COMPANY KNOWS · CHAPTER ${last.n} OF ${CHAPTERS.length}</small><h3>${esc(last.title)}</h3><p>${esc(last.text)}</p><button onclick="tsBoarKnows()">Everything so far →</button></article>` +
       `</div><div class="tsb-col"><h2>At the tables</h2><div class="tsb-seats">${people.map((p) => seat(p, DOING[p])).join("")}${regulars.map((p) => seat(p, DOING_EL(p.slice(6)))).join("")}</div>` +
-      `<article class="tsb-card tsb-wren"><div class="tsb-wrenrow">${portrait(wrenGone ? "keeper" : "wren")}<div><small>${wrenGone ? "THE CORNER TABLE · EMPTY" : "THE CORNER TABLE"}</small><p>${wrenGone ? "Wren's chair is empty since you exposed the council. Somebody else has left a contract on the table, in the same handwriting." : "Factor Silas Wren is waiting, with a contract and a pen."}</p></div></div>` +
+      `<article class="tsb-card tsb-wren"><div class="tsb-wrenrow">${portrait(wrenGone ? "keeper" : "wren")}<div><small>${wrenGone ? "THE CORNER TABLE · EMPTY" : "THE CORNER TABLE"}</small><p>${wrenGone ? "Wren's chair has been empty since you exposed the council. Somebody left a contract on the table anyway. Same handwriting." : "Factor Silas Wren is waiting, with a contract and a pen."}</p></div></div>` +
       `<div class="actions"><button class="primary" onclick="tsBoarContract()">Take the contract →</button>${wrenGone ? "" : `<button onclick="tsBoarTalk('wren')">Talk to Wren</button>`}<button onclick="menu()">Leave</button></div></article>` +
       `</div></div></div></section>`;
     // first visit ever: the prologue; later visits: reveal any chapter not yet told
@@ -381,17 +381,17 @@
       ST.seen.stumble = true;
       store();
       const MARK = {
-        merc: "Gold trim on that collar, under the mud. I'd cut it off before anyone else sees it.",
-        cult: "There's wax in your ear. I won't ask whose prayer that is. Don't tell me.",
-        prisoner: "That's a chain mark on your wrist. Nobody here will ask about it. Nobody here asks about anything.",
+        merc: "Gold trim on that collar, under the mud. I'd cut it off. Some of my regulars hold a grudge against gold.",
+        cult: "Wax in your ear. Whose prayer is that? No. Don't tell me. Some stories I don't buy.",
+        prisoner: "Chain mark on your wrist. Nobody here will ask. Nobody here asks about anything. That's why they drink here.",
       };
       return say([
-        ["keeper", "Sit down before you fall down. No, not on the floor. There."],
-        ["reiner", "Look at this one. Went down the well already, by the look of it, and the well spat it back up."],
-        ["keeper", "You don't know where you are. I've seen that look before. Faraday. The Horned Boar. You walked in with nothing but whatever's in that fist."],
+        ["keeper", "Sit down before you fall down. Not the floor. The stool. There."],
+        ["reiner", "Look at this one. Went down the well already, by the smell of it. And the well spat it back up."],
+        ["keeper", "Faraday. The Horned Boar. That's where you are. You walked in with mud to the knees, an empty purse, and something in your fist you won't let go of. Who you are, I'll find out. I always do."],
         ["keeper", MARK[ST.origin.who] || MARK.merc],
-        ["keeper", "Somebody with nothing to remember has nothing to lose. Factor Wren is hiring companies at the corner table. Nobody else will take his contract: there's a man in the woods towards Riverside with axes where his hands should be."],
-        ["keeper", "Talk to him when you can stand. I'll put the ale on your tab. Everyone's on a tab here."],
+        ["keeper", "A man with nothing to remember has nothing to lose. Wren likes that kind. Corner table. He's hiring, and nobody else will take his contract. There's a man in the woods towards Riverside with axes where his hands should be."],
+        ["keeper", "Talk to him when you can stand. The ale goes on your tab. Everyone's on a tab here."],
       ]);
     }
     if (!ST.seen.prologue) {
@@ -399,9 +399,9 @@
       store();
       return say([
         ["keeper", "What can I do for you, weary traveller? Can't say I've seen you in my establishment before."],
-        ["reiner", "Another one for the Riverside road! You wanna get killed? Just jump down the next well. Cheaper."],
-        ["keeper", "Ignore him. You'll be the company Wren sent for. There's a man in the woods towards Riverside with axes where his hands should be. Stravos of Riverside saw him."],
-        ["keeper", "Nobody else would take Wren's contract after that story. So he's paying double. He's in the corner, when you're ready."],
+        ["reiner", "Another one for the Riverside road! You wanna get killed, boy? Jump down the next well you find. No need to walk all that way to get sent to the great beyond."],
+        ["keeper", "Ignore him. Most do. You'll be the company Wren sent for. There's a man in the woods towards Riverside. Old. Ponytail. Axes where his hands should be. Stravos of Riverside saw him. He's told every table in Faraday. Twice."],
+        ["keeper", "Nobody would touch Wren's contract after that story. So he pays double. Corner table. He's good at waiting."],
       ]);
     }
     // the loop, made visible: after Expose or Sell, you wake on the same stool (Reiner turned the night back)
@@ -409,13 +409,13 @@
     const wake = lastH?.win && ["expose", "sell"].includes(lastH.ending) && ST.seen.wakeAt !== hist().length
       ? (ST.seen.wakeAt = hist().length, ST.seen.woke = (ST.seen.woke || 0) + 1, ST.seen.woke === 1
           ? [
-              ["narrator", "You finished it. You remember finishing it: the pages, the choice, the road home."],
-              ["narrator", "And you're sitting on the same stool at the Horned Boar. The same mud on your boots. The keeper is polishing the same glass."],
+              ["narrator", "I've seen that look before. A man who finished something, and woke up before it started."],
+              ["narrator", "Same stool. Same mud on your boots. I'm polishing the same glass. Still dirty."],
               ["reiner", "Back already? You only just left."],
-              ["narrator", "Nobody else seems to notice. Wren is at the corner table with the same contract, as if you'd never signed it."],
+              ["narrator", "Wren sits at the corner table with the same contract. Nobody else notices. Nobody here ever does."],
               ["keeper", "You look like you've seen a ghost. Sit. Drink. Whatever it was, the road will still be there tomorrow."],
             ]
-          : [["narrator", rnd(["Same stool. Same mud. Same glass. You finished it, and the night has turned back again.", "You blink, and the Horned Boar is all around you again. Reiner raises his cup to you before you've said a word."])]])
+          : [["narrator", rnd(["Same stool. Same mud. Same glass. You finished it, and the night turned back again. Reiner doesn't even look up.", "You blink, and the Horned Boar is all around you again. Reiner raises his cup to you before you've said a word."])]])
       : [];
     if (wake.length) store();
     if (todo.length) {
@@ -539,14 +539,14 @@
 
   /* ── chapters discovered on the road ── */
   const FOUND = {
-    2: [["narrator", "Among the fort's ledgers, your company finds a tollbook."], ["captain", "These aren't tolls. They're heads. So many from this caravan, so many from that one."], ["narrator", "Each name has a small mark beside it, like a coin bitten in half. Or an ear. And at the bottom of every page is a seal you've seen before: Factor Wren's."]],
-    3: [["narrator", "Beyond the trade road, the escort's wagons lie in a ditch, stripped bare."], ["captain", "Chains in the wagon beds. Not cargo chains."], ["narrator", "The dead men's ears are stopped with wax, the way you'd calm cattle before the slaughter. The account book is gone. The tracks lead towards an abbey nobody remembers."]],
+    2: [["narrator", "Among the fort's ledgers, your company finds a tollbook. Heavier than it should be."], ["captain", "These aren't tolls. They're heads. So many from this caravan, so many from that one."], ["narrator", "A small mark beside every name. Like a coin bitten in half. Or an ear. At the bottom of every page, a seal you've seen before. Factor Wren's."]],
+    3: [["narrator", "Past the trade road, the escort's wagons lie in a ditch. Stripped to the boards."], ["captain", "Chains in the wagon beds. Not cargo chains."], ["narrator", "Wax in the dead men's ears. The way you'd calm cattle before the slaughter. The account book is gone. The tracks lead towards an abbey nobody remembers."]],
     4: [["narrator", "Your company takes a ledger from the Collector's clerks."], ["captain", "Debts bought. Debtors sold. There's a price here for a child."], ["narrator", "And one destination written at the end of every line. The Abbey."]],
-    5: [["narrator", "The Bellless Abbey. The towers stand empty where the bells should hang."], ["captain", "The monks won't speak to us. They can't. Someone took their tongues."], ["narrator", "Cut into the wall above the gate is a prayer, and it isn't to any saint. It's to Ca'lestra, the goddess of silence. Mother Wax lights a candle as you pass. One more for her collection."]],
-    6: [["narrator", "The missing pages, at last."], ["captain", "Faraday's council. Every one of them, signing for people like they're buying grain."], ["narrator", "Faraday stays clean because it pays the goddess in other people. Every company that leaves my inn is part of the price. So was yours. Now choose what it's worth."]],
+    5: [["narrator", "The Bellless Abbey. Empty towers where the bells should hang. Not a sound."], ["captain", "The monks won't speak to us. They can't. Someone took their tongues."], ["narrator", "There's a prayer cut into the wall above the gate. It isn't to any saint. It's to Ca'lestra, the goddess of silence. Mother Wax lights a candle as you pass. One more for her collection."]],
+    6: [["narrator", "The missing pages, at last."], ["captain", "Faraday's council. Every one of them, signing for people like they're buying grain."], ["narrator", "Faraday stays clean because it pays the goddess in other people. Every company that leaves my inn is part of the price. So was yours. Now decide what it's worth."]],
   };
   const OPEN = {
-    2: { castellan: "Among the fort's ledgers, your company finds a tollbook.", matriarch: "In the wolves' den, among the bones, lies a toll-rider's satchel. Inside it is a tollbook.", abbess: "On the Abbess's altar, under the ash, lies a tollbook from the Riverside fort." },
+    2: { castellan: "Among the fort's ledgers, your company finds a tollbook. Heavier than it should be.", matriarch: "In the wolves' den, among the bones, lies a toll-rider's satchel. Inside it is a tollbook.", abbess: "On the Abbess's altar, under the ash, lies a tollbook from the Riverside fort." },
     4: { collector: "Your company takes a ledger from the Collector's clerks.", marshal: "In the Marshal's baggage, wrapped in a torn banner, is a ledger with the Collector's mark.", pitchmaster: "In the Pitchmaster's tent, under the chalk maps, is a ledger with the Collector's mark." },
   };
   function discover(n, then) {
@@ -628,11 +628,11 @@
 
   /* ── Stravos keeps the merchant's stall ── */
   const STRAVOS = [
-    "Stravos of Riverside, at your service. Fair prices, for a road this dangerous.",
+    "Stravos of Riverside, at your service! The most well-regarded merchant on this godforsaken road. Fair prices. Mostly.",
     "Do not touch the silk unless you are buying the silk.",
-    "I follow the companies now. Someone must sell you bandages before the axes come.",
+    "I follow the companies now. Someone must sell you bandages before the axes come. At a fair price. Fair to me.",
     "If you find a Thorian carpet out there, it is mine. I will pay a finder's fee. A small one.",
-    "Everything here is honestly stolen from people who no longer need it.",
+    "Everything here is honestly taken from people who no longer need it. The dead do not haggle. A blessing.",
   ];
   const priorShop = window.shop;
   window.shop = shop = function () {
@@ -807,7 +807,7 @@
       if (typeof discover === "function") discover("ts_brakkus");
       a.tsBrakkusDone = "Brakkus counts the coins twice and pockets them. \"Skrall can wait. He's waited four years.\"";
     }
-    if (opt === "leave") a.tsBrakkusDone = "Brakkus nods and walks into the fog alone. Somewhere in the woods, something starts to sing.";
+    if (opt === "leave") a.tsBrakkusDone = "Brakkus nods and walks into the fog alone. Somewhere in the woods, something starts to sing. Steel on steel.";
     save();
     stranger();
   };
@@ -835,10 +835,10 @@
     storySet("skrall", f === "spare" ? "spared" : "killed");
     if (f === "spare") {
       R.journal.push("Spared Skrall the Ravager. Brakkus joined the company.");
-      say([["skrall", "Helion made the choice and I followed. I regret nothing."], ["skrall", "But I won't kill a pup that still has fire in him. You'll find the others. They won't be as kind."]], () => upgradeBrakkus("pupil", "Brakkus watches the old man vanish into the fog, and lowers his axe."));
+      say([["skrall", "Helion made the choice and I followed. I regret nothing."], ["skrall", "But I won't kill a pup that still has fire in him. You'll find the others. They won't be as kind."]], () => upgradeBrakkus("pupil", "Brakkus watches the old man vanish into the fog. The black axe sinks back into his arm."));
     } else {
       R.journal.push("Skrall the Ravager is dead. Brakkus joined the company.");
-      say([["brakkus", "That's for the camp. For all of them."], ["narrator", "The axes stop singing. For a moment, the woods are almost quiet."]], () => upgradeBrakkus("avenged", "One name crossed off. Three to go."));
+      say([["brakkus", "That's for the camp. For all of them."], ["narrator", "The axes stop singing. For a moment the woods are quiet. Only the drip of wet leaves."]], () => upgradeBrakkus("avenged", "One name crossed off. Three to go."));
     }
     save();
   };
@@ -868,14 +868,14 @@
       R.hp = Math.min(R.hp, R.max);
       if (B) B.hp = Math.min(B.hp, R.max);
       R.journal.push("Iron-blooded: Corruption 3. Your units hit harder; your captain's maximum health falls by 5.");
-      setTimeout(() => window.tsNarrate && window.tsNarrate("Iron in the blood now. Your soldiers hit harder. Your captain sleeps worse."), 1200);
+      setTimeout(() => window.tsNarrate && window.tsNarrate("Iron in the blood now. Your soldiers hit harder. Your captain sleeps worse. Most nights not at all."), 1200);
     }
     if (corr() >= 5 && !R.tsDraghulOwn) {
       R.tsDraghulOwn = true;
       R.journal.push("Draghul's own: Corruption 5.");
       setTimeout(() => window.tsNarrate && window.tsNarrate("Draghul's own. Whatever walks back into my inn, it won't be the company that left it."), 5600);
     }
-    if (R.deck.includes("ts_brakkus")) setTimeout(() => upgradeBrakkus("draghul", "The iron in your company calls to the iron in Brakkus. The runes climb to his shoulder."), 700);
+    if (R.deck.includes("ts_brakkus")) setTimeout(() => upgradeBrakkus("draghul", "The iron in your company calls to the iron in Brakkus. The runes climb to his shoulder. He doesn't scratch at them anymore."), 700);
     save();
     try { header(); } catch (e) {}
   }
@@ -950,14 +950,14 @@
         say([["brakkus", "Helion. Do you remember the waterboy? You taught me to swim."]]);
       }
       say(iron
-        ? [["helion", "There you are. I can smell the iron on you, captain."], ["helion", "You said yes to him a long time ago. You just haven't said it to me yet."], ["narrator", "Helion. The Golden Captain. He doesn't ask. He holds out his hand as if you've already shaken it."]]
-        : [["helion", "Captain. You've read the pages. So did I, once, at these same gates."], ["helion", "Faraday sold my company the way it sold yours. I found a better buyer."], ["helion", "Help me kill the thing under the bells, and your company walks out free and strong. Draghul pays. He always pays."], ["narrator", "Helion. The Golden Captain. He still keeps a lock of hair in his glove, and he can't remember whose it is."]]);
+        ? [["helion", "There you are. I can smell the iron on you, captain."], ["helion", "You said yes to him a long time ago. You just haven't said it to me yet."], ["narrator", "Helion. The Golden Captain. He doesn't ask. He holds out his hand like you've already shaken it."]]
+        : [["helion", "Captain. You've read the pages. So did I, once, at these same gates."], ["helion", "Faraday sold my company the way it sold yours. I found a better buyer."], ["helion", "Help me kill the thing under the bells, and your company walks out free and strong. Draghul pays. He always pays."], ["narrator", "Helion. The Golden Captain. He keeps a lock of hair in his glove. He can't remember whose."]]);
     }, 400);
   });
   TS_EVENTS.on("run:end", ({ win, ending }) => {
     if (!(win && ending === "helion")) return;
     const p = document.querySelector("#app .journey-stop article > p");
-    if (p) p.textContent = "You stand beside Helion when the Saint falls. The silence breaks, and something else fills it: a song of iron. Your company walks out of the abbey stronger than any company in Tsáragor, and their weapons have started to grow into their hands. Faraday's next caravans meet a new kind of toll on the road. Draghul pays. He always pays.";
+    if (p) p.textContent = "You stand beside Helion when the Saint falls. The silence breaks. Something else fills it. A song of iron. Your company walks out of the abbey stronger than any company in Tsáragor. Their weapons have started growing into their hands. Faraday's next caravans meet a new kind of toll on the road. Draghul pays. He always pays.";
     const h = document.querySelector("#app .journey-stop h1");
     if (h) h.textContent = "Helion's Bargain.";
     const ep = document.querySelector("#app .tsb-epitaph");

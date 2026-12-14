@@ -45,17 +45,17 @@
   const ORIGINS = {
     merc: {
       label: "A sword in the Golden Captain's company.",
-      mem: "Gold-trimmed mail. A captain who knew your name and said it like a promise.",
+      mem: "Gold-trimmed mail. A captain who knew your name and said it like a promise. Four years of it.",
       co: 0,
     },
     cult: {
       label: "A follower of the quiet goddess.",
-      mem: "Wax in your ears. A prayer you were never allowed to say aloud. A sign drawn under your collar.",
+      mem: "Wax in your ears. A prayer you were never allowed to say out loud. A sign drawn under your collar.",
       co: 1,
     },
     prisoner: {
       label: "Somebody's property.",
-      mem: "A cage on a wagon bed. A chain. Being counted every morning by a man who never looked up.",
+      mem: "A cage on a wagon bed. A chain. Counted every morning by a man who never looked up from his ledger.",
       co: 2,
     },
   };
@@ -67,54 +67,54 @@
 
   /* ── the night, by origin ── */
   const CAMP = {
-    open: "The camp sat in a bend of the river: three hundred souls under one banner. Soldiers, cooks, farriers, and children who ran water up from the river for a copper a day. Helion's company. They called him the Golden Captain, and nobody in that camp could remember a contract he had lost.",
-    merc: "You had marched under his banner for four years. You knew the watchwords, the songs, and which of the cooks watered the ale. That night you had the second watch at the river gate.",
-    cult: "You had come to the camp the way the goddess's people go everywhere: quietly, under another name. You carried water, mended harness, and listened. The quiet goddess wanted to know what the Golden Captain was about to buy.",
-    prisoner: "You were not one of his. You were something he carried: chained in a cage on the back of a wagon with five others, fed once a day, counted every morning. Nobody told you who had paid for you, or who was going to.",
-    close: "It was a warm night. A boy was singing by the water barrels. You remember that. You remember almost nothing after it.",
+    open: "The camp sat in a bend of the river. Three hundred souls under one banner. Soldiers, cooks, farriers, and children who hauled water up from the river for a copper a day. Helion's company. They called him the Golden Captain. Nobody in that camp could remember a contract he'd lost.",
+    merc: "Four years under his banner. You knew the watchwords. The songs. Which of the cooks watered the ale. That night you had the second watch at the river gate.",
+    cult: "You came to the camp the way the goddess's people go everywhere. Quietly. Under another name. You carried water. Mended harness. Listened. The quiet goddess wanted to know what the Golden Captain was about to buy.",
+    prisoner: "You weren't one of his. You were something he carried. A cage on the back of a wagon, five others in it with you, the straw stinking of all six. Fed once a day. Counted every morning. Nobody told you who had paid for you. Or who was going to.",
+    close: "A warm night. Flies over the water barrels. A boy singing beside them. You remember that. You remember almost nothing after.",
   };
   const GATE = {
     merc: {
       art: "gate",
-      text: "Past midnight there's a knock at the river gate: three short, one long. Anders has the gate with you. He doesn't ask for the watchword. He just lifts the bar, and men in grey cloaks come through without a lantern between them. \"Captain's guests,\" Anders says. \"Don't look at them.\"",
+      text: "Past midnight, a knock at the river gate. Three short. One long. Anders has the gate with you. He doesn't ask for the watchword. He lifts the bar, and men in grey cloaks come through without a lantern between them. \"Captain's guests,\" Anders says. \"Don't look at them.\"",
       stop: "Draw your sword and call the watch.",
       away: "Look away. The captain's business is the captain's.",
       help: "Help Anders with the bar.",
     },
     cult: {
       art: "gate",
-      text: "Past midnight you're down at the river with the water skins when Anders lifts the bar of the river gate for men in grey cloaks. No lantern. The last of them passes close, and under his hood he draws the quiet goddess's sign at you with one finger. He knows what you are.",
+      text: "Past midnight. You're down at the river with the water skins when Anders lifts the bar of the river gate. Men in grey cloaks. No lantern. The last one passes close. Under his hood, one finger draws the quiet goddess's sign at you. He knows what you are.",
       stop: "Shout for the watch.",
       away: "Lower your eyes and keep filling the skins.",
       help: "Answer the sign.",
     },
     prisoner: {
       art: "cage",
-      text: "Past midnight the cage wagon rocks as someone climbs onto the step. Anders, with a lantern, and behind him men in grey cloaks. They don't look at the others. They look at you. One of them counts on his fingers, nods, and writes something down. \"That one,\" he says. \"Alive.\"",
+      text: "Past midnight the cage wagon rocks. Someone on the step. Anders, with a lantern, and behind him men in grey cloaks. They don't look at the others. They look at you. One of them counts on his fingers. Nods. Writes something down. \"That one,\" he says. \"Alive.\"",
       stop: "Rattle the cage and scream for anyone.",
       away: "Stay silent. Make yourself small.",
       help: "Hold the stranger's eye.",
     },
   };
   const AFTER_GATE = {
-    stop: "Nobody comes. Nobody was ever going to come. Somewhere behind the tents, the first fire catches.",
-    away: "It's the easiest thing you've ever done. A moment later, behind the tents, the first fire catches.",
+    stop: "Nobody comes. Nobody was ever going to. Somewhere behind the tents, the first fire catches.",
+    away: "Easiest thing you've ever done. A moment later, behind the tents, the first fire catches.",
     help: "Whatever it meant, it changed nothing. Or it changed everything. Behind the tents, the first fire catches.",
   };
   const RAID = {
-    merc: "Raiders come over the palisade with torches in their teeth. Your squad is already running towards you. Somebody shoves a shield into your hands.",
-    cult: "Raiders come over the palisade with torches. The camp's cooks and farriers look around for someone to tell them what to do, and for some reason they look at you.",
-    prisoner: "Raiders come over the palisade with torches. A burning tent collapses onto the cage wagon and the door springs open. Somebody throws you a sword, hilt first. The other prisoners are already out.",
+    merc: "Raiders come over the palisade, torches in their teeth. Your squad is already running to you. Somebody shoves a shield into your hands. It smells of someone else's sweat.",
+    cult: "Raiders come over the palisade with torches. The cooks and farriers look around for someone to tell them what to do. For some reason, they look at you.",
+    prisoner: "Raiders come over the palisade with torches. A burning tent comes down on the cage wagon and the door springs open. Somebody throws you a sword. Hilt first. The others are already out.",
   };
   const GUARD = {
-    open: "The raiders break and run, and only then do you see they were never the attack. They were the noise. Down the main lane, between the burning tents, the Golden Guard is walking in step. Helion's own. They aren't fighting the fire. They're killing everyone who runs from it.",
-    merc: "Your own banner. Your own brothers. One of them raises a hand to you, as if in greeting, then levels his spear.",
-    cult: "The man in the grey cloak walks behind them, writing names.",
+    open: "The raiders break and run. Only then do you see it. They were never the attack. They were the noise. Down the main lane, between the burning tents, the Golden Guard walks in step. Helion's own. They aren't fighting the fire. They're killing everyone who runs from it.",
+    merc: "Your own banner. Your own brothers. One of them raises a hand to you, like a greeting. Then he levels his spear.",
+    cult: "The man in the grey cloak walks behind them. Writing names.",
     prisoner: "The man in the grey cloak points at you.",
   };
   const HELION = {
     merc: "You were one of my best. I'm sorry it has to be you. No. I'm sorry it has to be tonight.",
-    cult: "The goddess's little mouse. Run home and tell her she was outbid.",
+    cult: "The goddess's little mouse. Squeak all the way home and tell her she was outbid.",
     prisoner: "Not that one. That one's already paid for. Leave it breathing.",
   };
   const TIPS = [
@@ -128,7 +128,7 @@
   enemy("ts_pro_shield", "Golden Shield", 2, 6, "soldier", { guard: true });
   CARD_ART.ts_pro_blade = "assets/fe0bdfde5d57.webp";
   CARD_ART.ts_pro_shield = "assets/88f5da1da7f6.webp";
-  CARD_LORE.ts_pro_blade = "Helion's own guard wear gold on their mail and keep step even through fire.";
+  CARD_LORE.ts_pro_blade = "Helion's own guard. Gold on their mail. They keep step even through fire.";
   CARD_LORE.ts_pro_shield = "The Golden Guard never break formation. That night they didn't need to.";
   ENEMY_PORTRAIT_CARDS.ts_golden = "ts_pro_shield";
   const BATTLES = {
@@ -168,12 +168,12 @@
   function askOrigin() {
     draft = {};
     scene("camp", "SOME THINGS YOU REMEMBER. MOST YOU DON'T.", "Before the fire, who were you?",
-      ["It comes back in pieces, and the pieces don't always fit."],
+      ["It comes back in pieces. The pieces don't always fit."],
       Object.entries(ORIGINS).map(([k, o], i) => choice(i, `tsPrologueAnswer('who','${k}')`, o.label, o.mem)).join(""));
   }
   function askCarried() {
     scene("faraday", "SOME THINGS YOU REMEMBER. MOST YOU DON'T.", "What did you carry out of the camp?",
-      ["Your hand was closed around something. It still is."],
+      ["Your hand was closed around something. It still is. It won't open."],
       Object.entries(CARRIED).map(([k, c], i) => choice(i, `tsPrologueAnswer('carried','${k}')`, c.label)).join(""));
   }
   window.tsPrologueAnswer = (q, v) => {
@@ -248,7 +248,7 @@
   window.finishRun = finishRun = function (win) {
     if (!busy()) return priorFinish.apply(this, arguments);
     if (R.tsPrologue === "raid" && B && !win)
-      return window.tsStorySay([["memory", "Not like this. Not yet. You remember getting back up."]], () => window.tsPrologueFight("raid"));
+      return window.tsStorySay([["memory", "Not like this. Not yet. You remember getting back up. Somehow."]], () => window.tsPrologueFight("raid"));
     if (R.tsPrologue === "helion" && B) return helionStepsIn();
     return stumble();
   };
@@ -261,10 +261,10 @@
     document.body.insertAdjacentHTML("beforeend", '<div class="tspro-veil"></div>');
     setTimeout(() => window.tsStorySay(
       [
-        ["memory", "The Golden Guard steps aside. All of them at once, as if they heard an order you didn't."],
+        ["memory", "The Golden Guard steps aside. All of them at once. Like they heard an order you didn't."],
         ["helion", HELION[who]],
         ["helion", "Draghul pays. He always pays."],
-        ["memory", "He opens his hand. Something in the iron answers him: in the swords, in the nails, in the buckles of your coat."],
+        ["memory", "He opens his hand. Something in the iron answers him. In the swords. In the nails. In the buckles of your coat."],
       ],
       () => {
         if (B) {
@@ -276,7 +276,7 @@
         window.tsStorySay(
           [
             ["memory", "Everyone beside you falls at once."],
-            ["memory", "The last thing you see is the boy from the water barrels, staring at the Golden Captain with his mouth open."],
+            ["memory", "The last thing you see is the boy from the water barrels. Staring at the Golden Captain, mouth open."],
             ["memory", "Then nothing."],
           ],
           stumble,
@@ -294,9 +294,9 @@
     const o = origin() || {};
     const held = CARRIED[o.carried]?.later || "something you can't name";
     scene("faraday", "LATER. YOU DON'T KNOW HOW MUCH LATER.", "Faraday", [
-      "Days. A season. Longer. You don't remember the road, only that your feet are bleeding and the boots aren't yours.",
+      "Days. A season. Longer. You don't remember the road. Only that your feet are bleeding and the boots aren't yours.",
       `Your hand is closed around ${held}, and it won't open.`,
-      "A town at the head of a trade road. Lamps in the rain. A sign creaking over a door: a boar, with a pair of horns nobody asked it to have. You stumble in.",
+      "A town at the head of a trade road. Lamps in the rain. Mud to the ankles. A sign creaking over a door. A boar, with a pair of horns nobody asked it to have. You stumble in. It smells of sour ale and wet dog. It smells warm.",
     ], btn("Push the door open →", "tsPrologueDone()", true));
   }
   window.tsPrologueDone = () => {

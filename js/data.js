@@ -285,7 +285,7 @@ TS_DATA.eliteArcs = [
 
   { a: "bram", b: "corven", title: "The Rope",
     meet: [["keeper", "The hangman and the deserter. I've taken Corven's rope and Bram's knife. They can have them back when they've talked."], ["elite:corven", "I'd have hanged you, Redknife. Without blinking."], ["elite:bram", "I know. I ran from men like you. Turns out you were sold too."], ["elite:corven", "…Turns out."]],
-    rift: [["elite:corven", "Hob Tanner. Lenny Fisk. The Fisher boy, nobody knew his name. Your regiment?"], ["elite:bram", "Mine. They ran a month after I did. How do you know their names?"], ["elite:corven", "I hanged them. At the Dry Ford. I wrote the names down after. I always wrote the names down."], ["narrator", "Bram's hand goes to his empty belt, where the keeper's taken his knife."]],
+    rift: [["elite:corven", "Hob Tanner. Lenny Fisk. The Fisher boy, nobody knew his name. Your regiment?"], ["elite:bram", "Mine. They ran a month after I did. How do you know their names?"], ["elite:corven", "I hanged them. At the Dry Ford. I wrote the names down after. I always wrote the names down."], ["narrator", "Bram's hand goes to his empty belt, where I've taken his knife. Rules of the house."]],
     ends: [
       { if: ["path:bram:sworn"], is: "bond", lines: [["elite:bram", "I swore my knife to the company. Corven swore his rope to it too. Funny pair of oaths."], ["elite:corven", "I cut the rope into three pieces. One for each of them. Bram buried them at the Dry Ford."], ["elite:bram", "He dug. I watched. Seemed fair."]] },
       { if: ["path:corven:breaker"], is: "bond", lines: [["elite:corven", "I broke the gate at the Collector's camp. The one I used to guard the deserters behind."], ["elite:bram", "Forty men walked out. He stood aside and let them. Didn't write down a single name."]] },
@@ -301,7 +301,7 @@ TS_DATA.eliteArcs = [
       { if: ["path:veska:coin"], is: "peace", lines: [["narrator", "Veska sold Nara to the abbey. Hessa's crows followed the collectors' wagon all the way to the kennel gates, and then they circled."], ["elite:hessa", "Every morning I send one up there. Every morning it comes back without her. I'll keep sending them."]] },
       { if: ["path:hessa:trail"], is: "bond", lines: [["elite:hessa", "Trail-sisters. That's what the old scouts called it. Two hunters, one trail."], ["elite:nara", "We closed the stream. Dammed it with the collectors' own wagons."], ["elite:hessa", "The dogs have the scent now. Our dogs."]] },
       { if: ["path:nara:pack"], is: "bond", lines: [["elite:nara", "The wolves talk to her crows now. I don't know what about. Carrion, mostly."], ["elite:hessa", "And you. Mostly you."]] },
-      { is: "peace", lines: [["narrator", "The map stays drawn on the Boar's table. The keeper stopped wiping that corner. Somebody adds a line to it every time they come back."]] },
+      { is: "peace", lines: [["narrator", "The map stays drawn on the Boar's table. I stopped wiping that corner. Somebody adds a line to it every time they come back."]] },
     ] },
 
   { a: "ysolda", b: "maela", title: "Wax and Wire",
@@ -362,7 +362,7 @@ TS_DATA.eliteArcs = [
       { if: ["path:veska:coin"], is: "rival", lines: [["keeper", "Veska took the offer. A hundred and fifty, in the end. She haggled down, if you can believe it."], ["elite:veska", "Business is business."], ["keeper", "She drinks alone now. On the abbey's coin. I can hear it in her purse when she walks: little bells."]] },
       { if: ["path:veska:hunt"], is: "bond", lines: [["narrator", "Veska burned the letter in the Boar's fire, black wax and all. Nara watched it curl."], ["elite:nara", "The old hunt, then."], ["elite:veska", "The old hunt. Seven winters, now. Pity the prey."]] },
       { if: ["path:nara:hunt"], is: "bond", lines: [["elite:nara", "We hunt together again. She still flinches when the abbey's hunters ride past. Good. She should."]] },
-      { is: "peace", lines: [["narrator", "The letter stays on the Boar's mantelpiece, unanswered. Neither of them will touch it. The keeper dusts around it."]] },
+      { is: "peace", lines: [["narrator", "The letter stays on the Boar's mantelpiece, unanswered. Neither of them will touch it. I dust around it."]] },
     ] },
 
   { a: "veska", b: "penitent", title: "Where the Bells Are",
@@ -409,7 +409,7 @@ TS_DATA.eliteArcs = [
     meet: [["elite:othren", "May I see your arm? The runes. Such clean work."], ["elite:brakkus", "Touch it and lose a hand."], ["elite:othren", "I know how to cut iron out of flesh. Without killing the man. Skrall's axes. If you ever want him back as he was."], ["elite:brakkus", "…I'll think about it."]],
     rift: [["narrator", "Othren shows Brakkus the method on a dead man from the road: where the iron roots, where it can be cut, what the patient loses."], ["elite:brakkus", "He'd lose the hands."], ["elite:othren", "He lost the hands years ago. I'd only be taking the axes. And then stitching him something to hold a cup with."], ["elite:brakkus", "You'd make him into something new. Like your brother."], ["elite:othren", "Something that remembers who he was. Unlike my brother."]],
     ends: [
-      { if: ["path:brakkus:pupil", "found:skrall=spared"], is: "bond", lines: [["narrator", "Othren cut the axes out of Skrall at the Boar's kitchen table, while Brakkus held him down and the keeper boiled water."], ["elite:brakkus", "He woke up and asked for water. Not blood. Water."], ["elite:othren", "I stitched him hands from a carpenter who died on the road. Good hands. He's learning to hold a cup."]] },
+      { if: ["path:brakkus:pupil", "found:skrall=spared"], is: "bond", lines: [["narrator", "Othren cut the axes out of Skrall at the Boar's kitchen table, while Brakkus held him down and I boiled water."], ["elite:brakkus", "He woke up and asked for water. Not blood. Water."], ["elite:othren", "I stitched him hands from a carpenter who died on the road. Good hands. He's learning to hold a cup."]] },
       { if: ["found:skrall=killed"], is: "peace", lines: [["elite:othren", "I heard you killed him. Skrall."], ["elite:brakkus", "I did. Before you could practise on him."], ["elite:othren", "I'd have made him well."], ["elite:brakkus", "You'd have made him yours. Everyone wanted Skrall to be theirs. He's mine now. In the ground."]] },
       { if: ["path:brakkus:draghul"], is: "rival", lines: [["elite:othren", "There's iron rooting in your own arm now, Brakkus. Above the runes."], ["elite:brakkus", "Touch it and lose a hand."], ["elite:othren", "You said that before. This time I believe you mean the iron's hand, not yours."]] },
       { is: "peace", lines: [["elite:brakkus", "Keep your knives sharp, surgeon. If I bring him in, I'll bring him in fast."]] },

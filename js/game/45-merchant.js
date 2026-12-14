@@ -55,7 +55,7 @@
       `<div class="tsm-low"><div class="tsm-cloth"></div><div class="tsm-signs"><small>Services · one each per visit</small></div><div class="tsm-side"></div></div>`;
 
     const row = out.querySelector(".tsm-wares");
-    if (!wares.length) row.innerHTML = `<p class="tsm-empty">Sold out. The rope hangs empty.</p>`;
+    if (!wares.length) row.innerHTML = `<p class="tsm-empty">Sold out. The rope hangs empty. Stravos counts his coin twice and sighs at it.</p>`;
     wares.forEach((w, i) => {
       const it = document.createElement("div");
       it.className = "tsm-ware";

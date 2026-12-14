@@ -61,7 +61,7 @@
   const STOPS = {
     cards: {
       icon: "♠", label: "A Card Game", title: "A card game in a back room", stakes: "Stake a card, or coin",
-      art: "", text: "Behind an inn on the road, a few mercenaries play cards by a single candle. One of them deals like Reiner, all elbows and laughter. They play for coin, or for each other's cards.",
+      art: "", text: "Back room of a roadside inn. Spilled ale, one candle, four mercenaries and a deck greasy enough to fry in. One of them deals like Reiner. All elbows and laughter. They play for coin. Or for each other's cards.",
       actions: () => A()?.tsStakeWon ? btn("Claim your prize", "tsStop('cards','prize')") :
         btn("Stake a card from your deck · 55%: choose a rare card. Lose, and the staked card is gone", "tsStop('cards','stake')", R.deck.length <= 8) +
         btn("Play for coin · 30 gold, 45% to win 75", "tsStop('cards','coin')", !can(30)) +
@@ -86,42 +86,42 @@
           R.gold -= 30;
           const w = Math.random() < 0.45;
           if (w) R.gold += 75;
-          done(w ? "A good hand, played straight. (+75 gold, for 30)" : "They take your coin, and buy you a drink with it. (−30 gold)");
+          done(w ? "A good hand, played straight. (+75 gold, for 30)" : "They take your coin. Then they buy you a drink with it. Watered. (−30 gold)");
         },
-        leave() { done("You leave them to their candle."); },
+        leave() { done("You leave them to their candle. Somebody's cheating. Wasn't you."); },
       },
     },
     hanged: {
       icon: "☠", label: "The Hanged Man's Cart", title: "The hanged man's cart", stakes: "Rob the dead, or bury them",
-      art: "", text: "A gallows cart stands abandoned at the crossroads with three bodies still on it, their boots and purses untouched. Crows on the rail. Nobody else in sight.",
+      art: "", text: "A gallows cart at the crossroads. Three bodies still on it. Boots on. Purses full. Flies. Crows on the rail. Nobody else in sight.",
       actions: () =>
         btn("Rob the dead · +30 gold, Corruption +1", "tsStop('hanged','rob')") +
         btn("Cut them down and bury them · lose 5 health, Corruption −1", "tsStop('hanged','bury')") +
         btn("Leave them to the crows", "tsStop('hanged','leave')"),
       act: {
         rob() { R.gold += 30; window.tsCorrupt?.(1); done("Their boots fit. Their purses are heavier than they should be. Something in the iron approves. (+30 gold, Corruption +1)"); },
-        bury() { hurt(5); window.tsCleanse?.(1, "You buried the hanged men at the crossroads"); done("It takes the rest of the afternoon. When you're done, your hands are blistered and your head is clearer than it's been in days. (−5 health, Corruption −1)"); },
-        leave() { done("The crows watch you go."); },
+        bury() { hurt(5); window.tsCleanse?.(1, "You buried the hanged men at the crossroads"); done("Takes the rest of the afternoon. Blistered hands. Dirt under every nail. Your head's clearer than it's been in days. (−5 health, Corruption −1)"); },
+        leave() { done("The crows watch you go. Then they get back to lunch."); },
       },
     },
     surgeon: {
       icon: "✚", label: "A Travelling Surgeon", title: "A travelling surgeon", stakes: "Heal, or sell your blood",
-      art: "", text: "A cart full of bottles and saws, and a surgeon with steady hands and unsteady breath. He'll mend anything for a price, and buy anything that bleeds.",
+      art: "", text: "A cart full of bottles and saws. A surgeon with steady hands and breath you can smell from the road. He'll mend anything for a price. He'll buy anything that bleeds.",
       actions: () =>
         btn("Pay to be mended · 40 gold: heal to full", "tsStop('surgeon','mend')", !can(40) || R.hp >= R.max) +
         btn("Sell him your blood · lose 8 health, +30 gold", "tsStop('surgeon','blood')") +
         btn("Have him cut out a card · 15 gold: remove a card from your deck", "tsStop('surgeon','cut')", !can(15) || R.deck.length <= 8) +
         btn("Move on", "tsStop('surgeon','leave')"),
       act: {
-        mend() { R.gold -= 40; R.hp = R.max; done("He stitches, sets and splints, and charges for every one. (Full health, −40 gold)"); },
-        blood() { hurt(8); R.gold += 30; done("Three bowls, and he pays in silver. You feel light, and not in a good way. (−8 health, +30 gold)"); },
+        mend() { R.gold -= 40; R.hp = R.max; done("He stitches. Sets. Splints. Charges for every one. (Full health, −40 gold)"); },
+        blood() { hurt(8); R.gold += 30; done("Three bowls. He pays in silver. You feel light. Not the good kind. (−8 health, +30 gold)"); },
         cut() { pickDeck("What should he cut out?", (i) => { const id = R.deck.splice(i, 1)[0]; R.gold -= 15; done(`${C[id].name} goes into one of his jars. (−15 gold)`); }); },
-        leave() { done("He tips his hat, and goes back to his saws."); },
+        leave() { done("He tips his hat. Goes back to his saws."); },
       },
     },
     rivals: {
       icon: "⚑", label: "A Rival Company", title: "A rival company's camp", stakes: "Trade, duel or rest",
-      art: "", text: "Another company is camped by the road, under a banner you don't know. They're friendly enough. Mercenaries usually are, until somebody pays them not to be.",
+      art: "", text: "Another company camped by the road. A banner you don't know. Friendly enough. Mercenaries usually are. Until somebody pays them not to be.",
       actions: () =>
         btn("Trade cards · give one of yours, choose 1 of 3 from another company", "tsStop('rivals','trade')", R.deck.length <= 8) +
         btn("Challenge their champion · a fight, a rare card if you win", "tsStop('rivals','duel')") +
@@ -143,12 +143,12 @@
           });
         },
         duel() { R.journal.push("Challenged a rival company's champion."); fight("ambush"); },
-        fire() { heal(8); done("They share their stew and their stories. Nobody draws steel. (+8 health)"); },
+        fire() { heal(8); done("They share their stew and their stories. The stew's better. Nobody draws steel. (+8 health)"); },
       },
     },
     fortune: {
       icon: "☾", label: "The Fortune-Teller", title: "The fortune-teller's wagon", stakes: "A fortune, or the road ahead",
-      art: "", text: "A painted wagon with stars on its door, and an old woman inside with a deck of cards nobody else has ever seen. She says she's read your palm before. Several times.",
+      art: "", text: "A painted wagon. Stars on the door. Incense thick enough to chew. An old woman inside with a deck of cards nobody else has ever seen. She says she's read your palm before. Several times.",
       actions: () =>
         btn("Cross her palm · 15 gold: a fortune, good or bad", "tsStop('fortune','palm')", !can(15)) +
         btn("Ask her to read the road · 25 gold: the fog lifts, and you learn the boss", "tsStop('fortune','road')", !can(25)) +
@@ -158,19 +158,19 @@
           R.gold -= 15;
           const f = rnd(["gold", "gold", "card", "card", "heal", "omen"]);
           if (f === "gold") { R.gold += 45; return done("\"Coin, and soon.\" It falls out of her sleeve when she shakes your hand. (+45 gold)"); }
-          if (f === "heal") { heal(12); return done("\"You'll live longer than you deserve.\" You feel it, too. (+12 health)"); }
-          if (f === "omen") { hurt(6); return done("She turns over a card, goes white, and won't take your money. You leave with a headache that lasts all day. (−6 health)"); }
+          if (f === "heal") { heal(12); return done("\"You'll live longer than you deserve.\" Feels true, too. (+12 health)"); }
+          if (f === "omen") { hurt(6); return done("She turns over a card. Goes white. Won't take your money. You leave with a headache that lasts all day. (−6 health)"); }
           const ids = cardChoices(true);
           if (!ids.length) { R.gold += 45; return done("\"Coin, and soon.\" (+45 gold)"); }
           pick("She turns over three cards", ids, (id) => { addCard(id); done(`"This one's yours. It always was." ${C[id].name} joins the company.`); });
         },
-        road() { R.gold -= 25; liftFog(true); done("She lays out the whole road in cards: every turn, every stop, and who waits at the end. The fog lifts from your map. (−25 gold)"); },
-        leave() { done("She waves as you pass, as if she'll see you again. She will."); },
+        road() { R.gold -= 25; liftFog(true); done("She lays out the whole road in cards. Every turn. Every stop. Who waits at the end. The fog lifts from your map. (−25 gold)"); },
+        leave() { done("She waves as you pass. Like she'll see you again. She will."); },
       },
     },
     sergeant: {
       icon: "⚔", label: "A Recruiting Sergeant", title: "A recruiting sergeant", stakes: "Hire a veteran",
-      art: "", text: "A one-eyed sergeant with a drum and a list of names, most of them crossed out. He's selling what's left of his company: veterans, already trained.",
+      art: "", text: "A one-eyed sergeant with a drum and a list of names. Most of them crossed out. He's selling what's left of his company. Veterans. Already trained. Slightly used.",
       actions: () =>
         btn("Hire a veteran · 35 gold: choose 1 of 2 trained cards", "tsStop('sergeant','hire')", !can(35)) +
         btn("Swap war stories · +1 tale on the Keeper's tab", "tsStop('sergeant','stories')") +
@@ -183,9 +183,9 @@
         },
         stories() {
           setStory((s) => { const t = s.tales || { have: 0, total: 0 }; s.tales = { ...t, have: (t.have || 0) + 1, total: (t.total || 0) + 1 }; });
-          done("He's got one about a captain who woke up at the same inn every morning. You have a better one. The Keeper will want to hear both. (+1 tale)");
+          done("He's got one about a captain who woke up at the same inn every morning. You've got a better one. I'll want to hear both. (+1 tale)");
         },
-        leave() { done("He beats his drum once, for you, and goes back to his list."); },
+        leave() { done("He beats his drum once. For you. Then back to his list."); },
       },
     },
   };
@@ -249,7 +249,7 @@
       get art() { return ART[k] || ""; },
     });
   (window.tsKeeperShelfIntro ??= {})["The road"] =
-    "Stories the Keeper's heard from other companies. Put one on your tab and you'll start meeting it: now and then an ordinary road stop becomes one of these instead.";
+    "Stories I've heard from other companies. Put one on your tab and you'll start meeting it: now and then an ordinary road stop becomes one of these instead.";
 
   /* achievement */
   const ACH = window.tsAchievements;

@@ -77,14 +77,14 @@
     R.tsBells = true;
     const dead = ghosts();
     const scene = [
-      ["narrator", "Veska leads the company down under the old ringing-house. The bells lie where she said, green with age, the great bell among them with the Bell-Eater's teeth marks still in the bronze."],
+      ["narrator", "Veska leads the company down under the old ringing-house. The bells lie where she said. Green with age. Cold and wet. The great bell among them, the Bell-Eater's teeth marks still in the bronze."],
       [sefHere() ? "captain" : "sef", "Pull. Not that one. That one. They're telling me the order."],
-      ["narrator", "Somebody starts the old hymn, the one that names the dead. The company sings it badly, and all at once."],
+      ["narrator", "Somebody starts the old hymn. The one that names the dead. The company sings it badly. All at once."],
       ...(window.tsEliteRingLines?.() || []),
       ["narrator", "The first bell speaks. Under the abbey, the black water begins to boil with voices."],
       ...(dead.length
         ? [["narrator", `Out of the water they come, the ones you lost: ${dead.map((f) => f.name).join(", ")}. They take up their old places in the line.`]]
-        : [["narrator", "Out of the water come the silenced, more than anyone could count, and they stand with your company."]]),
+        : [["narrator", "Out of the water come the silenced. More than anyone could count. They stand with your company."]]),
     ];
     say(scene, () => {
       R.hp = R.max;

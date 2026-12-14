@@ -17,12 +17,12 @@
   // [id, achievement, name, the Keeper's line, art]
   const TROPHIES = [
     ["contract", "victory", "The First Contract", "Framed it myself. First one you finished. Most of them never come back to have it framed.", ""],
-    ["banners", "champion", "Five Banners", "Five runs, five banners, and the roof still holds. Barely.", ""],
+    ["banners", "champion", "Five Banners", "Five runs. Five banners. The roof still holds. Barely.", ""],
     ["gatekey", "boss_castellan", "The Castellan's Gate-Key", "Opens a gate that isn't there any more. I keep it oiled anyway.", ""],
     ["fang", "boss_matriarch", "The Black-Maw's Fang", "The dog won't go near that wall. Smart dog.", ""],
     ["censer", "boss_abbess", "The Abbess's Censer", "Still smokes, some nights. I haven't lit it. Nobody has.", ""],
     ["clapper", "boss_saint", "A Clapper from Beneath the Bells", "Reiner sat and looked at it for an hour. Didn't laugh once.", ""],
-    ["helms", "allbosses", "Nine Broken Helms", "Nine of them. You'd think the road would run out of masters. It doesn't.", ""],
+    ["helms", "allbosses", "Nine Broken Helms", "Nine of them. You'd think the road would run out of masters. It doesn't. Neither do I, of nails.", ""],
     ["skull", "allmonsters", "The Bog Wyrm's Skull", "The carpenter charged me double to hang it. Said it watched him.", ""],
     ["axe", "hap_skrall", "Skrall's Axe-Hand", "Brakkus came in, saw it, and sat with his back to it all night.", ""],
     ["claw", "hap_tigress", "Tigress's Claw", "She saw it on the wall and laughed. Then she sharpened the other ones.", ""],
@@ -49,7 +49,7 @@
   /* the Keeper's tab: a wall to hang them on */
   (window.tsKeeperItems ??= []).push({
     id: "wall", shelf: "Upstairs", cost: 3, name: "A wall for your trophies",
-    text: "The Keeper clears the wall by the hearth. Every trophy you earn can hang there, and he pays a tale for the story behind each one.",
+    text: "I clear the wall by the hearth. Every trophy you earn can hang there, and I pay a tale for the story behind each one.",
   });
 
   window.tsTrophyHang = function (id) {
@@ -82,7 +82,7 @@
     };
     modal(
       `<div class="tst-wall"><small>THE HORNED BOAR · BY THE HEARTH</small><h2>The Trophy Wall</h2>` +
-        `<p class="tst-intro">${owned("wall") ? `"Every one of these is a story. Every story is paid for." ${n} of ${list.length} hung${ready ? `, ${ready} waiting to go up` : ""}.` : `The wall by the hearth is full of the Keeper's old junk. Put "A wall for your trophies" on your tab and he'll clear it for you.`}</p>` +
+        `<p class="tst-intro">${owned("wall") ? `"Every one of these is a story. Every story is paid for." ${n} of ${list.length} hung${ready ? `, ${ready} waiting to go up` : ""}.` : `The wall by the hearth is full of my old junk. Put "A wall for your trophies" on your tab and he'll clear it for you.`}</p>` +
         `<div class="tst-grid">${list.map(tile).join("")}</div></div>`,
       true,
     );
@@ -101,7 +101,7 @@
         const html =
           `<article class="tsb-card tsb-trophies"><small>BY THE HEARTH</small><h3>The Trophy Wall</h3>` +
           (up.length ? `<div class="tst-row">${up.map((t) => `<button class="tst-mini" onclick="tsTrophyTalk('${t.id}')" title="${esc(t.name)}"><img src="${esc(artOf(t))}" alt=""></button>`).join("")}</div>` : "") +
-          `<p>${owned("wall") ? `${up.length} of ${list.length} trophies hung.${ready ? ` ${ready} waiting to go up.` : ""}` : "The Keeper's old junk covers the wall by the hearth."}</p><button onclick="tsTrophyWall()">Look at the wall →</button></article>`;
+          `<p>${owned("wall") ? `${up.length} of ${list.length} trophies hung.${ready ? ` ${ready} waiting to go up.` : ""}` : "My old junk covers the wall by the hearth. Antlers. A boot. Don't ask about the boot."}</p><button onclick="tsTrophyWall()">Look at the wall →</button></article>`;
         const after = col.querySelector(".tsb-tab") || col.querySelector(".tsb-board");
         if (after) after.insertAdjacentHTML("afterend", html); else col.insertAdjacentHTML("beforeend", html);
       }

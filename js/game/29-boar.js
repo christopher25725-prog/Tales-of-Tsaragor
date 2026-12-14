@@ -130,37 +130,37 @@
     const killer = st.messenger?.lastDeath?.name;
     const out = [];
     if (cap) out.push(["bard", [
-      ["narrator", `A bard by the fire is singing about ${cap}${h.win ? " and the road home" : killer ? ` and ${killer}` : " and the Riverside road"}. He gets the ending wrong. Everyone cheers anyway.`],
+      ["narrator", `A bard by the fire is singing about ${cap}${h.win ? " and the road home" : killer ? ` and ${killer}` : " and the Riverside road"}. He gets the ending wrong. Everyone cheers anyway. He passes his hat. It comes back with two bronze and a button.`],
       ["reiner", h.win ? "That's not how it went. I'd know." : "Ha! He makes it sound brave. It wasn't brave. It was quick."],
     ]]);
     out.push(["chair", [
       ["keeper", "That'll be three silver for the chair."],
-      ["narrator", "You ask him what chair."],
-      ["keeper", "The one you broke. Last week. Or next week. I stopped keeping track of which. Three silver either way."],
+      ["narrator", "You ask me what chair."],
+      ["keeper", "The one you broke. Last week. Or next week. Stopped keeping track of which. Three silver either way."],
     ]]);
     out.push(["debt", [
-      ["narrator", "A man in a cobbler's apron is waiting at the door. Your company owes him for forty pairs of boots, he says. You've never seen him in your life."],
+      ["narrator", "A man in a cobbler's apron is waiting at the door. Your company owes him for forty pairs of boots, he says. You've never seen him in your life. He smells of glue and certainty."],
       ["reiner", "They all say that. Pay him in ale. It's what I do."],
     ]]);
     if (hist().length >= 2) out.push(["stravos", [
-      ["stravos", "There you are! I've been telling everyone. The road's worse than ever. Worse than last time. I can feel it."],
+      ["stravos", "There you are! I have been telling everyone. The road is worse than ever. Worse than last time. I can feel it in my knees, and my knees, I dare say, are never wrong."],
       ["keeper", "He says that every time you walk in."],
       ["stravos", "And every time I'm right!"],
     ]]);
     if (I.tier >= 1) out.push(["dog", [
-      ["narrator", "The Keeper's old dog gets up from the hearth when you come in, looks at you for a long moment, and goes to lie down somewhere else."],
-      ["keeper", "Don't take it personally. He does that with the smith, too."],
+      ["narrator", "My old dog gets up from the hearth when you come in. Looks at you a long while. Goes to lie down somewhere else."],
+      ["keeper", "Don't take it personally. He does that with the smith, too. And the smith smells better."],
     ]]);
     if (st.rumour) out.push(["rumour", [
       ["narrator", "Two carters at the next table are talking in low voices. You catch half of it."],
       ["narrator", "“…" + (RUMOURS[st.rumour] || "something on the road").toLowerCase() + "”"],
     ]]);
     if (st.anders?.fate === "spared") out.push(["anders", [
-      ["narrator", "Anders is arguing with the Keeper about a door. Any door. He wants the Boar's back door barred at night."],
-      ["keeper", "It's barred every night. You check it every night."],
+      ["narrator", "Anders is arguing with me about a door. Any door. He wants the Boar's back door barred at night."],
+      ["keeper", "It's barred every night. You check it every night. Twice."],
     ]]);
     if (st.patrons?.wren?.last === "opened") out.push(["wren", [
-      ["narrator", "A thin man in a dark coat sits alone in the corner with a small book, writing. He looks up when you come in, and writes something else."],
+      ["narrator", "A thin man in a dark coat sits alone in the corner with a small book. Writing. He looks up when you come in. Writes something else."],
     ]]);
     return out;
   }

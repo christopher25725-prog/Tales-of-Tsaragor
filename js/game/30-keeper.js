@@ -62,7 +62,7 @@
   const ITEMS = (window.tsKeeperItems ??= []);
   ITEMS.push({
     id: "bed", shelf: "Upstairs", cost: 6, name: "A bed for a guest",
-    text: "The Keeper makes up the spare room. One guest from the wall can ride with you each run, and bring something from their own story.",
+    text: "I make up the spare room. One guest from the wall can ride with you each run, and bring something from their own story.",
   });
   window.tsKeeperBuy = function (id) {
     const it = ITEMS.find((x) => x.id === id);
@@ -123,7 +123,7 @@
       ok: () => (ST().shepherd?.freed || []).some((id) => C[id]),
       img: () => { const f = (ST().shepherd?.freed || []).filter((id) => C[id]); return CARD_ART[f[f.length - 1]]; },
       boon: "One of the pilgrims you freed from the Shepherd joins your company. They'd rather walk with you than sit and listen to the bell.",
-      line: [["narrator", "One of the freed pilgrims is waiting at the door with a pack. They don't ask. They just fall in behind the company."]],
+      line: [["narrator", "One of the freed pilgrims is waiting at the door with a pack. Doesn't ask. Just falls in behind the company."]],
       apply() {
         const f = (ST().shepherd?.freed || []).filter((id) => C[id]);
         if (f.length) R.deck.push(rnd(f));
