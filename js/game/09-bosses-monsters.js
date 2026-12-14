@@ -42,7 +42,7 @@
   // Act I · the Iron Castellan takes the field
   bossUnit("ts_castellan_unit", "The Iron Castellan", 4, 18, "assets/3d21a1c87f71.jpg",
     { guard: true, text: "Guard. Enters with 6 Armor. Unbreakable: while he stands, the boss cannot fall below 1 health." },
-    "He has held the gate for nineteen winters. He means to hold it for one more.");
+    "Nineteen winters on that gate. He means to hold it for one more.");
 
   // Act II · the Oath Collector
   bossCard("ts_col_scribe", "Ledger Scribe", 2, 1, 5, "surgeon", "support",
@@ -50,7 +50,7 @@
     "Every name in the ledger was written in the same patient hand.");
   bossCard("ts_col_enforcer", "Sworn Enforcer", 3, 4, 5, "shieldwall", "infantry",
     { guard: true, text: "Guard. Deploy: gain 3 Armor.", rw: { deploy: [["armorSelf", 3]] } },
-    "He swore an oath to collect. He has never once been asked to forgive.");
+    "Swore an oath to collect. Nobody's ever asked him to forgive. Wouldn't matter.");
   bossCard("ts_col_hound", "Debt Hound", 2, 3, 3, "warhound", "beast",
     { beast: true, entry: "ready", text: "Charge." },
     "It knows the smell of an unpaid promise.");
@@ -64,10 +64,10 @@
   // Act II · the Ash Marshal
   bossCard("ts_mar_bearer", "Torn Standard-Bearer", 3, 1, 6, "bannerman", "support",
     { enemyAura: true, text: "Deploy: give your other units +1 Attack. (For the Marshal: his other units deal +1 damage.)", rw: { deploy: [["atkAllies", 1]] } },
-    "The banner is mostly holes now. They still follow it.");
+    "The banner is mostly holes now. They still follow it. Habit.");
   bossCard("ts_mar_lancer", "Ashen Lancer", 3, 4, 3, "marauder", "cavalry",
     { entry: "ready", text: "Charge." },
-    "He rode out with the Marshal in the first retreat, and never stopped riding.");
+    "Rode out with the Marshal in the first retreat. Never stopped riding.");
   bossCard("ts_mar_marksman", "Oathless Marksman", 2, 3, 2, "asharcher", "archer",
     { text: "Deploy: deal 1 damage to all enemy units. (For the Marshal: strengthens his Volley.)", rw: { deploy: [["hitFoes", 1]] } },
     "Paid by the arrow, and never short of arrows.");
@@ -76,7 +76,7 @@
     "A torn flag is still a flag.");
   bossUnit("ts_marshal_unit", "The Ash Marshal", 5, 18, art("ashen_sergeant") || art("bannerman"),
     { text: "Last Charge: attacks twice each enemy turn. Unbreakable: while he stands, the boss cannot fall below 1 health." },
-    "He lost a war, a king and an army. He has not yet lost his nerve.");
+    "Lost a war. A king. An army. Hasn't lost his nerve yet.");
 
   // Act II · the Pitchmaster
   bossCard("ts_pit_sapper", "Pitch Sapper", 2, 2, 3, "sapper", "infantry",
@@ -87,13 +87,13 @@
     "Crank, load, wait. The waiting is the part they teach.");
   bossCard("ts_pit_mantlet", "Mantlet Bearer", 2, 1, 6, "shieldwall", "infantry",
     { guard: true, text: "Guard. Deploy: adjacent allies gain 2 Armor.", rw: { deploy: [["armorAdj", 2]] } },
-    "A wall of oak and wet hides, carried by a man who complains about it.");
+    "A wall of oak and wet hides. Stinks like a tannery. Carried by a man who complains about it the whole way.");
   bossTactic("ts_pit_barrage", "Pitch Barrage", 2, "Deal 2 damage to every enemy, including their captain.", "volley",
     { target: "none", damaging: true, rw: { ops: [["hitAll", 2]] } },
     "The sky goes dark, then bright, then very loud.");
   bossUnit("ts_pitch_unit", "The Pitchmaster", 3, 16, art("arbalest"),
     { text: "Marks two fields each enemy turn. Unbreakable: while he stands, the boss cannot fall below 1 health." },
-    "He measures distance in heartbeats and mercy in barrels.");
+    "Measures distance in heartbeats. Mercy in barrels.");
 
   // Act III · the Saint Beneath the Bells
   bossCard("ts_sai_ringer", "Bell-Ringer", 3, 2, 4, "choir", "support",
@@ -124,15 +124,15 @@
     "Empty beneath the helm. Full of purpose.");
   bossTactic("ts_rel_claim", "Claim the Relics", 1, "Give an ally +2 Attack and +2 Health.", "bastion",
     { target: "ally", rw: { ops: [["growTarget", 2, 2]] } },
-    "Holy bones make poor weapons and excellent luck.");
+    "Holy bones make poor weapons. Excellent luck, though. Good price, too.");
   bossUnit("ts_warden_unit", "The Reliquary Warden", 6, 24, art("reliquary_keeper"),
     { guard: true, text: "Guard. Bone Ward: takes 1 less damage for each Relic on the field. Unbreakable: while he stands, the boss cannot fall below 1 health." },
-    "He keeps the dead in order. He has a place in mind for you.");
+    "He keeps the dead in order. He's got a shelf in mind for you.");
 
   // Act III · the Silent Abbot
   bossCard("ts_abt_brother", "Silent Brother", 2, 2, 5, "confessor", "support",
     { text: "Deploy: all enemy units lose 1 Attack.", rw: { deploy: [["weakenFoes", 1]] } },
-    "He took the vow at nine. He has not missed a word since.");
+    "Took the vow at nine. Hasn't missed a word since.");
   bossCard("ts_abt_vowkeeper", "Vowkeeper", 3, 3, 6, "penitent", "infantry",
     { guard: true, text: "Guard." },
     "Whoever speaks in the cloister answers to him.");
@@ -141,10 +141,10 @@
     "It still carries the message. It simply cannot deliver it.");
   bossTactic("ts_abt_vow", "Vow of Silence", 1, "An enemy unit loses 3 Attack.", "ts_cap_17",
     { target: "foeUnit", rw: { ops: [["weakenTarget", 3]] } },
-    "Silence is not the absence of sound. It is a weapon held very still.");
+    "Silence isn't the absence of sound. It's a weapon, held very still.");
   bossUnit("ts_abbot_unit", "The Silent Abbot", 5, 26, art("confessor"),
     { text: "Silences two of your units each enemy turn; they lose 1 Attack. Unbreakable: while he stands, the boss cannot fall below 1 health." },
-    "His last sermon lasted nine years and contained no words at all.");
+    "His last sermon lasted nine years. Not one word in it.");
 
   /* ── boss definitions ─────────────────────────────────────────────── */
   const live = (list) => (list || []).filter((u) => u.hp > 0);
@@ -721,16 +721,16 @@
   }
   merc("ts_merc_merra", "Merra the Pathfinder", 2, 2, 3, "scout", "archer",
     { text: "Deploy: draw 2 cards.", rw: { deploy: [["draw", 2]] } },
-    "She has walked every road in Tsaragor twice, and some of them three times on purpose.");
+    "She's walked every road in Tsáragor twice. Some three times, on purpose.");
   merc("ts_merc_brannoc", "Old Brannoc", 3, 2, 5, "sergeant", "support",
     { text: "At the start of your turn, your units gain +1 Attack this turn.", rw: { turn: [["tempAllies", 1]] } },
     "Retired, he says. Then he corrects your grip.");
   merc("ts_merc_hale", "Sister Hale", 2, 1, 5, "medic", "support",
     { text: "At the start of your turn, heal all your units for 2.", rw: { turn: [["healAllies", 2]] } },
-    "She has buried more soldiers than most captains have led. She would rather not bury yours.");
+    "She's buried more soldiers than most captains have led. She'd rather not bury yours.");
   merc("ts_merc_gorm", "Gorm the Butcher", 4, 6, 6, "marauder", "infantry",
     { entry: "ready", text: "Charge. Deals +2 damage to wounded enemy units.", rw: { vsWounded: 2 } },
-    "He settled his wager with you in coin. Then he asked if he could come along.");
+    "He settled his wager with you in coin. Then asked if he could come along. Cheaper than losing again.");
 
   /* ── contract trinkets ────────────────────────────────────────────── */
   const TR = {
@@ -758,17 +758,17 @@
   }
   monsterCard("ts_mon_wyrm", "The Bog Wyrm", 4, 26, "abomination",
     { guard: true, text: "Guard. Regenerates 3 health each enemy turn. Every second enemy turn it swallows at your weakest unit (5 damage)." },
-    "The reedfolk leave it a sheep at midsummer. This year, it did not wait.");
+    "The reedfolk leave it a sheep at midsummer. This year it didn't wait.");
   monsterCard("ts_mon_hatchling", "Bog Hatchling", 2, 2, "raven", { text: "" }, "Small, wet and mostly teeth.");
   monsterCard("ts_mon_hound", "The Gallows Hound", 5, 22, "warhound",
     { text: "Attacks twice each enemy turn. Gains +1 Attack whenever it kills a unit. Every second enemy turn a war hound answers its howl." },
-    "It was the hangman's dog. Now it is the hangman.");
+    "It was the hangman's dog. Now it's the hangman.");
   monsterCard("ts_mon_golem", "The Ash Golem", 3, 30, "abomination",
     { guard: true, text: "Guard. Gains 4 Armor each enemy turn. Every third enemy turn it slams the ground: 3 damage to all your units." },
-    "Fennick built it to carry ash. It decided to carry more.");
+    "Fennick built it to carry ash. It decided to carry Fennick.");
   monsterCard("ts_mon_belleater", "The Bell-Eater", 6, 26, "shade",
     { text: "Every third enemy turn it swallows your weakest unit whole and heals 6." },
-    "It ate the bells first. The ringers took a little longer.");
+    "It ate the bells first. The ringers took a little longer. Chewier.");
 
   const MONSTERS = {
     wyrm: {

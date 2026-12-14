@@ -175,7 +175,7 @@
           ? ["You wanna get killed, boy? Jump down the next well you find. No need to walk all that way to get sent to the great beyond.", "Another one for the Riverside road! Somebody pass a hat round for the widows."]
           : [`That's ${runs} compan${runs === 1 ? "y" : "ies"} I've watched walk out that door. ${runs === 1 ? "It" : "Not one of them"} came back the same.`, "Back again? The well's still there, you know. Cheaper. Quicker.", "I'd buy you a drink, but I stopped getting attached. Also, no coin."])],
         ...(runs >= 1 && !load()?.found?.bells ? [["reiner", rnd(["I'd swear you've sat on that exact stool before. Same mud on your boots, too.", "Back already? You only just left. …Never mind. I'm drunk.", "Funny thing about the well. Whatever goes down it comes back up eventually. Usually here."])]] : []),
-        ...(winsCount() >= 1 && !load()?.found?.bells ? [["reiner", "You won? Good. Now do it again. …Don't look at me like that. I don't know why I said it either."]] : []),
+        ...(winsCount() >= 1 && !load()?.found?.bells ? [["reiner", "You won? Good. *slaps the table* Now do it again. …Don't look at me like that. I don't know why I said it either."]] : []),
         ...(ch >= 3 ? [["reiner", "Wax in their ears, they say. Like cattle that mustn't hear the slaughter."]] : []),
         ...(ch >= 5 && !load()?.found?.bells ? [["reiner", "There used to be bells up at that abbey. Lovely sound. You could hear them from here. …How would I know that? I've never been."]] : []),
         ...(runs >= 5 ? [["reiner", "I keep a list, you know. Of the companies. Somebody ought to remember them for free."]] : []),
@@ -328,7 +328,7 @@
       // on the page itself, not inside #app: a screen redraw must not wipe a scene mid-way
       document.body.appendChild(box);
     }
-    box.innerHTML = `${portrait(who)}<div class="tsb-say"><b>${esc(nameOf(who))}</b><p>${esc(text)}</p><small>${Q.length ? "Click to continue" : "Click to close"}</small></div><button class="tsb-skip" onclick="tsBoarSkip()">Skip</button>`;
+    box.innerHTML = `${portrait(who)}<div class="tsb-say"><b>${esc(nameOf(who))}</b><p>${esc(text).replace(/\*([^*]+)\*/g, "<i>$1</i>")}</p><small>${Q.length ? "Click to continue" : "Click to close"}</small></div><button class="tsb-skip" onclick="tsBoarSkip()">Skip</button>`;
   }
   window.tsBoarSkip = () => { Q = []; next(); };
   window.tsStorySay = say;
@@ -411,7 +411,7 @@
           ? [
               ["narrator", "I've seen that look before. A man who finished something, and woke up before it started."],
               ["narrator", "Same stool. Same mud on your boots. I'm polishing the same glass. Still dirty."],
-              ["reiner", "Back already? You only just left."],
+              ["reiner", "Back already, boy? You only just left. Ale's not even warm yet."],
               ["narrator", "Wren sits at the corner table with the same contract. Nobody else notices. Nobody here ever does."],
               ["keeper", "You look like you've seen a ghost. Sit. Drink. Whatever it was, the road will still be there tomorrow."],
             ]

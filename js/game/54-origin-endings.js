@@ -194,19 +194,19 @@
   const BOAR = {
     voice: [
       null,
-      [["reiner", "Plague priests in my inn again. They hum. Did you know they hum? Like a kettle that's found god."], ["keeper", "One of the Plague's captains came back quieter than they left. Funny. You looked at them like you knew the feeling."]],
+      [["reiner", "Plague priests in here again. They hum. Did you know they hum? Like a kettle that's found god. *burp*"], ["keeper", "One of the Plague's captains came back quieter than they left. Funny. You looked at them like you knew the feeling."]],
       [["reiner", "You know what's quieter than a well? Nothing. Nothing in the world is quieter than a well. Remember that."], ["narrator", "He says it to his cup. He doesn't look at you."]],
       [["narrator", "Reiner doesn't look at you tonight. When you sit down beside him, he slides his cup an inch further away."], ["reiner", "You've got her look again. The quiet one's. I've seen it on people who don't come back."], ["keeper", "Whatever you're thinking of doing at that abbey, captain, think about it twice. Then do what you like. Everyone does."]],
     ],
     golden: [
       null,
-      [["reiner", "A Wing! Look at the little badge. Murrow's lot always did dress for a funeral."]],
+      [["reiner", "A Wing! *slaps the table* Look at the little badge. Murrow's lot always did dress for a funeral."]],
       [["reiner", "Murrow's boys keep asking me about the Golden Captain. I tell them he's taller in the stories. Everyone is."], ["keeper", "The Wings drink to absent friends here every night. Lately they've been looking at you when they do it."]],
       [["narrator", "Reiner watches you come in the way he must have watched Helion come in, a long time ago."], ["reiner", "Gold suits some people. Mostly the ones who don't have to carry it."], ["keeper", "Sergeant Kael says you know his command now. The one that doesn't end in a rout. He says it's good for one use."]],
     ],
     unnamed: [
       null,
-      [["reiner", "Forsaken. Lovely name for a company. Did they pick it, or did somebody pick it for them?"]],
+      [["reiner", "Forsaken. Lovely name for a company. *burp* Did they pick it, or did somebody pick it for them?"]],
       [["reiner", "I keep a list, you know. Longer than his book. Every name on it is in my own hand."], ["narrator", "He taps the side of his head. Then, for no reason you can see, he looks at you for a long time."]],
       [["narrator", "Reiner is moving his lips over his list when you come in, the way other men count money. He stops when he sees you."], ["reiner", "Names are funny things. Burn one and it's gone from everywhere at once. Not that anybody would."], ["keeper", "Old Mercy told me something tonight. Said a man nobody owns can stand anywhere he likes. I didn't ask him what he meant."]],
     ],

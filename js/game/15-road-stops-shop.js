@@ -66,7 +66,7 @@
   const STOPS = {
     shrine: {
       title: "A wayside shrine",
-      text: "A moss-eaten saint holds out empty hands. Pilgrims have left candles, coins and, on the stone, older stains.",
+      text: "A moss-eaten saint holds out empty hands. Pilgrims have left candles. Coins. And, on the stone, older stains.",
       actions: () =>
         btn("Light a candle · 15 gold: heal 15", "tsRoad('shrine','candle')", !canPay(15)) +
         btn("Bleed on the stone · lose 8 health: choose a rare card", "tsRoad('shrine','bleed')") +
@@ -85,7 +85,7 @@
     },
     gamble: {
       title: "Dice at the fire",
-      text: "Off-duty soldiers crouch over a game of knucklebones. The pot is real; so is the knife on the log.",
+      text: "Off-duty soldiers crouch over a game of knucklebones. The pot's real. So is the knife on the log.",
       actions: () =>
         btn("Bet 20 gold · even odds to win 20", "tsRoad('gamble','bet')", !canPay(20)) +
         btn("Bet 50 gold · even odds to win 50", "tsRoad('gamble','big')", !canPay(50)) +
@@ -104,7 +104,7 @@
     },
     toll: {
       title: "The toll bridge",
-      text: "A chain across the bridge, a hut, and men with crossbows who have clearly done this before.",
+      text: "A chain across the bridge. A hut. Men with crossbows who have clearly done this before. Many times.",
       actions: () =>
         btn("Pay the toll · 30 gold", "tsRoad('toll','pay')", !canPay(30)) +
         btn("Force the bridge · an ambush fight, +25 gold if you win", "tsRoad('toll','force')") +
@@ -117,7 +117,7 @@
     },
     wagon: {
       title: "A wrecked wagon",
-      text: "Overturned in the ditch, one wheel still turning. Whoever drove it left in a hurry, and may come back.",
+      text: "Overturned in the ditch. One wheel still turning. Whoever drove it left in a hurry. Might come back.",
       actions: () =>
         btn("Search the cargo · +18 gold", "tsRoad('wagon','search')") +
         btn("Break open the strongbox · a trinket, but its owners return (a fight)", "tsRoad('wagon','box')") +
@@ -130,7 +130,7 @@
     },
     messenger: {
       title: "A wounded messenger",
-      text: "A rider in torn livery, an arrow in the shoulder and a satchel he won't let go of.",
+      text: "A rider in torn livery. An arrow in the shoulder. A satchel he won't let go of.",
       actions: () =>
         btn("Tend his wounds · lose 6 health: he tells you what lies ahead", "tsRoad('messenger','tend')") +
         btn("Take his satchel · +35 gold, but his friends ambush your next battle", "tsRoad('messenger','rob')") +
@@ -149,7 +149,7 @@
     },
     drill: {
       title: "An empty drill yard",
-      text: "Straw dummies, a sergeant with no company left, and a long afternoon.",
+      text: "Straw dummies. A sergeant with no company left. A long afternoon.",
       actions: () =>
         btn("Drill until they drop · lose 8 health: train a card", "tsRoad('drill','train')", !R.deck.some(canTrainCard)) +
         btn("Hire his last recruits · 20 gold: choose 1 of 4 cards", "tsRoad('drill','hire')", !canPay(20)) +

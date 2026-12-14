@@ -795,7 +795,7 @@
   const reinerQuote = (n) => {
     const m = mem("reiner");
     if (n === 1) {
-      if (m.tolled) return `“You rang it for me${m.tolled > 1 ? ", more than once" : ""}. I felt it. *burp* Every loop I feel it a little less. There's a clapper in the reeds again, boy.”`;
+      if (m.tolled) return `“You rang it for me${m.tolled > 1 ? ", more than once" : ""}. I felt it. Hic. Every loop I feel it a little less. There's a clapper in the reeds again, boy.”`;
       if (m.last === "silent") return "“You left it silent last time. That's alright. Everyone does, at first. There's a clapper in the reeds. Go on.”";
       return "“There's a bell clapper in the reeds past the ford. Bring it to me. Don't ask why a drunk wants a clapper, boy. Buy me a drink after.”";
     }

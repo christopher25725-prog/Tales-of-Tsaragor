@@ -140,7 +140,7 @@
     ]]);
     out.push(["debt", [
       ["narrator", "A man in a cobbler's apron is waiting at the door. Your company owes him for forty pairs of boots, he says. You've never seen him in your life. He smells of glue and certainty."],
-      ["reiner", "They all say that. Pay him in ale. It's what I do."],
+      ["reiner", "They all say that, boy. Pay him in ale. It's what I do."],
     ]]);
     if (hist().length >= 2) out.push(["stravos", [
       ["stravos", "There you are! I have been telling everyone. The road is worse than ever. Worse than last time. I can feel it in my knees, and my knees, I dare say, are never wrong."],

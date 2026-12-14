@@ -185,7 +185,7 @@
   /* ── Reiner weakens at the Horned Boar ── */
   const REINER = [
     null,
-    [["narrator", "Reiner coughs when you come in. Dry. Metal. Like a knife on a whetstone."], ["reiner", "You smell like a forge, captain. Sit downwind of me."]],
+    [["narrator", "Reiner coughs when you come in. Dry. Metal. Like a knife on a whetstone."], ["reiner", "You smell like a forge, boy. Sit downwind of me. And I'm saying that."]],
     [["narrator", "Reiner's hands shake around his cup. Grey in his beard that wasn't there last loop. He hasn't burped all night. That worries me."], ["reiner", "Every loop you bring a little more of him back with you. I can't turn the night back as far as I used to."]],
     [["narrator", "Reiner is slumped over the bar. When he lifts his head, his eyes are the colour of old bronze."], ["reiner", "He's in you now, all the way down. I can still turn the night back. I don't know for how many more."]],
   ];
@@ -195,7 +195,7 @@
     const t = tier(), seen = IR().reinerSeen || 0;
     if (t !== seen) {
       setIron({ reinerSeen: t });
-      const lines = t > seen ? REINER[t] : [["narrator", "Reiner looks better tonight. Some colour in his face. Laughing at the newcomers again. Slapping the table. Good."], ["reiner", "Whatever you did out there, captain, do it again."]];
+      const lines = t > seen ? REINER[t] : [["narrator", "Reiner looks better tonight. Some colour in his face. Laughing at the newcomers again. Slapping the table. Good."], ["reiner", "Whatever you did out there, boy, do it again. *burp*"]];
       if (lines) (window.tsWhenDialogueIdle || ((f) => setTimeout(f, 1500)))(() => say(lines));
     }
     return r;
