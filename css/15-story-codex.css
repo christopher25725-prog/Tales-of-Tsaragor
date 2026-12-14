@@ -2505,3 +2505,24 @@ html body .tsx-outs button.bad { color: #7a1e18 !important; }
 #modal .tsri-path button { min-height: 44px; }
 .journey-stop .tsri-inn { margin: 0 0 6px; padding: 0 14px; font: italic 15px/1.45 Georgia, serif; color: #5b4a35; }
 .journey-stop button.tsri-sleep { margin-top: 8px; }
+
+/* ── ts-keyword-help: keywords beside the preview, first-time notes, manual lists (65-keyword-help.js) ── */
+#kw-help { position: fixed; z-index: 1001; width: 260px; display: flex; flex-direction: column; gap: 6px; pointer-events: none; animation: preview-in .13s ease-out; }
+#kw-help[hidden] { display: none; }
+body.tsz-on #kw-help { zoom: var(--tsz, 1); }
+body.tsr-drag-active #kw-help { display: none !important; }
+#kw-help .kwh-item { background: #1c1712f2; border: 1px solid var(--line); border-left: 3px solid var(--gold); padding: 8px 11px 9px; box-shadow: 0 8px 22px #000a; }
+#kw-help b, .kwh-first b { display: inline-block; font: 600 12px/1.2 Georgia, serif; letter-spacing: .08em; text-transform: uppercase; color: var(--bone); background: #3a3127; padding: 3px 7px 2px; border-radius: 2px; }
+#kw-help p { margin: 6px 0 0; font: 14px/1.4 Georgia, serif; color: #e3d7be; }
+.kwh-first { position: fixed; z-index: 1002; left: 50%; top: 112px; transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); box-sizing: border-box;
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; row-gap: 4px; align-items: center;
+  background: #1c1712f5; border: 1px solid var(--gold); padding: 10px 12px 11px 14px; box-shadow: 0 12px 30px #000b; animation: kwh-in .25s ease-out; }
+.kwh-first small { grid-column: 1; grid-row: 1; font: 11px/1 Georgia, serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.kwh-first b { grid-column: 2; grid-row: 1; justify-self: start; }
+.kwh-first p { grid-column: 1 / 3; grid-row: 2; margin: 2px 0 0; font: 15px/1.4 Georgia, serif; color: var(--bone); }
+.kwh-first button { grid-column: 3; grid-row: 1 / 3; min-height: 36px; padding: 0 14px; background: #3a3127; border: 1px solid var(--line); color: var(--bone); font: 14px Georgia, serif; cursor: pointer; }
+.kwh-first button:hover { border-color: var(--gold); }
+.kwh-first.kwh-out { opacity: 0; transform: translate(-50%, -6px); transition: opacity .2s, transform .2s; }
+.reduced-motion .kwh-first, .reduced-motion #kw-help { animation: none; }
+@keyframes kwh-in { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.kwh-manual-co { margin: 14px 0 6px; font: 600 13px/1.2 Georgia, serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
