@@ -305,12 +305,12 @@
     ts_boar_dog: "assets/e08a79808e31.webp", ts_boar_brawler: "assets/db9a48133ead.webp", ts_boar_cobbler: "assets/e213d76a8ae7.webp",
   });
   Object.assign(CARD_LORE, {
-    ts_boar_orders: "The Keeper rings the bell, and every mercenary in the room is on their feet before it stops.",
-    ts_boar_tankard: "Reiner has never once washed it. He says the taste is the point.",
-    ts_boar_bard: "He's never been on the road. His songs about it are better than the real thing.",
+    ts_boar_orders: "I ring the bell. Every mercenary in the room is on their feet before it stops. Half of them still holding their cups.",
+    ts_boar_tankard: "Reiner has never once washed it. Says the taste is the point. You can smell the point from the door.",
+    ts_boar_bard: "Never been on the road. His songs about it are better than the real thing. Cost less, too.",
     ts_boar_dog: "He doesn't like you. He'll still bite whoever comes for you.",
-    ts_boar_brawler: "Nobody remembers who threw the first chair. Everybody remembers who threw the last one.",
-    ts_boar_cobbler: "Forty pairs of boots, and not one of them paid for. He follows the company to collect.",
+    ts_boar_brawler: "Nobody remembers who threw the first chair. Everybody remembers who threw the last one. I remember who paid for them. Nobody.",
+    ts_boar_cobbler: "Forty pairs of boots. Not one paid for. He follows the company to collect. Smells of glue.",
   });
   const regShelf = { ts_boar_orders: "Last Orders", ts_boar_tankard: "Reiner's Tankard", ts_boar_bard: "The Boar's Bard", ts_boar_dog: "The Keeper's Dog", ts_boar_brawler: "Barroom Brawler", ts_boar_cobbler: "The Cobbler" };
   for (const [id, r] of Object.entries(REG))
@@ -351,13 +351,13 @@
   Object.assign(CARD_LORE, {
     ts_pat_book: "Every debt in Riverside, in Stravos's own cramped hand. He keeps finding it again. You keep finding it for him.",
     ts_pat_deserters: "Hask's men. They'll charge anything. They'll run from anything, too.",
-    ts_pat_wagonguard: "Wren pays his guards well, and asks them never to look inside.",
+    ts_pat_wagonguard: "Wren pays his guards well. A silver a day. And asks them never to look inside.",
     ts_pat_seal: "Nobody opens a wagon with Wren's seal on it. Nobody who wants to keep working.",
     ts_pat_warrant: "Signed by Ilsa of the Faraday Watch. She doesn't care if they come in standing.",
     ts_pat_crossbow: "The Watch doesn't chase. It waits on the wall, and it doesn't miss twice.",
-    ts_pat_knife: "Grey cloak, no lantern, no name. Paid in advance, and never asked twice.",
+    ts_pat_knife: "Grey cloak. No lantern. No name. Paid in advance. Never asked twice.",
     ts_pat_ledger: "A name goes in, and something comes out. The buyers' accounts always balance.",
-    ts_pat_toll: "Reiner rang it once, long ago, for everyone. He's been laughing ever since, so he won't hear the echo.",
+    ts_pat_toll: "Reiner rang it once, long ago, for everyone. He's been laughing ever since. Loud enough not to hear the echo.",
     ts_pat_ringer: "The tower fell silent before anyone was born. Someone still climbs it every night.",
   });
   const PATRON_SETS = {
@@ -424,7 +424,7 @@
   Object.assign(CARD_LORE, {
     ts_kit_wings: "The banner Murrow carried at the river. The company keeps it in a chest at the Boar, and takes it out when it matters.",
     ts_kit_plague: "The first fever any of them caught. They speak of it the way other people speak of first love.",
-    ts_kit_forsaken: "No style, no flourish. Thirty years of hitting people who needed it.",
+    ts_kit_forsaken: "No style. No flourish. Thirty years of hitting people who needed it.",
     ts_kit_beasts: "The pack smells it before you do. By the time you've struck, they're already running.",
   });
   const kitOn = (c) => owned("kit:" + c) && !story().kitOff?.[c];
@@ -452,7 +452,7 @@
   const TAB_PATHS = {
     // the Regulars
     ts_boar_orders: {
-      lockin: S("The Lock-In", 2, "Ready all allied units. They gain +2 Attack this turn.", [["readyAllies"], ["tempAllies", 2]], { target: "none", lore: "The Keeper bars the door. Nobody leaves until it's settled." }),
+      lockin: S("The Lock-In", 2, "Ready all allied units. They gain +2 Attack this turn.", [["readyAllies"], ["tempAllies", 2]], { target: "none", lore: "I bar the door. Nobody leaves until it's settled. Or paid." }),
       house: S("On the House", 1, "Ready all allied units. Draw a card.", [["readyAllies"], ["draw", 1]], { target: "none", lore: "\"This one's on me. Don't get used to it.\"" }),
     },
     ts_boar_tankard: {
@@ -468,11 +468,11 @@
       hound: U("Hound of the Boar", 2, 3, 3, "Guard. Charge. Death: heal your captain for 2.", { entry: "ready", lore: "He's never liked you. He likes whoever's coming at you even less." }),
     },
     ts_boar_brawler: {
-      chair: U("The Chair-Breaker", 3, 4, 4, "Charge. Deploy: deal 1 damage to every enemy unit.", { lore: "The Keeper keeps a stack of spare chairs. For him." }),
+      chair: U("The Chair-Breaker", 3, 4, 4, "Charge. Deploy: deal 1 damage to every enemy unit.", { lore: "I keep a stack of spare chairs. For him." }),
       last: U("Last One Standing", 3, 3, 5, "Charge. Guard. Deploy: deal 1 damage to every enemy unit.", { guard: true, lore: "When it's over, he's always the one still on his feet." }),
     },
     ts_boar_cobbler: {
-      master: U("The Master Cobbler", 2, 1, 5, "Deploy: give all other allies 2 Armor.", { rw: { deploy: [["armorAllies", 2]] }, rwReplace: true, lore: "Good boots are armour too. Ask anyone who's had bad ones." }),
+      master: U("The Master Cobbler", 2, 1, 5, "Deploy: give all other allies 2 Armor.", { rw: { deploy: [["armorAllies", 2]] }, rwReplace: true, lore: "Good boots are armour too. Ask anyone who's had bad ones. Ask their feet." }),
       debt: U("The Debt Collector", 2, 2, 4, "Deploy: give all other allies 1 Armor and gain 10 gold.", { rw: { deploy: [["armorAllies", 1], ["custom", "tsGold", 10]] }, rwReplace: true, lore: "Forty pairs. He's written down every one." }),
     },
     // the patrons
@@ -486,7 +486,7 @@
     },
     ts_pat_wagonguard: {
       strongbox: U("The Strongbox Guard", 3, 2, 8, "Guard. Toll (2). Death: gain 15 gold.", { tsToll: 2, lore: "Chained to the strongbox. Wren holds the only key." }),
-      paymaster: U("Wren's Paymaster", 3, 3, 6, "Guard. Toll (1). Death: gain 30 gold.", { rw: { death: [["custom", "tsGold", 30]] }, rwReplace: true, lore: "He carries the wages. Everyone knows it, and nobody's tried twice." }),
+      paymaster: U("Wren's Paymaster", 3, 3, 6, "Guard. Toll (1). Death: gain 30 gold.", { rw: { death: [["custom", "tsGold", 30]] }, rwReplace: true, lore: "He carries the wages. Everyone knows it. Nobody's tried twice." }),
     },
     ts_pat_seal: {
       great: S("The Factor's Great Seal", 1, "Give an allied unit 6 Armor and Guard.", [["armorTarget", 6], ["guardTarget"]], { target: "ally", lore: "The big seal. Wren only uses it for things he can't afford to lose." }),
@@ -523,7 +523,7 @@
     },
     ts_kit_plague: {
       long: S("The Long Fever", 1, "Deal 5 damage to an enemy. Heal your captain for 3.", [["hitTarget", 5], ["healCaptain", 3]], { target: "enemy", damaging: true, lore: "Some fevers break. The faithful pray for the other kind." }),
-      spreads: S("The Fever Spreads", 1, "Deal 4 damage to an enemy, then 1 damage to every enemy unit.", [["hitTarget", 4], ["hitFoes", 1]], { target: "enemy", damaging: true, lore: "One kiss. Then the whole camp is coughing." }),
+      spreads: S("The Fever Spreads", 1, "Deal 4 damage to an enemy, then 1 damage to every enemy unit.", [["hitTarget", 4], ["hitFoes", 1]], { target: "enemy", damaging: true, lore: "One kiss. Then the whole camp is coughing. Romance." }),
     },
     ts_kit_forsaken: {
       thirty: S("Thirty Years", 1, "Deal 6 damage to an enemy. If it dies, draw a card.", [["hitTarget", 6], ["custom", "ifKilledDraw", 1]], { target: "enemy", damaging: true, lore: "Thirty years of practice goes into one swing." }),

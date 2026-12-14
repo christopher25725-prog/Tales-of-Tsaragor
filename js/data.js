@@ -20,18 +20,18 @@ window.TS_DATA = {
   captains: [
     [
       { name: "Edric Murrow", who: "Last of the Murrow family. He runs the Wings like a household.", why: "To keep the company, and the name, alive.", reckoning: "His “dead” brother is in the Oath Collector's ledger: sold, not killed." },
-      { name: "Mother Hettie Pratt", who: "A grinning, gap-toothed press-ganger, paid by the head.", why: "Wren pays her a bonus for every recruit delivered to the road.", reckoning: "Her quotas fed the abbey. Every Recruit she ever signed was a sold person." },
-      { name: "Sergeant Ober Kael", who: "He drilled the army that lost the war.", why: "One command that doesn't end in a rout.", reckoning: "The Ash Marshal was his best student." }
+      { name: "Mother Hettie Pratt", who: "A grinning, gap-toothed press-ganger. Two silver a head. Three if they can hold a spear the right way round.", why: "Wren pays her a bonus for every recruit delivered to the road.", reckoning: "Her quotas fed the abbey. Every Recruit she ever signed was a sold person." },
+      { name: "Sergeant Ober Kael", who: "He drilled the army that lost the war. Still drills it, in his sleep.", why: "One command that doesn't end in a rout.", reckoning: "The Ash Marshal was his best student." }
     ],
     [
       { name: "Vessa Morn", who: "A plague-priestess. Blood is prayer, and the plague is a song.", why: "To prove the Crimson One is stronger than the silence.", reckoning: "The Ashen Abbess, her teacher, served both gods. The Crimson One wants the abbey, not the people in it." },
       { name: "Brother Holloway", who: "He wants a death that means something.", why: "He thinks the road is a good place to die.", reckoning: "His name has been in the book since he was a child. His parents sold him, and the goddess is still owed." },
-      { name: "Ilse Varro", who: "A masked street preacher of rot and endings.", why: "She wants to preach at the abbey that silences everyone.", reckoning: "The Silent Abbot was her father. His vow is why she never stops talking." }
+      { name: "Ilse Varro", who: "A masked street preacher of rot and endings. Never stops talking. Never.", why: "She wants to preach at the abbey that silences everyone.", reckoning: "The Silent Abbot was her father. His vow is why she never stops talking." }
     ],
     [
       { name: "Greta Marl", who: "Grey and armoured. She keeps the paybook of her dead regiment.", why: "She owes the dead their wages.", reckoning: "The Field of Unburied Names is her regiment, and its paymaster sold them." },
       { name: "Tariq al-Sahir", who: "A young swordsman exiled from Basharra, who fights alone.", why: "He fled Ca'lestra's silencers at home, and found them here.", reckoning: "They are the same cult Khaled hunts. His old captain sold their company to it." },
-      { name: "Old Mercy", who: "Will not die. Doesn't know why.", why: "Looking for the thing that keeps refusing him.", reckoning: "Forty years ago Helion offered him Draghul's deal and he refused. Ca'lestra wouldn't take him either." }
+      { name: "Old Mercy", who: "Will not die. Doesn't know why. Drinks like he's trying.", why: "Looking for the thing that keeps refusing him.", reckoning: "Forty years ago Helion offered him Draghul's deal and he refused. Ca'lestra wouldn't take him either." }
     ],
     [
       { name: "Tova Halden", who: "A red-haired handler who raised the Black-Maw Matriarch from a cub.", why: "To bring her wolf home, or put her down.", reckoning: "The pack was fed on abbey corpses on purpose. The collectors breed them." },
@@ -74,9 +74,9 @@ window.TS_DATA = {
     rusk: { card: "ts_elite_rusk", act: 0, bio: "A levy sergeant with a ledger he can't read and a knife he can.", tie: "Tamsin Bloodledger paid his band's wages to the Oath Collector, and his men were sold as debtors." },
     hessa: { card: "ts_elite_hessa", act: 0, bio: "A quiet scout who talks to her crows more than to people.", tie: "She scouted routes for Wren's caravans, and saw where the escort really went." },
     bram: { card: "ts_elite_bram", act: 0, bio: "A charming deserter who always sits nearest the door.", tie: "He ran the night his regiment was marched to the Collector." },
-    ysolda: { card: "ts_elite_ysolda", act: 0, bio: "Brisk, practical, always counting.", tie: "He quartermastered Wren's escort, and he packed the chains and the wax." },
+    ysolda: { card: "ts_elite_ysolda", act: 0, bio: "Brisk. Practical. Always counting. Spoons, mostly.", tie: "He quartermastered Wren's escort, and he packed the chains and the wax." },
     corven: { card: "ts_elite_corven", act: 0, bio: "A hard, upright officer who hangs deserters and sleeps well.", tie: "Wren paid him per neck, and the Castellan was his old commander." },
-    sereth: { card: "sereth_cinder", act: 1, bio: "A Scarlet Plague confessor who smells of smoke and speaks softly.", tie: "His confessors burn villages that sell to the abbey before the silence can take them. “A burned man can't be silenced.”" },
+    sereth: { card: "sereth_cinder", act: 1, bio: "A Scarlet Plague confessor. Smells of smoke. Speaks softly. You lean in, and wish you hadn't.", tie: "His confessors burn villages that sell to the abbey before the silence can take them. “A burned man can't be silenced.”" },
     dorran: { card: "ts_elite_dorran", act: 1, bio: "A scarred shield-bearer who doesn't sit down in taverns.", tie: "Ashen Pike Square, where his unit held for nine days, was sold to the enemy on the tenth. The Reliquary Warden keeps his men's bones on a shelf." },
     kestrel: { card: "ts_elite_kestrel", act: 1, bio: "A soot-faced sapper with burnt fingertips and a nervous laugh.", tie: "The Pitchmaster taught her, and together they burned the villages that wouldn't sell." },
     mirelle: { card: "ts_elite_mirelle", act: 1, bio: "A tall, proud standard-bearer with an empty pole.", tie: "She carried the Ash Marshal's banner on the night he marched his own army into the Collector's camp." },
@@ -89,7 +89,7 @@ window.TS_DATA = {
     othren: { card: "ts_elite_othren", act: 2, bio: "The abbey's surgeon: gentle hands, terrible work.", tie: "He stitches the paid into “processions” for the abbey, and he envies Draghul's iron-in-flesh work. He has studied Skrall from afar for years." },
     sistervale: { card: "ts_elite_sistervale", act: 2, bio: "A cantor who sings without sound. Her lips move, and the enemy goes still.", tie: "She gave her voice to Ca'lestra so the abbey would release her sisters. It didn't." },
     pale: { card: "ts_elite_pale", act: 2, bio: "The abbey's inquisitor, bloodless and courteous.", tie: "He takes confessions before the silencing, so the abbey knows what each voice is worth." },
-    rhett: { card: "ts_elite_rhett", act: 2, bio: "A cheerful dead man.", tie: "He was one of the paid, and he walked back out of his grave because the Saint found his voice “too coarse”." },
+    rhett: { card: "ts_elite_rhett", act: 2, bio: "A cheerful dead man. Smells of the fish market in high summer. Don't mention it.", tie: "He was one of the paid, and he walked back out of his grave because the Saint found his voice “too coarse”." },
     alwen: { card: "ts_elite_alwen", act: 2, bio: "A relic dealer with clever hands and a saint's smile.", tie: "She sells the bones of the silenced to Faraday's council as holy charms against the plague." },
     penitent: { card: "ts_elite_penitent", act: 2, bio: "A hooded penitent who doesn't know his own name. The account book has three for him.", tie: "He was there the night the bells came down." },
     mara: { card: "mara_vesk", named: true, title: "Mara Vesk, the Standardless", bio: "A hard-eyed former standard-bearer who will follow any captain who keeps faith with the wounded.", tie: "She threw down her colours rather than serve a company that sold its wounded to the Collector." },
