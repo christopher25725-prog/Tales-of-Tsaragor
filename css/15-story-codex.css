@@ -2480,3 +2480,28 @@ html body .tsx-outs button.bad { color: #7a1e18 !important; }
 /* ── the Plague's counters under your captain ── */
 #app section.battle .player-vitals .tsp-count { order: 4; display: flex; gap: 12px; font: 600 11.5px Inter, Arial, sans-serif; color: #cdbd9c; }
 #app section.battle .player-vitals .tsp-count b { color: #e8a090; font-weight: 700; }
+
+/* ── ts-reward-inn: train instead, the style meter, the inn's evening ── */
+.tssp .tsri-train { margin: 18px auto 0; max-width: 720px; padding: 14px 16px; border: 1px solid rgba(184,134,46,.35); border-radius: 6px; background: rgba(14,11,8,.82); text-align: left; }
+.tssp .tsri-th { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.tssp .tsri-th small { font: 12px Inter, sans-serif; color: #bfb19a; }
+.tssp .tsri-sugs { display: flex; gap: 12px; flex-wrap: wrap; }
+.tssp .tsri-sug { width: 150px; min-height: 44px; display: flex; flex-direction: column; gap: 4px; padding: 6px; border: 1px solid rgba(184,134,46,.3); border-radius: 6px; background: #1d1712; color: #efe6d4; cursor: pointer; text-align: left; font: 13px Inter, sans-serif; }
+.tssp .tsri-sug:hover { border-color: #d9a85a; }
+.tssp .tsri-sug img { width: 100%; height: 84px; object-fit: cover; border-radius: 4px; }
+.tssp .tsri-sug small { color: #bfb19a; font-size: 11.5px; }
+.tssp .tsri-sug.any { justify-content: center; align-items: center; text-align: center; }
+.tssp .tsri-meter { display: flex; flex-direction: column; gap: 7px; padding-bottom: 12px; border-bottom: 1px solid rgba(184,134,46,.25); }
+.tssp .tsri-mrow { display: grid; grid-template-columns: 104px 1fr 20px; align-items: center; gap: 8px; font: 12.5px Inter, sans-serif; color: #cdbd9c; }
+.tssp .tsri-mrow.top { color: #f0c97a; font-weight: 600; }
+.tssp .tsri-mrow s { height: 7px; background: #2c241c; border-radius: 4px; overflow: hidden; text-decoration: none; }
+.tssp .tsri-mrow u { display: block; height: 7px; background: #b8862e; }
+.tssp .tsri-mrow.top u { background: #f0c97a; }
+.tssp .tsri-mrow b { text-align: right; color: #efe6d4; }
+.tssp .tsri-meter p { margin: 0; font: 12px/1.4 Inter, sans-serif; color: #a8987f; }
+#modal .tsri-now { display: flex; justify-content: center; margin-bottom: 10px; }
+#modal .tsri-paths { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+#modal .tsri-path { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+#modal .tsri-path button { min-height: 44px; }
+.journey-stop .tsri-inn { margin: 0 0 6px; padding: 0 14px; font: italic 15px/1.45 Georgia, serif; color: #5b4a35; }
+.journey-stop button.tsri-sleep { margin-top: 8px; }
