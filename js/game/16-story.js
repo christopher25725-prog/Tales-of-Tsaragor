@@ -193,10 +193,11 @@
         ["wren", rnd(runs === 0
           ? ["You'll be the new company. Silas Wren. I need the road to Riverside open and my escort's account book back. The pay is good, and it's paid on time. That's more than most in Faraday can say."]
           : ["Back at my table. Good. The road still needs opening, and I still pay on time.", "Another contract, captain. Same road. Same terms. My terms don't change. My companies do."])],
-        ...(ch >= 2 ? [["wren", "You've seen the tollbooks. Faraday is a careful town, captain. Careful towns keep counts."]] : []),
+        ...(ch >= 2 ? [["wren", "Faraday is a careful town, captain. Careful towns keep counts. …Why are you looking at me like that?"]] : []),
         ...(ch >= 4 ? [["wren", "Debts are owed. Somebody collects them. You'd rather it was me than him, I promise you."]] : []),
         ...(ch >= 6 ? [["wren", "The plague takes someone, captain. Better strangers than Faraday's children. You'd make the same choice. You've made worse ones on my road."]] : []),
-        ...(seen7() ? [["wren", "You've found your own name in the book. Most companies never read that far. I'll pay you extra now you know the terms. Knowing costs more."]] : []),
+        ...(hist().some((x) => x?.win && x.ending === "expose") ? [["wren", "I had the strangest dream, captain. The council hall, full. My name read out loud. My gloves on the floor. Ridiculous. Sit. Wine?"]] : []),
+        ...(seen7() ? [["wren", "You look at me like you've read something you shouldn't have, captain. Whatever it was, I'll pay extra for you to forget it. Knowing costs more."]] : []),
       ],
     };
     if (who.startsWith("elite:") && window.tsEliteTalk) {
@@ -353,8 +354,8 @@
     const ch = unlocked();
     const runs = hist().length;
     const people = ["keeper", "reiner", ...(runs >= 1 ? ["stravos"] : [])];
-    const lastWren = hist()[0];
-    const wrenGone = lastWren?.win && lastWren.ending === "expose";
+    // the loop resets the world: Wren is always back at his table. Only you remember exposing him.
+    const wrenKnown = hist().some((x) => x?.win && x.ending === "expose");
     const regulars = window.tsBoarRegulars ? window.tsBoarRegulars() : Object.keys(rec().elites?.recruit || {}).slice(-4).map((id) => "elite:" + id);
     const DOING_EL = window.tsEliteDoing || (() => "an old hand from your companies");
     const seat = (who, doing) => `<button class="tsb-seat" onclick="tsBoarTalk('${who}')">${portrait(who)}<span><b>${esc(nameOf(who))}</b><i>${esc(doing)}</i></span></button>`;
@@ -368,8 +369,8 @@
       `<article class="tsb-card tsb-story"><small>${story ? "THE KEEPER'S STORY · FIVE SILVER" : "THE KEEPER"}</small><p>${esc(story || "\"What can I do for you, weary traveller? A room, an ale, or some talk.\"")}</p></article>` +
       `<article class="tsb-card tsb-chapter"><small>WHAT THE COMPANY KNOWS · CHAPTER ${last.n} OF ${CHAPTERS.length}</small><h3>${esc(last.title)}</h3><p>${esc(last.text)}</p><button onclick="tsBoarKnows()">Everything so far →</button></article>` +
       `</div><div class="tsb-col"><h2>At the tables</h2><div class="tsb-seats">${people.map((p) => seat(p, DOING[p])).join("")}${regulars.map((p) => seat(p, DOING_EL(p.slice(6)))).join("")}</div>` +
-      `<article class="tsb-card tsb-wren"><div class="tsb-wrenrow">${portrait(wrenGone ? "keeper" : "wren")}<div><small>${wrenGone ? "THE CORNER TABLE · EMPTY" : "THE CORNER TABLE"}</small><p>${wrenGone ? "Wren's chair has been empty since you exposed the council. Somebody left a contract on the table anyway. Same handwriting." : "Factor Silas Wren is waiting, with a contract and a pen."}</p></div></div>` +
-      `<div class="actions"><button class="primary" onclick="tsBoarContract()">Take the contract →</button>${wrenGone ? "" : `<button onclick="tsBoarTalk('wren')">Talk to Wren</button>`}<button onclick="menu()">Leave</button></div></article>` +
+      `<article class="tsb-card tsb-wren"><div class="tsb-wrenrow">${portrait("wren")}<div><small>THE CORNER TABLE</small><p>${wrenKnown ? "Factor Silas Wren is waiting, with a contract and a pen. You've heard the council read his name out. He doesn't remember it. He pours you wine anyway." : "Factor Silas Wren is waiting, with a contract and a pen."}</p></div></div>` +
+      `<div class="actions"><button class="primary" onclick="tsBoarContract()">Take the contract →</button><button onclick="tsBoarTalk('wren')">Talk to Wren</button><button onclick="menu()">Leave</button></div></article>` +
       `</div></div></div></section>`;
     // first visit ever: the prologue; later visits: reveal any chapter not yet told
     ST.visits++;
@@ -438,8 +439,6 @@
   };
   window.tsBoarContract = function () {
     const go = () => { window.__tsBoarPass = true; newGame(); };
-    const h = hist()[0];
-    if (h?.win && h.ending === "expose") return go();
     say([["wren", hist().length ? "Same road, same terms. Choose your company, captain." : "Reopen the road to Riverside. Recover my escort's account book. Choose your company, captain."]], go);
   };
 

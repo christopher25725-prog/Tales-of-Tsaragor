@@ -452,15 +452,20 @@
 
   /* ── traces at the Horned Boar ── */
   window.tsBoarGuestList.push(() => {
-    if (A().fate !== "spared") return null;
+    // the loop puts Anders back on his stool every night, whatever you did to him on the road.
+    // He doesn't remember it. Something in him does.
+    const fate = A().fate;
+    if (!fate) return null;
     const brakkus = !!story().found?.skrall;
+    const by = {
+      spared: ["You look like someone who once let me live. Stupid thing to say. Drink?", "I keep dreaming about a ford. I'm sitting in the water with a bottle, and somebody walks away from me. Was that you?"],
+      recruited: ["Have we marched together? I'd swear we have. You walk like someone I'd follow.", "I still have the key. I don't open anything with it. I just like knowing where it is."],
+      sold: ["Grey cloaks. I dream about grey cloaks, and you're standing there counting coins. …Sorry. Too much ale.", "Don't sit there. I don't know why. Just don't."],
+      killed: ["He flinches when you sit down. Doesn't know why. Rubs his throat.", "I'm on water now. Mostly. The keeper waters the wine anyway. Hard to tell the difference."],
+    }[fate] || ["I'm on water now. Mostly. The keeper waters the wine anyway. Hard to tell the difference."];
     return {
       key: "anders", name: "Anders", img: ART.anders,
-      line: rnd([
-        "I'm on water now. Mostly. The keeper waters the wine anyway. Hard to tell the difference.",
-        "I still have the key. I don't open anything with it. I just like knowing where it is.",
-        ...(brakkus ? ["The waterboy came in last week. Brakkus. He looked at me for a long time, then bought me a drink. I don't know which was worse."] : []),
-      ]),
+      line: rnd([...by, ...(brakkus ? ["The waterboy came in tonight. Brakkus. He looked at me a long time, then bought me a drink. I don't know which was worse."] : [])]),
     };
   });
 })();
@@ -1792,12 +1797,12 @@
     if (!C[id]) return null;
     return {
       key: "shep_pilgrims",
-      name: f.length > 1 ? `${f.length} freed pilgrims` : C[id].name,
+      name: "Pilgrims at the long table",
       img: CARD_ART[id],
       line: rnd([
-        "They flinch at every loud noise. They laugh too loud, too. Nobody minds.",
-        "One of them keeps asking me to ring the bell over the door. Just to hear it.",
-        "\"She was so kind,\" one says, picking at old wax in her ear. \"That was the worst part.\"",
+        "Pilgrims at the long table, heading north tomorrow. No wax in their ears yet. You've seen them with it in. They don't know that.",
+        "One of them asks me to ring the bell over the door. Just to hear it. Same as last loop. She doesn't remember asking.",
+        "\"We're joining a kind woman on the road,\" one says. \"She has a cart and a candle.\" You know the cart. You know the candle.",
       ]),
     };
   });

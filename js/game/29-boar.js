@@ -155,7 +155,7 @@
       ["narrator", "Two carters at the next table are talking in low voices. You catch half of it."],
       ["narrator", "“…" + (RUMOURS[st.rumour] || "something on the road").toLowerCase() + "”"],
     ]]);
-    if (st.anders?.fate === "spared") out.push(["anders", [
+    if (st.anders?.fate) out.push(["anders", [
       ["narrator", "Anders is arguing with me about a door. Any door. He wants the Boar's back door barred at night."],
       ["keeper", "It's barred every night. You check it every night. Twice."],
     ]]);

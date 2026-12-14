@@ -115,7 +115,9 @@
     if (st.n >= 3) return 0;
     const dead = killed(A.a) || killed(A.b);
     const end = arcEnd(A);
-    if (dead) return st.n >= 1 && end?.if?.some((c) => c.startsWith("killed:")) ? 3 : 0;
+    // a death in an earlier loop doesn't stop the story (the night came back, and so did they);
+    // it only means the remembered-death ending can be told
+    if (dead && st.n >= 1 && end?.if?.some((c) => c.startsWith("killed:"))) return 3;
     if (st.n === 0) return met(A.a) >= 1 && met(A.b) >= 1 ? 1 : 0;
     const moved = together(A) > (st.at ?? -1);
     if (st.n === 1) return moved ? 2 : 0;
@@ -140,7 +142,7 @@
      part, one part per arc per run; an ending still needs another run together or a
      settled outcome, so the fire can't rush anyone into the default. Other pairs trade a
      few lines of their own talk, framed by how they stand with each other. */
-  const deckElites = () => [...new Set((R?.deck || []).map(eidOf).filter((id) => id && STORY[id] && !killed(id)))];
+  const deckElites = () => [...new Set((R?.deck || []).map(eidOf).filter((id) => id && STORY[id]))];
   function fireArc(A) {
     const st = arcState(A);
     if (st.n >= 3 || (R.tsFireArcs || {})[arcKey(A)]) return 0;
@@ -256,7 +258,17 @@
 
   /* ── the next elite beat at the Horned Boar ── */
   function nextBeat() {
-    const ids = Object.keys(STORY).filter((id) => !killed(id) || STORY[id].afterDeath);
+    // an elite you killed in an earlier loop is back at the bar, alive, and doesn't know you
+    const back = Object.keys(STORY).find((id) => killed(id) && met(id) >= 1 && !(ld().back || {})[id]);
+    if (back) return {
+      who: back,
+      q: lines([["narrator", rnd([
+        `${nm(back)} is at the bar tonight. Alive. Laughing at something Reiner said. You watched them die on the road. They don't remember it. Nobody does but you.`,
+        `${nm(back)} nods to you across the room, the way you'd nod to a stranger. Last loop you saw them go down. Tonight they're ordering a second ale.`,
+      ])]], back),
+      done: () => { const t = ld(); (t.back ||= {})[back] = true; sv(t); },
+    };
+    const ids = Object.keys(STORY);
     // personal scenes first (oldest friends first), then connections
     for (const id of ids.sort((a, b) => met(b) - met(a))) {
       const n = pending(id);
@@ -299,7 +311,7 @@
     });
   });
   window.tsBoarRegulars = function () {
-    const ids = Object.keys(STORY).filter((id) => met(id) >= 1 && !killed(id));
+    const ids = Object.keys(STORY).filter((id) => met(id) >= 1);
     ids.sort((a, b) => (pending(b) ? 1 : 0) - (pending(a) ? 1 : 0) || stage(b) - stage(a) || met(b) - met(a));
     return ids.slice(0, 6).map((id) => speaker("elite:" + id, id));
   };
@@ -379,7 +391,7 @@
   const SILENT = new Set(["varric", "halvek", "sistervale"]);
   const voice = (id, text) => [speaker(SILENT.has(id) ? "narrator" : "elite:" + id, id), text];
   window.tsEliteChapterLines = (n) => {
-    for (const [id, q] of (IN.chapters || {})[n] || []) if (STORY[id] && met(id) >= 1 && !killed(id)) return lines(q, id);
+    for (const [id, q] of (IN.chapters || {})[n] || []) if (STORY[id] && met(id) >= 1) return lines(q, id);
     return [];
   };
   TS_EVENTS.on("final:choice", () => {
@@ -816,7 +828,7 @@
 (function () {
   const L = (window.TS_ELITE_LINKS = window.TS_ELITE_LINKS || []);
   const hist = () => (typeof M !== "undefined" && Array.isArray(M.history) ? M.history : []);
-  const wrenHere = () => { const h = hist()[0]; return !(h?.win && h.ending === "expose"); };
+  const wrenHere = () => true; // the loop puts Wren back at his table every night
   const ledCaptain = (co, k) => hist().some((h) => h && h.company === co && h.captain === k);
   L.push(
     { key: "ysolda+wren", a: "ysolda", when: wrenHere, lines: [
