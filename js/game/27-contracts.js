@@ -122,13 +122,13 @@
   const stravosQuote = (n) => {
     const m = SM();
     if (n === 1) {
-      if (m.last === "stravos") return "“You brought me the book once. I lost it again, somehow. I always lose it again. Will you help me one more time?”";
-      if (m.last === "wren") return "“You sold my book to Wren. Don't look at me like that, I remember. I don't know how I remember.”";
-      if (m.last === "burned") return "“You burned it. I watched the pages go up. And now it's missing again, as if it never burned at all.”";
+      if (m.last === "stravos") return "“You brought me the book once. I lost it again, somehow. I always lose it again. By Talora, will you help me one more time? I would pay. Modestly.”";
+      if (m.last === "wren") return "“You sold my book to Wren. Do not look at me like that, I remember! I do not know how I remember. I simply do. It is a gift. A curse. Both.”";
+      if (m.last === "burned") return "“You burned it. I watched the pages go up. And now it is missing again, as if it never burned at all. I need a drink. You need a drink. Let us both have a drink.”";
       if (m.lastFailed) return "“You gave up on the trail last time. I didn't. I never can.”";
-      return "“Wren's escort vanished with a sealed account book. Find it before Wren does, and bring it to me, not him. I'll make it worth your while.”";
+      return "“Wren's escort vanished with a sealed account book. Find it before Wren does, and bring it to me. Not him. Me. Stravos of Riverside will make it worth your while, I dare say.”";
     }
-    return n === 2 ? "“The deserters have my book. Their captain carries it on a chain. Take it from him.”" : "“You have it? Don't open it. Bring it to me. Please.”";
+    return n === 2 ? "“The deserters have my book. Their captain carries it on a chain. Take it from him.”" : "“You have it? Do not open it. Bring it to me. Please. I am begging, and I do not beg.”";
   };
   const common = (n) => ({
     patron: "stravos", patronName: "Stravos of Riverside", stage: n, art: ART.stravos,
@@ -139,8 +139,8 @@
 
   // I · the escort's trail: two stops
   const CLUES = [
-    ["Wagon ruts", "The ruts leave the trade road and turn north, towards nothing. In the mud you find a plug of pale wax, about the size of a fingertip. The kind you'd press into an ear."],
-    ["The waystation", "A burned waystation. Someone scratched names into the doorframe with a knife, dozens of them, small and careful. At the bottom, fresher than the rest: THEY TOOK OUR EARS FIRST."],
+    ["Wagon ruts", "The ruts leave the trade road and turn north. Towards nothing. In the mud, a plug of pale wax. Fingertip-sized. The kind you'd press into an ear."],
+    ["The waystation", "A burned waystation. Still smells of it. Someone scratched names into the doorframe with a knife. Dozens. Small and careful. At the bottom, fresher than the rest: THEY TOOK OUR EARS FIRST."],
   ];
   JOBS.stravos1 = {
     ...common(1), name: "The Escort's Trail", goal: 2,
@@ -171,7 +171,7 @@
   // II · the deserter captain: a bounty fight
   enemy("ts_deserter_cpt", "Hask, the Deserter Captain", 4, 12, "soldier", { guard: true, text: "Guard. Carries the account book. When he falls, his deserters run." });
   CARD_ART.ts_deserter_cpt = ART.hask;
-  CARD_LORE.ts_deserter_cpt = "He took the escort's pay and the escort's book, and he still can't read.";
+  CARD_LORE.ts_deserter_cpt = "He took the escort's pay and the escort's book. He still can't read.";
   JOBS.stravos2 = {
     ...common(2), name: "The Deserter Captain", goal: 1,
     text: "The deserters who robbed the escort have the book. Their captain is marked on your map: take it from him.",
@@ -238,10 +238,10 @@
       const who = story().origin?.who;
       if (R.tsStravos?.choice) return scene(ART.meet, "THE RENDEZVOUS", "The Book", [a.tsJobText || "It's done."], cont);
       scene(ART.meet, "THE RENDEZVOUS", "The Book", [
-        "Stravos is waiting in a ruined chapel off the road, with a lantern and far too much wine. He keeps glancing at the door.",
-        "You haven't opened the book. You open it now. Names, prices, dates. Ears. And a destination, on every page: the Abbey.",
+        "Stravos is waiting in a ruined chapel off the road. A lantern. Far too much wine. Two bottles empty, a third in his hand. He keeps glancing at the door.",
+        "You haven't opened the book. You open it now. Names. Prices. Dates. Ears. One destination on every page. The Abbey.",
         who === "prisoner" ? "Page forty has your name on it. The price is underlined twice." : "Somewhere in the back, in the same neat hand, the names of companies. Some of them are yours.",
-        "\"Give it to me,\" Stravos says. \"I'll take it to the council. Or Wren will pay you anything for it. I know he will. Please don't.\"",
+        "\"Give it to me,\" Stravos says. \"I will take it to the council. I will make them listen, I swear it by Talora. Or Wren will pay you anything for it. I know he will. Please do not.\"",
       ], `<button class="primary" onclick="tsStravosBook('stravos')">Give it to Stravos · The Missing Pages (legendary trinket); evidence for Expose</button>` +
         `<button onclick="tsStravosBook('wren')">Sell it to Wren · 250 gold, +2 Corruption</button>` +
         `<button onclick="tsStravosBook('burn')">Burn it, and your own page with it · Ashes of the Ledger (rare trinket)</button>`);
@@ -258,18 +258,18 @@
       give("ts_missing_pages");
       R.tsEvidence = (R.tsEvidence || 0) + 2;
       setMem("stravos", { last: "stravos", lastFailed: false });
-      a.tsJobText = "Stravos takes the book in both hands like a holy relic, and for once his hands don't shake. \"The council will have to listen now,\" he says. You keep a few loose pages. They name the sellers.";
+      a.tsJobText = "Stravos takes the book in both hands like a holy relic. For once his hands don't shake. \"The council will have to listen now,\" he says. You keep a few loose pages. They name the sellers.";
       R.journal.push("Gave the sealed account book to Stravos. You kept the missing pages: evidence.");
     } else if (k === "wren") {
       R.gold += 250;
       corrupt(2);
       setMem("stravos", { last: "wren", lastFailed: false });
-      a.tsJobText = "Wren's man is waiting outside the chapel, as if he knew. He counts out two hundred and fifty in good coin and takes the book without a word. Stravos doesn't say anything at all.";
+      a.tsJobText = "Wren's man is waiting outside the chapel. Like he knew. He counts out two hundred and fifty in good coin and takes the book without a word. Stravos doesn't say anything at all. For once.";
       R.journal.push("Sold the sealed account book to Wren for 250 gold.");
     } else {
       give("ts_ledger_ashes");
       setMem("stravos", { last: "burned", lastFailed: false, burned: (SM().burned || 0) + 1 });
-      a.tsJobText = "You hold the book over the lantern until it catches. Stravos makes a small sound, then says nothing. Page forty curls and goes black, and with it a name. You feel lighter, as if something that was holding on to you has let go.";
+      a.tsJobText = "You hold the book over the lantern until it catches. Stravos makes a small sound. Then nothing. Page forty curls and goes black, and a name with it. You feel lighter. Like something holding on to you let go.";
       R.journal.push("Burned the sealed account book, and your own page with it.");
     }
     tick();
@@ -299,7 +299,7 @@
   const wrenQuote = (n) => {
     const m = WM();
     if (n === 1) {
-      if (m.last === "opened") return "“Strange. I feel I ought to be careful with you, captain, and I can't think why. One wagon. Sealed. You won't open it, will you?”";
+      if (m.last === "opened") return "“Strange. I feel I ought to be careful with you, captain. I can't think why. One wagon. Sealed. You won't open it, will you?”";
       if (m.last === "delivered") return "“You always deliver. I like that in a company. One sealed wagon to the Wayhouse, and there's more work after.”";
       return "“A sealed wagon to the Wayhouse. Don't open it, don't ask, and you'll be paid well. I always pay on time.”";
     }
@@ -316,7 +316,7 @@
   // the wagon: rides in your formation until the drop-off, and can't fight
   troop("ts_sealed_wagon", "Wren's Sealed Wagon", 0, 0, 12, "soldier", "infantry", { token: true, tsGhost: true, eventOnly: true, text: "Can't attack. Wren's cargo: if it's destroyed, the commission fails." });
   CARD_ART.ts_sealed_wagon = WART.wagon;
-  CARD_LORE.ts_sealed_wagon = "Locked, sealed with green wax, and very quiet. Sometimes it rocks a little on its axles when no one is pulling it.";
+  CARD_LORE.ts_sealed_wagon = "Locked. Sealed with green wax. Very quiet. Sometimes it rocks a little on its axles when no one is pulling it.";
   troop("ts_freed_captive", "Freed Captive", 1, 1, 4, "soldier", "infantry", { rarity: "uncommon", eventOnly: true, guard: true, text: "Guard. Pulled out of one of Wren's wagons with wax still in their ears." });
   CARD_ART.ts_freed_captive = WART.captive;
   CARD_LORE.ts_freed_captive = "They can't hear you yet. They follow you anyway.";
@@ -353,12 +353,12 @@
   // the drop-off: deliver it, or open it
   function dropStop(a, n) {
     const title = n === 1 ? "The Wayhouse Drop" : "The Abbey Postern";
-    if (W().wagon === "lost") return scene(WART.drop, "THE DROP-OFF", title, ["Wren's man is waiting. You have nothing to give him. He writes something in a small book, and leaves."], cont);
+    if (W().wagon === "lost") return scene(WART.drop, "THE DROP-OFF", title, ["Wren's man is waiting. You have nothing to give him. He writes something in a small book. Leaves."], cont);
     if (a.tsJobText) return scene(W().opened ? WART.opened : WART.drop, "THE DROP-OFF", title, [a.tsJobText], cont);
     scene(n === 1 ? WART.drop : WART.opened, "THE DROP-OFF", title, n === 1
-      ? ["Wren's man is waiting at the Wayhouse yard with a fresh team of horses and a purse. He doesn't look at the wagon. Nobody ever looks at the wagon.",
-         "In the quiet you hear it, very faint: something inside shifting its weight. Then nothing."]
-      : ["The Abbey's postern gate is a small door in a tall wall. Two monks wait beside it. Neither of them has a tongue. Wren's man is with them, holding a purse and a small brass seal.",
+      ? ["Wren's man is waiting at the Wayhouse yard. Fresh horses. A purse. He doesn't look at the wagon. Nobody ever looks at the wagon.",
+         "In the quiet you hear it. Very faint. Something inside shifting its weight. Then nothing."]
+      : ["The Abbey's postern gate. A small door in a tall wall. Two monks wait beside it. Neither has a tongue. Wren's man is with them. A purse. A small brass seal.",
          "Inside the wagon, someone is humming. It stops when the monks step forward."],
       `<button class="primary" onclick="tsWrenDrop('deliver')">Deliver it · ${n === 1 ? "120 gold" : "Wren's Seal (rare trinket) and 200 gold"}, +1 Corruption</button>` +
       `<button onclick="tsWrenDrop('open')">Break the seal and open it · Wren won't offer you work again this run</button>`);
@@ -372,7 +372,7 @@
     const who = story().origin?.who;
     if (k === "deliver") {
       corrupt(1);
-      if (n === 1) { R.gold += (window.tsIronPay ? window.tsIronPay(120) : 120); a.tsJobText = "Wren's man hands you the purse and takes the reins. The wagon rolls away down the north road, towards nothing. You don't look at it either."; }
+      if (n === 1) { R.gold += (window.tsIronPay ? window.tsIronPay(120) : 120); a.tsJobText = "Wren's man hands you the purse and takes the reins. The wagon rolls away down the north road. Towards nothing. You don't look at it either."; }
       else {
         R.gold += (window.tsIronPay ? window.tsIronPay(200) : 200);
         R.trinkets = R.trinkets || [];
@@ -390,7 +390,7 @@
       setMem("wren", { last: "opened" });
       if (n === 3) { R.trinkets = R.trinkets || []; if (!R.trinkets.includes("ts_broken_seal")) R.trinkets.push("ts_broken_seal"); }
       a.tsJobText = (n === 1
-        ? "You break the green wax and pull the door open. Four people sit inside in a row, chained at the ankle, wax pressed into their ears. They don't hear you. They only look up when the light hits them."
+        ? "You break the green wax and pull the door open. The smell hits first. Four people sit inside in a row. Chained at the ankle. Wax in their ears. They don't hear you. They only look up when the light hits them."
         : "You break the seal in front of the monks. Inside: the missing escort, every one of them, alive, wax in their ears. The ones from Stravos's book. The monks step back from the light.")
         + (who === "prisoner" ? " You know that smell. You rode in a wagon like this once." : "")
         + " Wren's man closes his book and walks away without a word. One of them follows you.";
@@ -433,7 +433,7 @@
     stop(a) {
       if (a.tsJobText) return scene(WART.crossing, "THE GREYFORD", "Wren's Crossing", [a.tsJobText], cont);
       scene(WART.crossing, "THE GREYFORD", "Wren's Crossing", [
-        "A line of covered carts waits at the ford, sealed with green wax, the drivers hunched on their benches. Across the river, torches: raiders, and plenty of them.",
+        "A line of covered carts waits at the ford. Green wax on every seal. Drivers hunched on their benches. Across the river, torches. Raiders. Plenty of them.",
         "\"Hold them off until we're over,\" the lead driver says. \"Five turns of the glass. The factor pays for every cart that crosses.\"",
       ], `<button class="primary" onclick="tsWrenCrossing('hold')">Hold the crossing · fight until the carts are over</button><button onclick="tsWrenCrossing('open')">Stop the carts and open one · Wren won't offer you work again this run</button>`);
     },
@@ -644,7 +644,7 @@
   const factorQuote = (n) => {
     const m = mem("buyers");
     if (n === 1) {
-      if (m.last === "burned") return "“You burned my ledger. I wrote it again. I always write it again. Three runaways, captain. The usual rate.”";
+      if (m.last === "burned") return "“You burned my ledger. I wrote it again. I always write it again. Three runaways, captain. Usual rate.”";
       if (m.last === "freed") return "“You let them go last time. I know. I know everything that's written down. Three more.”";
       return prisoner() ? "“You look familiar. Never mind. Three runaways on the Riverside road. Thirty-five a head.”" : "“Three runaways on the Riverside road. Thirty-five a head, no questions. They won't be hard to find.”";
     }
@@ -658,9 +658,9 @@
     fail() { failed("buyers"); },
   });
   const RUN_TEXT = [
-    ["A hayloft", "Three of them, hiding under the hay in a barn by the road: a woman, a boy and an old man, wax half picked out of their ears."],
-    ["The drainage ditch", "Two runaways lying flat in a drainage ditch, soaked through, holding hands. One of them is wearing a mercenary's boots."],
-    ["A hollow oak", "A girl curled inside a hollow oak, with a stolen knife she holds the wrong way round."],
+    ["A hayloft", "Three of them, under the hay in a barn by the road. A woman. A boy. An old man. Wax half picked out of their ears. The hay smells of piss and fear."],
+    ["The drainage ditch", "Two runaways lying flat in a drainage ditch. Soaked through. Holding hands. One of them wears a mercenary's boots."],
+    ["A hollow oak", "A girl curled inside a hollow oak. A stolen knife. She holds it the wrong way round."],
   ];
   JOBS.buyers1 = {
     ...bcommon(1), name: "Three Runaways", goal: 2,
@@ -675,7 +675,7 @@
     stop(a) {
       const t = RUN_TEXT[a.tsRun] || RUN_TEXT[0];
       if (a.tsJobText) return scene(BA.runaways, "RUNAWAYS", t[0], [a.tsJobText], cont);
-      scene(BA.runaways, "RUNAWAYS", t[0], [t[1], prisoner() ? "You know them. You rode in the same cage. They know you too, and they don't run. They just look at you." : "They see you, and they don't run. There's nowhere left to run to."],
+      scene(BA.runaways, "RUNAWAYS", t[0], [t[1], prisoner() ? "You know them. You rode in the same cage. They know you too. They don't run. They just look at you." : "They see you, and they don't run. There's nowhere left to run to."],
         `<button class="primary" onclick="tsBuyersRun('catch')">Catch them · 35 gold, +1 Corruption</button><button onclick="tsBuyersRun('free')">Let them go · they share what food they have (heal 8)</button>`);
     },
     reward() { R.gold += (window.tsIronPay ? window.tsIronPay(60) : 60); advance("buyers", 1); },
@@ -686,7 +686,7 @@
     if (k === "catch") { BY().caught++; R.gold += (window.tsIronPay ? window.tsIronPay(35) : 35); corrupt(1); a.tsJobText = "You tie their hands. Nobody fights. The grey cloaks come for them before dark, and leave a purse on the fence post."; R.journal.push("Caught runaways for the buyers."); }
     else {
       BY().freed++; R.hp = Math.min(R.max, R.hp + 8);
-      a.tsJobText = "You let them go. Before they leave they press a heel of bread and a strip of dried meat into your hands. It's all they have.";
+      a.tsJobText = "You let them go. Before they leave they press a heel of bread and a strip of dried meat into your hands. Stale. It's all they have.";
       R.journal.push("Let runaways go.");
       window.tsCleanse?.(1, "You let the runaways go");
       if (BY().freed >= 2) { setMem("buyers", { last: "freed" }); const st = cur(); if (st && !st.done) { st.failed = true; } run("buyers").failed = true; R.journal.push("The buyers' commission is over: too many got away."); }
@@ -703,7 +703,7 @@
     stop(a) {
       if (a.tsJobText) return scene(BA.ferry, "THE FERRY", "The Witness", [a.tsJobText], cont);
       scene(BA.ferry, "THE FERRY", "The Witness", [
-        "An old ferryman sits on his flat-bottomed boat, mending a net. Two men of the Faraday Watch lean on their halberds nearby, bored.",
+        "An old ferryman sits on his flat-bottomed boat, mending a net. Two men of the Faraday Watch lean on their halberds nearby. Bored. Picking their teeth.",
         "\"I saw it burn,\" he tells anyone who'll listen. \"Helion's camp. The grey cloaks went in with cages and came out full. I'll tell the council. I'll tell anyone.\"",
       ], `<button class="primary" onclick="tsBuyersWitness('take')">Take him · fight the Watch for him</button><button onclick="tsBuyersWitness('warn')">Warn him · the buyers are done with you; +1 evidence</button>`);
     },
@@ -725,7 +725,7 @@
     run("buyers").failed = true;
     setMem("buyers", { last: "freed" });
     quietEnd();
-    a.tsJobText = "You tell him who's coming. He pushes off into the current without a word, and from the middle of the river he shouts it back to you: the names of the cloaks, the number of the cages, the price per head. You write it all down.";
+    a.tsJobText = "You tell him who's coming. He pushes off into the current without a word. From the middle of the river he shouts it back to you. The names of the cloaks. The number of the cages. The price per head. You write it all down.";
     R.journal.push("Warned the ferryman. He told you what he saw.");
     window.tsCleanse?.(1, "You warned the ferryman");
     tick();
@@ -744,7 +744,7 @@
       const sell = R.deck.map((id, i) => [id, i]).filter(([id]) => C[id]?.type === "unit").sort((x, y) => (C[y[0]].cost || 0) - (C[x[0]].cost || 0))[0];
       a.tsSell = sell ? sell[0] : null;
       scene(BA.ledger, "THE LEDGER", "Your Own Page", [
-        "The Grey Factor opens the ledger on a barrel head. Names, prices, dates, in a small neat hand. He turns to a page near the back and taps it with one grey finger.",
+        "The Grey Factor opens the ledger on a barrel head. Names. Prices. Dates. A small, neat hand. He turns to a page near the back. Taps it with one grey finger. Tap. Tap.",
         prisoner() ? "Your name. Your price. And beside it, in red: ESCAPED. RECLAIM." : "Your name, and your company's. A price, already agreed. A date, left blank.",
         "\"Everyone is in the book,\" he says. \"Everyone. But a page can be bought. Or a name can be changed. I'm a reasonable man.\"",
       ], `<button class="primary" ${R.gold >= 150 ? "" : "disabled"} onclick="tsBuyersLedger('buy')">Buy your page · 150 gold: Your Own Page (rare trinket)</button>` +
@@ -768,7 +768,7 @@
       if (R.gold < 150) return;
       R.gold -= 150; BY().ledger = "bought"; giveT("ts_own_page");
       setMem("buyers", { last: "bought" });
-      a.tsJobText = "He tears the page out along the binding, very carefully, and hands it to you. \"You belong to no one now,\" he says. \"Until someone writes you in again.\"";
+      a.tsJobText = "He tears the page out along the binding. Very carefully. Hands it to you. \"You belong to no one now,\" he says. \"Until someone writes you in again.\"";
       R.journal.push("Bought your own page out of the buyers' ledger.");
     } else {
       const i = R.deck.indexOf(a.tsSell);
@@ -776,7 +776,7 @@
       const nm = C[a.tsSell].name;
       R.deck.splice(i, 1); R.gold += (window.tsIronPay ? window.tsIronPay(200) : 200); corrupt(2); BY().ledger = "sold";
       setMem("buyers", { last: "sold" });
-      a.tsJobText = `He crosses out your name and writes ${nm} in above it, in the same neat hand. The grey cloaks come for them at dusk. You hear them ask for you, once.`;
+      a.tsJobText = `He crosses out your name and writes ${nm} in above it. Same neat hand. The grey cloaks come for them at dusk. You hear them ask for you. Once.`;
       R.journal.push(`Wrote ${nm} into the buyers' ledger in your place.`);
     }
     tick();
@@ -795,9 +795,9 @@
   const reinerQuote = (n) => {
     const m = mem("reiner");
     if (n === 1) {
-      if (m.tolled) return `“You rang it for me${m.tolled > 1 ? ", more than once" : ""}. I felt it. Every loop I feel it a little less. There's a clapper in the reeds again.”`;
-      if (m.last === "silent") return "“You left it silent last time. That's all right. Everyone does, at first. There's a clapper in the reeds.”";
-      return "“There's a bell clapper in the reeds past the ford. Bring it to me. Don't ask why a drunk wants a clapper. Buy me a drink after.”";
+      if (m.tolled) return `“You rang it for me${m.tolled > 1 ? ", more than once" : ""}. I felt it. *burp* Every loop I feel it a little less. There's a clapper in the reeds again, boy.”`;
+      if (m.last === "silent") return "“You left it silent last time. That's alright. Everyone does, at first. There's a clapper in the reeds. Go on.”";
+      return "“There's a bell clapper in the reeds past the ford. Bring it to me. Don't ask why a drunk wants a clapper, boy. Buy me a drink after.”";
     }
     return n === 2 ? "“There's a shrine on the road with a bell nobody rings. Ring it. Hold it while it rings. You'll see.”" : "“One more. Where the ground cracked, the night Helion sold his camp. Ring it there. Please.”";
   };
@@ -843,8 +843,8 @@
     stop(a) {
       if (a.tsJobText) return scene(RA.reeds, "THE REEDS", "A Clapper in the Reeds", [a.tsJobText], cont);
       scene(RA.reeds, "THE REEDS", "A Clapper in the Reeds", [
-        "Past the ford the river spreads out into reeds and black water. Half sunk in it, a little shrine without a roof, and in the mud at its door, a bronze clapper as long as your arm.",
-        "When you lift it, it's warm. For a moment you'd swear you hear a bell, very far away, and someone laughing at the bar.",
+        "Past the ford the river spreads out into reeds and black water. Stinks of rot. Half sunk in it, a little shrine without a roof. In the mud at its door, a bronze clapper as long as your arm.",
+        "When you lift it, it's warm. For a moment you'd swear you hear a bell. Very far away. And someone laughing at a bar.",
       ], `<button class="primary" onclick="tsReinerJob('take')">Take it to Reiner · The Reed Clapper</button><button onclick="tsReinerJob('leave')">Leave it in the mud · Reiner offers no more jobs this run</button>`);
     },
     reward() { advance("reiner", 1); },
@@ -858,7 +858,7 @@
     stop(a) {
       if (a.tsJobText) return scene(RA.shrine, "THE SILENT SHRINE", "The Silent Shrine", [a.tsJobText], cont);
       scene(RA.shrine, "THE SILENT SHRINE", "The Silent Shrine", [
-        "A roadside shrine with a bell in its little tower, and a rope hanging down, untouched for years. Every pilgrim on the road walks past it with their eyes on the ground.",
+        "A roadside shrine. A bell in its little tower. A rope hanging down, untouched for years. Every pilgrim on the road walks past it, eyes on the ground.",
         "Somewhere behind the hill, you hear sandals on stone. Ca'lestra's monks don't like bells.",
       ], `<button class="primary" onclick="tsReinerJob('ring')">Ring the bell · hold the shrine until it stops (turn 5)</button><button onclick="tsReinerJob('leave')">Leave it silent · Reiner offers no more jobs this run</button>`);
     },
@@ -875,9 +875,9 @@
     stop(a) {
       if (a.tsJobText) return scene(RA.crack, "THE CRACKED GROUND", "The Last Toll", [a.tsJobText], cont);
       scene(RA.crack, "THE CRACKED GROUND", "The Last Toll", [
-        "The ground here is split open, a long black crack across the field where Helion's camp stood. Grass won't grow near it. The air hums.",
-        "You put the clapper to the edge of the crack, and it shivers in your hands, like something below is listening.",
-        "Then you hear him, clearly, as if he were standing next to you, and not in a bar three days' ride away: \"Ring it. Please. I'm so tired of the quiet.\"",
+        "The ground here is split open. A long black crack across the field where Helion's camp stood. Grass won't grow near it. The air hums.",
+        "You put the clapper to the edge of the crack. It shivers in your hands. Like something below is listening.",
+        "Then you hear him. Clearly. Like he's standing next to you, not in a bar three days' ride away. \"Ring it. Please. I'm so tired of the quiet.\"",
       ], `<button class="primary" onclick="tsReinerJob('toll')">Ring the last toll · Orsound's Tongue</button><button onclick="tsReinerJob('lie')">Let it lie · the silence settles on you (+8 maximum health)</button>`);
     },
     reward() { advance("reiner", 3); },
@@ -889,23 +889,23 @@
       run("reiner").failed = true;
       setMem("reiner", { last: "silent" });
       const st = cur(); if (st && !st.done) st.failed = true;
-      a.tsJobText = "You leave it. On the way back to the road, you can't shake the feeling that someone, somewhere, has put his cup down.";
+      a.tsJobText = "You leave it. On the way back to the road you can't shake the feeling that someone, somewhere, has put his cup down.";
       R.journal.push("Left Reiner's job undone.");
     } else if (k === "take") {
       RE().clapper = true; giveT("ts_reed_clapper");
-      a.tsJobText = "You wrap the clapper in a cloak. It hums against your back all the way to the road. Reiner will want it. You'll keep it a little longer first.";
+      a.tsJobText = "You wrap the clapper in a cloak. It hums against your back all the way to the road. Reiner will want it. You keep it a little longer first.";
       R.journal.push("Took the bell clapper out of the reeds.");
     } else if (k === "ring") { a.type = "battle"; a.tsJobFight = true; a.encounter = null; save(); return beginBattle(); }
     else if (k === "toll") {
       RE().toll = true; giveT("ts_orsound_tongue");
       setMem("reiner", { last: "tolled", tolled: (mem("reiner").tolled || 0) + 1 });
-      a.tsJobText = "You ring it. The sound goes down into the crack and keeps going, deeper than the ground should go. Something below answers, very faintly, the way a voice answers in a dream. When you take your hand away, your tongue tastes of bronze.";
+      a.tsJobText = "You ring it. The sound goes down into the crack and keeps going. Deeper than the ground should go. Something below answers. Very faint. The way a voice answers in a dream. When you take your hand away, your tongue tastes of bronze.";
       R.journal.push("Rang the last toll at the cracked ground. Something answered.");
       window.tsCleanse?.(2, "The last toll rang the iron out of you");
     } else if (k === "lie") {
       RE().toll = "silent"; R.max += 8; R.hp += 8;
       setMem("reiner", { last: "silent" });
-      a.tsJobText = "You put the clapper down beside the crack and walk away. The silence follows you for a while, soft and heavy, like snow. You feel stronger in it. You don't like that you do.";
+      a.tsJobText = "You put the clapper down beside the crack and walk away. The silence follows you a while. Soft. Heavy. Like snow. You feel stronger in it. You don't like that you do.";
       R.journal.push("Let the last toll lie.");
     }
     tick();

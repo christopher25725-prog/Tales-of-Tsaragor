@@ -234,9 +234,9 @@
     if (a.tsDone) return done(a, ART.ford, "ROADSIDE ENCOUNTER", "A drunk at the ford");
     const again = !!A().met;
     scene(ART.ford, "ROADSIDE ENCOUNTER", "A drunk at the ford", [
-      "A man sits at the ford with his boots in the water and a bottle in his lap, an old iron key on a chain around his neck. When he looks up and sees your face, the colour goes out of his.",
+      "A man sits at the ford. Boots in the water. Bottle in his lap. An old iron key on a chain round his neck. He looks up and sees your face. The colour goes out of his.",
       WHO[origin()] || WHO.merc,
-      ...(again ? ["He flinches before you've said a word, as if he has watched you walk up to this ford before."] : []),
+      ...(again ? ["He flinches before you've said a word. Like he's watched you walk up to this ford before."] : []),
     ],
       `<button onclick="tsAnders('take')">Take him with you. He still has the key.</button>` +
       `<button onclick="tsAnders('leave')">Leave him to his bottle.</button>` +
@@ -256,16 +256,16 @@
       R.tsAnders = { with: true };
       const n = placeCellar(R.route, (a.row || 0) + 1);
       R.journal.push("Anders, who opened the river gate, joined the company.");
-      a.tsDone = "Anders pours the rest of the bottle into the river and gets up. He walks behind the company, not with it.";
+      a.tsDone = "Anders pours the rest of the bottle into the river. Gets up. He walks behind the company. Not with it.";
       say([["anders", "I've still got it. The key. Every lock Helion ever owned, from here to the abbey."], ["anders", "I'll open what I can for you. But something always comes through behind me. Remember that."], ...(n ? [["narrator", "Somewhere ahead on the road, a cellar door waits for his key."]] : [])]);
     }
     if (opt === "leave") {
-      a.tsDone = "You leave him at the ford. When you look back from the far bank, he's still watching you, and the bottle is still full.";
+      a.tsDone = "You leave him at the ford. From the far bank you look back. He's still watching you. The bottle's still full.";
       R.journal.push("Left Anders at the ford.");
     }
     if (opt === "kill") {
       setA({ fate: "killed" });
-      a.tsDone = "It's quick. He doesn't fight it. The key goes into the river with him.";
+      a.tsDone = "It's quick. He doesn't fight it. The key goes into the river with him. Plop.";
       R.journal.push("Killed Anders at the ford, for the camp.");
       say([["anders", "…That's fair. That's fair."]]);
     }
@@ -291,7 +291,7 @@
     const a = R?.active;
     if (!a?.tsCellar || a.tsDone) return;
     if (leave) {
-      a.tsDone = "Anders hangs the key back on its chain. \"Probably wise,\" he says, and doesn't sound sure.";
+      a.tsDone = "Anders hangs the key back on its chain. \"Probably wise,\" he says. He doesn't sound sure.";
     } else {
       const card = (typeof cardChoices === "function" ? cardChoices(true) : [])[0];
       R.gold += 50;
@@ -325,7 +325,7 @@
     const a = R.active;
     if (a.tsDone) return done(a, ART.gate, "ON THE ROAD", "The grey cloaks");
     scene(ART.gate, "ON THE ROAD", "The grey cloaks", [
-      "They're waiting on the road as if they knew you'd come this way: grey cloaks, no lanterns, no faces you could describe afterwards.",
+      "They're waiting on the road like they knew you'd come this way. Grey cloaks. No lanterns. No faces you could describe afterwards.",
       "Their leader doesn't draw. He holds up a purse. \"One hundred and twenty silver for the gate guard. He's the last who saw our faces that night. You owe him nothing. He sold you first.\"",
       "Behind you, Anders has gone very still.",
     ],
@@ -339,7 +339,7 @@
       R.gold += 120;
       R.tsAnders.with = false;
       setA({ fate: "sold" });
-      a.tsDone = "They take him into the trees. He doesn't look back. You don't either.";
+      a.tsDone = "They take him into the trees. He doesn't look back. Neither do you.";
       R.journal.push("Sold Anders to the grey cloaks for 120 gold.");
       say([["anders", "…That's fair. That's fair. I'd have done the same."], ["greycloak", "The buyers thank you. They'll remember your name. They remember everyone's."]]);
       save();
@@ -457,7 +457,7 @@
     return {
       key: "anders", name: "Anders", img: ART.anders,
       line: rnd([
-        "I'm on water now. Mostly. The keeper waters the wine anyway, so it's hard to tell.",
+        "I'm on water now. Mostly. The keeper waters the wine anyway. Hard to tell the difference.",
         "I still have the key. I don't open anything with it. I just like knowing where it is.",
         ...(brakkus ? ["The waterboy came in last week. Brakkus. He looked at me for a long time, then bought me a drink. I don't know which was worse."] : []),
       ]),
@@ -649,7 +649,7 @@
       return scene(ART.cart, "ROADSIDE ENCOUNTER", "A plague cart", [a.tsDone], `<button class="primary" onclick="completeStop()">Continue →</button>`);
     const met = story().crimsonMet || 0;
     scene(ART.cart, "ROADSIDE ENCOUNTER", "A plague cart", [
-      "A covered cart stands in the mud with its horses unhitched. Sick travellers lie on straw around it under grey blankets, and a tall physician in a deep red robe moves between them, kneeling, touching foreheads, murmuring. His hands are red to the wrist.",
+      "A covered cart in the mud, horses unhitched. Sick travellers on straw around it, under grey blankets. The smell reaches you first. Sweat and vinegar. A tall physician in a deep red robe moves between them. Kneeling. Touching foreheads. Murmuring. His hands are red to the wrist.",
       "\"Don't be afraid,\" he says, without looking up. \"Nothing here is catching. Not yet.\"",
       ...(met ? ["He looks up at you as if he's been expecting you for a long time. \"You again,\" he says, pleased."] : []),
     ],
@@ -667,7 +667,7 @@
       R.journal.push("Drove the red physician off the road. The fever went ahead of you anyway.");
       say([["crimson", "Of course. Go on, then. I'll make the road ready for you."], ["narrator", "Ahead of you, some of the roads have gone red. They'll be harder now."]]);
     } else {
-      a.tsDone = "You help him until dark. When you leave, the sick are sleeping, and the physician waves you off like an old friend. Some of the roads ahead have gone red.";
+      a.tsDone = "You help him until dark. When you leave, the sick are sleeping. The physician waves you off like an old friend. Some of the roads ahead have gone red.";
       R.journal.push("Helped the red physician tend the sick. Red roads appeared ahead.");
       say([["crimson", "Thank you. Most people run. I'll remember you. I remember everyone who stays."], ["crimson", `And ${capName(R.company, R.captain)}. Such a strong heart. It would carry a fever a long way.`], ["narrator", "Ahead of you, some of the roads have gone red."]]);
     }
@@ -765,10 +765,10 @@
 
   /* ── an infected captain stays infected across the loops ── */
   const FEVER_LINE = [
-    ["Edric hides the cough behind his hand and keeps giving orders.", "Hettie laughs about the fever. Then she coughs until she can't.", "Kael won't let the troops see him sweat. He sweats anyway."],
+    ["Edric hides the cough behind his hand and keeps giving orders.", "Hettie laughs about the fever. Then she coughs until she can't.", "Kael won't let the troops see him sweat. He sweats anyway. Buckets."],
     ["Vessa calls the fever a hymn and hums along with it.", "Brother Holloway thanks the fever every morning, like a gift.", "Ilse preaches through the coughing fits. The words come out red."],
     ["Greta writes the fever into the paybook as a debt she'll collect.", "Tariq keeps his sword hand still. The other one shakes.", "Old Mercy laughs. \"It won't kill me either. Nothing does.\""],
-    ["Tova's wolves won't sleep near her any more.", "Abram doses himself from his own satchel and pretends it works.", "Sef says the water tastes red now."],
+    ["Tova's wolves won't sleep near her any more.", "Abram doses himself from his own satchel and pretends it works. It doesn't.", "Sef says the water tastes red now."],
   ];
   TS_EVENTS.on("run:start", () => {
     if (!R || R.tsPrologue || infected(R.company, R.captain) !== "infected" && infected(R.company, R.captain) !== "champion") return;
@@ -789,7 +789,7 @@
       if (infected(co, k) !== "infected") return;
       t.end.choices.push(
         { tsFever: "champion", label: "Give in to the fever", lines: [["captain", "It's warm. It's been warm for so long. Let it have me."], ["narrator", "The fever settles in for good. The Crimson One has a champion."]], summary: "gave in to the fever and became the Crimson One's champion." },
-        { tsFever: "cured", label: "Burn the fever out, whatever it costs", lines: [["captain", "Hold me down. Use the iron. Don't stop when I scream."], ["narrator", "It takes all night. In the morning the fever is gone, and so is something else."]], summary: "burned the fever out, at a cost." },
+        { tsFever: "cured", label: "Burn the fever out, whatever it costs", lines: [["captain", "Hold me down. Use the iron. Don't stop when I scream."], ["narrator", "It takes all night. In the morning the fever is gone. So is something else."]], summary: "burned the fever out, at a cost." },
       );
     }));
   });
@@ -1034,8 +1034,8 @@
     const again = (T().met || 0) > 0;
     const beasts = R.company === 3;
     scene(ART.road, "ROADSIDE ENCOUNTER", "Claw marks", [
-      "The trees on both sides of the road are scored with claw marks, deep and fresh, at the height of a tall man's head. The company slows without being told.",
-      "She's on a low branch above the road: a woman, mostly, with striped skin and amber eyes and claws as long as knives. She doesn't move. She doesn't need to.",
+      "Claw marks on the trees, both sides of the road. Deep. Fresh. Head height on a tall man. The company slows without being told.",
+      "She's on a low branch above the road. A woman, mostly. Striped skin. Amber eyes. Claws as long as knives. She doesn't move. Doesn't need to.",
       ...(again ? ["She breathes in slowly through her nose. \"You,\" she says. \"I know that smell. We've done this before, you and I.\""] : []),
       ...(beasts ? ["Your handlers have gone pale. One of them says her name before he can stop himself: Tigress."] : []),
     ],
@@ -1059,7 +1059,7 @@
       a.tsDone = "She's gone before you see her move. Further down the road, fresh claw marks point the way.";
       R.journal.push("Met Tigress on the road. Her claw marks lead to the beasts she made.");
     } else {
-      a.tsDone = "You keep to the road. Behind you, something keeps pace with the company through the trees, all day.";
+      a.tsDone = "You keep to the road. Behind you, something keeps pace with the company through the trees. All day.";
       R.journal.push("Met Tigress on the road and kept going. She followed.");
       say([["tigress", "Suit yourself. I'll follow you, then."]]);
     }
@@ -1070,8 +1070,8 @@
 
   /* ── after each beast, and after her ── */
   const AFTER = {
-    ts_ashjaw: [["narrator", "When Ashjaw falls, a voice from the trees says his name, softly, the way you'd call a dog in for the night."], ["tigress", "He led my pack for six years. I sold him first. Helion said the beasts would fetch the best price."]],
-    ts_matron: [["narrator", "The Matron dies with her cubs around her. Somewhere close, something big lets out a breath."], ["tigress", "She raised every pup I ever had. I sold her with the rest, and the buyers sent her back like this, to guard the road for them."], ["tigress", "Come to the abbey road. I'll be waiting. It's time."]],
+    ts_ashjaw: [["narrator", "When Ashjaw falls, a voice from the trees says his name. Softly. The way you'd call a dog in for the night."], ["tigress", "He led my pack for six years. I sold him first. Helion said the beasts would fetch the best price."]],
+    ts_matron: [["narrator", "The Matron dies with her cubs around her. Somewhere close, something big lets out a long breath."], ["tigress", "She raised every pup I ever had. I sold her with the rest, and the buyers sent her back like this, to guard the road for them."], ["tigress", "Come to the abbey road. I'll be waiting. It's time."]],
   };
   TS_EVENTS.on("battle:won", ({ node }) => {
     if (!R?.tsTigress || !node) return;
@@ -1366,13 +1366,13 @@
     const a = R.active;
     if (a.tsDone) return scene(ART.offer, "UNDER THE GOLDEN BANNER", "Helion's Banner", [a.tsDone], `<button class="primary" onclick="completeStop()">Continue →</button>`);
     if (!allWon()) {
-      a.tsDone = "His banner stands alone on the hill. He isn't here. Pinned to the pole: a gold coin, and a note in a fine hand. \"Not this time. You didn't follow.\"";
+      a.tsDone = "His banner stands alone on the hill. He isn't here. Pinned to the pole, a gold coin and a note in a fine hand. \"Not this time. You didn't follow.\"";
       R.gold += 30;
       save();
       return offerStop();
     }
     scene(ART.offer, "UNDER THE GOLDEN BANNER", "Helion's Banner", [
-      "He's waiting under his own banner at the top of the hill, alone, as if he has stood here many times before. Maybe he has.",
+      "He's waiting under his own banner at the top of the hill. Alone. Like he's stood here many times before. Maybe he has.",
       "\"You followed every one of my banners,\" Helion says. \"Nobody does that. Nobody but you, and you've done it before. Do you remember? I do.\"",
       "\"We're the only two who remember, captain. Ride with me. Let's finish this together, and then let's never do it again.\"",
     ], `<button class="primary" onclick="tsHelionOffer('yes')">Take his hand · Helion joins your deck, +2 Corruption</button><button onclick="tsHelionOffer('no')">Refuse him</button>`);
@@ -1391,7 +1391,7 @@
       say([["helion", "Good. There's a great deal I want to buy before the end."]]);
     } else {
       R.deck.push("ts_gold_card_blade", "ts_gold_card_shield");
-      a.tsDone = "He shrugs, as if he expected it. He leaves two of his guard behind, in your colours now. \"A gift,\" he says. \"You'll be back. We always are.\"";
+      a.tsDone = "He shrugs. He expected it. He leaves two of his guard behind, in your colours now. \"A gift,\" he says. \"You'll be back. We always are.\"";
       R.journal.push("Refused Helion. Two of his guard stayed with you.");
       say([["helion", "Then next time. There's always a next time, until there isn't."]]);
     }
@@ -1407,8 +1407,8 @@
       save();
       closeModal?.();
       scene(ART.fire, "THE END OF THE ROAD", "Sold.", [
-        "You've won. The company is cheering. Helion puts his hand on your shoulder, the way he did the night of the camp.",
-        "And then the grey cloaks are there, the way they were that night: no lanterns, no faces. They're not looking at the company. They're looking at you.",
+        "You've won. The company is cheering. Helion puts his hand on your shoulder. The way he did the night of the camp.",
+        "Then the grey cloaks are there. The way they were that night. No lanterns. No faces. They're not looking at the company. They're looking at you.",
         "\"I'm sorry,\" Helion says, and he almost means it. \"You're the only other one who remembers. The buyers pay a god's ransom for that. Enough, this time, to break the loop.\"",
       ], `<button class="primary" onclick="tsHelionSold()">…</button>`);
       return;
@@ -1418,8 +1418,8 @@
   window.tsHelionSold = function () {
     if (!R?.tsHelionSold) return;
     say([
-      ["narrator", "The cloaks close in. Someone puts the cage over you. It's the same cage."],
-      ["narrator", "And then the whole night tears, top to bottom, like a curtain. Through the tear comes a sound you've never heard: a bell, enormous and furious and very old."],
+      ["narrator", "The cloaks close in. Someone puts the cage over you. Same cage. Same straw. Same smell."],
+      ["narrator", "Then the whole night tears, top to bottom, like a curtain. Through the tear comes a sound you've never heard. A bell. Enormous. Furious. Very old."],
       ["helion", "No. NO. Not again. Not you."],
       ["narrator", "Everything goes dark."],
     ], () => {
@@ -1435,8 +1435,8 @@
     if (H().reinerHurt) {
       setH({ reinerHurt: false });
       window.tsWhenDialogueIdle?.(() => say([
-        ["narrator", "Reiner is on his stool, but he's grey. His hands shake around the cup. He looks a hundred years older than he did last night."],
-        ["keeper", "He came in like that. Fell through the door around midnight and hasn't said a word. Not one joke."],
+        ["narrator", "Reiner is on his stool. But he's grey. His hands shake round the cup. He looks a hundred years older than he did last night."],
+        ["keeper", "He came in like that. Fell through the door round midnight and hasn't said a word. Not one joke. Not one burp."],
         ["reiner", "…Don't take his hand again. Please. I can't do that twice."],
       ]));
     }
@@ -1612,8 +1612,8 @@
     const who = story().origin?.who;
     const paras = a.tsShepMeet
       ? [
-          "A small covered cart waits by the road, and beside it a woman in plain grey pilgrim robes holds out a lit candle, as if she has been expecting you.",
-          "Behind her a line of pilgrims stands perfectly still. Every one of them has pale wax in their ears. None of them looks up.",
+          "A small covered cart by the road. Beside it, a woman in plain grey pilgrim robes holds out a lit candle. Like she's been expecting you.",
+          "Behind her, a line of pilgrims. Perfectly still. Pale wax in every ear. None of them looks up.",
           who === "cult"
             ? "\"Oh,\" she says softly. \"You were one of ours once, weren't you? I can tell. You still listen for the bells.\""
             : SL().met > 1
@@ -1623,8 +1623,8 @@
       : [
           rnd([
             "Her cart is waiting at the side of the road again. You didn't see it overtake you. You never do.",
-            "The candle first, then the cart, then her. The pilgrims behind her have grown in number.",
-            "She is sitting on the step of her cart, humming something with no tune. She stops when she sees you, and smiles.",
+            "The candle first. Then the cart. Then her. There are more pilgrims behind her now.",
+            "She's sitting on the step of her cart, humming something with no tune. She stops when she sees you. Smiles.",
           ]),
           `"Let me ease your burden," the Shepherd says. ${uses() ? `"You've let me help ${uses()} time${uses() > 1 ? "s" : ""} already. Doesn't it feel lighter?"` : "\"Still carrying everything yourself?\""}`,
         ];
@@ -1709,9 +1709,9 @@
       a.tsGateSeen = true;
       const n = uses();
       scene(ART.gate, "THE BELLLESS ABBEY", "The Abbey Gate", n <= 1
-        ? ["The Abbey's bell tower stands empty against the sky. Candles burn on every step, and there's almost no one at the gate: two pilgrims and the Shepherd, waiting with her candle."]
+        ? ["The Abbey's bell tower stands empty against the sky. Candles burn on every step. Almost no one at the gate. Two pilgrims and the Shepherd, waiting with her candle."]
         : [
-            "The Abbey's bell tower stands empty against the sky. Candles burn on every step, wax running down the stone like something melting.",
+            "The Abbey's bell tower stands empty against the sky. Candles burn on every step. Wax runs down the stone like something melting.",
             `The courtyard is full. Pilgrims, and soldiers in armour you know: ${[...new Set(SH().given)].map((id) => C[id]?.name).filter(Boolean).slice(0, 4).join(", ") || "faces you gave her"}. Wax in every ear. Not one of them looks at you.`,
           ], `<button class="primary" onclick="beginBattle()">Walk up to the gate</button>`);
       return;
@@ -1750,10 +1750,10 @@
     save();
     setTimeout(() => {
       say([
-        ["narrator", "She sits down on the Abbey steps as if she's very tired, and the candle goes out."],
+        ["narrator", "She sits down on the Abbey steps like she's very tired. The candle goes out."],
         ["shepherd", "I only wanted it to be quiet. Is that so terrible? Everything is so loud…"],
-        ["narrator", "One by one the seals on your cards crack, and the wax falls away. The pilgrims at the gate pick the wax out of their ears, slowly, wincing at the noise of the world."],
-        ["narrator", "In her cart: her crook, and a thick book. Every pilgrim she ever led, by name, and who they were sold to."],
+        ["narrator", "One by one the seals on your cards crack. The wax falls away. The pilgrims at the gate pick the wax out of their ears. Slowly. Wincing at the noise of the world."],
+        ["narrator", "In her cart, her crook and a thick book. Every pilgrim she ever led. By name. And who they were sold to."],
       ], () => (SH().given.length ? freedPick() : null));
     }, 500);
   });
@@ -1796,7 +1796,7 @@
       img: CARD_ART[id],
       line: rnd([
         "They flinch at every loud noise. They laugh too loud, too. Nobody minds.",
-        "One of them keeps asking the Keeper to ring the bell over the door. Just to hear it.",
+        "One of them keeps asking me to ring the bell over the door. Just to hear it.",
         "\"She was so kind,\" one says, picking at old wax in her ear. \"That was the worst part.\"",
       ]),
     };
@@ -1980,7 +1980,7 @@
     const losses = (M?.history || []).filter((h) => !h.win).length;
     const who = story().origin?.who;
     scene(ART.meet, "THE CROSSROADS", "A Lame Horse", [
-      "A rider waits at the crossroads on a grey horse that can barely stand. He wears the winged badge of Murrow's Wings, and his satchel is stuffed with letters, some of them burned at the edges.",
+      "A rider waits at the crossroads on a grey horse that can barely stand. The winged badge of Murrow's Wings on his coat. His satchel is stuffed with letters. Some burned at the edges.",
       who === "merc"
         ? "He knows you. \"You were at the camp,\" he says. \"I carried the letter that night. I didn't know what was in it. I swear I didn't know.\""
         : "\"You don't know me,\" he says. \"I carried a letter to the buyers once, the night of Helion's camp. I've been carrying letters back ever since.\"",
@@ -1988,14 +1988,14 @@
         ? `He leans down and hands you a sealed order. The handwriting on it is yours. "From the last time," he says. "And the time before. ${losses > 5 ? "There have been a lot of times." : "Read it."}"`
         : "He leans down and hands you a sealed order. The handwriting on it is yours, though you've never written it. \"Read it,\" he says. \"You'll want to.\"",
       "\"" + orderText(a.tsOrder || MS().orders?.[0] || {}) + "\"",
-      "Then he turns the horse and rides off, slowly, the way he came.",
+      "Then he turns the horse and rides off. Slowly. The way he came.",
     ], cont);
   }
   function horseStop() {
     const a = R.active;
     if (a.tsDone) return scene(ART.meet, "THE ROAD", "The Messenger", [a.tsDone], cont);
     scene(ART.meet, "THE ROAD", "The Messenger", [
-      "You find him by the side of the road. The grey horse is down and won't get up again, and he is sitting beside it with his hand on its neck.",
+      "You find him by the side of the road. The grey horse is down. It won't get up again. He sits beside it with his hand on its neck.",
       "\"I've ridden this road more times than I can count,\" he says. \"She always dies here. I keep hoping this'll be the time she doesn't.\"",
       "\"I can still carry your letters. I just can't carry them alone.\"",
     ], `<button class="primary" onclick="tsMsgHorse('join')">Take him in · the Courier joins your deck</button>` +
@@ -2008,13 +2008,13 @@
       R.deck.push("ts_courier");
       if (typeof discover === "function") discover("ts_courier");
       MS().joined = true;
-      a.tsDone = "He takes his satchel off the dead horse, slings it over his shoulder and falls in with your company. He doesn't look back.";
+      a.tsDone = "He takes his satchel off the dead horse. Slings it over his shoulder. Falls in with your company. He doesn't look back.";
       R.journal.push("The Messenger joined the company as its courier.");
     } else {
       if (R.gold < 25) return;
       R.gold -= 25;
       MS().ahead = true;
-      a.tsDone = "You give him the coin. He buys a horse at the next farm and is gone before dark, riding ahead of you with a satchel full of your letters.";
+      a.tsDone = "You give him the coin. He buys a horse at the next farm and is gone before dark. Riding ahead of you with a satchel full of your letters.";
       R.journal.push("Bought the Messenger a fresh horse. He rode ahead to warn the right people.");
     }
     save();
@@ -2046,7 +2046,7 @@
     }
     scene(ART.letter, "THE LAST LETTER", "The Last Letter", [
       MS().joined
-        ? "He's been quiet all day. At the fire he finally takes one letter out of the bottom of his satchel, the one he's never opened, and hands it to you."
+        ? "He's been quiet all day. At the fire he finally takes one letter out of the bottom of his satchel. The one he's never opened. He hands it to you."
         : "He's waiting for you by the road on a horse that isn't grey. He's had this one letter the whole time, at the bottom of the satchel, and today he gives it to you.",
       "It's in your hand. It's from a run where you won. The ink is fresh.",
       `"${h[0]}"`,
@@ -2064,7 +2064,7 @@
       name: "The Messenger",
       img: ART.boar,
       line: rnd([
-        "He sits by the window with an empty satchel. He keeps reaching for it out of habit.",
+        "He sits by the window with an empty satchel. Keeps reaching for it. Habit.",
         "\"No letters today,\" he says, and smiles for the first time. \"No letters at all.\"",
         "He's writing one himself, slowly. He won't say who it's for.",
       ]),
@@ -2194,14 +2194,14 @@
     const paras = [];
     if (first) {
       paras.push(
-        "An old man is digging by the side of the road, waist-deep in the earth, with a lantern on the mound beside him. Behind him the grave markers run all the way down to the river.",
+        "An old man digging by the side of the road. Waist-deep in the earth. A lantern on the mound beside him. Behind him the grave markers run all the way down to the river.",
         GL().met > 1
           ? "\"You again,\" he says, without stopping. \"You never remember me. That's all right. I remember all of you.\""
           : story().origin?.who === "prisoner"
             ? "\"You were in the cages,\" he says. \"I buried the ones who fought that night. Nobody buried the ones in the cages. Nobody had to. They were sold.\""
             : "\"After the camp burned, someone had to bury them,\" he says. \"The ones who fought. I did. All of them. Then the night came back and the graves were empty, so I dug them again.\"",
       );
-    } else paras.push("He's there again, by the road, further on than he could have walked. The same lantern. A new grave.");
+    } else paras.push("He's there again. By the road. Further on than he could have walked. Same lantern. New grave.");
     if (who) {
       paras.push(
         `The marker at the head of this one says: ${C[who].name.toUpperCase()}.`,
@@ -2220,7 +2220,7 @@
     const a = R?.active;
     if (!a?.tsGraveNode || a.tsDone || !GR()) return;
     if (k === "leave") {
-      a.tsDone = a.tsGraveFor ? "He nods and fills the grave back in, slowly. \"Next loop, maybe,\" he says. \"They'll keep.\"" : "He goes back to digging. He doesn't say who it's for.";
+      a.tsDone = a.tsGraveFor ? "He nods and fills the grave back in. Slowly. \"Next loop, maybe,\" he says. \"They'll keep.\"" : "He goes back to digging. He doesn't say who it's for.";
       save();
       return graveStop();
     }
@@ -2262,7 +2262,7 @@
     const dugAll = (GR()?.dug || []).length >= 2;
     if (a.tsDone) return scene(ART.yours, "THE LAST GRAVE", "A Grave With Your Name", [a.tsDone], cont);
     scene(ART.yours, "THE LAST GRAVE", "A Grave With Your Name", [
-      "He is digging one more grave, by the road, with the lantern beside him. He doesn't look up when you come.",
+      "He's digging one more grave by the road. The lantern beside him. He doesn't look up when you come.",
       "The marker at the head of it has your name on it. Your real name. You'd forgotten it.",
       "\"Every loop,\" he says. \"Every loop it ends here. I dig it, and the night comes back, and it's empty again.\"",
       dugAll
@@ -2294,17 +2294,17 @@
     if (k === "bury") {
       if (!R.trinkets.includes("ts_grave_spade")) R.trinkets.push("ts_grave_spade");
       setGL({ buried: true });
-      a.tsDone = "He lies down in the grave with your name on it and folds his hands, and you fill it in yourself. It takes a long time. When you're done the marker says nothing at all. His spade is still warm.";
+      a.tsDone = "He lies down in the grave with your name on it and folds his hands. You fill it in yourself. It takes a long time. When you're done the marker says nothing at all. His spade is still warm.";
       R.journal.push("Buried the Gravedigger in the grave with your name. He won't dig again.");
       setTimeout(() => say([["gravedigger", "Thank you. Don't come back for me. Promise."]]), 200);
     } else if (k === "refuse") {
-      a.tsDone = "He nods as if he expected it, climbs back in, and keeps digging. \"Someone has to,\" he says. \"Next loop, then.\"";
+      a.tsDone = "He nods. He expected it. Climbs back in and keeps digging. \"Someone has to,\" he says. \"Next loop, then.\"";
       setGL({ refused: (GL().refused || 0) + 1 });
     } else if (k === "lie") {
       R.hp = R.max || R.hp;
-      a.tsDone = "You lie down in your own grave and look up at the stars. It's very quiet. After a while you climb out again, and you feel better than you have in days. He doesn't seem surprised.";
+      a.tsDone = "You lie down in your own grave and look up at the stars. Very quiet. Smells of wet earth. After a while you climb out again. You feel better than you have in days. He doesn't seem surprised.";
       R.journal.push("Lay down in the grave with your name, and got up again.");
-    } else a.tsDone = "You walk past your own grave. Behind you, the spade keeps going.";
+    } else a.tsDone = "You walk past your own grave. Behind you, the spade keeps going. Scrape. Scrape. Scrape.";
     save();
     yourGrave();
   };
@@ -2312,13 +2312,13 @@
   /* ── traces at the Horned Boar ── */
   window.tsBoarGuestList.push(() => {
     if (!GL().met) return null;
-    if (GL().buried) return { key: "gravedigger", name: "An empty chair", img: ART.rest, line: "Nobody sits in the chair by the door any more. The Keeper still sets a cup there, out of habit, and nobody drinks it." };
+    if (GL().buried) return { key: "gravedigger", name: "An empty chair", img: ART.rest, line: "Nobody sits in the chair by the door any more. I still set a cup there. Habit. Nobody drinks it." };
     return {
       key: "gravedigger",
       name: "The Gravedigger",
       img: ART.digger,
       line: rnd([
-        "He comes in with clay on his boots, drinks one cup, and leaves. He never pays. The Keeper never asks.",
+        "He comes in with clay on his boots. Drinks one cup. Leaves. He never pays. I never ask.",
         "\"Busy night,\" he says, to no one. \"It's always a busy night.\"",
         "He knows everyone's name in here. All of them. He doesn't say how.",
       ]),
