@@ -45,9 +45,9 @@
   /* ════════ 1. the units ════════ */
   const U = {
     // Act I · outlaws
-    highway_lancer: ["Highway Lancer", 3, 3, "soldier", "Lane: attacks the field straight across. If that field is empty, it hits your captain for double.", "rider"],
-    hired_knife: ["Hired Knife", 1, 3, "soldier", "Contract: every second enemy turn it strikes your captain for 6. Guards can't stop it.", "ts_pat_knife", "duelist"],
-    rope_crew: ["Rope Crew", 1, 4, "soldier", "Each enemy turn: Snares your strongest unit (it can't attack next turn).", "scout", "archer"],
+    highway_lancer: ["Highway Lancer", 3, 3, "soldier", "Lane: attacks the field straight across. If that field is empty, it hits your captain for 2 more.", "rider"],
+    hired_knife: ["Hired Knife", 1, 3, "soldier", "Contract: every second enemy turn it strikes your captain for 4. Guards can't stop it.", "ts_pat_knife", "duelist"],
+    rope_crew: ["Rope Crew", 1, 4, "soldier", "Every second enemy turn: Snares your strongest unit (it can't attack next turn).", "scout", "archer"],
     sworn_shield: ["Sworn Shield", 2, 6, "soldier", "While it lives, the enemy commander takes half damage.", "guard"],
     gear_looter: ["Gear Looter", 2, 4, "soldier", "Strip: a unit it hits loses its bonus Attack and all Armor.", "recruit"],
     bandit_quartermaster: ["Bandit Quartermaster", 1, 5, "soldier", "While it lives, enemies arrive with +1 Attack and 1 Armor.", "sergeant", "standard"],
@@ -129,7 +129,7 @@
     [
       { name: "The Lancers of the Old Road", hp: 21, kind: "lancers", portrait: "highway_lancer",
         plan: [["highway_lancer", "rope_crew"], ["gear_looter", "ridge_lookout"], ["highway_lancer", "sworn_shield"]],
-        rule: "Lancers ride down the field across from them. Leave it empty and they hit your captain for double." },
+        rule: "Lancers ride down the field across from them. Leave it empty and they hit your captain harder." },
       { name: "The Hired Knives", hp: 22, kind: "knives", portrait: "hired_knife",
         plan: [["hired_knife", "tollguard"], ["jeering_rabble", "strongbox_mule"], ["hired_knife", "bandit_quartermaster"]],
         rule: "Someone paid for your captain. Every second turn the knives strike; get past the guard and kill them first." },
@@ -158,7 +158,7 @@
     }));
     const swap = (a, kind, wave, list) => { const e = ENCOUNTERS[a].find((x) => x.kind === kind); if (e?.plan?.[wave]) e.plan[wave] = list; };
     swap(0, "raiders", 2, ["road_trapper", "gear_looter"]);
-    swap(0, "toll", 1, ["surgeon", "sworn_shield"]);
+    // (balance 2026-12-15: the Sworn Shield stays out of the first toll fight; the Lancers still bring one)
     swap(0, "looters", 1, ["cutthroat_captain", "strongbox_mule"]);
     swap(1, "deserters", 1, ["asharcher", "giant_killer"]);
     swap(1, "standard", 1, ["field_medic", "turncoat_drillmaster"]);
@@ -166,6 +166,21 @@
     swap(2, "choir", 1, ["confessor", "hushing_cantor"]);
     swap(2, "wax", 1, ["flesh_stitcher", "venom_acolyte"]);
     swap(2, "reliquary", 1, ["choir", "grave_hook"]);
+    // balance 2026-12-15: the very first road fight of a run is one of the classic three
+    if (typeof chooseEncounter === "function") {
+      const priorChoose = chooseEncounter;
+      window.chooseEncounter = chooseEncounter = function () {
+        if (R?.active && !R.active.encounter && R.active.type === "battle" && (R.act || 0) === 0 && (R.active.row ?? 0) === 0) {
+          const pool = ENCOUNTERS[0].filter((e) => ["raiders", "toll", "looters"].includes(e.kind));
+          if (pool.length) {
+            R.active.encounter = JSON.parse(JSON.stringify(pool[Math.floor(Math.random() * pool.length)]));
+            save();
+            return R.active.encounter;
+          }
+        }
+        return priorChoose.apply(this, arguments);
+      };
+    }
   } catch (e) {
     console.warn("ts-enemy-variety fights", e);
   }
@@ -200,13 +215,13 @@
   };
   window.tsEnemySkips = (f) => !!(f && NO_ATTACK.has(f.id));
 
-  // attack values: Lancer double into an empty field, Giant-Killer, Pack, Mirror, Drillmaster
+  // attack values: Lancer +2 into an empty field, Giant-Killer, Pack, Mirror, Drillmaster
   const priorEA = enemyAttack;
   enemyAttack = function (f) {
     let a = priorEA.apply(this, arguments);
     if (!B || !f || !isFoe(f)) return a;
     if (NO_ATTACK.has(f.id)) return 0;
-    if (f.id === "highway_lancer" && !allyAt(f.slot)) a *= 2;
+    if (f.id === "highway_lancer" && !allyAt(f.slot)) a += 2; // balance 2026-12-15: was double
     if (f.id === "giant_killer") { const t = strongest(); if (t && effectiveAttack(t) >= 6) a *= 2; }
     if (f.id === "deserter_pack") a += Math.max(0, count("deserter_pack") - 1);
     if (f.id === "mirror_penitent") { const t = strongest(); if (t) a = Math.max(a, effectiveAttack(t)); }
@@ -350,9 +365,9 @@
             f.tsCount = (f.tsCount ?? 2) - 1;
             if (f.tsCount <= 0) {
               f.tsCount = 2;
-              B.hp -= 6;
-              log("CONTRACT: the Hired Knife strikes your captain for 6.");
-              pop(null, false, "Knife −6");
+              B.hp -= 4;
+              log("CONTRACT: the Hired Knife strikes your captain for 4.");
+              pop(null, false, "Knife −4");
             }
             break;
           case "bell_ringer":
@@ -376,6 +391,9 @@
             markPowder(f);
             break;
           case "rope_crew": {
+            f.tsCount = (f.tsCount ?? 1) - 1;
+            if (f.tsCount > 0) break;
+            f.tsCount = 2;
             const t = strongest();
             if (t) { hold(t, "Snared"); log("ROPES: " + name(t) + " is tied down and can't attack next turn."); }
             break;
@@ -480,16 +498,19 @@
 
   /* ════════ 8. commander orders ════════ */
   const ORDERS = [
-    { ambush: "Ambush", toll: "Toll", mark: "Mark" },
+    { ambush: "Ambush", mark: "Mark" }, // Toll (−1 of 3 energy) was too much this early
     { volley: "Volley", shieldwall: "Shield Wall", pin: "Pin Down" },
     { hymn: "Hymn", consecrate: "Consecrate", rites: "Last Rites" },
   ];
   const eligible = () => {
     if (!B || !R || B.tsBoss || B.tsMonster || R.tsPrologue || !R.active) return false;
+    // balance 2026-12-15: Act I gives you three stages to learn the road before the commanders start giving orders
+    if ((R.act || 0) === 0 && (R.active.row ?? 0) < 3) return false;
     return ["battle", "elite"].includes(R.active.type);
   };
   function orderMake() {
     if (!eligible() || B.tsOrder || B.turn % 2 !== 1 || B.tsOrderMade === B.turn) return;
+    if ((R.act || 0) === 0 && B.turn < 3) return; // in Act I the first order comes on turn 3
     B.tsOrderMade = B.turn;
     const act = Math.max(0, Math.min(2, R.act || 0));
     const ids = Object.keys(ORDERS[act]);
@@ -602,7 +623,7 @@
     if (!B || !f || !U[f.id]) return null;
     const n = (k) => (k === 1 ? "this enemy turn" : "in " + k + " enemy turns");
     switch (f.id) {
-      case "hired_knife": return { cls: "captain", text: (f.tsCount ?? 2) <= 1 ? "Strikes your captain for 6" : "Strikes your captain " + n(f.tsCount ?? 2) };
+      case "hired_knife": return { cls: "captain", text: (f.tsCount ?? 2) <= 1 ? "Strikes your captain for 4" : "Strikes your captain " + n(f.tsCount ?? 2) };
       case "bell_ringer": return { cls: "load", text: (f.tsCount ?? 3) <= 1 ? "Tolls: 3 to all your units" : "Tolls " + n(f.tsCount ?? 3) };
       case "powder_crew": return { cls: "load", text: "Shell on field " + ((f.tsShell ?? 0) + 1) + " · 5 damage" };
       case "reliquary_bearer": return { cls: "wait", text: "Heals the commander 4" };
@@ -614,7 +635,7 @@
         if (f.id === "strongbox_mule") return { cls: "wait", text: "Flees " + n(left) + " · 30 gold" };
         return null;
       }
-      case "rope_crew": { const t = strongest(); return t ? { cls: "load", text: "Ropes " + name(t) + " · then hits" } : null; }
+      case "rope_crew": { const t = strongest(); return t && (f.tsCount ?? 1) <= 1 ? { cls: "load", text: "Ropes " + name(t) + " · then hits" } : null; }
     }
     return null;
   };
