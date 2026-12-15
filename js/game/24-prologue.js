@@ -296,6 +296,7 @@
     scene("faraday", "LATER. YOU DON'T KNOW HOW MUCH LATER.", "Faraday", [
       "Days. A season. Longer. You don't remember the road. Only that your feet are bleeding and the boots aren't yours.",
       `Your hand is closed around ${held}, and it won't open.`,
+      "Under a lamp you catch your face in a puddle. It's the face you had in the camp. Not a line more, not a day. You don't know yet why that should frighten you.",
       "A town at the head of a trade road. Lamps in the rain. Mud to the ankles. A sign creaking over a door. A boar, with a pair of horns nobody asked it to have. You stumble in. It smells of sour ale and wet dog. It smells warm.",
     ], btn("Push the door open →", "tsPrologueDone()", true));
   }

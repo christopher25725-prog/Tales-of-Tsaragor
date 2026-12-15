@@ -114,6 +114,7 @@
     golden: () => [
       ["narrator", "Helion holds out his hand. The way he always does. You've watched him do it a hundred times. You stood behind him the night he did it to the buyers."],
       ["helion", "I know your face. I know all of them, captain. Three hundred."],
+      ...((story().roadsOut?.golden || 0) > 0 ? [["helion", "And we've done this before. I remember the floor. I woke in my tent with the banner back in my hand. It doesn't stay, captain. Not for us two."]] : []),
       ...(helionRides() ? [["helion", "And you let me ride with you all this way. I thought you'd learned nothing."]] : []),
       ["narrator", "Sergeant Kael taught the Wings one command that doesn't end in a rout. You give it."],
       ["helion", "…Ah. So that's how it feels from this side."],
@@ -147,7 +148,7 @@
     },
     golden: {
       h: "The Golden Captain.",
-      p: "Helion holds out his hand. The Wings give Sergeant Kael's one command. The Golden Captain dies on the abbey floor looking mildly surprised, and you catch his banner before it touches the stone. The night of the camp was always his night. Now it's yours. It never turns back for the one holding the gold. Only for the ones who were sold. You walk out of the loop at the head of a golden company. The buyers start writing to you within the month. They know your price before you do.",
+      p: "Helion holds out his hand. The Wings give Sergeant Kael's one command. The Golden Captain dies on the abbey floor looking mildly surprised, and you catch his banner before it touches the stone. The night of the camp was always his night. Now it's yours. It never turns back for the one holding the gold. Only for the ones who were sold. You walk out of the loop at the head of a golden company. The buyers start writing to you within the month. They know your price before you do. Somewhere far from the abbey, a man wakes in a gold tent with a banner in his hand, and remembers the cold of the floor.",
       ep: "\"New captain in gold at the corner table last night. Ordered for three hundred. Paid for one.\" — the keeper",
     },
     unnamed: {

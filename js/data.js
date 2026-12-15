@@ -626,6 +626,14 @@ TS_DATA.eliteInStory = {
     brakkus: "I can hear the camp. The cooks, the children. They're singing. Helion should be here to hear it.",
     othren: "My brother. He's singing. He knows my name.",
   },
+  // after the bells the split closes and everyone goes back to their own life. For the people
+  // from Christopher's short stories, this is where that life picks up (shown on the bells ending).
+  afterSplit: {
+    rhett: "Outside the split he's still short a few pieces of himself. Grond has three. One day a carpet seller will talk an abbey full of ghosts into giving one back.",
+    kestrel: "Outside the split she'll walk into the Horned Boar one wet night with five silver for an ale and a story. I'll have hers ready.",
+    halvek: "Outside the split he's a wild bear again, in the hills, with three pieces of a dead man still in him.",
+    brakkus: "Outside the split, Skrall let him live in the fog. He's still hunting the others. He can feel all of them.",
+  },
   epilogue: {
     garran: {
       expose: "Garran testified before the council with his receipt in his hand and both ears' worth of shame. They fined him eleven silver. He paid it to Mara.",

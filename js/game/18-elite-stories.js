@@ -409,8 +409,15 @@
     const ids = inDeck().filter((id) => IN.epilogue?.[id]?.[ending]);
     const art = document.querySelector("#app .journey-stop article");
     if (!ids.length || !art || art.querySelector(".tse-epilogue")) return;
-    const row = (id) => { const sp = SPK[speaker("elite:" + id, id)]; return `<li>${sp?.img ? `<img src="${sp.img}" alt="${esc(sp?.name || id)}" title="${esc(sp?.name || id)}">` : ""}<span>${esc(IN.epilogue[id][ending])}</span></li>`; };
-    art.querySelector(":scope > .actions")?.insertAdjacentHTML("beforebegin", `<div class="tse-epilogue"><small>WHAT BECAME OF THEM</small><ul>${ids.map(row).join("")}</ul></div>`);
+    // it all happened inside the split. Run endings loop back; the bells close it and everyone goes home to their own life.
+    const closed = ending === "bells";
+    const after = (id) => (closed && IN.afterSplit?.[id] ? ` <i class="tse-after">${esc(IN.afterSplit[id])}</i>` : "");
+    const row = (id) => { const sp = SPK[speaker("elite:" + id, id)]; return `<li>${sp?.img ? `<img src="${sp.img}" alt="${esc(sp?.name || id)}" title="${esc(sp?.name || id)}">` : ""}<span>${esc(IN.epilogue[id][ending])}${after(id)}</span></li>`; };
+    const head = closed ? "WHAT BECAME OF THEM, IN THE SPLIT" : "WHAT BECAME OF THEM, BEFORE THE NIGHT CAME BACK";
+    const foot = closed
+      ? "When the last bell stopped, the split closed. They woke in their own lives, on their own roads, and went on. Some of them hum now, and don't know why."
+      : "Then the bell tolled, and the season began again. None of them remember it. Not quite.";
+    art.querySelector(":scope > .actions")?.insertAdjacentHTML("beforebegin", `<div class="tse-epilogue"><small>${head}</small><ul>${ids.map(row).join("")}</ul><p class="tse-epi-foot">${esc(foot)}</p></div>`);
   });
   TS_EVENTS.on("stop:shown", ({ type, node }) => {
     if (type !== "camp" || node.tsEliteInn) return;

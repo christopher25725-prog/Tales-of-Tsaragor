@@ -243,7 +243,7 @@
       `<button onclick="tsAnders('kill')">Settle it here, for the camp.</button>`);
     if (!a.tsTalked) {
       a.tsTalked = true;
-      say([...(PLEA[origin()] || PLEA.merc), ...(GATE[story().origin?.gate] || [])]);
+      say([...(PLEA[origin()] || PLEA.merc), ...(GATE[story().origin?.gate] || []), ["anders", "Fifteen years. Look at me. Grey as a rat. And you're the same. The same face as that night, to the hour. What are you?"]]);
     }
   }
   window.tsAnders = function (opt) {
@@ -879,7 +879,7 @@
   monster("ts_tig_matron", "The Striped Matron", 5, 26, { text: "Each enemy turn her cubs grow: enemy beasts gain +1 Attack." },
     "The pack's old she-wolf. The bargain made her a mother of things that should never have been born.", ART.matron);
   monster("ts_tig_foe", "Tigress, the Lost Captain", 6, 30, { text: "Her cubs guard her. Every second enemy turn she pounces on your weakest unit for 6." },
-    "She sold her own pack alongside Helion. Her price was to become the beast, so that no one could ever cage her again.", ART.tigress);
+    "The Golden Guard's beast-captain. The night of the camp she sold her own pack alongside Helion. Her price was to become the beast, so that no one could ever cage her again.", ART.tigress);
   enemy("ts_tig_cub", "Striped Cub", 3, 4, "soldier", { guard: true, beast: true, text: "Guard." });
   CARD_ART.ts_tig_cub = ART.cub;
   CARD_LORE.ts_tig_cub = "Half wolf, half something worse. They keep close to her.";
@@ -1048,7 +1048,8 @@
     if (!a.tsTalked) {
       a.tsTalked = true;
       say([
-        ["tigress", beasts ? "Beastmasters. My old colours. Do they still sing the hunting songs? I sold the singers." : "Mercenaries. You smell like Helion's road."],
+        ["tigress", beasts ? "Beastmasters. My handlers' colours. They were mine, in the Guard. I sold them the night of the camp, and the ones who crawled out made you. Do they still sing the hunting songs?" : "Mercenaries. You smell like Helion's road."],
+        ...(again || !story().origin ? [] : [["tigress", "And you. You smell of the camp. Smoke and the river. Fifteen years, and not one day on you. What did he do to you?"]]),
         ["tigress", "I made things, the night I sold my pack. They're out there. Follow my marks and kill them, if you can. Then come and find me."],
       ]);
     }
@@ -1322,6 +1323,17 @@
     "I know which road you'll take. You took it last time.",
     "Every loop I buy a little more of heaven, and every loop the bar-room drunk takes it back. We should talk about him, you and I.",
   ];
+  // after the Golden Captain ending he remembers dying on the abbey floor. He woke up anyway.
+  const DEATH_LINES = [
+    "I remember the abbey floor. How cold it was. You did that.",
+    "You killed me. I remember it. Then I woke in my tent with my banner in my hand. Did you think it would stay?",
+    "Death doesn't keep, not for us two. You taught me that. I've been grateful and furious ever since.",
+  ];
+  const diedOnce = () => (story().roadsOut?.golden || 0) > 0;
+  const loopLine = () => {
+    if (diedOnce() && !R.tsHelionDeathSaid) { R.tsHelionDeathSaid = true; return rnd(DEATH_LINES); }
+    return rnd(diedOnce() && Math.random() < 0.4 ? DEATH_LINES : LOOP_LINES);
+  };
   TS_EVENTS.on("battle:start", () => {
     const a = R?.active;
     if (!B || !a?.tsGold) return;
@@ -1339,8 +1351,8 @@
     renderBattle();
     setH({ seen: (H().seen || 0) + 1 });
     const lines = a.tsGold === "elite"
-      ? [["helion", a.tsGoldBought ? "This one rode with you last time. I paid more for them than you ever did." : "I bought this one before you could. I always get there first."], ["helion", rnd(LOOP_LINES)]]
-      : [["helion", rnd(LOOP_LINES)]];
+      ? [["helion", a.tsGoldBought ? "This one rode with you last time. I paid more for them than you ever did." : "I bought this one before you could. I always get there first."], ["helion", loopLine()]]
+      : [["helion", loopLine()]];
     setTimeout(() => say(lines), 400);
   });
   TS_EVENTS.on("battle:won", ({ node }) => {
@@ -1380,6 +1392,7 @@
       "He's waiting under his own banner at the top of the hill. Alone. Like he's stood here many times before. Maybe he has.",
       "\"You followed every one of my banners,\" Helion says. \"Nobody does that. Nobody but you, and you've done it before. Do you remember? I do.\"",
       "\"We're the only two who remember, captain. Ride with me. Let's finish this together, and then let's never do it again.\"",
+      ...(diedOnce() ? ["\"You killed me once, on the abbey floor. I remember the cold. I've forgiven you. Mostly.\""] : []),
     ], `<button class="primary" onclick="tsHelionOffer('yes')">Take his hand · Helion joins your deck, +2 Corruption</button><button onclick="tsHelionOffer('no')">Refuse him</button>`);
   }
   window.tsHelionOffer = function (opt) {

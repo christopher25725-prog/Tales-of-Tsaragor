@@ -2561,3 +2561,7 @@ body.tsbf-redwash::after { content: ""; position: fixed; inset: 0; pointer-event
   clip-path: polygon(0 50%, 40% 0, 100% 30%, 70% 100%, 20% 90%); animation: tsbf-shard .8s ease-out forwards; }
 @keyframes tsbf-shard { from { opacity: 1; transform: rotate(var(--a)) translateX(4px) scale(1.4); } to { opacity: 0; transform: rotate(var(--a)) translateX(var(--d)) rotate(160deg) scale(.6); } }
 .reduced-motion .tsbf-layer, .reduced-motion .tsbf-num { display: none; }
+
+/* epilogue: the split (2026-12-16) */
+html body #app .tse-epilogue .tse-after { display: block; margin-top: 4px; font-size: 14px; opacity: .8; }
+html body #app .tse-epilogue .tse-epi-foot { margin: 10px 0 0; font-family: "TS Crimson", Georgia, serif; font-style: italic; font-size: 14px; line-height: 1.4; opacity: .75; }
