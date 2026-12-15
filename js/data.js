@@ -89,7 +89,7 @@ window.TS_DATA = {
     othren: { card: "ts_elite_othren", act: 2, bio: "The abbey's surgeon: gentle hands, terrible work.", tie: "He stitches the paid into “processions” for the abbey, and he envies Draghul's iron-in-flesh work. He has studied Skrall from afar for years." },
     sistervale: { card: "ts_elite_sistervale", act: 2, bio: "A cantor who sings without sound. Her lips move, and the enemy goes still.", tie: "She gave her voice to Ca'lestra so the abbey would release her sisters. It didn't." },
     pale: { card: "ts_elite_pale", act: 2, bio: "The abbey's inquisitor, bloodless and courteous.", tie: "He takes confessions before the silencing, so the abbey knows what each voice is worth." },
-    rhett: { card: "ts_elite_rhett", act: 2, bio: "A cheerful dead man. Smells of the fish market in high summer. Don't mention it.", tie: "He was one of the paid, and he walked back out of his grave because the Saint found his voice “too coarse”." },
+    rhett: { card: "ts_elite_rhett", act: 2, bio: "Rhett Gareth of House Sunderlin. A cheerful dead man who stitches himself back together with needle and thread. Smells of the fish market in high summer. Don't mention it.", tie: "He died sixty-four years ago, and Talora, the goddess he pledged himself to, wouldn't take him. Every time something kills him, it keeps a piece of his soul. Grond has three. Tigress has one." },
     alwen: { card: "ts_elite_alwen", act: 2, bio: "A relic dealer with clever hands and a saint's smile.", tie: "She sells the bones of the silenced to Faraday's council as holy charms against the plague." },
     penitent: { card: "ts_elite_penitent", act: 2, bio: "A hooded penitent who doesn't know his own name. The account book has three for him.", tie: "He was there the night the bells came down." },
     mara: { card: "mara_vesk", named: true, title: "Mara Vesk, the Standardless", bio: "A hard-eyed former standard-bearer who will follow any captain who keeps faith with the wounded.", tie: "She threw down her colours rather than serve a company that sold its wounded to the Collector." },
@@ -425,7 +425,7 @@ TS_DATA.eliteArcs = [
     ] },
 
   { a: "rhett", b: "torren", title: "Sung Badly",
-    meet: [["elite:rhett", "Sold on the abbey road, were they? Your lot? Mine too."], ["elite:torren", "Three miles past my bridge."], ["elite:rhett", "Twenty-two of us. I came back because I sang badly. Want to hear?"], ["elite:torren", "…Go on."]],
+    meet: [["elite:rhett", "Sold on the abbey road, were they? Your lot? Mine are there too. Got there sixty-four years before yours."], ["elite:torren", "Three miles past my bridge."], ["elite:rhett", "Twenty-two of us. My old watch. I'm the one who keeps getting up. Want to hear me sing?"], ["elite:torren", "…Go on."]],
     rift: [["elite:rhett", "I found the field. Mine are in the north corner. Yours are in the south."], ["elite:torren", "The same field."], ["elite:rhett", "The same field. Unmarked. You want to dig them up and carry them home, don't you? I can see it."], ["elite:torren", "And you want to leave them there. Singing."], ["elite:rhett", "They're happy, Torren. Some of them. In a way. Badly."]],
     ends: [
       { if: ["path:rhett:peace"], is: "bond", lines: [["narrator", "They marked the field in the end, both companies, a stone for each name. Rhett sang at every stone. Torren carved."], ["elite:rhett", "Forty-seven stones. My voice gave out at thirty."], ["elite:torren", "I sang the rest. Worse than you."]] },
@@ -434,6 +434,15 @@ TS_DATA.eliteArcs = [
     ] },
 
   // ── new pairs ──
+  { a: "rhett", b: "halvek", title: "Three Pieces",
+    meet: [["narrator", "Grond lifts his head from the hearth and sniffs the air. Then he looks at Rhett, and the fur on his back rises."], ["elite:rhett", "Not Grond after all, I said, the last time. Up on the abbey road. That was a different bear. This one's Grond."], ["keeper", "You know him?"], ["elite:rhett", "He's killed me three times. Every time something kills me, it keeps a piece of my soul. He's got three."]],
+    rift: [["elite:rhett", "I can feel them in him, captain. Little blue pearls, under the old spearheads."], ["narrator", "Rhett sits down by the hearth, just out of reach, and starts talking to the bear. Quietly. For hours."], ["elite:rhett", "I don't want to cut them out of him. I've been cut open enough to know how it feels. I want him to give them back."], ["keeper", "He's asking a bear for his soul. I've had stranger customers. Not many."]],
+    ends: [
+      { if: ["killed:halvek"], is: "peace", lines: [["elite:rhett", "You killed him. Grond."], ["narrator", "Rhett opens his hand. Three blue pearls. He crushes them one by one and breathes in."], ["elite:rhett", "Somewhat more whole again. I'd have liked him to give them to me. Doesn't taste any better this way."]] },
+      { if: ["path:halvek:berserk"], is: "rival", lines: [["narrator", "Grond's scars have opened, and so has his temper. When Rhett comes near, he goes for the throat."], ["elite:rhett", "Four times, then. He's got four pieces now."], ["keeper", "Rhett stitched his neck back on at my bar. I've asked him to do it in the yard next time."]] },
+      { is: "bond", lines: [["narrator", "One night Grond gets up, walks across the Boar and lies down next to Rhett. He coughs, long and ugly, and three blue pearls roll across the floor."], ["elite:rhett", "There they are. Thank you, old bear."], ["narrator", "Rhett crushes them in his fist and breathes in."], ["elite:rhett", "Somewhat more whole again."], ["keeper", "Grond sleeps by Rhett's feet now. The fish smell doesn't seem to bother him. It bothers me."]] },
+    ] },
+
   { a: "orric", b: "rhett", title: "Men Who Wouldn't Die",
     meet: [["elite:rhett", "They say you died on the road, Ironhand, and got back up."], ["elite:orric", "They say the same about you."], ["elite:rhett", "Mine was a goddess's rejection. What was yours?"], ["elite:orric", "A debt. I don't think I'm allowed to die until it's paid."]],
     rift: [["elite:orric", "I'm tired, Rhett. Every time I get up, I'm a little less."], ["elite:rhett", "That's the trick of it. You come back a little less, until there's just the song left."], ["elite:orric", "I don't have a song."], ["elite:rhett", "Then you'll come back as a gate, old man. Just a gate, standing in a field, shut."]],
@@ -569,7 +578,7 @@ TS_DATA.eliteInStory = {
         ["penitent", [["elite:penitent", "I knew her name before the keeper said it. All three of me did. We just didn't agree on how to feel about it."]]]],
     6: [["torren", [["elite:torren", "I told you, captain. A man on Faraday's council. Now you've got the pages to prove it."], ["elite:torren", "I've had his name for years. I wanted somebody else to read it first."]]],
         ["edris", [["elite:edris", "Signed by the council. Papers in order. Of course they were. Every one of them."]]]],
-    7: [["rhett", [["elite:rhett", "Twenty-two of mine were on a page just like that, captain. Welcome to the club. The singing's terrible."]]],
+    7: [["rhett", [["elite:rhett", "I've been on a page like that, captain. Ghost monks keep a list of every time I died. Welcome to the club. The singing's terrible."]]],
         ["mara", [["elite:mara", "Every company you lost, written down before they left the door. Now you know how I felt about my eleven."]]],
         ["veska", [["elite:veska", "I've been paid for some of those companies. Bounty on the deserters. I'm not going to apologise. I am going to remember."]]]],
   },

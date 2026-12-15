@@ -712,15 +712,15 @@
   S.rhett = {
     short: "Rhett", doing: "grinning, slightly grey around the edges",
     deploy: ["Back again. Did you miss me?", "Can't die. Might as well fight."],
-    s1: [["me", "Rhett! Rhett the Gravebound. Pleasure. I'm dead, by the way. Don't let it put you off."], ["keeper", "He was one of the paid. Walked back out of his grave. Smells like a fish market in summer. Don't mention it."], ["me", "The Saint found my voice too coarse. Imagine that. Rejected by a goddess."]],
-    s2: [["me", "My whole company's in a grave on the abbey road. Unmarked. Sold together."], ["me", "Twenty-two of us went in. One came back out. Me. Because I sang badly."], ["me", "Funny thing about being rejected by a goddess. Ruins your confidence."]],
+    s1: [["me", "Rhett! Rhett the Gravebound. Pleasure. I'm dead, by the way. Don't let it put you off."], ["keeper", "Sixty-four years dead and still drinking on credit. Stitches himself up at my bar. Smells like a fish market in summer. Don't mention it."], ["me", "Rhett Gareth, of House Sunderlin, if you want it proper. I pledged my soul to Talora. Markets, fair bargains. She looked me over and sent me back. Imagine that. Rejected by a goddess."]],
+    s2: [["me", "My old watch is in a grave on the abbey road. Sixty-four years now. Twenty-two of us went in. One keeps coming back out. Me."], ["me", "Every time something kills me, it keeps a piece of my soul. A bear called Grond has three. A she-devil called Tigress has one. Tore me to shreds, back when she rode with the Golden Guard."], ["me", "Funny thing about being rejected by a goddess. Ruins your confidence. Doesn't do much for your stitching either."]],
     s3: {
       peace: [["me", "They're at rest now. I'll stand watch for the living."], ["me", "Marked the grave myself. Twenty-two names. I spelled two of them wrong. They won't mind."], ["keeper", "At Peace. He sleeps now. Snores, too. Dead men shouldn't snore. This one does."]],
       lord: [["me", "Up, brothers. The watch isn't over."], ["narrator", "Behind him, two grey shapes in old company colours."], ["keeper", "The Grave-Lord. I've set three places. They don't eat. It's polite."]],
       risen: [["me", "The grave keeps sending me back. I've stopped arguing."], ["me", "Seventh time this month. I've started keeping a tally on my arm."], ["keeper", "The Grave-Risen. He's not counting the deaths any more. Just the jokes."]],
     },
-    talk: [["Back again. Did you miss me?", "Dead, captain. Not boring."], ["Twenty-two. One came back.", "I sang badly. That's my whole miracle."], ["The watch isn't over.", "Ask me how many times I've died. Go on."]],
-    react: { boss: { saint: "Remember me? Too coarse, you said." }, fall: { penitent: "Don't worry. He'll be back. No — wait, that's me." } },
+    talk: [["Back again. Did you miss me?", "Dead, captain. Not boring."], ["Twenty-two. One came back.", "Talora wouldn't have me. Don't ask why."], ["Grond has three of me.", "And the tiger has one. I want them back."], ["The watch isn't over.", "Ask me how many times I've died. Go on."]],
+    react: { boss: { saint: "Another saint. They never want me either." }, fall: { penitent: "Don't worry. He'll be back. No — wait, that's me." } },
   };
   S.alwen = {
     short: "Alwen", doing: "polishing a finger bone with a soft cloth",
@@ -852,9 +852,9 @@
       ["narrator", "She writes: HE WAS SILENT. THAT WAS THE POINT. AND THE CRUELTY."],
       ["keeper", "Loud daughter. Quiet daughter. Same father. Same grave to visit. They go together, in the spring."]] },
     { key: "rhett+mercy", a: "rhett", when: () => ledCaptain(2, 2), lines: [
-      ["elite:rhett", "They say the Saint wouldn't take you either, Old Mercy."],
+      ["elite:rhett", "They say the Saint wouldn't take you, Old Mercy. Talora wouldn't take me."],
       ["cap:2:2", "Three times I walked into her plague pits. Three times I walked out. Didn't even get a cough."],
-      ["elite:rhett", "She let me sing to the dead for a year, then sent me home. Said my voice was too ugly for heaven."],
+      ["elite:rhett", "Pledged my soul to her, fair and square. She looked me over like a bad carpet and sent me back. Sixty-four years ago now."],
       ["cap:2:2", "Rejected by a goddess. There's a club for that, you know. It meets here, it seems."],
       ["keeper", "Two men the abbey didn't want. I'll take them. The Boar isn't picky. Never has been."]] },
     { key: "brakkus+helion", a: "brakkus", when: (s) => !!s.brakkusHelion, lines: [
