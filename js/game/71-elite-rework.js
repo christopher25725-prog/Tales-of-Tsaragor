@@ -59,6 +59,11 @@
     ts_elite_rhett: { co: 2, style: 2, props: { tsScarred: true }, line: "Scarred." },
     ts_elite_alwen: { co: 1, style: 0, props: { role: "support", tsEPayAtk: 1 }, line: "Whenever you pay health, she gains +1 Attack this turn." },
     ts_elite_penitent: { co: 1, style: 0, props: { tsEPaidAtk: 4 }, line: "+1 Attack for every 4 health you've paid in blood this battle." },
+    // the named mercenaries
+    mara_vesk: { co: 0, style: 0, props: { tsECADraw: 1 }, line: "Combined Arms (4): Deploy: draw a card." },
+    isel_ash: { co: 1, style: 1, props: { tsEFallenTwice: true }, line: "When she dies or is sacrificed, she counts as Fallen twice." },
+    torren_grey: { co: 2, style: 0, props: { tsSpiked: true }, line: "Spiked." },
+    nara_fen: { co: 3, style: 0, props: { tsAdjGang: 2 }, line: "Wolves next to her deal +2 more with Gang Up." },
   };
   window.tsEliteStyles = ELITES;
 
@@ -86,7 +91,7 @@
     apply(C[b], e, bram ? BRAM.base : null);
     const ros = window.tsEliteRoster?.find((x) => x.card === b);
     if (ros) ros.effect = C[b].text;
-    for (const p of Object.keys(E[b]?.paths || {})) {
+    for (const p of new Set([...Object.keys(E[b]?.paths || {}), ...Object.keys(cardUpgradePaths[b] || {})])) {
       const extra = bram ? BRAM[p] : null;
       apply(cardUpgradePaths[b]?.[p], e, extra);
       apply(C["trained:" + b + ":" + p], e, extra);
@@ -153,6 +158,7 @@
     if (!B || !u || !B.allies.includes(u)) return;
     try {
       const c = cd(u);
+      if (c.tsECADraw && roles() >= 4 && typeof draw === "function") { draw(c.tsECADraw); log("Combined Arms: " + nm(u) + " draws a card."); }
       if (c.tsECivArmor) live().filter(isCiv).forEach((x) => armor(x, c.tsECivArmor));
       if (c.tsEFuseRot) fuseRot();
       if (roles() >= 4 && adj(u).some((x) => cd(x).tsECorven)) {
@@ -168,6 +174,12 @@
         log("Mother Wax seals " + nm(u) + " in wax: Scarred.");
       }
     } catch (e) { console.warn("ts-elite-rework deploy", e); }
+  });
+
+  // Isel counts twice among the Fallen
+  window.TS_EVENTS?.on?.("unit:died", ({ unit: u, side } = {}) => {
+    if (!B || side !== "ally" || !u || !cd(u).tsEFallenTwice) return;
+    (B.tsDead ??= []).push(BS(u));
   });
 
   // paying health: Alwen
