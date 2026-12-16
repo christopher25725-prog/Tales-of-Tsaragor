@@ -339,11 +339,13 @@
   TS_EVENTS.on("turn:start", () => {
     if (!B) return;
     try {
-      for (const u of has("tsBattery")) { const n = window.tsWingsRoles?.() || 1; liveFoes().forEach((f) => tsDamageUnit(f, n)); log("Murrow's Grand Battery fires: " + n + " to every enemy unit."); }
-      if (has("tsOber").length) live().filter((u) => (Number(u.tsHeld) || 0) >= 2).forEach((u) => hitAcross(u));
-      if (has("tsSermon").length) liveFoes().forEach((f) => { if (f.tsRot > 0) tsDamageUnit(f, f.tsRot); });
+      // only touch the battle when a Toll card is actually on the field (an extra cleanup changes timing)
+      let hit = false;
+      for (const u of has("tsBattery")) { hit = true; const n = window.tsWingsRoles?.() || 1; liveFoes().forEach((f) => tsDamageUnit(f, n)); log("Murrow's Grand Battery fires: " + n + " to every enemy unit."); }
+      if (has("tsOber").length) { hit = true; live().filter((u) => (Number(u.tsHeld) || 0) >= 2).forEach((u) => hitAcross(u)); }
+      if (has("tsSermon").length) { hit = true; liveFoes().forEach((f) => { if (f.tsRot > 0) tsDamageUnit(f, f.tsRot); }); }
       for (const b of has("tsBastion")) live().filter((x) => Math.abs(x.slot - b.slot) === 1).forEach((x) => { x.tsSpiked = true; });
-      cleanup();
+      if (hit) cleanup();
     } catch (e) { console.warn("ts-tolls turn", e); }
   });
   // blood paid → Red Communion

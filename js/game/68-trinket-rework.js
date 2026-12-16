@@ -189,8 +189,8 @@
         s.chalice = (s.chalice || 0) + 1;
         liveFoes().forEach((f) => tsDamageUnit(f, 4));
         log("Chalice of the Red Debt: 4 damage to every enemy unit.");
+        cleanup();
       }
-      cleanup();
     }
   }
   // playing a card (01-core's pay(i)) may spend blood; Commands get cheaper with the Lead
@@ -264,7 +264,8 @@
       }
       ratCage();
       bloodCheck();
-      if (typeof renderBattle === "function") renderBattle();
+      // redraw only if one of these trinkets is carried
+      if (["formation", "wg_stake", "fs_anvil", "pl_ratcage", "pl_lancet", "pl_chalice", "ts_token_rhett"].some(own) && typeof renderBattle === "function") renderBattle();
     } catch (e) { console.warn("ts-trinket-rework turn", e); }
   });
 })();
