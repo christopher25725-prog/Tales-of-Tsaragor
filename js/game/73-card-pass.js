@@ -116,6 +116,8 @@
   const ENEMY_TEXT = {}; // boss cards: the text an enemy copy shows
   const addLine = (t, line) => {
     t = String(t || "").trim();
+    // don't repeat a keyword the card already has ("Charge. Charge.")
+    if (line) line = line.replace(/^(Charge|Guard|Sneak|Hunt)\. /, (m, k) => (new RegExp("(^|\\. )" + k + "\\.").test(t) ? "" : m));
     if (!line || t.includes(line)) return t;
     return /^[A-Z][a-z]+( [A-Z][a-z]+)?\.$/.test(line) && !/^Retain\.$/.test(line) ? line + " " + t : (t ? t + " " : "") + line;
   };
