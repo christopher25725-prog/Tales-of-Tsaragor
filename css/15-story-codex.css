@@ -2580,3 +2580,6 @@ html body .tst-badge { margin-left: 10px; padding: 1px 8px; border: 1px solid rg
 html body #modal .tsbk.tsbk-manual .tsbk-page .kwh-manual-co { margin: 0 0 6px; }
 html body #modal .tsbk.tsbk-manual .tsbk-page .tsbk-kw.kwh-row { padding: 4px 0; }
 html body #modal .tsbk.tsbk-manual .tsbk-page .tsbk-kw.kwh-row p { font-size: 15px; line-height: 1.3; }
+/* ts-summon-placement: the unit you're placing glows, the open fields invite a click */
+html body .battle .allied-formation .formation-slot.tsp-placing { outline: 3px solid #d8b25a; outline-offset: 2px; border-radius: 10px; box-shadow: 0 0 24px rgba(216, 178, 90, .6); }
+html body .battle .allied-formation .formation-slot.tsp-open { cursor: pointer; }
