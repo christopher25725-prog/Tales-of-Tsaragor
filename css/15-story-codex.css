@@ -2583,3 +2583,6 @@ html body #modal .tsbk.tsbk-manual .tsbk-page .tsbk-kw.kwh-row p { font-size: 15
 /* ts-summon-placement: the unit you're placing glows, the open fields invite a click */
 html body .battle .allied-formation .formation-slot.tsp-placing { outline: 3px solid #d8b25a; outline-offset: 2px; border-radius: 10px; box-shadow: 0 0 24px rgba(216, 178, 90, .6); }
 html body .battle .allied-formation .formation-slot.tsp-open { cursor: pointer; }
+/* Codex binder: the style stamps (42) fit one row */
+html body #modal .cxt-filters .cxt-chip.cxt-stamp[data-chip="styles"] { padding: 5px 6px; font-size: 13px; white-space: nowrap; }
+html body #modal .cxt-filters .cxt-chips:has([data-chip="styles"]) { flex-wrap: nowrap; gap: 4px; }

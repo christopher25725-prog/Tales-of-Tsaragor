@@ -75,6 +75,7 @@
     return n[R.captain] === top ? R.captain : n.indexOf(top);
   }
   window.tsStyleOf = styleOf;
+  window.tsStyleNames = STYLE_NAMES;
   window.tsStyleLean = () => ({ names: STYLE_NAMES[R?.company] || [], counts: styleCounts(), top: R ? strongest() : -1 });
 
   /* ════════ 2. which cards are offered ════════ */

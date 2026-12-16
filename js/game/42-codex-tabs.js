@@ -37,7 +37,21 @@
   }
 
   /* ════════ Cards: the binder ════════ */
-  const FILT = { co: "all", types: new Set(), costs: new Set(), rars: new Set(), found: false, q: "", sort: "cost", pick: null, page: 0 };
+  const FILT = { co: "all", types: new Set(), costs: new Set(), rars: new Set(), styles: new Set(), found: false, q: "", sort: "cost", pick: null, page: 0 };
+  // the twelve styles (64's names), one line each for the card page
+  const STYLE_TIP = [
+    ["Field many different roles; Deploy effects worth repeating.", "Cheap Civilians and Recruits in numbers.", "Units that hold their field grow every turn."],
+    ["Spend health on rites; Blood Paid powers the payoffs.", "Sacrifice and death: Fallen counts every loss.", "Wear enemies down with Rot."],
+    ["Armor as a trap: Spiked and Shatter.", "A few units, spaced out: Alone and Trophies.", "Wounds make them stronger: Scarred."],
+    ["Many Wolves: Gang Up and pack auras.", "Few big Bears that Handlers teach.", "Charge in and hit first, no Handler needed."],
+  ];
+  const styleIn = (co, id) => (window.tsStyleOf ? window.tsStyleOf(co, id) : -1);
+  function styleOfCard(id) {
+    const f = factionOf(id);
+    for (const co of f >= 0 ? [f] : [0, 1, 2, 3]) { const st = styleIn(co, id); if (st >= 0) return [co, st]; }
+    return null;
+  }
+  const styleName = (co, st) => (window.tsStyleNames?.[co]?.[st]) || ["Combined Arms", "The Levy", "The Drill", "Blood Rites", "Martyrdom", "Rot", "Iron Wall", "Lone Blades", "Undying", "The Pack", "Bear Tamer", "Untamed"][co * 3 + st];
   function factionOf(id) {
     const c = C[id];
     if (!c) return -1;
@@ -86,7 +100,9 @@
     try { big = card(id); } catch (e) {}
     const paths = typeof hasUpgradePaths === "function" && hasUpgradePaths(id)
       ? `<button type="button" class="cxt-b cxt-btn" onclick="openCardUpgradePaths('${esc(id)}')">See its training paths →</button>` : "";
-    return `<div class="cxt-bigcard">${big}</div><small class="cxt-head">${head}</small>` +
+    const sty = styleOfCard(id);
+    const styleRow = sty ? `<div class="cxt-where cxt-style"><b>Style · ${esc(styleName(sty[0], sty[1]))}${f < 0 ? ` <span style="color:${COL[sty[0]]}">(${esc(CO[sty[0]].name)})</span>` : ""}</b><span>${esc(STYLE_TIP[sty[0]][sty[1]])} Taking it leans your card rewards that way.</span></div>` : "";
+    return `<div class="cxt-bigcard">${big}</div><small class="cxt-head">${head}</small>${styleRow}` +
       `<div class="cxt-where"><b>Where it comes from</b>${whereFrom(id).map((l) => `<span>${esc(l)}</span>`).join("")}</div>${paths}`;
   }
   function binderList() {
@@ -98,6 +114,7 @@
       if (FILT.types.size && !FILT.types.has(typeOf(c))) return false;
       if (FILT.costs.size && !FILT.costs.has(costBucket(c))) return false;
       if (FILT.rars.size && !FILT.rars.has(rarity(c))) return false;
+      if (FILT.styles.size && /^\d$/.test(FILT.co) && !FILT.styles.has(String(styleIn(+FILT.co, id)))) return false;
       if (q && !(s && c.name.toLowerCase().includes(q))) return false;
       return true;
     });
@@ -133,6 +150,7 @@
     page.innerHTML =
       `<aside class="cxt-filters"><small>COMPANY</small>` +
       coRow("all", "All cards", "◈", "#e0b862") + CO.map((c, i) => coRow(String(i), c.name, c.icon || "", COL[i])).join("") + coRow("neutral", "Neutral", "◇", "#b8aa8c") +
+      (/^\d$/.test(FILT.co) ? `<small>STYLE</small><div class="cxt-chips">${[0, 1, 2].map((st) => chip("styles", String(st), styleName(+FILT.co, st), "cxt-stamp")).join("")}</div>` : "") +
       `<small>TYPE</small><div class="cxt-chips">${chip("types", "unit", "Units", "cxt-stamp")}${chip("types", "ritual", "Rituals", "cxt-stamp")}</div>` +
       `<small>ENERGY COST</small><div class="cxt-chips cxt-coins">${["0", "1", "2", "3", "4", "5+"].map((v) => chip("costs", v, v, "cxt-coin")).join("")}</div>` +
       `<small>RARITY</small><div class="cxt-chips">${["common", "uncommon", "rare", "legendary"].map((v) => chip("rars", v, v[0].toUpperCase() + v.slice(1), "cxt-gem")).join("")}</div>` +
@@ -146,7 +164,7 @@
     // events
     page.querySelector(".cxt-filters").addEventListener("click", (e) => {
       const co = e.target.closest("[data-co]");
-      if (co) { FILT.co = co.dataset.co; FILT.pick = null; FILT.page = 0; return binder2(); }
+      if (co) { FILT.co = co.dataset.co; FILT.styles.clear(); FILT.pick = null; FILT.page = 0; return binder2(); }
       const ch = e.target.closest("[data-chip]");
       if (ch) { const s = FILT[ch.dataset.chip]; s.has(ch.dataset.v) ? s.delete(ch.dataset.v) : s.add(ch.dataset.v); FILT.page = 0; return binder2(); }
     });
