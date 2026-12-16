@@ -491,4 +491,40 @@
     if (p && (p.handler || p.role === "handler" || C[base]?.handler) && typeof p.hp === "number" && !p.tsHandlerHp) { p.hp += 1; p.tsHandlerHp = true; }
   }
 })();
+/* ── art for the Toll cards, Helion under the bells and Fifteen Years (ChatGPT, 2026-12-16) ── */
+(function () {
+  const ART = {
+    tl_alpha: "assets/9c40b31e1fe9.webp",
+    tl_bastion: "assets/4969035c7211.webp",
+    tl_battery: "assets/7a308a8d9c95.webp",
+    tl_bear_king: "assets/18a523acdb38.webp",
+    tl_blood_moon: "assets/9b4fb8c41eef.webp",
+    tl_communion: "assets/9a2ee211cae3.webp",
+    tl_duellist: "assets/34bfbbb57af5.webp",
+    tl_endless_hunt: "assets/299dd5d4b28a.webp",
+    tl_every_arm: "assets/da4934740ddf.webp",
+    tl_faraday: "assets/989a8713d632.webp",
+    tl_feral_spring: "assets/3b89af4e3200.webp",
+    tl_forsaken_banner: "assets/f91e3ec6d43e.webp",
+    tl_grave_oath: "assets/552c1337aa05.webp",
+    tl_hall_heads: "assets/0fd4c6a0ea6a.webp",
+    tl_holds: "assets/42d5819e09de.webp",
+    tl_horn: "assets/ebcfe2aa3450.webp",
+    tl_hundredth: "assets/cda48c844689.webp",
+    tl_iron_oath: "assets/5b9c98c13c46.webp",
+    tl_last_bell: "assets/39ec55430b0d.webp",
+    tl_long_muster: "assets/2201f5ce4b40.webp",
+    tl_ober: "assets/900b05ac5441.webp",
+    tl_old_sow: "assets/e97420ed28fc.webp",
+    tl_ossuary: "assets/8ac1fd842218.webp",
+    tl_plague_pit: "assets/3ef7733fdbf9.webp",
+    tl_refuses: "assets/ca94118c6e40.webp",
+    tl_sermon: "assets/cdc45f00433b.webp",
+    tl_unpaid: "assets/2e365b023410.webp",
+    tl_wings: "assets/e0cf05f4e209.webp",
+    ts_helion_final: "assets/71c7b9c38499.webp",
+    ts_toll_years: "assets/f620f53a4630.webp",
+  };
+  if (typeof CARD_ART !== "undefined") Object.assign(CARD_ART, ART);
+})();
 /* ── end ts-tolls ── */

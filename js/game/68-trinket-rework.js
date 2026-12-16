@@ -269,4 +269,29 @@
     } catch (e) { console.warn("ts-trinket-rework turn", e); }
   });
 })();
+/* ── own art for the reworked trinkets and Rhett's pearl (ChatGPT, 2026-12-16) ── */
+(function () {
+  const ART = {
+    bm_crown: "assets/ce970e37f5e3.webp",
+    bm_fetish: "assets/8e542bacc623.webp",
+    bm_honey: "assets/72bea6a79659.webp",
+    bm_horn: "assets/82aca8000735.webp",
+    bm_lead: "assets/4aaf383e7516.webp",
+    fs_anvil: "assets/da937f867671.webp",
+    fs_dirt: "assets/997f92bd019a.webp",
+    fs_hooks: "assets/8c748fa13930.webp",
+    fs_rivets: "assets/48b4c8b0411d.webp",
+    pl_chalice: "assets/d2f2cbc1753e.webp",
+    pl_lancet: "assets/b9a686b7a281.webp",
+    pl_ratcage: "assets/7158ed800c0d.webp",
+    pl_rosary: "assets/248ad9aa321c.webp",
+    pl_rotcenser: "assets/43541692d53d.webp",
+    ts_token_rhett: "assets/21792f55eef6.webp",
+    wg_muster: "assets/466f0565a254.webp",
+    wg_pennant: "assets/6a02906c2a9a.webp",
+    wg_stake: "assets/1b712743a50d.webp",
+    wg_whistle: "assets/be5a20700a89.webp",
+  };
+  if (typeof PORTRAIT_ART !== "undefined") for (const [id, src] of Object.entries(ART)) PORTRAIT_ART["t_" + id] = src;
+})();
 /* ── end ts-trinket-rework ── */
