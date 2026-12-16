@@ -60,7 +60,8 @@
     const b = base(k);
     const s = STYLE_CARDS[co] || [];
     for (let i = 0; i < s.length; i++) if (s[i].has(b)) return i;
-    return -1;
+    // elites lean into one style (71-elite-rework)
+    return window.tsEliteStyleOf ? window.tsEliteStyleOf(co, b) : -1;
   }
   function styleCounts() {
     const n = [0, 0, 0];
