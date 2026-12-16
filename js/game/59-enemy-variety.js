@@ -505,12 +505,13 @@
   const eligible = () => {
     if (!B || !R || B.tsBoss || B.tsMonster || R.tsPrologue || !R.active) return false;
     // balance 2026-12-15: Act I gives you three stages to learn the road before the commanders start giving orders
-    if ((R.act || 0) === 0 && (R.active.row ?? 0) < 3) return false;
+    if ((R.act || 0) === 0 && (R.active.row ?? 0) < 3 && !((R.toll || 0) >= 1)) return false; // Toll 1 (69): no grace
     return ["battle", "elite"].includes(R.active.type);
   };
   function orderMake() {
-    if (!eligible() || B.tsOrder || B.turn % 2 !== 1 || B.tsOrderMade === B.turn) return;
-    if ((R.act || 0) === 0 && B.turn < 3) return; // in Act I the first order comes on turn 3
+    // Toll 6 (69-tolls): an order every turn
+    if (!eligible() || B.tsOrder || (B.turn % 2 !== 1 && !((R.toll || 0) >= 6)) || B.tsOrderMade === B.turn) return;
+    if ((R.act || 0) === 0 && B.turn < 3 && !((R.toll || 0) >= 1)) return; // in Act I the first order comes on turn 3
     B.tsOrderMade = B.turn;
     const act = Math.max(0, Math.min(2, R.act || 0));
     const ids = Object.keys(ORDERS[act]);

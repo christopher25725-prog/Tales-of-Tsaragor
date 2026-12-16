@@ -1,6 +1,6 @@
 // Full-run bot: plays whole runs (all acts) with a heuristic battle bot and simple road policy.
 // usage: JOBS='[[co,cap,seed],...]' node runbot.js page.html out.json
-//        GUIDED=1 rescues lost battles; ELITES=card,card starts with those elite cards; BELLS=1 starts from a profile ready for the true ending and rings the bells
+//        TOLL=n plays at that Toll; GUIDED=1 rescues lost battles; ELITES=card,card starts with those elite cards; BELLS=1 starts from a profile ready for the true ending and rings the bells
 const { chromium, launchOpts } = require('./pw.js');
 const fs = require('fs');
 const [file = require('path').join(__dirname, '..', 'index.html'), out] = process.argv.slice(2);
@@ -152,7 +152,7 @@ const NAV = () => {
     await p.clock.runFor(1500);
     await p.evaluate(BOT); await p.evaluate(NAV);
     await p.evaluate(() => { window.__tsEvCount = {}; for (const n of ['battle:start', 'battle:won', 'unit:deployed', 'unit:died', 'run:end', 'dialogue:closed']) TS_EVENTS.on(n, () => (window.__tsEvCount[n] = (window.__tsEvCount[n] || 0) + 1)); });
-    await p.evaluate(([co, cap, guided, bells, elites, capstep, hap]) => {
+    await p.evaluate(([co, cap, guided, bells, elites, capstep, hap, toll]) => {
       window.__guided = !!guided; O.turnAnimations = false; O.motion = true; window.__autoKeep = true;
       if (hap) { window.__tsHapForce = hap.split(','); window.__hapSeek = true; }
       M.unlocks = [3, 3, 3, 3];
@@ -179,10 +179,12 @@ const NAV = () => {
       // CAPSTEP=n: start with this captain's story at step n, and stop the run once it moves on
       if (capstep !== '') { window.__capStep = +capstep; TS_STORE.update('story', (s) => { s.seen = { ...(s.seen || {}), prologue: true }; s.cap ||= {}; s.cap[co + ':' + cap] = { step: +capstep }; }); }
       TS_EVENTS.on('act:intro', ({ act }) => __nav.note('ACT-INTRO ' + act + ' story ' + JSON.stringify(TS_STORE.get('story').cap || {})));
+      // TOLL=n: play at that Toll (69-tolls)
+      if (toll) TS_STORE.update('story', (s) => { s.tolls = { ...(s.tolls || { won: {}, heard: {} }), max: Math.max(+toll, s.tolls?.max || 0), pick: +toll }; });
       window.__tsBoarPass = true; newGame(); pickCompany(co); pickCaptain(cap); beginRun();
       // ELITES=id,id: start with these elite cards in the deck (to exercise the elite features)
       if (elites) R.deck.push(...elites.split(','));
-    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS, process.env.ELITES || '', process.env.CAPSTEP ?? '', process.env.HAP || '']);
+    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS, process.env.ELITES || '', process.env.CAPSTEP ?? '', process.env.HAP || '', process.env.TOLL || '']);
     await p.clock.runFor(2000);
     let steps = 0, battleStarted = false, battles = [], cur = null, last = '', same = 0;
     const t0 = Date.now();

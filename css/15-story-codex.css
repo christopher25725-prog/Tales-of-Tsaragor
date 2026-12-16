@@ -2565,3 +2565,14 @@ body.tsbf-redwash::after { content: ""; position: fixed; inset: 0; pointer-event
 /* epilogue: the split (2026-12-16) */
 html body #app .tse-epilogue .tse-after { display: block; margin-top: 4px; font-size: 14px; opacity: .8; }
 html body #app .tse-epilogue .tse-epi-foot { margin: 10px 0 0; font-family: "TS Crimson", Georgia, serif; font-style: italic; font-size: 14px; line-height: 1.4; opacity: .75; }
+
+/* ts-tolls: the Toll picker on the company screen, and the header badge (2026-12-16) */
+html body #app .tst-tolls { margin: 18px 32px 6px; padding: 14px 16px; border: 1px solid rgba(184, 134, 46, .35); border-radius: 6px; background: rgba(14, 11, 8, .72); }
+html body #app .tst-tolls > small { display: block; letter-spacing: .16em; font-size: 11px; color: #c9a45c; margin-bottom: 10px; }
+html body #app .tst-row { display: flex; flex-wrap: wrap; gap: 8px; }
+html body #app .tst-toll { min-width: 86px; padding: 8px 10px; border: 1px solid rgba(184, 134, 46, .35); background: rgba(40, 30, 18, .7); color: #eadcbc; font-family: "TS Cardo", Georgia, serif; cursor: pointer; border-radius: 4px; }
+html body #app .tst-toll small { display: block; font-size: 11px; opacity: .7; }
+html body #app .tst-toll.on { border-color: #e0b45a; background: rgba(120, 80, 20, .55); box-shadow: 0 0 0 1px #e0b45a inset; }
+html body #app .tst-tolls ul { margin: 10px 0 0; padding-left: 18px; color: #d9caa8; font-size: 14px; line-height: 1.45; }
+html body #app .tst-tolls .hint { margin: 10px 0 0; color: #bba983; }
+html body .tst-badge { margin-left: 10px; padding: 1px 8px; border: 1px solid rgba(224, 180, 90, .55); border-radius: 10px; font-size: 12px; color: #e0b45a; white-space: nowrap; }
