@@ -168,7 +168,8 @@
     if (box && !box.querySelector(".tsf-fire")) box.insertAdjacentHTML("beforeend", `<button class="tsf-fire" onclick="tsAroundTheFire()">Around the fire · two of your elites talk (free)</button>`);
   });
   window.tsAroundTheFire = function () {
-    if (!fireOpen()) return;
+    // an elite can leave at the inn after the button showed (the Old Oath): then there's nobody to sit
+    if (!fireOpen()) { document.querySelector("#app .tsf-fire")?.remove(); return; }
     const IS = { bond: "bound", rival: "rivals", peace: "at peace" };
     const row = (p) => {
       const sub = p.part === 3 ? `${p.A.title} · their story ends tonight` : p.part ? `${p.A.title} · part ${p.part} of 3` : p.A && p.st.is ? `${p.A.title} · ${IS[p.st.is]}` : p.A ? `${p.A.title} · again on the next road` : "a talk by the fire";
