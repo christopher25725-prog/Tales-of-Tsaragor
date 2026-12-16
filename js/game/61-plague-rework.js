@@ -316,7 +316,7 @@
   P("martyr_reliquary", "rot", { name: "Reliquary of Rot", cost: 4, atk: 1, hp: 6, text: "At the start of your turn, add Rot 1 to every enemy unit; Fallen (4): Rot 2.", rw: { turn: [["custom", "pReliquaryRot"]] } });
 
   // ── Rot (the Herald) ──
-  unitBase("ts_cap_15", { name: "Plague Whisperer", cost: 2, atk: 1, hp: 4, role: "support", ...RAR("common"), text: "Deploy: add Rot 1 to every enemy unit.", rw: { deploy: [["custom", "pRotAll", 1]] } });
+  unitBase("ts_cap_15", { name: "Plague Whisperer", cost: 2, atk: 1, hp: 4, role: "support", ...RAR("common"), text: "Deploy: add Rot 2 to every enemy unit.", rw: { deploy: [["custom", "pRotAll", 2]] } });
   P("ts_cap_15", "crier", { name: "Plague Crier", cost: 2, atk: 1, hp: 4, text: "Deploy: deal 1 damage to every enemy unit and add Rot 1 to each.", rw: { deploy: [["custom", "pFoesRot", { dmg: 1, rot: 1 }]] }, keep: "crier" });
   P("ts_cap_15", "thrall", { name: "Whispering Thrall", cost: 1, atk: 1, hp: 3, text: "Deploy: add Rot 1 to every enemy unit. Death or sacrifice: again.", rw: { deploy: [["custom", "pRotAll", 1]], death: [["custom", "pRotAll", 1]] }, keep: "thrall" });
 

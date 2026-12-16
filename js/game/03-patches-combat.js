@@ -712,7 +712,7 @@
     "Lone Blades: Allies with no adjacent ally have +1 Attack and gain 1 Armor at the start of your turn.",
     "Refuse to Die: Wounded allies have +1 Attack. Once per turn, the first ally that would die survives with 1 health instead (not when sacrificed).",
     "Pack Tactics: Your Wolves have +1 Attack while you control another Wolf.",
-    "Den Keeper: At the start of your turn, heal each Beast for 2.",
+    "Den Keeper: At the start of your turn, heal each Beast for 3.",
     "Call of the Wild: The first Beast you deploy each turn gains Charge and +1 Attack this turn.",
   ];
   const ABILITIES = [

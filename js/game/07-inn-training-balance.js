@@ -1833,7 +1833,7 @@ newTurn = function () {
       active: "Howl: Summon a Young March Wolf, then give all Wolves +1 Attack this turn (2 energy, once per battle).",
     },
     10: {
-      passive: "Den Keeper: At the start of your turn, heal each Beast for 2.",
+      passive: "Den Keeper: At the start of your turn, heal each Beast for 3.",
       active: "Tend: Choose a Beast. Fully heal it and give it 3 Armor (2 energy, once per battle).",
       pick: "beast",
     },
@@ -1966,7 +1966,7 @@ newTurn = function () {
     if (isCap(3)) B.ritualBonus = 2;
     if (isCap(6)) live().filter(filters.veteran).forEach((u) => armor(u, 1));
     if (isCap(7)) live().filter(isolated).forEach((u) => armor(u, 1));
-    if (isCap(10)) live().filter(isBeast).forEach((u) => heal(u, 2));
+    if (isCap(10)) live().filter(isBeast).forEach((u) => heal(u, 3)); // balance 2026-12-16: was 2
     renderBattle();
     return r;
   };

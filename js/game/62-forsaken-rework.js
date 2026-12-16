@@ -418,7 +418,7 @@
     const r = priorHitAlly.apply(this, arguments);
     try {
       if (B && target && attacker && attacker.hp > 0 && spiked(target) && a0 > 0) {
-        const n = a0 * (target.tsSpikeMult || 1);
+        const n = Math.min(6 * (target.tsSpikeMult || 1), a0 * (target.tsSpikeMult || 1)); // balance 2026-12-16: reflection capped at 6
         tsDamageUnit(attacker, n);
         log("SPIKED: " + (C[attacker.id]?.name || "The attacker") + " takes " + n + ".");
       }

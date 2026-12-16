@@ -40,9 +40,9 @@
   const TOLLS = [
     null,
     { name: "Iron", hard: "Commanders give orders from the first fight, from turn 1." },
-    { name: "Hunger", hard: "One inn fewer each act. Resting heals 30% less." },
-    { name: "Gold", hard: "One road fight each act is a golden fight: Helion's men, built against you." },
-    { name: "Wax", hard: "In elite fights, enemy units arrive with 2 Armor and the commander has 20% more health." },
+    { name: "Hunger", hard: "No inn in the middle stretch of each act. Resting heals 30% less." },
+    { name: "Gold", hard: "Two road fights each act are golden fights: Helion's men, built against you." },
+    { name: "Wax", hard: "In elite fights, enemy units arrive with 2 Armor and +1 Attack, and the commander has 20% more health." },
     { name: "Blood", hard: "Start with 8 less maximum health and the curse Fifteen Years in your deck." },
     { name: "Ledger", hard: "Commanders give an order every turn." },
     { name: "The Last Toll", hard: "Bosses have 10% more health. After the Abbey: Act IV, the Bell Road, and Helion under the bells." },
@@ -114,12 +114,18 @@
     const rows = priorRoute.apply(this, arguments);
     try {
       if (toll() >= 2 && !R?.tsAct4Building) {
-        const inn = rnd(rows.slice(1, rows.length - 2).flat().filter((n) => n.type === "camp" && !n.done));
-        if (inn) Object.assign(inn, { type: "battle", encounter: null, mod: null, tsHungry: true });
+        // Hunger: no inn in the middle stretch (the camp row before the boss stays)
+        const mid = rows.slice(1, rows.length - 2).flat().filter((n) => n.type === "camp" && !n.done && n.stretch === 1);
+        const inns = mid.length ? mid : [rnd(rows.slice(1, rows.length - 2).flat().filter((n) => n.type === "camp" && !n.done))].filter(Boolean);
+        inns.forEach((inn) => Object.assign(inn, { type: "battle", encounter: null, mod: null, tsHungry: true }));
       }
       if (toll() >= 3 && !R?.tsAct4Building) {
-        const n = rnd(rows.slice(1, rows.length - 1).flat().filter((x) => x.type === "battle" && !x.tsGold && !x.monster && !x.dstop && !x.mercenary && !x.tsRed && !x.tsGreyCloaks));
-        if (n) n.tsGold = "road";
+        // Gold: two golden fights, on different rows
+        const pool = rows.slice(1, rows.length - 1).flat().filter((x) => x.type === "battle" && !x.tsGold && !x.monster && !x.dstop && !x.mercenary && !x.tsRed && !x.tsGreyCloaks);
+        const a = rnd(pool);
+        if (a) a.tsGold = "road";
+        const b = rnd(pool.filter((x) => x.row !== a?.row));
+        if (b) b.tsGold = "road";
       }
     } catch (e) { console.warn("ts-tolls route", e); }
     return rows;
@@ -152,7 +158,7 @@
   });
   const waxFoes = () => {
     if (!B || toll() < 4 || R.active?.type !== "elite") return;
-    for (const f of liveFoes()) if (!f.tsWaxed) { f.tsWaxed = true; armor(f, 2); }
+    for (const f of liveFoes()) if (!f.tsWaxed) { f.tsWaxed = true; armor(f, 2); f.atk += 1; }
   };
   TS_EVENTS.on("turn:start", waxFoes);
   TS_EVENTS.on("battle:start", waxFoes);
@@ -375,9 +381,9 @@
 
   /* ════════ 5. Act IV: the Bell Road (Toll 7) ════════ */
   // Helion, under the bells: a hunt-style fight (09's monster engine)
-  troop("ts_helion_final", "Helion, Under the Bells", 0, 7, 60, "soldier", "monster", {
+  troop("ts_helion_final", "Helion, Under the Bells", 0, 7, 80, "soldier", "monster", {
     enemy: true, eventOnly: true, rarity: "legendary", rare: true,
-    text: "Every third turn he buys your strongest unit: it changes sides. Unbeaten: the first time he falls below half, he pays for time (heals 15, two Golden Blades).",
+    text: "Every third turn he buys your strongest unit: it changes sides. With nobody across from him, he strikes your captain. Unbeaten: the first time he falls below half, he pays for time (heals 15, two Golden Blades), and from then on he buys every second turn.",
   });
   if (typeof CARD_ART !== "undefined") CARD_ART.ts_helion_final = CARD_ART.ts_helion || CARD_ART.ts_helion_foe;
   CARD_LORE.ts_helion_final = "The Golden Captain, at the top of the Bell Road. He remembers every loop you do, and a few you don't.";
@@ -396,7 +402,7 @@
   Object.assign(window.tsMonsters, {
     ts_helion_final: {
       name: "Helion, Under the Bells", unit: "ts_helion_final", lair: "The Belltower",
-      rule: "Defeat Helion to win. Every third turn he buys your strongest unit. The first time he falls below half, he pays for time.",
+      rule: "Defeat Helion to win. Every third turn he buys your strongest unit. With nobody across from him he strikes your captain. The first time he falls below half, he pays for time, and then buys every second turn.",
       waves: [["ts_pro_shield", "ts_pro_blade"], ["ts_gold_lancer"], ["ts_pro_blade", "ts_gold_exec"], ["ts_pro_shield"]],
       pre(m) {
         const s = (B.tsHel ??= {});
@@ -407,11 +413,16 @@
           addLog("Unbeaten: Helion pays for time.");
           say([["helion", "Not yet. I've paid for more than this."]]);
         }
-        if (B.turn % 3 === 0) { const n = buy(); if (n) { addLog("Helion buys " + n + "."); say([["helion", rnd(["Everyone has a price. I've already paid yours.", "Come here. You're mine now. You always were.", "I buy what I need. Today I need that one."])]]); } }
+        if (B.turn % (s.unbeaten ? 2 : 3) === 0) { const n = buy(); if (n) { addLog("Helion buys " + n + "."); say([["helion", rnd(["Everyone has a price. I've already paid yours.", "Come here. You're mine now. You always were.", "I buy what I need. Today I need that one."])]]); } }
       },
-      danger: () => (B.turn % 3 === 2 ? "Buys your strongest unit this enemy turn" : "Buys your strongest unit every third turn"),
+      danger: () => { const k = B.tsHel?.unbeaten ? 2 : 3; return B.turn % k === k - 1 ? "Buys your strongest unit this enemy turn" : "Buys your strongest unit every " + (k === 2 ? "second" : "third") + " turn"; },
     },
   });
+  const priorHook = window.tsTargetHook;
+  window.tsTargetHook = function (f) {
+    if (f?.id === "ts_helion_final" && !live().some((u) => u.slot === f.slot)) return null; // nobody across: the captain
+    return priorHook ? priorHook.apply(this, arguments) : undefined;
+  };
   tsMapMark({ when: (n) => !!n.tsHelionFinal, cls: "tst-helion", glyph: "🔔", name: "Helion, Under the Bells", title: "The Belltower. Helion is waiting under the bells." });
 
   function bellRoad() {
@@ -469,5 +480,15 @@
     if (R?.tsAct4 && !R.tsAct4Done) document.querySelectorAll("header *").forEach((el) => { if (el.childNodes.length === 1 && el.textContent.trim() === "Act III") el.textContent = "Act IV"; });
     return r;
   };
+})();
+/* ── balance 2026-12-16: Handlers +1 Health (every Handler card and trained path) ── */
+(function () {
+  for (const id of Object.keys(C)) {
+    const c = C[id];
+    if (c && !c.enemy && c.type === "unit" && (c.handler || c.role === "handler") && !c.tsHandlerHp) { c.hp += 1; c.tsHandlerHp = true; }
+  }
+  for (const base of Object.keys(cardUpgradePaths || {})) for (const p of Object.values(cardUpgradePaths[base] || {})) {
+    if (p && (p.handler || p.role === "handler" || C[base]?.handler) && typeof p.hp === "number" && !p.tsHandlerHp) { p.hp += 1; p.tsHandlerHp = true; }
+  }
 })();
 /* ── end ts-tolls ── */

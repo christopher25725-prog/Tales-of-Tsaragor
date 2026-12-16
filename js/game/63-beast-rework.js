@@ -228,7 +228,7 @@
   P("matriarch", "mother", { name: "Den Mother of the March", cost: 4, atk: 4, hp: 6, ...WOLF, text: "Gang Up. Deploy: summon a March Wolf and a Young March Wolf.", rw: { deploy: [["summonEach", ["wolf", "pup"]]] }, keep: "mother" });
   P("matriarch", "protective", { name: "Protective Mother", cost: 4, atk: 4, hp: 7, ...WOLF, guard: true, text: "Guard. Gang Up. Deploy: summon a March Wolf.", rw: { deploy: [["summon", "wolf"]] }, keep: "protective" });
 
-  unitBase("litter_mother", { name: "Litter Mother", cost: 3, atk: 2, hp: 5, ...WOLF, ...RAR("uncommon"), text: "Gang Up. At the start of your turn, summon a Young March Wolf (twice per battle).", rw: { turn: [["custom", "bLitter", { max: 2 }]] } });
+  unitBase("litter_mother", { name: "Litter Mother", cost: 3, atk: 2, hp: 5, ...WOLF, ...RAR("uncommon"), text: "Gang Up. At the start of your turn, summon a Young March Wolf (three times per battle).", rw: { turn: [["custom", "bLitter", { max: 3 }]] } });
   P("litter_mother", "den", { name: "Mother of Many", cost: 3, atk: 2, hp: 6, ...WOLF, text: "Gang Up. At the start of your turn, summon a Young March Wolf.", rw: { turn: [["custom", "bLitter", {}]] } });
   P("litter_mother", "fierce", { name: "Fierce Mother", cost: 3, atk: 3, hp: 5, ...WOLF, text: "Gang Up. At the start of your turn, summon a Young March Wolf with +1 Attack (twice per battle).", rw: { turn: [["custom", "bLitter", { max: 2, atk: 1 }]] } });
 
