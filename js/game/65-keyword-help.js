@@ -25,7 +25,7 @@
     Handler: "A Beastmaster who can give Commands to the beasts standing next to them.",
   };
   // the cards say "Trophies" and "Snare"/"Snared"; these point at the glossary word
-  const ALIAS = { Trophies: "Trophy", Commands: "Command", Snared: "Snare" };
+  const ALIAS = { Trophies: "Trophy", Commands: "Command", Snared: "Snare", Rises: "Rise", held: "Hold", role: "Combined Arms", roles: "Combined Arms" };
   const glossary = () => Object.assign({}, BASE, window.tsEliteKeywords || {});
 
   // keywords named in a piece of text, in the order they first appear
@@ -170,15 +170,21 @@
   // a battle left behind takes its note with it
   window.TS_EVENTS?.on?.("battle:end", () => { queue.length = 0; });
 
-  /* ── 3. How to Play lists them all ── */
-  const GROUPS = [
-    ["More basics", ["Armor", "Exhaust", "Death", "Sacrifice"]],
+  /* ── 3. How to Play lists them all ──
+     The basics go into the Keywords chapter, the elites' into Elite keywords, and the companies
+     get a chapter of their own right after the basics, each company starting on a fresh page. */
+  const BASICS = ["Armor", "Exhaust", "Death", "Sacrifice"];
+  const COMPANIES = [
     ["Murrow's Wings", ["Combined Arms", "Hold"]],
     ["The Scarlet Plague", ["Rot", "Fallen", "Blood Paid"]],
     ["The Forsaken", ["Spiked", "Shatter", "Alone", "Trophy", "Scarred", "Equipment"]],
     ["Beastmasters", ["Handler", "Command", "Gang Up", "Grows Up", "Maul", "Trample", "Hibernate", "Roar", "Untamed", "Pounce", "Hit and Run"]],
-    ["Elites and enemies", ["Pike Wall", "Unbreakable", "Reap", "Last Charge", "Bone Ward"]],
   ];
+  const ENEMIES = ["Pike Wall", "Unbreakable", "Reap", "Last Charge", "Bone Ward"];
+  const kwRows = (keys, G) => keys.filter((k) => G[k]).map((k) => `<div class="kwh-row"><span class="ts-manual-kw ts-kw-${slugOf(k)}">${esc(k)}</span><p>${esc(G[k])}</p></div>`).join("");
+  const chapter = (man, re) => [...man.querySelectorAll("h3")].find((h) => re.test(h.textContent.trim()));
+  // the keyword list that follows a chapter heading
+  const listAfter = (h) => { let n = h?.nextElementSibling; while (n && !n.matches("h3")) { if (n.matches(".ts-manual-keywords")) return n; n = n.nextElementSibling; } return null; };
   if (typeof helpBase === "function") {
     const prior = helpBase;
     window.helpBase = helpBase = function () {
@@ -187,14 +193,15 @@
         const man = document.querySelector(".dialog .ts-field-manual") || document.querySelector(".ts-field-manual");
         const G = glossary();
         if (man && !man.querySelector(".kwh-manual")) {
-          const lists = GROUPS.map(([name, keys]) => {
-            const have = keys.filter((k) => G[k]);
-            if (!have.length) return "";
-            return `<p class="kwh-manual-co">${esc(name)}</p><div class="ts-manual-keywords kwh-manual">${have.map((k) => `<div><span class="ts-manual-kw ts-kw-${slugOf(k)}">${esc(k)}</span><p>${esc(G[k])}</p></div>`).join("")}</div>`;
+          listAfter(chapter(man, /^Keywords$/i))?.insertAdjacentHTML("beforeend", kwRows(BASICS, G));
+          const elites = chapter(man, /^Elite keywords$/i);
+          listAfter(elites)?.insertAdjacentHTML("beforeend", kwRows(ENEMIES, G));
+          const pages = COMPANIES.map(([name, keys], i) => {
+            const rows = kwRows(keys, G);
+            return rows ? `<p class="kwh-manual-co${i ? " tsbk-break" : ""}">${esc(name)}</p><div class="ts-manual-keywords kwh-manual">${rows}</div>` : "";
           }).join("");
-          const at = [...man.querySelectorAll("h3")].find((h) => /Elite rites/i.test(h.textContent));
-          const html = `<h3>Company keywords</h3><p>Hover any card in a battle to see what its keywords mean.</p>${lists}`;
-          if (at) at.insertAdjacentHTML("beforebegin", html);
+          const html = `<h3>Company keywords</h3>${pages}`;
+          if (elites) elites.insertAdjacentHTML("beforebegin", html);
           else man.insertAdjacentHTML("beforeend", html);
         }
       } catch (e) { console.warn("keyword manual", e); }

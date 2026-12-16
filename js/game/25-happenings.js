@@ -511,7 +511,7 @@
   SPK.crimson = { name: "The Red Physician", img: ART.one };
 
   /* ── his minions and himself ── */
-  enemy("ts_crim_afflicted", "Crimson Afflicted", 2, 5, "soldier", { text: "Fevered. It doesn't feel the blows." });
+  enemy("ts_crim_afflicted", "Crimson Afflicted", 2, 5, "soldier", { text: "One of the fevered. It doesn't feel the blows." });
   enemy("ts_crim_fever", "Fever-Bearer", 3, 4, "soldier", { tsHunt: true, text: "Hunt." });
   enemy("ts_crim_one", "The Crimson One", 4, 12, "soldier", { guard: true, text: "Guard. The plague that Faraday pays to keep away." });
   CARD_ART.ts_crim_afflicted = ART.afflicted;

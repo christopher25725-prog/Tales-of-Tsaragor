@@ -2576,3 +2576,7 @@ html body #app .tst-toll.on { border-color: #e0b45a; background: rgba(120, 80, 2
 html body #app .tst-tolls ul { margin: 10px 0 0; padding-left: 18px; color: #d9caa8; font-size: 14px; line-height: 1.45; }
 html body #app .tst-tolls .hint { margin: 10px 0 0; color: #bba983; }
 html body .tst-badge { margin-left: 10px; padding: 1px 8px; border: 1px solid rgba(224, 180, 90, .55); border-radius: 10px; font-size: 12px; color: #e0b45a; white-space: nowrap; }
+/* How to Play: each company's keywords start their own page and fit on it */
+html body #modal .tsbk.tsbk-manual .tsbk-page .kwh-manual-co { margin: 0 0 6px; }
+html body #modal .tsbk.tsbk-manual .tsbk-page .tsbk-kw.kwh-row { padding: 4px 0; }
+html body #modal .tsbk.tsbk-manual .tsbk-page .tsbk-kw.kwh-row p { font-size: 15px; line-height: 1.3; }

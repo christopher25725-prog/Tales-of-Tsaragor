@@ -73,6 +73,12 @@
       let cur = [];
       page.innerHTML = "";
       for (const n of s.nodes) {
+        // a block marked tsbk-break starts a fresh page
+        if (n.classList?.contains("tsbk-break") && cur.length) {
+          pages.push(cur);
+          page.innerHTML = "";
+          cur = [];
+        }
         page.appendChild(n);
         if (full() && cur.length) {
           n.remove();
