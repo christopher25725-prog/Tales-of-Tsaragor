@@ -424,7 +424,7 @@
     if (type !== "camp" || node.tsEliteInn) return;
     node.tsEliteInn = true;
     const ids = inDeck().filter((id) => STORY[id].talk);
-    if (ids.length) { const id = rnd(ids); const t = window.tsEliteTalk(id); if (t) setTimeout(() => captionAs(t[0][1], id), 700); }
+    if (ids.length) { const id = rnd(ids); const t = window.tsEliteTalk(id); if (t) setTimeout(() => window.tsEliteSay(t[0][1], id), 700); }
   });
 })();
 /* ── end ts-elite-stories engine ── */
