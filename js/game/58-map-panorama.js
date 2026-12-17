@@ -72,7 +72,7 @@
       }));
     });
     svg.innerHTML = lines.join("");
-    parch.style.setProperty("--tsmp-art", `url("${ART[R.act] || ART[0]}")`);
+    parch.style.setProperty("--tsmp-art", `url("${new URL(ART[R.act] || ART[0], location.href).href}")`);
   }
 
   /* the bar under the map */

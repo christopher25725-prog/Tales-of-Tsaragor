@@ -59,7 +59,12 @@
     if (what === "codex") return codex();
     if (what === "options") return options();
     if (what === "end") return endGame();
-    if (what === "profile") return window.tsProfile?.();
+    if (what === "profile") {
+      if (window.tsProfile) return window.tsProfile();
+      // its file didn't load (a server hiccup): reload once, which fetches it again
+      try { toast("The profile didn't load. Reloading…"); } catch (e) {}
+      return setTimeout(() => location.reload(), 600);
+    }
   }
 
   function build() {
