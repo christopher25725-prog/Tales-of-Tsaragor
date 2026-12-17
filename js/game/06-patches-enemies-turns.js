@@ -1762,9 +1762,12 @@ function abbessOffering() {
 }
 function abbessWarning() {
   if (B.tsBoss.transformed) {
-    const count = "Erase kills: " + B.tsBoss.eraseKills + "/6";
+    // playtest 2026-12-17: "Erase kills" read as jargon; say what it means
+    const count = "Erased: " + B.tsBoss.eraseKills + " of 6 of your units";
     const onset =
-      B.turn === B.tsBoss.arrivalTurn ? "The Abbess attacks next enemy turn." : "Six kills end the run.";
+      B.turn === B.tsBoss.arrivalTurn
+        ? "The Abbess attacks next enemy turn: any unit she hits dies outright."
+        : "Any unit she hits dies outright. If she erases six, the run ends.";
     return (
       count +
       " · " +

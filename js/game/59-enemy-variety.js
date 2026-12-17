@@ -53,7 +53,7 @@
     bandit_quartermaster: ["Bandit Quartermaster", 1, 5, "soldier", "While it lives, enemies arrive with +1 Attack and 1 Armor.", "sergeant", "standard"],
     jeering_rabble: ["Jeering Rabble", 1, 4, "soldier", "While it lives, your units have −1 Attack (never below 1).", "ts_boar_brawler", "recruit"],
     ridge_lookout: ["Ridge Lookout", 1, 3, "soldier", "While it lives, your captain takes 1 damage each enemy turn.", "falconer", "raven"],
-    strongbox_mule: ["Strongbox Mule", 0, 12, "soldier", "Loot: kill it for 30 gold. Never attacks. Flees after 4 enemy turns.", "ts_sealed_wagon", "bear"],
+    strongbox_mule: ["Strongbox Mule", 0, 8, "soldier", "Loot: kill it for 25 gold. Never attacks. Flees after 2 enemy turns.", "ts_sealed_wagon", "bear"],
     // Act II · deserters
     powder_crew: ["Powder Crew", 1, 4, "soldier", "Shell: marks one of your fields; next enemy turn 5 damage there and 2 to its neighbours. Doesn't attack.", "pike", "archer"],
     giant_killer: ["Giant-Killer", 3, 5, "soldier", "Always attacks your strongest unit, ignoring Guard and Armor. Double damage to units with 6+ Attack.", "veteran"],
@@ -63,7 +63,7 @@
     turncoat_drillmaster: ["Turncoat Drillmaster", 1, 6, "soldier", "Each enemy turn, the other enemies gain +1 Attack (up to +3). The bonus is lost when he dies.", "bannerknight", "standard"],
     oathbreaker_herald: ["Oathbreaker Herald", 1, 5, "vow", "Each enemy turn, your strongest unit loses 1 Attack for the rest of the battle.", "standard"],
     ember_thrower: ["Ember Thrower", 1, 4, "soldier", "While it lives, your captain takes 2 damage each enemy turn.", "archer"],
-    deserter_paymaster: ["Deserter Paymaster", 1, 16, "soldier", "Loot: kill him for a trinket. Flees after 4 enemy turns.", "ts_pat_deserters", "veteran"],
+    deserter_paymaster: ["Deserter Paymaster", 1, 16, "soldier", "Loot: kill him for a trinket. Flees after 3 enemy turns.", "ts_pat_deserters", "veteran"],
     // Act III · the abbey
     venom_acolyte: ["Venom Acolyte", 1, 4, "rites", "Venom: any unit it damages dies. Only Armor saves it.", "acolyte"],
     bell_ringer: ["Funeral Bell-Ringer", 0, 6, "vow", "Every third enemy turn the bell tolls: 3 damage to every unit of yours. Doesn't attack.", "ts_pat_ringer", "follower"],
@@ -73,7 +73,7 @@
     censer_bearer: ["Censer Bearer", 1, 5, "rites", "Each enemy turn, the other enemies gain 1 Armor (up to 3).", "prophet", "acolyte"],
     hushing_cantor: ["Hushing Cantor", 1, 5, "rites", "While it lives, your units fight with their printed Attack: bonus Attack doesn't count.", "ts_abt_brother", "follower"],
     bell_of_penance: ["Bell of Penance", 0, 7, "vow", "While it lives, your captain loses 1 health for every enemy on the field (up to 3), each enemy turn. Doesn't attack.", "heretic", "follower"],
-    gilded_reliquary: ["Gilded Reliquary", 1, 20, "rites", "Loot: kill it for a trinket and 40 gold. Flees after 5 enemy turns.", "ts_rel_guard", "horror"],
+    gilded_reliquary: ["Gilded Reliquary", 1, 20, "rites", "Loot: kill it for a trinket and 40 gold. Flees after 3 enemy turns.", "ts_rel_guard", "horror"],
   };
   const ACT_OF = {};
   const ACT_IDS = [
@@ -119,7 +119,8 @@
     if (pic) CARD_ART[id] = pic;
   }
   C.venom_acolyte.erase = true;
-  const LOOT = { strongbox_mule: { gold: 30, flee: 4 }, deserter_paymaster: { trinket: true, flee: 4 }, gilded_reliquary: { trinket: true, gold: 40, flee: 5 } };
+  // playtest 2026-12-17: loot stayed too long and came too often; one per battle, gone after 2–3 enemy turns
+  const LOOT = { strongbox_mule: { gold: 25, flee: 2 }, deserter_paymaster: { trinket: true, flee: 3 }, gilded_reliquary: { trinket: true, gold: 40, flee: 3 } };
   const NO_ATTACK = new Set(["hired_knife", "strongbox_mule", "powder_crew", "bell_ringer", "reliquary_bearer", "bell_of_penance"]);
   // the codex lists them with their act
   try { ACT_IDS.forEach((ids, a) => { const list = TS_DATA.acts[a]?.units; if (list) for (const id of ids) if (!list.includes(id)) list.push(id); }); } catch (e) {}
@@ -325,7 +326,12 @@
       if (NO_ATTACK.has(u.id)) u.atk = 0; // Act III's +1 Attack on arrival means nothing to them
       if (u.id === "hired_knife") u.tsCount = 2;
       if (u.id === "bell_ringer") u.tsCount = 3;
-      if (LOOT[u.id]) u.tsFlee = LOOT[u.id].flee;
+      if (LOOT[u.id]) {
+        // only one loot carrier per battle: a second one never shows up
+        if (B.tsLootSeen) { const i = B.foes.indexOf(u); if (i >= 0) B.foes.splice(i, 1); return r; }
+        B.tsLootSeen = true;
+        u.tsFlee = LOOT[u.id].flee;
+      }
       if (u.id === "powder_crew") markPowder(u);
       if (u.id === "grave_hook") hook(u);
       if (u.id === "deserter_pack") delete B.tsPackPrey;

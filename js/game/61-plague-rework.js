@@ -226,7 +226,8 @@
   spellBase("drain", { name: "Siphon Life", cost: 2, target: "enemy", damaging: true, ...RAR("common"),
     text: "Deal 4 damage to an enemy. Heal your captain for the damage dealt.", rw: { ops: [["hitTarget", 4], ["healDealt"]] } });
   P("drain", "exsanguinate", SP({ name: "Exsanguinate", cost: 2, target: "enemy", damaging: true, text: "Pay 2 health. Deal 7 damage to an enemy. Heal your captain for the damage dealt.", rw: { ops: [["custom", "pPay", 2], ["hitTarget", 7], ["healDealt"]] }, keep: "exsanguinate" }));
-  P("drain", "swarm", SP({ name: "Siphon Swarm", cost: 2, damaging: true, text: "Deal 2 damage to every enemy unit and add Rot 1 to each. Heal your captain for 3.", rw: { ops: [["custom", "pFoesRot", { dmg: 2, rot: 1, heal: 3 }]] }, keep: "swarm" }));
+  // playtest 2026-12-17: was 2 energy and heal 3 ("highkey op")
+  P("drain", "swarm", SP({ name: "Siphon Swarm", cost: 3, damaging: true, text: "Deal 2 damage to every enemy unit and add Rot 1 to each. Heal your captain for 2.", rw: { ops: [["custom", "pFoesRot", { dmg: 2, rot: 1, heal: 2 }]] }, keep: "swarm" }));
 
   spellBase("rite", { name: "Forbidden Insight", cost: 1, ...RAR("common"), text: "Pay 2 health. Draw 3 cards.", rw: { ops: [["custom", "pPay", 2], ["draw", 3]] } });
   P("rite", "lore", SP({ name: "Forbidden Lore", cost: 1, text: "Pay 3 health. Draw 4 cards.", rw: { ops: [["custom", "pPay", 3], ["draw", 4]] }, keep: "lore" }));

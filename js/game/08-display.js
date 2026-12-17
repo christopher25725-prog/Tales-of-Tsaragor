@@ -882,7 +882,8 @@
     const handBox = sec.querySelector(":scope > .hand");
     if (handBox && window.innerWidth > 900 && n) {
       const need = n * 104 + 70;
-      const hz = Math.max(0.6, Math.min(1.25, handBox.clientWidth / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / 960)).toFixed(3);
+      // playtest 2026-12-17: the hand is what you read most on your turn, so it gets more room
+      const hz = Math.max(0.6, Math.min(1.5, handBox.clientWidth / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / 760)).toFixed(3);
       if (sec.style.getPropertyValue("--tsx-hand-zoom") !== hz) sec.style.setProperty("--tsx-hand-zoom", hz);
     }
 
