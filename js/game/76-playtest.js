@@ -111,13 +111,22 @@
     } else pins.push(id);
     renderBattle();
   };
-  document.addEventListener("contextmenu", (e) => {
+  // the hovered card's big preview sits on top of it, so remember which hand card the mouse is on
+  let hovered = -1;
+  document.addEventListener("mouseover", (e) => {
     const h = e.target.closest?.("#app section.battle .hand .hand-card");
-    if (!h || !B) return;
+    if (h) hovered = [...document.querySelectorAll("#app section.battle .hand .hand-card")].indexOf(h);
+    else if (!e.target.closest?.("#art-preview, .art-preview, .tsx-preview")) hovered = -1;
+  }, true);
+  document.addEventListener("contextmenu", (e) => {
+    if (!B || !document.querySelector("#app section.battle")) return;
+    const h = e.target.closest?.("#app section.battle .hand .hand-card");
+    let i = h ? [...document.querySelectorAll("#app section.battle .hand .hand-card")].indexOf(h) : -1;
+    if (i < 0 && e.target.closest?.("#art-preview, .art-preview, .tsx-preview")) i = hovered;
+    // no browser menu ("Save image…") anywhere in a battle
     e.preventDefault();
-    const i = [...document.querySelectorAll("#app section.battle .hand .hand-card")].indexOf(h);
     if (i >= 0) window.tsTogglePin(i);
-  });
+  }, true);
   TS_RENDER.battle.step("ts-playtest-keep", {
     after() {
       if (!B) return;
