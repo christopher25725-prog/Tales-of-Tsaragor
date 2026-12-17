@@ -2587,11 +2587,11 @@ html body .battle .allied-formation .formation-slot.tsp-open { cursor: pointer; 
 html body #modal .cxt-filters .cxt-chip.cxt-stamp[data-chip="styles"] { padding: 5px 6px; font-size: 13px; white-space: nowrap; }
 html body #modal .cxt-filters .cxt-chips:has([data-chip="styles"]) { flex-wrap: nowrap; gap: 4px; }
 /* playtest 2026-12-17: bigger Attack and Health numbers on the board */
-html body #app section.battle .formation-slot .card.tsf.tsf.tsf.tsf.tsf:not(.tsf-tactic) > .power { font-size: 24px !important; font-weight: 700; padding: 2px 9px 6px !important; }
-html body #app section.battle .formation-slot .card.tsf.tsf.tsf.tsf.tsf > .power .tsf-hp,
-html body #app section.battle .formation-slot .card.tsf.tsf.tsf.tsf.tsf > .power * { font-size: inherit !important; }
-html body #app section.battle .hand .card.tsf.tsf.tsf.tsf.tsf:not(.tsf-tactic) > .power { font-size: 19px !important; font-weight: 700; }
-html body #app section.battle .hand .card.tsf.tsf.tsf.tsf.tsf:not(.tsf-tactic) > .power * { font-size: inherit !important; }
+html body:not(.ts-small-cards) #app section.battle .formation-slot .card.tsf.tsf.tsf.tsf.tsf:not(.tsf-tactic) > .power { font-size: 24px !important; font-weight: 700; padding: 2px 9px 6px !important; }
+html body:not(.ts-small-cards) #app section.battle .formation-slot .card.tsf.tsf.tsf.tsf.tsf > .power .tsf-hp,
+html body:not(.ts-small-cards) #app section.battle .formation-slot .card.tsf.tsf.tsf.tsf.tsf > .power * { font-size: inherit !important; }
+html body:not(.ts-small-cards) #app section.battle .hand .card.tsf.tsf.tsf.tsf.tsf:not(.tsf-tactic) > .power { font-size: 19px !important; font-weight: 700; }
+html body:not(.ts-small-cards) #app section.battle .hand .card.tsf.tsf.tsf.tsf.tsf:not(.tsf-tactic) > .power * { font-size: inherit !important; }
 /* ts-playtest (76): boosted damage, kept-card pins, targeting arrow */
 .card .tsp-boost { color: #b3261e; font-weight: 800; font-style: normal; text-shadow: 0 0 6px rgba(255, 120, 90, .35); }
 #app section.battle .hand .hand-card.tsp-pinned .card { outline: 3px solid #d8b25a; outline-offset: -2px; }

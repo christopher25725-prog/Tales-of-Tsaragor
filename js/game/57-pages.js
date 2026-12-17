@@ -283,6 +283,7 @@
         `<div class="tsop-row tsop-seg-row"><div><b>Enemy turn</b><span>How the enemy plays out its turn.</span></div><div class="tsop-seg" role="radiogroup" aria-label="Enemy turn">` +
           [[1, "1×"], [2, "2×"], [0, "Skip"]].map(([v, t]) => `<button type="button" role="radio" aria-checked="${sp === v}" class="${sp === v ? "on" : ""}" data-speed="${v}">${t}</button>`).join("") + `</div></div>` +
         lever("ts-turn-animation-toggle", "Turn animations", "The banner when a turn begins.", O.turnAnimations !== false, "turns") +
+        lever("tsop-bigcards", "Large hand cards", "Bigger cards in your hand and bigger Attack and Health numbers.", !O.smallCards, "bigCards") +
       `</section><section><h3>Reading</h3>` +
         lever("tsop-large", "Larger reading text", "For story scenes and card text.", !!O.largeText, "largeText") +
         `<div class="tsop-links"><button type="button" data-act="help">How to Play <span>▸</span></button><button type="button" data-act="credits">Music credits <span>▸</span></button></div>` +
@@ -297,6 +298,7 @@
       case "sound": case "motion": case "largeText": O[t.dataset.act] = !O[t.dataset.act]; persist(OPT_KEY, O); prefs(); return render();
       case "music": toggleMusic(); return render();
       case "turns": O.turnAnimations = O.turnAnimations === false; persist(OPT_KEY, O); return render();
+      case "bigCards": O.smallCards = !O.smallCards; persist(OPT_KEY, O); prefs(); if (typeof B !== "undefined" && B) renderBattle(); return render();
       case "help": return help();
       case "credits": page = "credits"; return render();
       case "main": page = "main"; return render();

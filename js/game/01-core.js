@@ -355,6 +355,7 @@ function tone(f = 160) {
 }
 function prefs() {
   document.body.classList.toggle("reduced-motion", !!O.motion);
+  document.body.classList.toggle("ts-small-cards", !!O.smallCards); // Options › Battle › Large hand cards (off)
   document.body.classList.toggle("large-text", !!O.largeText);
   $("#sound").textContent =
     screen === "battle"

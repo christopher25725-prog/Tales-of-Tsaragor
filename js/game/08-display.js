@@ -883,7 +883,8 @@
     if (handBox && window.innerWidth > 900 && n) {
       const need = n * 104 + 70;
       // playtest 2026-12-17: the hand is what you read most on your turn, so it gets more room
-      const hz = Math.max(0.6, Math.min(1.5, handBox.clientWidth / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / 760)).toFixed(3);
+      const big = !(typeof O !== "undefined" && O.smallCards); // Options › Large hand cards
+      const hz = Math.max(0.6, Math.min(big ? 1.5 : 1.25, handBox.clientWidth / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / (big ? 760 : 960))).toFixed(3);
       if (sec.style.getPropertyValue("--tsx-hand-zoom") !== hz) sec.style.setProperty("--tsx-hand-zoom", hz);
     }
 
