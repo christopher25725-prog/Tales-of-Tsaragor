@@ -108,6 +108,53 @@
     },
   };
 
+  /* elites aren't trained on the road: their paths are earned through rites. Their voice reveals how
+     one of their paths is earned instead (the rites are hidden until someone tells you). */
+  for (const set of Object.values(V))
+    for (const [k, e] of Object.entries(set)) {
+      if (k.includes(".") || !e[2].up) continue;
+      delete e[2].up;
+      e[2].rite = true;
+      e[1] = e[1].replace(/(,|·|:)\s*train (the )?([^,]+?)(?=,|$)/, (m, sep, the, who) => `${sep} learn how ${the ? "the " : ""}${who} earns a path`);
+    }
+  const E = () => window.tsEliteV2 || {};
+  const riteKnown = (b, p) => !!story().riteKnown?.[b + ":" + p] || (M.seen || []).includes("trained:" + b + ":" + p);
+  window.tsRiteKnown = riteKnown;
+  function revealRite(b) {
+    const e = E()[b];
+    if (!e) return null;
+    const hidden = Object.keys(e.paths || {}).filter((p) => !riteKnown(b, p));
+    if (!hidden.length) return null;
+    const p = hidden[Math.floor(Math.random() * hidden.length)];
+    setStory((s) => { s.riteKnown = { ...(s.riteKnown || {}), [b + ":" + p]: true }; });
+    return p;
+  }
+  /* and the road bends towards it, where it can */
+  const RITE_BOSS = { ts_elite_corven: { breaker: "castellan" }, ts_elite_kestrel: { tunnel: "pitchmaster" }, ts_elite_sistervale: { unsung: "abbot" }, ts_elite_dorran: { unmoving: "warden" }, ts_elite_pale: { absolver: "saint" } };
+  const RITE_GOLD = { "ts_elite_ysolda:hoard": 1, "ts_elite_ysolda:factor": 1, "torren_grey:sold": 1, "ts_elite_tamsin:ledger": 1, "ts_elite_tamsin:general": 1, "ts_elite_rusk:paid": 1, "ts_elite_bram:bitter": 1, "garran_vale:paid": 1 };
+  function nudge(b, p) {
+    const st = R.tsR?.[b];
+    const boss = RITE_BOSS[b]?.[p];
+    if (boss && st && st.forceBoss?.id !== boss) {
+      for (let a = R.act; a <= 2; a++) {
+        if (!TS_BOSSES.forAct(a).some((d) => d.id === boss)) continue;
+        const bn = R.route[R.route.length - 1]?.[0];
+        if (a === R.act && bn && !bn.done) { bn.tsBossId = boss; st.forceBoss = { id: boss, act: a, set: true }; return "The road bends: " + (TS_BOSSES.name?.(boss) || "that boss") + " waits at the end of this act."; }
+        if (a > R.act) { st.forceBoss = { id: boss, act: a }; return "The road bends: " + (TS_BOSSES.name?.(boss) || "that boss") + " will wait at the end of Act " + (a + 1) + "."; }
+      }
+    }
+    if (st?.wantStop && st.wantStop.placed === "none") { st.wantStop = { kind: st.wantStop.kind, act: R.act + 1 }; return "The road bends: the place you need is marked on the next act's map."; }
+    if (st && Number.isInteger(st.wantLair) && st.wantLair < R.act && !st.lairPlaced) { st.wantLair = R.act + 1; return "The road bends: the lair is marked on the next act's map."; }
+    if (RITE_GOLD[b + ":" + p]) { R.tsRiteGold = (R.tsRiteGold || 0) + 4; return "The road bends: your next four wins pay 15 gold more."; }
+    return "";
+  }
+  TS_EVENTS.on("battle:won", () => {
+    if (!R || !(R.tsRiteGold > 0)) return;
+    R.tsRiteGold--;
+    R.gold += 15;
+    try { addLog("THE ROAD PAYS: +15 GOLD"); } catch (e) {}
+  });
+
   const capKey = () => (R ? R.company + "." + R.captain : "");
   const capName = (key) => { const [co, k] = key.split(".").map(Number); return window.tsCaptainName?.(co, k) || CO[co]?.caps?.[k]?.[0] || "Your captain"; };
   const capImg = (key) => { const [co, k] = key.split(".").map(Number); try { return /src="([^"]+)"/.exec(captainPortrait(co, k) || "")?.[1] || ""; } catch (e) { return ""; } };
@@ -127,7 +174,7 @@
     return pick;
   }
   function trainOne(base) {
-    const i = R.deck.findIndex((d) => (base ? baseCardId(d) === base : true) && !String(d).startsWith("trained:") && (!base ? canTrainCard(d) && hasUpgradePaths(baseCardId(d)) : true));
+    const i = R.deck.findIndex((d) => (base ? baseCardId(d) === base : true) && !String(d).startsWith("trained:") && (!base ? canTrainCard(d) && hasUpgradePaths(baseCardId(d)) && !E()[baseCardId(d)] && !C[baseCardId(d)]?.named : true));
     if (i < 0) return null;
     const b = baseCardId(R.deck[i]);
     const paths = Object.keys(cardUpgradePaths[b] || {});
@@ -163,11 +210,15 @@
     if (fx.fog) { R.route.flat().forEach((n) => (n.fog = false)); const boss = R.route[R.route.length - 1]?.[0]; if (boss && !boss.tsBossId) boss.tsBossId = TS_BOSSES.pick(R.act); notes.push("the fog lifts"); }
     if (fx.tale) { setStory((s) => { const t = s.tales || { have: 0, total: 0 }; s.tales = { ...t, have: (t.have || 0) + fx.tale, total: (t.total || 0) + fx.tale }; }); notes.push("+1 tale"); }
     // an elite's own training: you choose the path, like at the inn
-    const own = !who.includes(".") && fx.up && R.deck.findIndex((d) => baseCardId(d) === who && !String(d).startsWith("trained:"));
-    const choosePath = own !== false && own >= 0 && Object.keys(cardUpgradePaths[who] || {}).length > 1;
-    if (fx.up && !choosePath) {
+    const choosePath = false;
+    if (fx.rite) {
+      const p = revealRite(who);
+      if (p) { notes.push(`learned: ${E()[who].paths[p]} — ${E()[who].rite[p]}`); const n = nudge(who, p); if (n) notes.push(n); }
+      else { R.gold += 20; notes.push("nothing left to learn, +20 gold"); }
+    }
+    if (fx.up) {
       for (let n = 0; n < (fx.up === true ? 1 : fx.up); n++) {
-        const k = trainOne(who.includes(".") ? null : who) || (who.includes(".") ? null : trainOne(null));
+        const k = trainOne(null); // only captains train, and never an elite: elites earn their paths through rites
         if (k) notes.push(C[k].name + " trained");
       }
     }
@@ -236,6 +287,37 @@
     return r;
   };
   window.tsStopVoices = V;
+
+  /* unknown rites stay hidden: the codex and the map's ELITE RITES panel */
+  const HIDDEN = "Unknown. Someone on the road may know how this path is earned.";
+  const priorPaths = window.openCardUpgradePaths;
+  if (typeof priorPaths === "function") {
+    window.openCardUpgradePaths = openCardUpgradePaths = function (id) {
+      const r = priorPaths.apply(this, arguments);
+      const e = E()[id];
+      if (e) {
+        const ps = Object.keys(e.paths || {});
+        document.querySelectorAll("#modal .ts-codex-upgrade-paths > div > p").forEach((el, i) => {
+          if (ps[i] && !riteKnown(id, ps[i])) { el.textContent = HIDDEN; el.classList.add("tsv-hidden-rite"); }
+        });
+      }
+      return r;
+    };
+  }
+  function hidePanel() {
+    document.querySelectorAll(".tsr-panel .tsr-elite").forEach((box) => {
+      const name = box.querySelector("b")?.textContent;
+      const b = Object.keys(E()).find((k) => C[k]?.name === name);
+      if (!b) return;
+      const ps = Object.keys(E()[b].paths || {});
+      box.querySelectorAll("p").forEach((p, i) => {
+        const em = p.querySelector("em");
+        if (em && ps[i] && !riteKnown(b, ps[i])) { em.textContent = "unknown"; p.classList.add("tsv-hidden-rite"); }
+      });
+    });
+  }
+  const priorMap = window.map;
+  if (typeof priorMap === "function") window.map = map = function () { const r = priorMap.apply(this, arguments); try { hidePanel(); } catch (e) {} return r; };
 
   /* achievements */
   const ACH = window.tsAchievements;

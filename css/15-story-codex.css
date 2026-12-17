@@ -2631,3 +2631,4 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .journey-stop .tsv-voice small { letter-spacing: 1.5px; font-size: 11px; color: #d8b25a; }
 .journey-stop .tsv-voice q { font-style: italic; color: #eadcc0; line-height: 1.35; quotes: "“" "”"; }
 .journey-stop .tsv-voice button { justify-self: start; }
+.tsv-hidden-rite, .tsv-hidden-rite em { font-style: italic; opacity: .7; }
