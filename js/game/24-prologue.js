@@ -7,13 +7,15 @@
    Plays once per profile (story.seen.prologueDone), on the first boot of a new profile, or on
    the next boot of an older profile that hasn't seen it (unless a real run is in progress).
    Flow:
-     1. questions: origin (mercenary / Ca'lestra follower / prisoner) and what you carried out;
+     In order, no jumping in time (2026-12-17):
+     1. who you were: mercenary / Ca'lestra follower / prisoner;
      2. the camp, a short text scene;
      3. the river gate, one choice (stop / look away / help);
      4. raiders over the palisade, a battle you win (the tutorial);
      5. the Golden Guard, a battle you can't win: Helion steps in at your third turn
         (or sooner, if you get them to half health, win, or fall);
-     6. some time later, you stumble into the Horned Boar, not remembering.
+     6. some time later, in Faraday: what your hand is still closed around (coin / bell / nail),
+        then you stumble into the Horned Boar, not remembering.
    Saved in story.origin = { who, carried, gate, at }. The battles run on a throwaway R
    with R.tsPrologue = "raid" | "helion"; it is cleared before the Boar opens.
    Tests: window.__tsNoPrologue = true (in an init script) keeps it from starting.
@@ -171,16 +173,15 @@
       ["It comes back in pieces. The pieces don't always fit."],
       Object.entries(ORIGINS).map(([k, o], i) => choice(i, `tsPrologueAnswer('who','${k}')`, o.label, o.mem)).join(""));
   }
-  function askCarried() {
-    scene("faraday", "SOME THINGS YOU REMEMBER. MOST YOU DON'T.", "What did you carry out of the camp?",
-      ["Your hand was closed around something. It still is. It won't open."],
-      Object.entries(CARRIED).map(([k, c], i) => choice(i, `tsPrologueAnswer('carried','${k}')`, c.label)).join(""));
-  }
   window.tsPrologueAnswer = (q, v) => {
     draft[q] = v;
-    if (q === "who") return askCarried();
-    setStory((s) => { s.origin = { who: draft.who, carried: draft.carried, gate: null, at: Date.now() }; });
-    camp();
+    if (q === "who") {
+      setStory((s) => { s.origin = { who: draft.who, carried: null, gate: null, at: Date.now() }; });
+      return camp();
+    }
+    // what you carried is asked in Faraday, after the fire (6.)
+    setStory((s) => { s.origin = Object.assign({}, s.origin, { carried: v }); });
+    door();
   };
   function camp() {
     const o = origin();
@@ -291,11 +292,16 @@
     B = null;
     R = null;
     TS_STORE.set("run", null);
+    scene("faraday", "LATER. YOU DON'T KNOW HOW MUCH LATER.", "What did you carry out of the camp?", [
+      "Days. A season. Longer. You don't remember the road. Only that your feet are bleeding and the boots aren't yours.",
+      "Your hand is closed around something. It has been the whole way. It won't open.",
+    ], Object.entries(CARRIED).map(([k, c], i) => choice(i, `tsPrologueAnswer('carried','${k}')`, c.label)).join(""));
+  }
+  function door() {
     const o = origin() || {};
     const held = CARRIED[o.carried]?.later || "something you can't name";
     scene("faraday", "LATER. YOU DON'T KNOW HOW MUCH LATER.", "Faraday", [
-      "Days. A season. Longer. You don't remember the road. Only that your feet are bleeding and the boots aren't yours.",
-      `Your hand is closed around ${held}, and it won't open.`,
+      `${held[0].toUpperCase() + held.slice(1)}. You keep it. You couldn't let go if you tried.`,
       "Under a lamp you catch your face in a puddle. It's the face you had in the camp. Not a line more, not a day. You don't know yet why that should frighten you.",
       "A town at the head of a trade road. Lamps in the rain. Mud to the ankles. A sign creaking over a door. A boar, with a pair of horns nobody asked it to have. You stumble in. It smells of sour ale and wet dog. It smells warm.",
     ], btn("Push the door open →", "tsPrologueDone()", true));
