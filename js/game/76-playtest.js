@@ -147,7 +147,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("class", "tsp-arrow");
-  svg.innerHTML = `<defs><marker id="tsp-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="tsp-shaft" marker-end="url(#tsp-head)"/>`;
+  svg.innerHTML = `<defs><marker id="tsp-head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z"/></marker></defs><path class="tsp-glow"/><path class="tsp-shaft" marker-end="url(#tsp-head)"/>`;
   const add = () => document.body && !svg.isConnected && document.body.appendChild(svg);
   add(); document.addEventListener("DOMContentLoaded", add);
   let mouse = null;
@@ -173,7 +173,9 @@
     const hit = document.elementFromPoint(x2, y2)?.closest?.(".formation-slot .card, .tsx-enemy-commander, .enemy-commander, .commander");
     if (hit) { const h = hit.getBoundingClientRect(); x2 = h.left + h.width / 2; y2 = h.top + h.height / 2; }
     const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - Math.max(60, Math.abs(x2 - x1) * 0.25);
-    svg.querySelector(".tsp-shaft").setAttribute("d", `M${x1},${y1} Q${mx},${my} ${x2},${y2}`);
+    const d = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+    svg.querySelector(".tsp-shaft").setAttribute("d", d);
+    svg.querySelector(".tsp-glow").setAttribute("d", d);
     svg.classList.toggle("ally", !!s.ally);
     svg.classList.toggle("snap", !!hit);
     svg.classList.add("on");

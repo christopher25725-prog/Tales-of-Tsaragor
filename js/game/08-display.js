@@ -722,6 +722,7 @@
     return e;
   }
   const last = new WeakMap();
+  const denseSeen = new Map();
   function setHTML(e, html) {
     // Compare with what we last wrote (the browser may serialise the same markup differently).
     if (last.get(e) === html) return;
@@ -872,10 +873,15 @@
     });
 
     // ── cards whose rules still do not fit get a slightly smaller font
-    cards.forEach((c) => {
+    // perf: measuring forces a layout, so remember the answer per card and hand size
+    const zkey = sec.style.getPropertyValue("--tsx-hand-zoom") + "|" + (document.body.classList.contains("ts-small-cards") ? "s" : "b");
+    cards.forEach((c, i) => {
       const card = c.querySelector(".card"), info = card && card.querySelector(".ts-card-info");
       if (!info || card.classList.contains("tsx-dense")) return;
-      if (info.scrollHeight > info.clientHeight + 2) card.classList.add("tsx-dense");
+      const key = (B.hand[i] || "") + "|" + zkey + "|" + info.textContent.length;
+      let dense = denseSeen.get(key);
+      if (dense === undefined) { dense = info.scrollHeight > info.clientHeight + 2; denseSeen.set(key, dense); }
+      if (dense) card.classList.add("tsx-dense");
     });
 
     // ── hand size: shrink the fan to fit narrow or short windows

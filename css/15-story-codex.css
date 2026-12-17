@@ -2600,11 +2600,14 @@ html body:not(.ts-small-cards) #app section.battle .hand .card.tsf.tsf.tsf.tsf.t
   background: #d8b25a; color: #1a120a; font: 700 11px/1.4 Inter, Arial, sans-serif; letter-spacing: 1px; pointer-events: none;
 }
 #app .tsr-keep-bar .tsp-tip { display: block; margin-top: 4px; font-size: 12px; opacity: .75; font-style: normal; }
-svg.tsp-arrow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; opacity: 0; transition: opacity .12s; overflow: visible; }
-svg.tsp-arrow.on { opacity: 1; }
-svg.tsp-arrow .tsp-shaft { fill: none; stroke: #e0563f; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 2 13; filter: drop-shadow(0 0 6px rgba(224, 86, 63, .7)); }
+svg.tsp-arrow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9000; display: none; overflow: visible; }
+/* perf 2026-12-17: hidden with display:none (no full-screen layer) and no CSS filter; a wide faint stroke is the glow */
+svg.tsp-arrow.on { display: block; }
+svg.tsp-arrow .tsp-glow { fill: none; stroke: #e0563f; stroke-width: 16; stroke-linecap: round; opacity: .22; }
+svg.tsp-arrow.ally .tsp-glow { stroke: #8fd17a; }
+svg.tsp-arrow .tsp-shaft { fill: none; stroke: #e0563f; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 2 13; }
 svg.tsp-arrow marker path { fill: #e0563f; }
-svg.tsp-arrow.ally .tsp-shaft { stroke: #8fd17a; filter: drop-shadow(0 0 6px rgba(143, 209, 122, .7)); }
+svg.tsp-arrow.ally .tsp-shaft { stroke: #8fd17a; }
 svg.tsp-arrow.ally marker path { fill: #8fd17a; }
 svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 @media (prefers-reduced-motion: no-preference) { svg.tsp-arrow.on .tsp-shaft:not(.x) { animation: tsp-march .6s linear infinite; } }
