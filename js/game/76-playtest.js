@@ -10,8 +10,8 @@
           with marks, End Turn keeps them and ends in one click;
         · without marks, the keep step opens with a suggestion already ticked
           (the cards you kept last turn, else your most expensive ones): one more click.
-   5. Arrows: picking a ritual that needs a target, or a unit to attack with, draws an
-      arrow from it to your mouse.
+   5. Arrows: picking a tactic or ritual that needs a target draws an arrow from it to your
+      mouse (attacking units already had their own).
    (The bigger hand and numbers are in 08-display.js and css/15-story-codex.css; fewer,
    shorter loot mules in 59; Siphon Swarm in 07.)
    ════════════════════════════════════════════════════════════════════ */
@@ -159,11 +159,7 @@
         const c = C[B.hand[targeting.i]];
         return el ? { el: el.querySelector(".card") || el, ally: c && (c.target === "ally" || c.target === "beast" || (typeof isAllyEffect === "function" && isAllyEffect(c))) } : null;
       }
-      if (typeof attack !== "undefined" && attack !== null && B.allies[attack]) {
-        const slot = B.allies[attack].slot;
-        const el = document.querySelectorAll("#app section.battle .allied-formation .formation-slot")[slot];
-        return el ? { el: el.querySelector(".card") || el, ally: false } : null;
-      }
+      // units attacking already draw their own arrow (08-display), so only tactics get this one
     } catch (e) {}
     return null;
   }
