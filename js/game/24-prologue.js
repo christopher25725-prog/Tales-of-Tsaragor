@@ -8,8 +8,9 @@
    the next boot of an older profile that hasn't seen it (unless a real run is in progress).
    Flow:
      In order, no jumping in time (2026-12-17):
-     1. who you were: mercenary / Ca'lestra follower / prisoner;
-     2. the camp, a short text scene;
+     1. who you were: mercenary / Ca'lestra follower / prisoner, then a short backstory;
+     2. the camp, and the last evening: the faces you'll meet again (Brakkus, Skrall, Tigress,
+        Anders, Helion);
      3. the river gate, one choice (stop / look away / help);
      4. raiders over the palisade, a battle you win (the tutorial);
      5. the Golden Guard, a battle you can't win: Helion steps in at your third turn
@@ -74,6 +75,50 @@
     cult: "You came to the camp the way the goddess's people go everywhere. Quietly. Under another name. You carried water. Mended harness. Listened. The quiet goddess wanted to know what the Golden Captain was about to buy.",
     prisoner: "You weren't one of his. You were something he carried. A cage on the back of a wagon, five others in it with you, the straw stinking of all six. Fed once a day. Counted every morning. Nobody told you who had paid for you. Or who was going to.",
     close: "A warm night. Flies over the water barrels. A boy singing beside them. You remember that. You remember almost nothing after.",
+  };
+  // who you were, a little more than one line (2026-12-17)
+  const PAST = {
+    merc: {
+      title: "A sword under the gold",
+      text: [
+        "You took the Golden Captain's coin at nineteen. Everyone did, that year. Two silver a week, paid on the day. More than the farms paid in a season.",
+        "Helion knew your name by the end of the first month. He knew everyone's. That was the trick of him. You'd die for a man who remembered your name. Most of you nearly did.",
+        "Four years. Three contracts in the hill country. A siege you don't talk about. A scar across your knuckles from a farrier's tongs. The company was the only home you ever paid rent to.",
+        "You thought you'd die in it. You were right. Just not how.",
+      ],
+    },
+    cult: {
+      title: "Wax in your ears",
+      text: [
+        "Your mother pressed the wax into your ears when you were six. Not hard. Kindly. \"So you'll hear her,\" she said. You didn't hear anything for a year. Then you did.",
+        "The quiet goddess doesn't speak. She listens. Her people listen for her. In markets. In barracks. In the back rooms of inns. You learned to be furniture. Nobody remembers the face of somebody carrying a bucket.",
+        "In spring the temple sent you to Helion's camp. \"He's buying something,\" they said. \"Find out what. And from whom.\"",
+        "You found out. You just found out too late.",
+      ],
+    },
+    prisoner: {
+      title: "Twelve silver and a bad tooth",
+      text: [
+        "You don't remember being sold. You remember the first morning after. A wagon. A chain. A man with ink on his fingers saying a number that was you.",
+        "Debt, they said. Your father's, or his father's. It didn't matter whose. Debts in Faraday outlive the people who make them.",
+        "Bought. Sold. Bought again. A little cheaper every time. By the time you came to Helion's camp you were twelve silver and a bad tooth.",
+        "Six of you in the cage wagon. You learned their names. Then you learned not to. Somebody had paid for all six of you. Nobody said who was coming to collect.",
+      ],
+    },
+  };
+  // the last evening: the faces you'll meet again (2026-12-17)
+  const EVENING = {
+    merc: "You walk the lanes before your watch. You always do. It's the only quiet hour a camp has.",
+    cult: "You carry water from lane to lane. A bucket makes you invisible. You see everything.",
+    prisoner: "From the cage you see more than they think. Nobody guards what they're sure of.",
+    faces: [
+      "At the water barrels a boy is singing. Brakkus, the cooks call him. Ten years old, all elbows. He carries more water than a mule and sings louder than the drummers. Somebody throws him a copper. He bites it, the way the soldiers do.",
+      "At the big fire Skrall is telling the story about the bear again. Laughing with his whole chest. Big hands. Clever hands. He's whittling a little horse for the waterboy. Nobody at that fire would believe what those hands will become.",
+      "Behind the horse lines the beast-captain feeds her pack. Tigress walks among the hounds like one of them. Amber eyes. She looks up as you pass. Sniffs the air. Looks away.",
+      "Anders has the river gate tonight. He keeps touching the bar. Like a man checking his pocket for something he's afraid he's lost.",
+      "And Helion. You see him once, from a distance. Gold on his shoulders, walking the lines, a word for every man by name. He stops at the water barrels and ruffles the boy's hair.",
+      "Everyone in that camp would die for him. Before morning, most of them will.",
+    ],
   };
   const GATE = {
     merc: {
@@ -177,16 +222,26 @@
     draft[q] = v;
     if (q === "who") {
       setStory((s) => { s.origin = { who: draft.who, carried: null, gate: null, at: Date.now() }; });
-      return camp();
+      return past();
     }
     // what you carried is asked in Faraday, after the fire (6.)
     setStory((s) => { s.origin = Object.assign({}, s.origin, { carried: v }); });
     door();
   };
+  function past() {
+    const p = PAST[origin().who];
+    scene("camp", "WHO YOU WERE", p.title, p.text, btn("The camp →", "tsPrologueCamp()", true));
+  }
   function camp() {
     const o = origin();
-    scene("camp", "BEFORE", "The Golden Captain's camp", [CAMP.open, CAMP[o.who], CAMP.close], btn("Remember →", "tsPrologueGate()", true));
+    scene("camp", "BEFORE", "The Golden Captain's camp", [CAMP.open, CAMP[o.who]], btn("The last evening →", "tsPrologueEvening()", true));
   }
+  window.tsPrologueCamp = () => camp();
+  // split in two so each page fits the screen
+  window.tsPrologueEvening = () =>
+    scene("camp", "THE LAST EVENING", "Faces by the fire", [EVENING[origin().who], ...EVENING.faces.slice(0, 3)], btn("Later that evening →", "tsPrologueEvening2()", true));
+  window.tsPrologueEvening2 = () =>
+    scene("camp", "THE LAST EVENING", "The man in gold", [...EVENING.faces.slice(3), CAMP.close], btn("The second watch →", "tsPrologueGate()", true));
   window.tsPrologueGate = () => {
     const g = GATE[origin().who];
     scene(g.art, "THE SECOND WATCH", "The river gate", g.text, ["stop", "away", "help"].map((k) => btn(g[k], `tsPrologueGateChoice('${k}')`)).join(""));

@@ -156,6 +156,8 @@ const check = (ok, msg) => { if (!ok) fails.push(msg); };
     const skip = async () => { while (document.querySelector('.tsb-talk')) { tsBoarSkip(); await wait(30); } };
     if (!document.querySelector('.tspro-scene')) return ['prologue did not start on a fresh profile'];
     tsPrologueAnswer('who', 'cult');
+    if (!/Wax in your ears/.test(document.querySelector('.tspro-scene h1')?.textContent || '')) out.push('no backstory after who you were');
+    tsPrologueCamp(); tsPrologueEvening(); tsPrologueEvening2();
     tsPrologueGate(); tsPrologueGateChoice('away'); tsPrologueRaid();
     tsPrologueFight('raid'); await wait(1500); await skip();
     if (!B || R?.tsPrologue !== 'raid') out.push('raid battle did not start');
