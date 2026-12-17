@@ -106,19 +106,45 @@
       ],
     },
   };
-  // the last evening: the faces you'll meet again (2026-12-17)
+  // the last evening: the faces you'll meet again, seen from where you stood (2026-12-17)
   const EVENING = {
-    merc: "You walk the lanes before your watch. You always do. It's the only quiet hour a camp has.",
-    cult: "You carry water from lane to lane. A bucket makes you invisible. You see everything.",
-    prisoner: "From the cage you see more than they think. Nobody guards what they're sure of.",
-    faces: [
-      "At the water barrels a boy is singing. Brakkus, the cooks call him. Ten years old, all elbows. He carries more water than a mule and sings louder than the drummers. Somebody throws him a copper. He bites it, the way the soldiers do.",
-      "At the big fire Skrall is telling the story about the bear again. Laughing with his whole chest. Big hands. Clever hands. He's whittling a little horse for the waterboy. Nobody at that fire would believe what those hands will become.",
-      "Behind the horse lines the beast-captain feeds her pack. Tigress walks among the hounds like one of them. Amber eyes. She looks up as you pass. Sniffs the air. Looks away.",
-      "Anders has the river gate tonight. He keeps touching the bar. Like a man checking his pocket for something he's afraid he's lost.",
-      "And Helion. You see him once, from a distance. Gold on his shoulders, walking the lines, a word for every man by name. He stops at the water barrels and ruffles the boy's hair.",
-      "Everyone in that camp would die for him. Before morning, most of them will.",
-    ],
+    merc: {
+      intro: "You walk the lanes before your watch. You always do. It's the only quiet hour a camp has.",
+      a: [
+        "The waterboy finds you before you find him. Brakkus. Ten years old, all elbows. He presses a cup into your hand. \"From the good barrel,\" he says. It isn't. You drink it anyway and flick him a copper. He bites it, the way he's seen you do.",
+        "At the big fire Skrall is telling the bear story again, laughing with his whole chest. He's whittling a little horse for the boy. Big hands. Clever hands. He points the knife at you. \"Second watch? Bad luck. The river talks at night.\"",
+        "Behind the horse lines Tigress and the captain are arguing. Low voices. Her hounds lie flat with their ears back. You catch one thing she says. \"Not the pack. You don't sell the pack.\" Helion puts a hand on her shoulder. She shakes it off.",
+      ],
+      b: [
+        "Anders has the gate with you tonight. He keeps touching the bar. Like a man checking his pocket for something he's afraid he's lost. He doesn't meet your eye.",
+        "Later Helion walks the lines alone. Gold on his shoulders, a word for every man by name. He stops by you. \"Four years,\" he says. \"I remember the day you signed.\" He does. He remembers everyone's.",
+      ],
+    },
+    cult: {
+      intro: "You carry water from lane to lane. A bucket makes you invisible. That's what the temple sent you for.",
+      a: [
+        "You share the barrels with the waterboy. Brakkus. Ten years old, all elbows, and he sings while he works. Loud. Badly. \"You never sing,\" he says. You smile at him. You never will.",
+        "At the big fire Skrall is whittling a little horse for the boy. He holds his cup out without looking. You fill it. Nobody looks at the one filling the cup. That's how you hear him say the captain's been down to the river three nights running.",
+        "Behind the horse lines the beast-captain feeds her pack. Tigress stops when you pass. Sniffs. \"You smell of wax,\" she says. Not a question. Her hounds watch you all the way back to the tents.",
+      ],
+      b: [
+        "At the river gate Anders is oiling the bar. It doesn't need oiling. He looks at your buckets, then at the dark water, then at nothing at all.",
+        "And Helion. You see him once, coming up from the river with a man in a grey cloak. They're laughing. The grey cloak's ears are full of wax. The same as yours. Now you know what he's buying. And who from.",
+      ],
+    },
+    prisoner: {
+      intro: "From the cage you see more than they think. Nobody guards what they're sure of.",
+      a: [
+        "Once a day the waterboy comes with a ladle. Brakkus. Ten years old, all elbows. He isn't supposed to talk to the cage. He does anyway. Tonight he slips an extra ladle through the bars. \"Don't tell,\" he says. Who would you tell?",
+        "At the big fire a man with big hands laughs at his own story. Skrall. He carves a little wooden horse and gives it to the boy. Nobody has ever carved you anything. You watch that horse all evening.",
+        "Behind the horse lines, close enough to the cage to hear, the beast-captain and the Golden Captain argue. \"Not the pack,\" Tigress says. Helion looks at the cage when he answers. You can't hear what he says. You can see what he means.",
+      ],
+      b: [
+        "Past dusk Anders walks the wagon line with a lantern and counts the cage. Twice. He's never counted it twice before.",
+        "Then Helion himself stops at the bars, gold on his shoulders. He looks at you the way a man looks at a horse he's already sold. \"Keep that one fed,\" he tells the boy. \"Someone's paying.\"",
+      ],
+    },
+    close: "Everyone in that camp would die for him. Before morning, most of them will.",
   };
   const GATE = {
     merc: {
@@ -238,10 +264,12 @@
   }
   window.tsPrologueCamp = () => camp();
   // split in two so each page fits the screen
-  window.tsPrologueEvening = () =>
-    scene("camp", "THE LAST EVENING", "Faces by the fire", [EVENING[origin().who], ...EVENING.faces.slice(0, 3)], btn("Later that evening →", "tsPrologueEvening2()", true));
+  window.tsPrologueEvening = () => {
+    const e = EVENING[origin().who];
+    scene("camp", "THE LAST EVENING", "Faces by the fire", [e.intro, ...e.a], btn("Later that evening →", "tsPrologueEvening2()", true));
+  };
   window.tsPrologueEvening2 = () =>
-    scene("camp", "THE LAST EVENING", "The man in gold", [...EVENING.faces.slice(3), CAMP.close], btn("The second watch →", "tsPrologueGate()", true));
+    scene("camp", "THE LAST EVENING", "The man in gold", [...EVENING[origin().who].b, EVENING.close, CAMP.close], btn("The second watch →", "tsPrologueGate()", true));
   window.tsPrologueGate = () => {
     const g = GATE[origin().who];
     scene(g.art, "THE SECOND WATCH", "The river gate", g.text, ["stop", "away", "help"].map((k) => btn(g[k], `tsPrologueGateChoice('${k}')`)).join(""));
