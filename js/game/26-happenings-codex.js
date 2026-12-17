@@ -193,7 +193,7 @@
       ["hap_raised", "Happenings", "Equal Weight", "Raise someone from the Gravedigger's grave.", () => cnt(st().gravedigger?.raised) > 0, "✝"],
       ["hap_buried", "Happenings", "Rest Now", "Bury the Gravedigger in the grave with your name.", () => !!st().gravedigger?.buried, "✝"],
       ["loop_wake", "The Loop", "The Same Stool", "Win a run, then wake up at the Horned Boar as if it never happened.", () => (st().seen?.woke || 0) > 0, "↺"],
-      ["loop_orsound", "The Loop", "Orsound of the Tolling", "Learn Reiner's true name.", () => !!window.tsChapterUnlocked?.(9, true), "🔔"],
+      ["loop_orsound", "The Loop", "Orsound of the Tolling", "Learn the Keeper's true name.", () => !!window.tsChapterUnlocked?.(9, true), "🔔"],
       ["loop_guests", "The Loop", "A Full House", "Have five guests at the Horned Boar at once.", () => guests() >= 5, "⌂", () => [Math.min(guests(), 5), 5]],
       ["loop_paths", "The Loop", "Many Lives", "Discover 25 upgrade paths.", () => cnt(paths()) >= 25, "⇮", () => [Math.min(cnt(paths()), 25), 25]],
     );

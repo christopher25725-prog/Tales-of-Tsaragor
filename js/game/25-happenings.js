@@ -1446,16 +1446,16 @@
       priorFinish.call(window, false, "sold");
     });
   };
-  // the next visit to the Boar: Reiner, worse than you've ever seen him
+  // the next visit to the Boar: the Keeper, worse than you've ever seen him (he turns the night back)
   const priorBoar = window.tsBoar;
   window.tsBoar = function () {
     const r = priorBoar.apply(this, arguments);
     if (H().reinerHurt) {
       setH({ reinerHurt: false });
       window.tsWhenDialogueIdle?.(() => say([
-        ["narrator", "Reiner is on his stool. But he's grey. His hands shake round the cup. He looks a hundred years older than he did last night."],
-        ["keeper", "He came in like that. Fell through the door round midnight and hasn't said a word. Not one joke. Not one burp."],
-        ["reiner", "…Don't take his hand again. Please. I can't do that twice."],
+        ["narrator", "I'm behind the bar. But I'm grey. My hands shake round the glass. In the mirror I look a hundred years older than I did last night."],
+        ["reiner", "He's been like that since midnight. Hasn't sold a single story. Gave me an ale for free. *whispers* Is he dying? Can I have the inn?"],
+        ["keeper", "…Don't take his hand again. Please. I can't turn that night back twice."],
       ]));
     }
     return r;

@@ -21,7 +21,7 @@
     ["gatekey", "boss_castellan", "The Castellan's Gate-Key", "Opens a gate that isn't there any more. I keep it oiled anyway.", ""],
     ["fang", "boss_matriarch", "The Black-Maw's Fang", "The dog won't go near that wall. Smart dog.", ""],
     ["censer", "boss_abbess", "The Abbess's Censer", "Still smokes, some nights. I haven't lit it. Nobody has.", ""],
-    ["clapper", "boss_saint", "A Clapper from Beneath the Bells", "Reiner sat and looked at it for an hour. Didn't laugh once.", ""],
+    ["clapper", "boss_saint", "A Clapper from Beneath the Bells", "I sat and looked at it for an hour. Didn't sell a single story that night.", ""],
     ["helms", "allbosses", "Nine Broken Helms", "Nine of them. You'd think the road would run out of masters. It doesn't. Neither do I, of nails.", ""],
     ["skull", "allmonsters", "The Bog Wyrm's Skull", "The carpenter charged me double to hang it. Said it watched him.", ""],
     ["axe", "hap_skrall", "Skrall's Axe-Hand", "Brakkus came in, saw it, and sat with his back to it all night.", ""],

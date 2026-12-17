@@ -92,7 +92,7 @@
       "The door behind the bar has iron bands across it now. You don't remember them being there.",
       "The door behind the bar is all iron, and it rings faintly when you walk past, like something on the other side is tapping it.",
       "There is no door behind the bar any more. There's an iron arch, and a red glow, and a chair waiting for you."][I.tier];
-    const reiner = ["Reiner laughs at the newcomers, as always.", "Reiner coughs when you pass, a dry metal sound.", "Reiner's hands shake around his cup. He doesn't look at the door.", "Reiner is slumped over the bar. His eyes are the colour of old bronze."][I.tier];
+    const reiner = ["The Keeper polishes the same glass, as always.", "The Keeper coughs when you pass, a dry metal sound.", "The Keeper's hands shake around the glass he's polishing. He doesn't look at the door.", "The Keeper leans on the bar to stay upright. His eyes are the colour of old bronze."][I.tier];
     modal(
       `<div class="tsbb-back"><small>THE HORNED BOAR · BEHIND THE BAR</small><h2>The Back Room</h2><img class="tsbb-art tsbb-door" src="${esc(doorArt())}" alt="">` +
         `<p>${esc(tierLine)}</p><p class="tsbb-iron">✠ Lifetime Iron ${I.total} · ${esc(I.name)}${I.next ? ` · ${esc(["Iron-touched", "Iron-sworn", "Draghul's own"][I.tier])} at ${I.next}` : ""}</p><p><i>${esc(reiner)}</i></p>` +

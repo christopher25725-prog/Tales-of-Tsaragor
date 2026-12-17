@@ -65,9 +65,10 @@
     { n: 8, title: "Ring the Bells", test: () => bells().ready,
       text: "Veska Thorn found the abbey's bells, buried under the old ringing-house. Isel knows the hymn that names the dead. Sereth sings it with her. Ring the bells and every voice Ca'lestra took cries out at once. Her silence breaks. So does the bargain that keeps Faraday clean. The plague fears one thing more than silence. A bell that never stops. Somebody will have to keep ringing." },
   ];
-  // Chapter 9 (2026-12-12): time loops, and Reiner is the one looping it.
-  CHAPTERS.push({ n: 9, title: "The Voice at the Bar", test: () => !!load()?.found?.bells,
-    text: "Before the abbey turned to Ca'lestra, it rang for Orsound of the Tolling. When the bells came down, his voice went into the ground with them. Then Helion sold his camp to the goddess. Three hundred voices in one night. The ground cracked, and a sliver of Orsound slipped out. It sat down at the bar of the Horned Boar and called itself Reiner. It had just enough power for one thing. Turning the night back to the one you stumbled in. Again. And again. His list is every company he sent down the road to ring the bells for him. Yours was the one that did." });
+  // Chapter 9 (2026-12-12, reworked 2026-12-17): time loops, and the Keeper is the one looping it.
+  // Reiner is only the drunk at the bar.
+  CHAPTERS.push({ n: 9, title: "The Voice Behind the Bar", test: () => !!load()?.found?.bells,
+    text: "Before the abbey turned to Ca'lestra, it rang for Orsound of the Tolling. When the bells came down, his voice went into the ground with them. Then Helion sold his camp to the goddess. Three hundred voices in one night. The ground cracked, and a sliver of Orsound slipped out. It walked into Faraday, took the keys of an empty inn and never gave anyone its name. It had just enough power for one thing. Turning the night back to the one you stumbled in. Again. And again. His book is every company he sent down the road to ring the bells for him. Yours was the one that did." });
   const unlocked = () => CHAPTERS.filter((c) => c.test());
   window.tsStoryChapter = () => unlocked().length;
   // has a particular chapter been unlocked (and, with told, also told at the Boar)?
@@ -168,20 +169,26 @@
         ...(ch >= 6 ? [["keeper", "You read the pages, then. Now you know why the Boar has so many empty chairs. And who fills them."]] : []),
         ...(seen7() ? [["keeper", rnd(["Thirty silver a company. Never said it was a good price.", "Still drinking here. Can't tell if that's forgiveness or habit. It's usually habit.", "I picked your company because you'd come back. I was right. I'm usually right. Worst thing about me."])]] : []),
         ...(seen7() && !ST?.seen?.[8] ? [["keeper", bellsHint()]] : []),
+        ...(runs >= 1 && !load()?.found?.bells ? [["keeper", rnd(["Same stool. Same mud on your boots. I don't forget a face. I've tried.", "Back already? You only just left. Sit. I've kept it warm.", "Funny thing about this inn. Everyone who walks out that door comes back through it. Eventually. Usually tonight."])]] : []),
+        ...(winsCount() >= 1 && !load()?.found?.bells ? [["keeper", "You won. Good. Now do it again. …Don't look at me like that. Drink your ale."]] : []),
+        ...(ch >= 5 && !load()?.found?.bells ? [["keeper", "There used to be bells up at that abbey. On a still night you could hear them from this bar. …Before my time, of course. Everything's before my time."]] : []),
+        ...(seen7() ? [["keeper", "My book doesn't start the day I opened this inn. I never said it did. You assumed. Everyone does."]] : []),
+        ...(ST?.seen?.[8] && !load()?.found?.bells ? [["keeper", "Ring them. I'd tell you more, but my throat won't let me. It never has. That's why I tell other people's stories."]] : []),
         ...(load().found?.bells ? [["keeper", "Best story I ever sold. Shame none of them will hear me tell it."], ["keeper", "North window. Still night. Listen. There. That's them."]] : []),
+        ...(ST?.seen?.[9] ? [["keeper", rnd(["Hear that? North window. That's me. Strange, listening to yourself from across town.", "Orsound. Say it once, so I know someone has. Then go back to calling me Keeper. I've grown fond of it.", "Two bronze for the ale. The voice is free now. Don't tell Wren."])]] : []),
       ],
       reiner: [
         ["reiner", rnd(runs === 0
           ? ["You wanna get killed, boy? Jump down the next well you find. No need to walk all that way to get sent to the great beyond.", "Another one for the Riverside road! Somebody pass a hat round for the widows."]
           : [`That's ${runs} compan${runs === 1 ? "y" : "ies"} I've watched walk out that door. ${runs === 1 ? "It" : "Not one of them"} came back the same.`, "Back again? The well's still there, you know. Cheaper. Quicker.", "I'd buy you a drink, but I stopped getting attached. Also, no coin."])],
-        ...(runs >= 1 && !load()?.found?.bells ? [["reiner", rnd(["I'd swear you've sat on that exact stool before. Same mud on your boots, too.", "Back already? You only just left. …Never mind. I'm drunk.", "Funny thing about the well. Whatever goes down it comes back up eventually. Usually here."])]] : []),
-        ...(winsCount() >= 1 && !load()?.found?.bells ? [["reiner", "You won? Good. *slaps the table* Now do it again. …Don't look at me like that. I don't know why I said it either."]] : []),
+        ...(runs >= 1 ? [["reiner", rnd(["Back again? You owe me a drink. Or I owe you one. One of us owes somebody. *burp*", "I had a dream you died on the Riverside road. Then I had another one. Then I stopped eating the keeper's stew.", "Don't sit there, boy. That's where the last captain sat. And the one before. Bad stool. Cursed stool."])]] : []),
+        ...(winsCount() >= 1 ? [["reiner", "You won? *slaps the table* Drinks on the captain! …What do you mean, no coin? You just won!"]] : []),
         ...(ch >= 3 ? [["reiner", "Wax in their ears, they say. Like cattle that mustn't hear the slaughter."]] : []),
-        ...(ch >= 5 && !load()?.found?.bells ? [["reiner", "There used to be bells up at that abbey. Lovely sound. You could hear them from here. …How would I know that? I've never been."]] : []),
-        ...(runs >= 5 ? [["reiner", "I keep a list, you know. Of the companies. Somebody ought to remember them for free."]] : []),
-        ...(seen7() ? [["reiner", rnd(["I knew. Everyone at the bar knew. We drink to forget the part where we knew.", "The keeper's book starts the day he opened this inn. My list starts earlier. Much earlier."])]] : []),
-        ...(ST?.seen?.[8] && !load()?.found?.bells ? [["reiner", "Ring them. Please. I'd tell you more, but my throat won't let me. It never has."]] : []),
-        ...(ST?.seen?.[9] ? [["reiner", rnd(["Hear that? From the north window. That's me. Strange, listening to yourself from across town.", "I'm still keeping the list. It's shorter now. I like it shorter.", "Orsound. Say it once, so I know someone has. Then go back to calling me Reiner. I've grown fond of it."])]] : []),
+        ...(ch >= 5 ? [["reiner", "An abbey with no bells. What do they even do up there? Pray? *burp* I pray. Every night. For a full cup."]] : []),
+        ...(runs >= 5 ? [["reiner", "I keep a list, you know. Everyone in here who owes me a drink. You're on it. Twice. Don't ask how."]] : []),
+        ...(seen7() ? [["reiner", rnd(["I knew. Everyone at the bar knew. We drink to forget the part where we knew. Mostly we drink.", "Thirty silver a company? *slaps the table* I'd have sold you for twenty. Cheaper ale, that's my price."])]] : []),
+        ...(ST?.seen?.[8] && !load()?.found?.bells ? [["reiner", "Bells! In shifts! Day and night! …Can I volunteer for the night? I'm up anyway."]] : []),
+        ...(ST?.seen?.[9] ? [["reiner", rnd(["He's a god. A god! Pours a short measure, though. Gods should pour a full measure. I've said so.", "Thirty years I've drunk at a god's bar and he never once let me off my tab. *burp* Typical.", "Orsound, Orsound. I'm still calling him Keeper. He still won't give me credit. Nothing's changed."])]] : []),
       ],
       stravos: [
         ["stravos", rnd(["You! Have you found my goods? A carpet. Thorian silk. Worth more than everything you own, and everything your mother owns. If you find it, it is mine. Mine, I say!", "I ride out with every company now. Someone has to sell you bandages at a fair price. Fair to me, at least.", "Do not look at me like that. I am a merchant, not a coward. The two are often confused. Usually by cowards."])],
@@ -230,7 +237,7 @@
     2: [["keeper", "Your company brought back something heavier than coin. A tollbook. From the Riverside fort."], ["stravos", "I read it! I can read, you know. I read contracts for breakfast. It does not count money. It counts heads. Mine would have been worth, what, four silver? Four! I am insulted."], ["keeper", "Every page sealed by the factor. Drink up. Wren will be in soon. He'll smile at you. Don't smile back."]],
     3: [["reiner", "Heard your lot got past the river. Further than most. Further than me, and I've been everywhere."], ["keeper", "They found the escort's tracks. Chains in the wagon beds. Wax in the dead men's ears."], ["wren", "A tragedy. Bandits, I expect. The account book is what matters, captain. Bring it back and we'll say no more about it. We'll say nothing at all, in fact."]],
     4: [["keeper", "The Oath Collector kept a ledger. Your company brought me a page of it. I've read worse. Not much worse."], ["keeper", "Debts bought, debtors sold, and one place at the bottom of every line: the Abbey."], ["stravos", "There is no dignity in it! A man should be robbed for his carpets, not for himself. Civilised people know that."]],
-    5: [["keeper", "So you've seen the abbey. No bells. No tongues. No names."], ["keeper", "There's a name on those walls, though. I'll say it once, quietly. Ca'lestra."], ["reiner", "…don't."], ["keeper", "The goddess of silence. Torn out of the pantheon for wanting the world quiet. Somebody let her back in."], ["keeper", "Before her, that abbey rang for someone else. Nobody remembers who. Bells don't keep names."], ["narrator", "Reiner puts his cup down. Carefully. He doesn't laugh at anyone for the rest of the night. First time in years."]],
+    5: [["keeper", "So you've seen the abbey. No bells. No tongues. No names."], ["keeper", "There's a name on those walls, though. I'll say it once, quietly. Ca'lestra."], ["reiner", "…don't. Bad luck. My mother said never say a god's name in a pub. Then she said it. Then she left. Bad luck."], ["keeper", "The goddess of silence. Torn out of the pantheon for wanting the world quiet. Somebody let her back in."], ["keeper", "Before her, that abbey rang for someone else. Nobody remembers who. Bells don't keep names."], ["narrator", "I put the glass down. Carefully. For the rest of the night I don't sell a single story. First time in years. Reiner notices. Reiner notices nothing, usually."]],
     6: [["keeper", "You've read the missing pages. Faraday's council. All of them. Signing for heads like they're buying grain."], ["keeper", "The plague never comes here. Now you know why. Every company that leaves my inn is part of the payment. So was yours."], ["wren", "Sit down, captain. You know what this town is now. The only question is what you'll do about it. And how much you'll want paying."]],
   };
   // Chapter 7 reads your own losses out of the account book, so it is built when it plays.
@@ -246,7 +253,7 @@
       ...(fallen.length ? named : none),
       ...more,
       ...(fallen.length ? [["keeper", "Your companies. Every one you led and lost. Somebody wrote them down before they ever walked out of my inn."]] : [["keeper", "You haven't lost a company yet. The book is patient. It has the line ready."]]),
-      ["reiner", "…I keep a list too. Mine's longer."],
+      ["reiner", "…I keep a list too. Who owes me drinks. Also longer. *burp*"],
       ["keeper", "The contract was never about the road. Faraday hires a company. The road wears it down. The abbey collects what's left. Wren signs for the delivery."],
       ["captain", "And who chooses the company?"],
       ["keeper", "I do."],
@@ -254,25 +261,26 @@
       ["captain", "You sold us."],
       ["keeper", "I sold your story. The company you sold yourself, the day you signed. I only wrote down the price."],
       ["keeper", "Hit me if you like. Most would. I'll still be here when you come back. Somebody has to tell it right."],
-      ["narrator", "Reiner has his own list out on the bar. It's longer than my book. Some of the companies on it are yours. Under captains you don't remember leading."],
-      ["reiner", "Don't ask me how. I'd tell you if I could. Something took my voice a long time ago. Left me just enough for jokes."],
+      ["narrator", "I turn back further in my book than I've ever let anyone see. The ink goes brown, then grey. Some of the companies in there are yours. Under captains you don't remember leading."],
+      ["keeper", "Don't ask me how. I'd tell you if I could. Something took my voice a long time ago. Left me just enough to tell other people's stories."],
     ];
   };
 
-  // Chapter 9: after the bells are rung, Reiner can finally say who he was.
+  // Chapter 9: after the bells are rung, the Keeper can finally say who he is. (Reiner is only the drunk.)
   REVEAL[9] = () => [
-    ["keeper", "His stool's empty. First time since I opened. Go on. He's waiting outside. Asked for you."],
-    ["narrator", "Reiner stands in the yard, looking north. You've heard that voice a hundred times. Never like this. Clear. Low. Very old."],
-    ["reiner", "Listen. That's them. That's me."],
-    ["reiner", "My name is Orsound. Orsound of the Tolling. The abbey rang for me once. When they turned to her, they took my bells down and buried them. My voice went into the ground with them."],
-    ["reiner", "Then your Golden Captain sold his camp to her. Three hundred voices in a single night. She'd never swallowed so much at once. The ground cracked. A sliver of me slipped out."],
-    ["reiner", "That sliver sat down at a bar and drank. It had strength for one thing. Turning the night back. Back to the night you stumbled through that door."],
-    ["reiner", "So I did. Every time your company fell, I turned it back. Laughed at you. Sent you down the road again. That's my list. Every one of them was you. Trying."],
-    ["narrator", "You ask him the only thing that matters. Why you?"],
-    ["reiner", "I caught you in Helion's camp, the night the gate opened. Everyone else was screaming. You were listening. I needed someone who'd listen."],
-    ["reiner", "Sorry about the well jokes. They were the only true things I was allowed to say."],
-    ["reiner", "Ask Helion what he opened that night, if you ever see him again. I don't think he's ever asked himself."],
-    ["keeper", "He came back in after and bought a round. For everyone. First time in all these years. Orsound, he says. But he's keeping Reiner."],
+    ["reiner", "Where's the keeper? Bar's open, nobody pouring. *slaps the table* That's a crime. That's the only crime I care about."],
+    ["narrator", "I'm in the yard, looking north. I've told you a hundred stories in that voice. Never one of my own. Listen. Clear. Low. Very old."],
+    ["keeper", "Hear that? That's them. That's me."],
+    ["keeper", "My name is Orsound. Orsound of the Tolling. The abbey rang for me once. When they turned to her, they took my bells down and buried them. My voice went into the ground with them."],
+    ["keeper", "Then your Golden Captain sold his camp to her. Three hundred voices in a single night. She'd never swallowed so much at once. The ground cracked. A sliver of me slipped out."],
+    ["keeper", "That sliver walked into Faraday and found an empty inn. Put an apron on. Started pouring. It had strength for one thing. Turning the night back. Back to the night you stumbled through that door."],
+    ["keeper", "So I did. Every time your company fell, I turned it back. Told your story for five silver. Sold you to Wren for thirty. Sent you down the road again. That's my book. Every page of it was you. Trying."],
+    ["narrator", "You ask me the only thing that matters. Why you?"],
+    ["keeper", "I caught you in Helion's camp, the night the gate opened. Everyone else was screaming. You were listening. I needed someone who'd listen."],
+    ["keeper", "Sorry about the prices. Somebody had to make you walk out that door angry enough to come back."],
+    ["keeper", "Ask Helion what he opened that night, if you ever see him again. I don't think he's ever asked himself."],
+    ["reiner", "A god. *burp* I've been drinking at a god's bar for thirty years and he never once let me off my tab."],
+    ["keeper", "You're still not off it, Reiner. I'm keeping the name, captain. The inn needs a keeper more than the sky needs another god."],
   ];
 
   // Chapter 8 brings the three who know about the bells to one table.
@@ -289,8 +297,8 @@
       ["reiner", "…so Faraday dies."],
       ["keeper", "Unless somebody keeps ringing. The plague fears one thing more than silence. A bell that never stops. Day and night. In shifts. For as long as the ringers live."],
       ["keeper", "Whoever rings them doesn't come back here, captain. Think about that before you sign Wren's next contract."],
-      ["narrator", "In all the time you've known him, Reiner hasn't once got up from that stool. He gets up now."],
-      ["reiner", "Ring them."],
+      ["narrator", "In all the years I've kept this inn, I haven't once come round from behind this bar. I come round now."],
+      ["keeper", "Ring them."],
     ];
   };
 
@@ -405,7 +413,7 @@
         ["keeper", "Nobody would touch Wren's contract after that story. So he pays double. Corner table. He's good at waiting."],
       ]);
     }
-    // the loop, made visible: after Expose or Sell, you wake on the same stool (Reiner turned the night back)
+    // the loop, made visible: after Expose or Sell, you wake on the same stool (the Keeper turned the night back)
     const lastH = hist()[0];
     const wake = lastH?.win && ["expose", "sell"].includes(lastH.ending) && ST.seen.wakeAt !== hist().length
       ? (ST.seen.wakeAt = hist().length, ST.seen.woke = (ST.seen.woke || 0) + 1, ST.seen.woke === 1
@@ -416,7 +424,7 @@
               ["narrator", "Wren sits at the corner table with the same contract. Nobody else notices. Nobody here ever does."],
               ["keeper", "You look like you've seen a ghost. Sit. Drink. Whatever it was, the road will still be there tomorrow."],
             ]
-          : [["narrator", rnd(["Same stool. Same mud. Same glass. You finished it, and the night turned back again. Reiner doesn't even look up.", "You blink, and the Horned Boar is all around you again. Reiner raises his cup to you before you've said a word."])]])
+          : [["narrator", rnd(["Same stool. Same mud. Same glass. You finished it, and the night turned back again. Reiner doesn't even look up.", "You blink, and the Horned Boar is all around you again. Your ale is already poured. I poured it before you came in."])]])
       : [];
     if (wake.length) store();
     if (todo.length) {

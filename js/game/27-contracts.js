@@ -783,26 +783,27 @@
     JOBS.buyers3.stop(a);
   };
 
-  /* ════════ Reiner: the bell jobs ════════
-     Strange small jobs from the drunk at the bar. Each one moves the Orsound story on. */
+  /* ════════ The Keeper: the bell jobs ════════
+     Strange small jobs from the man behind the bar (Orsound, though he won't say so yet).
+     Ids stay "reiner…" so older saves keep their progress. */
   const RA = {
-    reiner: "assets/2ae7f71706d5.webp", // his Horned Boar portrait (16-story.js)
+    reiner: "assets/80cab172c184.webp", // the Keeper's Horned Boar portrait (16-story.js)
     reeds: "assets/8a892751a181.webp", shrine: "assets/6881caf8f82b.webp", crack: "assets/3923c8c2f525.webp",
     clapper: "assets/d46e88bce45f.webp", toll: "assets/df80d6f82f95.webp", tongue: "assets/ffa6616d38cf.webp",
   };
-  PATRONS.reiner = { name: "Reiner", chain: "The Bell Jobs" };
+  PATRONS.reiner = { name: "The Keeper", chain: "The Bell Jobs" };
   const RE = () => (R.tsReinerJob ||= {});
   const reinerQuote = (n) => {
     const m = mem("reiner");
     if (n === 1) {
-      if (m.tolled) return `“You rang it for me${m.tolled > 1 ? ", more than once" : ""}. I felt it. Hic. Every loop I feel it a little less. There's a clapper in the reeds again, boy.”`;
-      if (m.last === "silent") return "“You left it silent last time. That's alright. Everyone does, at first. There's a clapper in the reeds. Go on.”";
-      return "“There's a bell clapper in the reeds past the ford. Bring it to me. Don't ask why a drunk wants a clapper, boy. Buy me a drink after.”";
+      if (m.tolled) return `“You rang it for me${m.tolled > 1 ? ", more than once" : ""}. I heard it from behind this bar. Every loop I hear it a little less. There's a clapper in the reeds again, captain.”`;
+      if (m.last === "silent") return "“You left it silent last time. That's alright. Everyone does, at first. There's a clapper in the reeds. Go on. No charge for the job. That should tell you something.”";
+      return "“There's a bell clapper in the reeds past the ford. Bring it to me. Don't ask why an innkeeper wants a clapper. I don't ask why you want my ale.”";
     }
-    return n === 2 ? "“There's a shrine on the road with a bell nobody rings. Ring it. Hold it while it rings. You'll see.”" : "“One more. Where the ground cracked, the night Helion sold his camp. Ring it there. Please.”";
+    return n === 2 ? "“There's a shrine on the road with a bell nobody rings. Ring it. Hold it while it rings. You'll see.”" : "“One more. Where the ground cracked, the night Helion sold his camp. Ring it there. Please. I don't say please. Ask Reiner.”";
   };
   const rcommon = (n) => ({
-    patron: "reiner", patronName: "Reiner, at the bar", stage: n, art: RA.reiner,
+    patron: "reiner", patronName: "The Keeper, behind the bar", stage: n, art: RA.reiner,
     label: `THE BELL JOBS · ${["I", "II", "III"][n - 1]}`,
     quote: () => reinerQuote(n),
     chain: n === 1 ? "A chain of three. Strange jobs, small pay, and they matter more than they should." : n === 2 ? "Part two of three." : "The last toll.",
@@ -845,7 +846,7 @@
       scene(RA.reeds, "THE REEDS", "A Clapper in the Reeds", [
         "Past the ford the river spreads out into reeds and black water. Stinks of rot. Half sunk in it, a little shrine without a roof. In the mud at its door, a bronze clapper as long as your arm.",
         "When you lift it, it's warm. For a moment you'd swear you hear a bell. Very far away. And someone laughing at a bar.",
-      ], `<button class="primary" onclick="tsReinerJob('take')">Take it to Reiner · The Reed Clapper</button><button onclick="tsReinerJob('leave')">Leave it in the mud · Reiner offers no more jobs this run</button>`);
+      ], `<button class="primary" onclick="tsReinerJob('take')">Take it to the Keeper · The Reed Clapper</button><button onclick="tsReinerJob('leave')">Leave it in the mud · the Keeper offers no more jobs this run</button>`);
     },
     reward() { advance("reiner", 1); },
   };
@@ -860,7 +861,7 @@
       scene(RA.shrine, "THE SILENT SHRINE", "The Silent Shrine", [
         "A roadside shrine. A bell in its little tower. A rope hanging down, untouched for years. Every pilgrim on the road walks past it, eyes on the ground.",
         "Somewhere behind the hill, you hear sandals on stone. Ca'lestra's monks don't like bells.",
-      ], `<button class="primary" onclick="tsReinerJob('ring')">Ring the bell · hold the shrine until it stops (turn 5)</button><button onclick="tsReinerJob('leave')">Leave it silent · Reiner offers no more jobs this run</button>`);
+      ], `<button class="primary" onclick="tsReinerJob('ring')">Ring the bell · hold the shrine until it stops (turn 5)</button><button onclick="tsReinerJob('leave')">Leave it silent · the Keeper offers no more jobs this run</button>`);
     },
     encounter: () => ({ name: "Ca'lestra's Monks", hp: 50 + 12 * R.act, plan: [wave(2), wave(2), wave(3), wave(3)], rule: "The bell is ringing: hold the shrine until it stops, at the start of turn 5.", kind: "monks", tsHold: 5 }),
     won() { RE().shrine = true; giveT("ts_orsound_toll"); R.journal.push("Rang the bell at the silent shrine, and held it while it rang."); },
@@ -890,10 +891,10 @@
       setMem("reiner", { last: "silent" });
       const st = cur(); if (st && !st.done) st.failed = true;
       a.tsJobText = "You leave it. On the way back to the road you can't shake the feeling that someone, somewhere, has put his cup down.";
-      R.journal.push("Left Reiner's job undone.");
+      R.journal.push("Left the Keeper's job undone.");
     } else if (k === "take") {
       RE().clapper = true; giveT("ts_reed_clapper");
-      a.tsJobText = "You wrap the clapper in a cloak. It hums against your back all the way to the road. Reiner will want it. You keep it a little longer first.";
+      a.tsJobText = "You wrap the clapper in a cloak. It hums against your back all the way to the road. The Keeper will want it. You keep it a little longer first.";
       R.journal.push("Took the bell clapper out of the reeds.");
     } else if (k === "ring") { a.type = "battle"; a.tsJobFight = true; a.encounter = null; save(); return beginBattle(); }
     else if (k === "toll") {

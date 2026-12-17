@@ -194,28 +194,29 @@
         ["brakkus", "I saw you. You were standing at the gate, listening. Everyone else was screaming. You were listening."],
         ["brakkus", "Then you were gone. Not dead. Gone. Like the night swallowed you whole and kept you."],
         ["keeper", "He's never told that one before. He looked at you the whole time he told it."]],
-    5: [["keeper", "You want the Keeper's side. Five silver, same as everyone. No. Put it away. This one's on the house."],
-        ["keeper", "That night a bell rang in my cellar. I don't have a bell in my cellar. I went down with a lamp and there was nothing there but the sound."],
-        ["keeper", "When I came back up, the fat man was on his stool. I'd never seen him before. I knew his tab to the copper."],
-        ["keeper", "Don't ask me my name. I'd tell you, tonight. And I don't think either of us would like the answer."]],
-    6: [["reiner", "*sets the cup down* Three hundred voices, boy. Down into the dark, all at once. The ground couldn't hold that much silence. It cracked."],
-        ["reiner", "I came up through the crack like a man climbing out of a well. One finger. One sliver. That's all I am."],
-        ["reiner", "And there you were at the gate, listening. The only one listening. So I caught you and held you."],
-        ["reiner", "Fifteen years in my hand. I'm sorry. I didn't know how long a man can be held. I'd never held one before."]],
+    5: [["reiner", "My side? Nobody's ever asked for my side. *slaps the table* Get him a drink. Get me a drink."],
+        ["reiner", "I was in Helion's camp that night, boy. Selling ale off a cart. Watered, mostly. Somebody had to keep them happy."],
+        ["reiner", "Fire comes, everybody runs. I run too. Straight into a bell I couldn't see. Rang my head like a church. Woke up on that stool. Been on it since."],
+        ["reiner", "Fifteen years, and the keeper never once asked me how I got here. I took that as manners. *burp* Now I'm not so sure."]],
+    6: [["keeper", "You want the Keeper's side. Five silver, same as everyone. No. Put it away. This one's on the house."],
+        ["keeper", "Three hundred voices went down into the dark that night, all at once. The ground couldn't hold that much silence. It cracked."],
+        ["keeper", "I came up through the crack like a man climbing out of a well. One finger. One sliver. I found an empty inn and an apron that fitted. That's all I am."],
+        ["keeper", "And there you were at the gate, listening. The only one listening. So I caught you and held you."],
+        ["keeper", "Fifteen years in my hand. I'm sorry. I didn't know how long a man can be held. I'd never held one before."]],
     7: [["narrator", "A man in gold at my corner table. He paid for the whole room and nobody's drinking it."],
         ["helion", "You want my side. Faraday sold my first company. I was nineteen. I swore nobody would ever own me again."],
         ["helion", "So I became the one who buys. Draghul pays in pieces of heaven, and every sale buys a little more. The camp was the biggest piece."],
         ["helion", "I didn't plan the crack. I didn't plan you. And now we're the only two who move, you and I, round and round under his bells."],
         ["helion", "One of us gets out. I've done the arithmetic. I'm sorry it's not you."]],
   };
-  const TITLES = { 1: "Skrall's side", 2: "Tigress's side", 3: "Anders's side", 4: "The waterboy's side", 5: "The Keeper's side", 6: "Reiner's side", 7: "Helion's side" };
+  const TITLES = { 1: "Skrall's side", 2: "Tigress's side", 3: "Anders's side", 4: "The waterboy's side", 5: "Reiner's side", 6: "The Keeper's side", 7: "Helion's side" };
   window.TS_TOLL_WITNESS = { lines: WITNESS, titles: TITLES };
   TS_EVENTS.on("boar:open", () => {
     const t = TL();
     if (t.opened) {
       const n = t.opened;
       setStory((s) => { if (s.tolls) delete s.tolls.opened; });
-      setTimeout(() => say([["reiner", n === 7 ? "Seven. *doesn't laugh* That's all of them, boy. The last one rings for both of us." : `Hear that? The bell. ${n} ${n === 1 ? "time" : "times"} now. *slaps the table* It gets harder from here.`]]), 600);
+      setTimeout(() => say([["keeper", n === 7 ? "Seven. That's all of them, captain. The last one rings for both of us." : `Hear that? The bell. ${n} ${n === 1 ? "time" : "times"} now. It gets harder from here.`], ...(n === 1 ? [["reiner", "What bell? I didn't hear a bell. *burp* Was that me?"]] : [])]), 600);
     }
     if (t.witness && WITNESS[t.witness]) {
       const n = t.witness;
@@ -450,7 +451,7 @@
       if (typeof save === "function") save();
       say([
         ["narrator", "The Abbey is quiet. Then, far up the mountain, a bell strikes. Once. Nobody rang it."],
-        ["reiner", "*his voice, from nowhere, sober* That's the last one, boy. The Bell Road. He's waiting at the top. He always was."],
+        ["keeper", "*my voice, from nowhere, far from my bar* That's the last one, captain. The Bell Road. He's waiting at the top. He always was."],
       ], () => map());
       return;
     }

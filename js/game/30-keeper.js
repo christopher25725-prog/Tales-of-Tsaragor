@@ -338,7 +338,7 @@
   // the buyers
   troop("ts_pat_knife", "A Grey Knife for Hire", 2, 3, 2, "soldier", "infantry", { tsSneak: true, tsPatron: "buyers", text: "Sneak." });
   spell("ts_pat_ledger", "The Buyers' Ledger", 1, "Sacrifice an allied unit. Gain 2 energy and draw 2 cards.", "rwSpell", "rites", { target: "ally", rw: { ops: [["sacTarget"], ["draw", 2]] }, uncommon: true, tsPatron: "buyers" });
-  // Reiner
+  // the Keeper's bell jobs (patron id stays "reiner")
   spell("ts_pat_toll", "The Last Toll", 3, "Deal 2 damage to every enemy unit. Your captain loses 2 health.", "rwSpell", "rites", { target: "none", rw: { ops: [["hitFoes", 2], ["loseHp", 2]] }, rare: true, tsPatron: "reiner" });
   troop("ts_pat_ringer", "Bell-Ringer of the Old Tower", 2, 1, 5, "vow", "support", { guard: true, tsToll: 2, tsPatron: "reiner", text: "Guard. Toll (2)." });
   Object.assign(CARD_ART, {
@@ -357,7 +357,7 @@
     ts_pat_crossbow: "The Watch doesn't chase. It waits on the wall, and it doesn't miss twice.",
     ts_pat_knife: "Grey cloak. No lantern. No name. Paid in advance. Never asked twice.",
     ts_pat_ledger: "A name goes in, and something comes out. The buyers' accounts always balance.",
-    ts_pat_toll: "Reiner rang it once, long ago, for everyone. He's been laughing ever since. Loud enough not to hear the echo.",
+    ts_pat_toll: "The Keeper rang it once, long ago, for everyone. He's been polishing glasses ever since. Hard enough not to hear the echo.",
     ts_pat_ringer: "The tower fell silent before anyone was born. Someone still climbs it every night.",
   });
   const PATRON_SETS = {

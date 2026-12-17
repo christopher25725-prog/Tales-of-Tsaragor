@@ -21,7 +21,7 @@
     ["forsaken", "The Forsaken", "", 3, () => wonWith(2), "Win a run with the Forsaken"],
     ["beasts", "The Beastmasters", "", 3, () => wonWith(3), "Win a run with the Beastmasters"],
     ["iron", "Draghul's Iron", "", 3, () => ironTier() >= 1, "Become Iron-touched"],
-    ["bell", "The Old Bell", "", 3, () => seen("reiner"), "See Reiner's work through"],
+    ["bell", "The Old Bell", "", 3, () => seen("reiner"), "See the Keeper's bell jobs through"],
     ["seal", "Wren's Seal", "", 3, () => seen("wren"), "See Wren's work through"],
     ["sun", "The Watch's Sun", "", 3, () => seen("watch"), "See the Watch's work through"],
   ];
@@ -35,7 +35,7 @@
     ["iron", "Iron-Bound", "Black iron edges and smoke-grey vellum.", 4, () => ironTier() >= 1, "Become Iron-touched"],
     ["blood", "Plague Vellum", "Vellum the colour of old blood, and a red edge.", 4, () => wonWith(1), "Win a run with the Scarlet Plague"],
     ["ash", "Ash Vellum", "Grey vellum and a pale, ashen edge.", 4, () => wonWith(2), "Win a run with the Forsaken"],
-    ["bronze", "Bell Bronze", "Green-bronze edges and verdigris vellum.", 4, () => seen("reiner"), "See Reiner's work through"],
+    ["bronze", "Bell Bronze", "Green-bronze edges and verdigris vellum.", 4, () => seen("reiner"), "See the Keeper's bell jobs through"],
   ];
   const look = () => story().look || {};
   const backArt = (id) => BACK_ART[id] || "";
