@@ -149,6 +149,8 @@
     if (!a || a.dstop !== kind || a.dstopDone || !(a.tsVoices || []).includes(who)) return;
     const [, , fx, after] = V[kind][who];
     if (fx.pay && R.gold < fx.pay) return toast("Not enough gold.");
+    if (a.tsVoiceTaken) return;
+    a.tsVoiceTaken = true; // one voice per stop, even if a picker is closed halfway
     const notes = [];
     if (fx.pay) { R.gold -= fx.pay; notes.push("−" + fx.pay + " gold"); }
     if (fx.gold) { R.gold += fx.gold; notes.push("+" + fx.gold + " gold"); }
@@ -160,7 +162,10 @@
     if (fx.corrupt) { window.tsCorrupt?.(fx.corrupt); notes.push("Corruption +" + fx.corrupt); }
     if (fx.fog) { R.route.flat().forEach((n) => (n.fog = false)); const boss = R.route[R.route.length - 1]?.[0]; if (boss && !boss.tsBossId) boss.tsBossId = TS_BOSSES.pick(R.act); notes.push("the fog lifts"); }
     if (fx.tale) { setStory((s) => { const t = s.tales || { have: 0, total: 0 }; s.tales = { ...t, have: (t.have || 0) + fx.tale, total: (t.total || 0) + fx.tale }; }); notes.push("+1 tale"); }
-    if (fx.up) {
+    // an elite's own training: you choose the path, like at the inn
+    const own = !who.includes(".") && fx.up && R.deck.findIndex((d) => baseCardId(d) === who && !String(d).startsWith("trained:"));
+    const choosePath = own !== false && own >= 0 && Object.keys(cardUpgradePaths[who] || {}).length > 1;
+    if (fx.up && !choosePath) {
       for (let n = 0; n < (fx.up === true ? 1 : fx.up); n++) {
         const k = trainOne(who.includes(".") ? null : who) || (who.includes(".") ? null : trainOne(null));
         if (k) notes.push(C[k].name + " trained");
@@ -170,31 +175,46 @@
     R.journal?.push(`At ${String(window.tsDStopInfo?.[kind]?.[1] || window.tsNewStops?.[kind]?.title || kind).toLowerCase()}, ${who.includes(".") ? capName(who) : nameOf(who)} had a say.`);
     const end = (extra) => done(after + (extra ? " " + extra : "") + (notes.length ? " (" + notes.join(", ") + ")" : ""));
     save();
-    if (fx.rare || fx.card) {
-      const ids = cardChoices(!!fx.rare);
-      if (!ids.length) { R.gold += 20; notes.push("+20 gold"); return end(); }
-      window.__tsRoadPick = (id) => { R.deck.push(id); window.discover?.(baseCardId(id)); end(C[id].name + " joins the company."); };
-      return modal(`<h2>${esc(fx.rare ? "Choose a rare card" : "Choose a recruit")}</h2><div class="grid">${ids.map((id) => `<button type="button" class="unit-button" onclick="tsRoadPick('${id}')">${card(id)}</button>`).join("")}</div>`, true);
-    }
-    if (fx.cut && R.deck.length > 8) {
-      window.__tsRoadRemove = (i) => { const id = R.deck.splice(i, 1)[0]; end(C[id].name + " is left behind."); };
-      return modal(`<h2>Remove a card</h2><div class="grid">${R.deck.map((id, i) => `<button type="button" class="unit-button" onclick="tsRoadRemove(${i})">${card(id)}</button>`).join("")}</div>`, true);
-    }
-    if (fx.trinket) {
-      const ids = trinketChoices(3);
-      if (ids.length) {
-        window.__tsVoiceTrinket = (id) => { if (!R.trinkets.includes(id)) R.trinkets.push(id); if (!M.seenTrinkets.includes(id)) M.seenTrinkets.push(id); end(); };
-        return modal(`<h2>Choose a trinket</h2><div class="grid">${ids.map((id) => `<button type="button" class="unit-button" onclick="tsVoiceTrinket('${id}')">${trinketCard(id)}</button>`).join("")}</div>`, true);
+    const rest = () => {
+      if (fx.rare || fx.card) {
+        const ids = cardChoices(!!fx.rare);
+        if (!ids.length) { R.gold += 20; notes.push("+20 gold"); return end(); }
+        window.__tsRoadPick = (id) => { R.deck.push(id); window.discover?.(baseCardId(id)); end(C[id].name + " joins the company."); };
+        return modal(`<h2>${esc(fx.rare ? "Choose a rare card" : "Choose a recruit")}</h2><div class="grid">${ids.map((id) => `<button type="button" class="unit-button" onclick="tsRoadPick('${id}')">${card(id)}</button>`).join("")}</div>`, true);
       }
-      R.gold += 25; notes.push("+25 gold");
+      if (fx.cut && R.deck.length > 8) {
+        window.__tsRoadRemove = (i) => { const id = R.deck.splice(i, 1)[0]; end(C[id].name + " is left behind."); };
+        return modal(`<h2>Remove a card</h2><div class="grid">${R.deck.map((id, i) => `<button type="button" class="unit-button" onclick="tsRoadRemove(${i})">${card(id)}</button>`).join("")}</div>`, true);
+      }
+      if (fx.trinket) {
+        const ids = trinketChoices(3);
+        if (ids.length) {
+          window.__tsVoiceTrinket = (id) => { if (!R.trinkets.includes(id)) R.trinkets.push(id); if (!M.seenTrinkets.includes(id)) M.seenTrinkets.push(id); end(); };
+          return modal(`<h2>Choose a trinket</h2><div class="grid">${ids.map((id) => `<button type="button" class="unit-button" onclick="tsVoiceTrinket('${id}')">${trinketCard(id)}</button>`).join("")}</div>`, true);
+        }
+        R.gold += 25; notes.push("+25 gold");
+      }
+      end();
+    };
+    if (choosePath) {
+      window.__tsVoicePath = (path) => {
+        const k = registerTrainedCard(who, path);
+        const i = R.deck.findIndex((d) => baseCardId(d) === who && !String(d).startsWith("trained:"));
+        if (k && i >= 0) { R.deck[i] = k; notes.push(C[k].name + " trained"); }
+        save();
+        rest();
+      };
+      const paths = Object.keys(cardUpgradePaths[who]);
+      return modal(`<h2>Train ${esc(nameOf(who))}</h2><p>Choose the path.</p><div class="grid">${paths.map((pp) => { const k = registerTrainedCard(who, pp); return k ? `<button type="button" class="unit-button" onclick="tsVoicePath('${pp}')">${card(k)}</button>` : ""; }).join("")}</div>`, true);
     }
-    end();
+    rest();
   };
+  window.tsVoicePath = (pp) => { const f = window.__tsVoicePath; window.__tsVoicePath = null; closeModal(); if (f) f(pp); };
   window.tsVoiceTrinket = (id) => { const f = window.__tsVoiceTrinket; window.__tsVoiceTrinket = null; closeModal(); if (f) f(id); };
 
   function inject() {
     const a = A();
-    if (!a || a.type !== "event" || !a.dstop || !V[a.dstop] || a.dstopDone || a.tsRite || a.monster) return;
+    if (!a || a.type !== "event" || !a.dstop || !V[a.dstop] || a.dstopDone || a.tsVoiceTaken || a.tsRite || a.monster) return;
     const box = document.querySelector("#app .journey-stop .actions");
     if (!box || box.querySelector(".tsv-voices")) return;
     const who = voicesFor(a.dstop);
