@@ -83,7 +83,11 @@
       `<nav class="tsmd-links" aria-label="More">${links.map(([k, t]) => `<button type="button" data-go="${k}">${esc(t)}</button>`).join("")}</nav>`;
     box.addEventListener("click", (e) => {
       const b = e.target.closest("[data-go]");
-      if (b) go(b.dataset.go, sec);
+      if (!b) return;
+      try { go(b.dataset.go, sec); } catch (err) {
+        console.error("Menu " + b.dataset.go, err);
+        try { toast("That didn't open: " + (err && err.message) + " — tell Claude this line."); } catch (e2) {}
+      }
     });
     sec.appendChild(box);
     // the thin gold frame around the screen

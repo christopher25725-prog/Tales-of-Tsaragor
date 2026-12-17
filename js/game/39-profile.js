@@ -41,9 +41,9 @@
     const P = (() => { try { return TS_STORE.profiles(); } catch (e) { return null; } })();
     const me = P?.list?.find((p) => p.id === P.active);
     const runs = Math.max(o.runs || 0, hist.length), wins = Math.max(o.wins || 0, hist.filter((h) => h.win).length);
-    const iron = window.tsIron?.();
+    let iron = null; try { iron = window.tsIron?.(); } catch (e) {}
     const first = hist.reduce((m, h) => (h.date && (!m || h.date < m) ? h.date : m), story().origin?.at || 0);
-    const line = [iron?.total ? iron.name : "", `Chapter ${window.tsStoryChapter?.() || 1} of 9`, first ? `on the road since ${date(first)}` : ""].filter(Boolean).join(" · ");
+    const line = [iron?.total ? iron.name : "", `Chapter ${(() => { try { return window.tsStoryChapter?.() || 1; } catch (e) { return 1; } })()} of 9`, first ? `on the road since ${date(first)}` : ""].filter(Boolean).join(" · ");
     const origin = (FACE[story().origin?.who] || FACE.none)[1];
     const big = [[runs, "companies sent"], [wins, "came back"], [Math.max(S.battles || 0, o.battles || 0), "battles won"], [S.bestAct ? "Act " + ROMAN[Math.min(2, S.bestAct - 1)] : "—", "furthest"]];
     const ach = window.tsAchievements || [], got = ach.filter((a) => S.ach?.[a[0]]).length;
@@ -123,10 +123,16 @@
     screen = "profile";
     try { closeModal(); } catch (e) {}
     try { header(); } catch (e) {}
-    const S = window.tsRecords ? window.tsRecords() : {};
-    const o = TS_STORE.get("profile") || {};
-    const hist = Array.isArray(M?.history) ? M.history : [];
-    $("#app").innerHTML = `<section class="ts-profile tsr-profile tspf">${head(S, o, hist)}${tab === "ach" ? medals(S, o) : record(S, o, hist)}<button class="tspf-back" onclick="menu()">← Main menu</button></section>`;
+    let S = {}, o = {}, hist = [];
+    try { S = (window.tsRecords ? window.tsRecords() : {}) || {}; } catch (e) { console.error("Profile records", e); }
+    try { o = TS_STORE.get("profile") || {}; } catch (e) {}
+    try { hist = Array.isArray(M?.history) ? M.history.filter(Boolean) : []; } catch (e) {}
+    // each part on its own: one bad record must never stop the whole page from opening
+    const errs = [];
+    const safe = (fn, label) => { try { return fn(); } catch (e) { console.error("Profile " + label, e); errs.push(label + ": " + (e && e.message)); return ""; } };
+    const body = safe(() => head(S, o, hist), "header") + (tab === "ach" ? safe(() => medals(S, o), "achievements") : safe(() => record(S, o, hist), "record"));
+    const note = errs.length ? `<p class="tspf-error">Part of your record couldn't be read (${esc(errs.join(" · "))}). Tell Claude this line.</p>` : "";
+    $("#app").innerHTML = `<section class="ts-profile tsr-profile tspf">${body}${note}<button class="tspf-back" onclick="menu()">← Main menu</button></section>`;
     const sec = document.querySelector("#app .tspf");
     sec?.addEventListener("click", (e) => {
       const c = e.target.closest("[data-cat]"), m = e.target.closest("[data-pick]");
