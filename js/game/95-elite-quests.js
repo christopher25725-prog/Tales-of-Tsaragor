@@ -293,6 +293,8 @@
      (not necessarily together). One such scene per visit, and never for a quest that already
      moved in the run just played. */
   const met = (card) => !!story().questMet?.[card] || !!story().el?.[EID[card]]?.met;
+  // a freed elite has left the loop: their quest waits for the tales after the Morning (93)
+  const gone = (card) => !!story().freed?.[card] && !story().morning;
   TS_EVENTS.on("run:start", () => {
     if (!R || R.tsPrologue) return;
     setStory((S) => { S.questRun = (S.questRun || 0) + 1; });
@@ -306,11 +308,11 @@
     if (window.__autoKeep) return;
     const now = story().questRun || 0;
     const ready = Object.entries(Q).filter(([eid, q]) => {
-      if (done(eid) || !met(CARD[eid])) return false;
+      if (done(eid) || !met(CARD[eid]) || gone(CARD[eid])) return false;
       const S = st(eid);
       if ((S.run || 0) >= now && S.step > 0) return false;
       const [need] = q.steps[S.step];
-      return need.startsWith("with:") && met(need.slice(5));
+      return need.startsWith("with:") && met(need.slice(5)) && !gone(need.slice(5));
     });
     if (!ready.length) return;
     const [eid, q] = ready[Math.floor(Math.random() * ready.length)];
@@ -348,8 +350,9 @@
         }
       }
       if (k === "stop" && !lean["s" + R.act]) {
-        const node = (R.route || []).flat().find((n) => !n.done && n.type === "event" && n.dstop && n.dstop !== v && n.row > R.row);
-        if (node) { node.dstop = v; lean["s" + R.act] = eid; }
+        const node = (R.route || []).flat().find((n) => !n.done && n.type === "event" && n.dstop && n.dstop !== v && !n.tsRite && !n.monster && !n.dstopDone && n.row > R.row);
+        const any = node || (R.route || []).flat().find((n) => !n.done && n.type === "event" && !n.dstop && !n.tsRite && !n.monster && !Object.keys(n).some((x) => /^ts[A-Z]/.test(x)) && n.row > R.row);
+        if (any) { any.dstop = v; lean["s" + R.act] = eid; }
       }
     }
   });
@@ -402,7 +405,8 @@
   function questHtml(eid) {
     const q = Q[eid], s = st(eid).step;
     const steps = q.steps.map(([need, hint], i) => `<li class="${i < s ? "on" : i === s ? "next" : ""}">${i < s ? "✦" : i === s ? "◇" : "·"} ${i <= s ? esc(i < s ? hint.replace(/\.$/, "") + "." : hint) : "…"}${i === s && need.startsWith("with:") ? ` <em>Both in one run, or at the Boar once each has ridden with you.</em>` : ""}</li>`).join("");
-    return `<div class="tsq-codex"><small>QUEST · ${esc(q.name.toUpperCase())} · ${Math.min(s, 3)} / 3</small><p>${esc(q.want)}</p><ol>${steps}</ol></div>`;
+    const away = s < 3 && story().freed?.[CARD[eid]] && !story().morning ? `<p class="tsq-away">Freed from the loop. The rest of this quest waits for the tales told after the Morning.</p>` : "";
+    return `<div class="tsq-codex"><small>QUEST · ${esc(q.name.toUpperCase())} · ${Math.min(s, 3)} / 3</small><p>${esc(q.want)}</p><ol>${steps}</ol>${away}</div>`;
   }
   const priorCodex = window.codex;
   window.codex = codex = function (tab) {

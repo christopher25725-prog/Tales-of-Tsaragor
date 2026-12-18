@@ -759,6 +759,13 @@
     return { cls: "", text: "Hits " + (C[t.id]?.name || "a unit") + " for " + dmg + extra };
   }
 
+  // layout sizes that only change when the window (or the zoom) does
+  const sizes = new Map();
+  function sizeOf(k, node, prop) {
+    const key = k + "|" + window.innerWidth + "x" + window.innerHeight + "|" + document.body.className + "|" + (node.closest("section")?.className || "") + "|" + (typeof B !== "undefined" && B ? (B.allies || []).length : 0);
+    if (!sizes.has(key)) { if (sizes.size > 40) sizes.clear(); sizes.set(key, node[prop]); }
+    return sizes.get(key);
+  }
   function apply() {
     const sec = document.querySelector("#app section.battle.act-battle");
     if (!sec || typeof B === "undefined" || !B) return;
@@ -890,14 +897,16 @@
       const need = n * 104 + 70;
       // playtest 2026-12-17: the hand is what you read most on your turn, so it gets more room
       const big = typeof O !== "undefined" && !!O.bigCards; // Options › Large hand cards (off by default)
-      const hz = Math.max(0.6, Math.min(big ? 1.5 : 1.25, handBox.clientWidth / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / (big ? 760 : 960))).toFixed(3);
+      // perf 2026-12-19: the box only changes size with the window, so measure it once per size
+      const hw = sizeOf("hand", handBox, "clientWidth");
+      const hz = Math.max(0.6, Math.min(big ? 1.5 : 1.25, hw / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / (big ? 760 : 960))).toFixed(3);
       if (sec.style.getPropertyValue("--tsx-hand-zoom") !== hz) sec.style.setProperty("--tsx-hand-zoom", hz);
     }
 
     // ── unit size: scale cards to the height the board rows actually have
     const slot = sec.querySelector(".formation-slot");
     if (slot && window.innerWidth > 900) {
-      const z = Math.max(0.55, Math.min(1.25, (slot.clientHeight - 6) / 256, (slot.clientWidth - 4) / 152)).toFixed(3);
+      const z = Math.max(0.55, Math.min(1.25, (sizeOf("slotH", slot, "clientHeight") - 6) / 256, (sizeOf("slotW", slot, "clientWidth") - 4) / 152)).toFixed(3);
       if (sec.style.getPropertyValue("--tsx-unit-zoom") !== z) sec.style.setProperty("--tsx-unit-zoom", z);
     }
 
