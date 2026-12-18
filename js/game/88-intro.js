@@ -2,20 +2,24 @@
    A short intro when the game starts (2026-12-18). Part 88, loads after 87-captain-arcs.js
    (55-ui-scale.js stays last).
 
-   About 25 seconds, drawn in the page from the game's own art (no video file): five scenes of the
-   night of the fire, each slowly drifting while one line fades in, then the title. Click, press any
+   About 28 seconds, drawn in the page from the game's own art (no video file): six scenes like a
+   trailer for the game (not the prologue's pictures), each slowly drifting while one line fades in,
+   then the title. Click, press any
    key, or "Skip" to go straight to the menu. Plays once each time the game is opened (not on every
    return to the menu). Options › Reading: "Intro when the game starts" turns it off, and
    "Watch the intro" plays it again. */
 (function () {
+  // a trailer for the game itself (not the prologue's pictures): the Boar, contracts, the companies,
+  // elites and pacts, the Golden Guard, the bells
   const SCENES = [
-    ["assets/76955abe97b2.webp", "Fifteen years ago, a mercenary camp sat by the river at Tsaragor."],
-    ["assets/7124a112dfd6.webp", "That night, someone opened the river gate."],
-    ["assets/c921e878f207.webp", "By morning the camp was ash, and three hundred names were gone."],
-    ["assets/bb4851f52d31.webp", "Something under the mountain was paid for every one of them."],
-    ["assets/76ab9ffb2050.webp", "You don't remember the end of that night. But every road still leads back to the Horned Boar."],
+    ["assets/9ca6556be592.webp", "Every road starts at the Horned Boar. Same stool. Same mud. Same glass."],
+    ["assets/ba4c27baf8ff.webp", "Take a contract. Lead a company of sellswords out into the Ashen March."],
+    ["assets/d5db0e286acb.webp", "Four companies, twelve captains. Build them, bleed them, bring them home."],
+    ["assets/abcd88359098.webp", "Elites to hire, rites to earn, and pacts you'll wish you'd never made.", "center 18%"],
+    ["assets/cfbe0861e655.webp", "Helion is waiting somewhere on the road. He always is.", "center 25%"],
+    ["assets/de1c0fe84a6c.webp", "Ring the bells. Or break the loop."],
   ];
-  const SCENE_MS = 4600;
+  const SCENE_MS = 4200;
   const abs = (u) => { try { return new URL(u, document.baseURI).href; } catch (e) { return u; } };
   let el = null, timer = [], playing = false;
 
@@ -41,7 +45,7 @@
     el = document.createElement("div");
     el.className = "tsin";
     el.innerHTML =
-      SCENES.map(([a, t], i) => `<div class="tsin-scene tsin-d${i % 2}" style="background-image:url('${abs(a)}')"><p>${t}</p></div>`).join("") +
+      SCENES.map(([a, t, pos], i) => `<div class="tsin-scene tsin-d${i % 2}" style="background-image:url('${abs(a)}')${pos ? `;background-position:${pos}` : ""}"><p>${t}</p></div>`).join("") +
       `<div class="tsin-title"><span class="tsin-mark">✣</span><h1>Tales of Tsaragor</h1><small>A MERCENARY CHRONICLE</small></div>` +
       `<button class="tsin-skip" type="button">Skip ›</button>`;
     document.body.appendChild(el);
