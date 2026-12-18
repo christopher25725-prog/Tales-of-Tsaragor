@@ -2656,3 +2656,8 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .tsa4-count { font-style: italic; color: #e6d7b8; }
 .tsa4-scene { position: fixed; inset: 0; z-index: 66; background: #0b0908 center / cover no-repeat; opacity: 0; transition: opacity .6s; pointer-events: none; }
 .tsa4-scene.on { opacity: 1; }
+/* ts-dev-tools (83) */
+.ts-dev-hub .tsdv-grid { margin-top: 18px; }
+.ts-dev-hub .tsdv-note { margin: 2px 0 8px; opacity: .75; font-size: 14px; }
+.ts-dev-hub .tsdv-elites button, .ts-dev-hub .tsdv-bosses button { font-size: 13px; padding: 5px 9px; }
+#ts-dev-toolbar .tsdv-cheats { display: inline-flex; gap: 6px; margin-left: 10px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.25); }
