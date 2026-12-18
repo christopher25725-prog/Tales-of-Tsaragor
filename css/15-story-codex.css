@@ -2661,3 +2661,8 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .ts-dev-hub .tsdv-note { margin: 2px 0 8px; opacity: .75; font-size: 14px; }
 .ts-dev-hub .tsdv-elites button, .ts-dev-hub .tsdv-bosses button { font-size: 13px; padding: 5px 9px; }
 #ts-dev-toolbar .tsdv-cheats { display: inline-flex; gap: 6px; margin-left: 10px; padding-left: 10px; border-left: 1px solid rgba(255,255,255,.25); }
+/* ts-epilogue (86) */
+.tsep { margin: 18px auto 0; max-width: 720px; padding: 14px 18px; border: 1px solid rgba(216, 178, 90, .55); border-radius: 6px; background: rgba(20, 15, 10, .72); text-align: left; display: grid; gap: 8px; }
+.tsep small { letter-spacing: 2px; color: #d8b25a; font-size: 12px; }
+.tsep p { margin: 0; font-family: "Crimson Text", Georgia, serif; font-size: 19px; font-style: italic; color: #eadcc0; line-height: 1.45; }
+.tsep i { justify-self: end; font-style: normal; letter-spacing: 2px; font-size: 11px; color: #b59a6a; }

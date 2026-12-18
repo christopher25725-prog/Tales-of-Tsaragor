@@ -234,6 +234,7 @@
       q = [...lines.map(([w, t]) => [w === "me" ? me : w, t]), capLine(mood)];
     }
     st[card] = { beat, act: R.act };
+    if (B) B.tsArcTold = true; // 87-captain-arcs waits for the next fight
     save();
     setStory((s) => {
       s.arcs = s.arcs || {};

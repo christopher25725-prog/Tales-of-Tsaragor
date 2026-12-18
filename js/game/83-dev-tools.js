@@ -77,6 +77,10 @@
   <div class="ts-dev-buttons">${["I", "II", "III", "fell"].map((b) => btn(`tsArcTell('${sel}','${b}')`, b === "fell" ? "If they fall" : "Part " + b)).join("")}${btn(`tsArcEnded('${sel}')`, "Offer to free them")}</div>` : `<p class="tsdv-note">Add an elite to the deck first.</p>`}
   <h2>Freedom · ${freed} freed</h2>
   <div class="ts-dev-buttons">${btn("tsDevFree('none')", "Nobody freed")}${btn("tsDevFree('one')", "One freed")}${btn("tsDevFree('half')", "Half freed")}${btn("tsDevFree('all')", "Everyone freed")}${btn("tsDevKeepsakes()", "Keepsake picker")}${btn("tsDevBoar()", "The Boar remembers")}</div>
+  <h2>Your captain's story</h2>
+  <div class="ts-dev-buttons">${["I", "II", "III"].map((b) => btn(`tsCapArcTell('${b}')`, "Part " + b)).join("")}</div>
+  <h2>What you carried · ${esc(TS_STORE.get("story").origin?.carried || "nothing")}</h2>
+  <div class="ts-dev-buttons">${["coin", "bell", "nail"].map((c) => btn(`tsDevCarry('${c}')`, c[0].toUpperCase() + c.slice(1))).join("")}${btn("tsDevEpilogue()", "Preview the epilogue")}</div>
   <h2>Memories of the night</h2>
   <div class="ts-dev-buttons">${[1, 2, 3, 4, 5, 6].map((n) => btn(`tsMemoryShow(${n})`, "Memory " + n)).join("")}</div>
   <h2>Act IV</h2>
@@ -130,6 +134,16 @@
     if (how === "all") window.__tsAllFree = true; else delete window.__tsAllFree;
     toast(n ? n + " elites free (sandbox only)" : "Nobody is free");
     back();
+  };
+  window.tsDevCarry = function (c) {
+    TS_STORE.update("story", (s) => { s.origin = { ...(s.origin || {}), carried: c }; });
+    R.tsKeep = R.tsKeep || [];
+    TS_EVENTS.emit("run:start", { company: R.company, captain: R.captain });
+    back();
+  };
+  window.tsDevEpilogue = function () {
+    const ls = window.tsEpilogueLines?.() || [];
+    modal(`<div class="tsep"><small>WHAT THE ROAD REMEMBERS</small>${ls.length ? ls.map((l) => `<p>${esc(l)}</p>`).join("") : "<p>Nothing yet: make some memory choices, free an elite, or pick what you carried.</p>"}<i>THE KEEPER</i></div>`);
   };
   window.tsDevKeepsakes = function () {
     if (!Object.keys(window.tsFreed?.() || {}).length) return toast("Free someone first.");
