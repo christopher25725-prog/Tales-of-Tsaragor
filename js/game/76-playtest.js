@@ -112,7 +112,8 @@
     return priorEnd.apply(this, arguments);
   };
   window.tsTogglePin = function (i) {
-    if (!B || B.tsKeepMode || !B.hand[i]) return;
+    if (!B || !B.hand[i]) return;
+    if (B.tsKeepMode) return play(i); // after End Turn: right-click picks a card to keep, like a left-click
     const id = B.hand[i];
     if (retained(id)) return toast("Retain: this card stays in your hand anyway.");
     const pins = pinned();
