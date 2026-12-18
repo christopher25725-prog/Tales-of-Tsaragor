@@ -15,6 +15,9 @@
    ════════════════════════════════════════════════════════════════════ */
 (function () {
   const POSITIONAL = /\b(left|right|beside|next to|neighbou?r|adjacent|every empty|each empty|its field|their field|in its place|across from)\b/i;
+  // only the sentence that summons decides: "Beasts next to it have +1 Attack. Deploy: summon a Wolf." lets you place the Wolf
+  const SUMMON = /\b(summon|call|raise|bring|put|place|return|create|add)\w*\b/i;
+  const positional = (text) => String(text).split(/(?<=[.!?])\s+/).filter((s) => SUMMON.test(s)).some((s) => POSITIONAL.test(s));
   let depth = 0;
 
   const placing = () => {
@@ -40,7 +43,7 @@
       let r;
       try { r = fn.apply(this, arguments); } finally { depth--; }
       if (!B || R?.over) return r;
-      if (src && C[src] && POSITIONAL.test(C[src].text || "")) return r;
+      if (src && C[src] && positional(C[src].text || "")) return r;
       const fresh = B.allies.filter((u) => u.hp > 0 && !before.has(u.uid) && !(kept != null && u.slot === kept));
       if (fresh.length && freeFields().length) {
         (B.tsPlace ??= []).push(...fresh.map((u) => u.uid));
