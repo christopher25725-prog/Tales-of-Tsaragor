@@ -1135,8 +1135,8 @@
     ts_cap_24: "assets/8f0c43a07494.jpg",
     ts_cap_25: "assets/c47babd1dbbb.jpg",
     ts_cap_26: "assets/bea195e5b6cd.jpg",
-    ts_cap_27: "assets/cd28bf88519f.jpg",
-    ts_cap_28: "assets/a5cef04b24ca.jpg",
+    ts_cap_27: "assets/e502fe98a9b4.webp", // was the Wildhorn Stag picture
+    ts_cap_28: "assets/9cf06f895c52.webp", // was the Wildhorn Stag picture
     ts_cap_29: "assets/78aa54cab281.jpg",
     ts_cap_30: "assets/8bcee31dd367.webp",
     ts_cap_31: "assets/ceb5c4b9b599.jpg",
