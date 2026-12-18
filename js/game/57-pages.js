@@ -285,8 +285,9 @@
         lever("ts-turn-animation-toggle", "Turn animations", "The banner when a turn begins.", O.turnAnimations !== false, "turns") +
         lever("tsop-bigcards", "Large hand cards", "Bigger cards in your hand and bigger Attack and Health numbers.", !!O.bigCards, "bigCards") +
       `</section><section><h3>Reading</h3>` +
+        lever("tsop-intro", "Intro when the game starts", "The short opening before the main menu. Click or press any key to skip it.", !O.noIntro, "intro") +
         lever("tsop-large", "Larger reading text", "For story scenes and card text.", !!O.largeText, "largeText") +
-        `<div class="tsop-links"><button type="button" data-act="help">How to Play <span>▸</span></button><button type="button" data-act="credits">Music credits <span>▸</span></button></div>` +
+        `<div class="tsop-links"><button type="button" data-act="help">How to Play <span>▸</span></button><button type="button" data-act="credits">Music credits <span>▸</span></button><button type="button" onclick="tsIntro(true)">Watch the intro <span>▸</span></button></div>` +
       `</section></div><p class="tsop-note">Preferences, captain unlocks and your current run are saved in this browser. <button type="button" class="tsop-dev" data-act="dev">Developer mode</button></p></div>${close}`;
   }
   function act(e) {
@@ -298,6 +299,7 @@
       case "sound": case "motion": case "largeText": O[t.dataset.act] = !O[t.dataset.act]; persist(OPT_KEY, O); prefs(); return render();
       case "music": toggleMusic(); return render();
       case "turns": O.turnAnimations = O.turnAnimations === false; persist(OPT_KEY, O); return render();
+      case "intro": O.noIntro = !O.noIntro; persist(OPT_KEY, O); return render();
       case "bigCards": O.bigCards = !O.bigCards; persist(OPT_KEY, O); prefs(); if (typeof B !== "undefined" && B) renderBattle(); return render();
       case "help": return help();
       case "credits": page = "credits"; return render();

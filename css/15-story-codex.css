@@ -2666,3 +2666,21 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .tsep small { letter-spacing: 2px; color: #d8b25a; font-size: 12px; }
 .tsep p { margin: 0; font-family: "Crimson Text", Georgia, serif; font-size: 19px; font-style: italic; color: #eadcc0; line-height: 1.45; }
 .tsep i { justify-self: end; font-style: normal; letter-spacing: 2px; font-size: 11px; color: #b59a6a; }
+/* ts-intro (88): the opening when the game starts */
+.tsin { position: fixed; inset: 0; z-index: 10000; background: #070605; cursor: pointer; overflow: hidden; opacity: 1; transition: opacity .7s; }
+.tsin.tsin-out { opacity: 0; pointer-events: none; }
+.tsin-scene { position: absolute; inset: -4%; background: center / cover no-repeat; opacity: 0; transform: scale(1.04); transition: opacity 1.4s ease, transform 6.5s linear; }
+.tsin-scene.tsin-d1 { transform: scale(1.1) translateX(1.5%); }
+.tsin-scene.on { opacity: 1; transform: scale(1.12); }
+.tsin-scene.tsin-d1.on { transform: scale(1.04) translateX(-1.5%); }
+.tsin-scene.off { opacity: 0; }
+.tsin-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,6,5,.88) 0%, rgba(7,6,5,.45) 42%, rgba(7,6,5,.1) 70%), linear-gradient(0deg, rgba(7,6,5,.7), transparent 40%); }
+.tsin-scene p { position: absolute; z-index: 1; left: 9%; bottom: 17%; max-width: 640px; margin: 0; font-family: "Cardo", "Crimson Text", Georgia, serif; font-size: 34px; line-height: 1.35; color: #efe2c6; text-shadow: 0 2px 14px rgba(0,0,0,.9); opacity: 0; transform: translateY(10px); transition: opacity 1.2s ease .7s, transform 1.4s ease .7s; }
+.tsin-scene.on p { opacity: 1; transform: none; }
+.tsin-scene.off p { opacity: 0; transition-delay: 0s; }
+.tsin-title { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; opacity: 0; transition: opacity 1.6s ease; background: radial-gradient(ellipse at center, rgba(40,28,14,.35), transparent 65%); }
+.tsin-title.on { opacity: 1; }
+.tsin-title h1 { margin: 0; font-family: "Cardo", Georgia, serif; font-variant: small-caps; font-weight: 400; font-size: 92px; letter-spacing: 6px; color: #e2bd73; text-shadow: 0 0 30px rgba(226, 189, 115, .25); }
+.tsin-title small { letter-spacing: 8px; color: #b59a6a; font-size: 16px; }
+.tsin-mark { font-size: 34px; color: #e2bd73; }
+.tsin-skip { position: absolute; right: 28px; bottom: 24px; z-index: 2; background: rgba(20,15,10,.6); border: 1px solid rgba(216,178,90,.45); color: #e6d7b8; padding: 6px 14px; font-size: 15px; letter-spacing: 1px; }
