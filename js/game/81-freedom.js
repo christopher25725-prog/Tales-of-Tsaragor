@@ -241,6 +241,24 @@
     if (q.length) setTimeout(() => (window.tsWhenDialogueIdle ? window.tsWhenDialogueIdle(() => say(q)) : say(q)), 900);
   });
 
+  /* ── one thing a night at the inn: an elite's own business (Garran's wages, Tamsin's loan, buying Bram
+     back…) ends the evening too. Only talking around the fire is free. ── */
+  if (typeof window.tsInn === "function") {
+    const priorInn = window.tsInn;
+    window.tsInn = function () {
+      const a = R?.active, gold = R?.gold, deck = R?.deck?.length;
+      const r = priorInn.apply(this, arguments);
+      if (a && a.type === "camp" && R.active === a && (R.gold !== gold || R.deck.length !== deck)) {
+        try { save(); } catch (e) {}
+        // a rite may have opened its offer: let that finish first
+        const done = () => { if (R?.active === a && !a.done) camp("rest"); };
+        if (document.querySelector("#modal:not(.hidden)")) { const iv = setInterval(() => { if (!document.querySelector("#modal:not(.hidden)")) { clearInterval(iv); done(); } }, 300); }
+        else done();
+      }
+      return r;
+    };
+  }
+
   /* ── achievements ── */
   const ACH = window.tsAchievements;
   if (Array.isArray(ACH)) {

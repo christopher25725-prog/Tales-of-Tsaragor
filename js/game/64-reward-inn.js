@@ -12,7 +12,8 @@
      · A meter in the deck panel shows how the company leans across the captain's three styles.
    The inn:
      · The story stays as it is (chapter scenes and elite beats).
-     · Every card that has done its deed trains tonight, and that no longer ends the evening.
+     · Every card that has done its deed trains tonight. Since 2026-12-18 everything at the inn ends the
+       night (one thing a night), except talking around the fire.
      · Resting is always part of the night: "Sleep and march on" rests and ends the visit.
      · One thing for the evening: drill a green card (train one that hasn't done its deed),
        hire a blade (a Seasoned card for 30 gold), a long feast (+5 maximum health) or a quiet
@@ -237,7 +238,8 @@
       a.tsxTrained = false;
       const r = priorClose.apply(this, arguments);
       save();
-      if (screen === "stop" && R.active === a) showStop();
+      // one thing a night (2026-12-18): training your deeds ends the evening too
+      if (screen === "stop" && R.active === a) camp("rest");
       return r;
     }
     return priorClose.apply(this, arguments);
@@ -246,7 +248,7 @@
   window.showInnTraining = showInnTraining = function () {
     const r = priorShowTraining.apply(this, arguments);
     if (innProper())
-      document.querySelectorAll("#modal button").forEach((b) => { if (/Done for the night/.test(b.textContent)) b.textContent = "Back to the inn"; });
+      document.querySelectorAll("#modal button").forEach((b) => { if (/Back to the inn/.test(b.textContent)) b.textContent = "Done for the night"; });
     return r;
   };
   window.tsInnDrill = () => innProper() && chooseCardModal("inn", "Drill a green card", "Train one card that hasn't done its deed yet. Then the company sleeps.");
