@@ -2713,3 +2713,22 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 /* ── after the Morning (93) ── */
 .tsam-sun{color:#f2c35b;text-shadow:0 0 12px #f2c35b88}
 .tsmd-title p.tsam-sub{color:#f2c35b}
+
+/* ── the Tolls in the Codex (94) ── */
+.cxtl{display:grid;gap:12px;margin-top:12px}
+.cxtl-head{min-height:120px;border-radius:8px;background-size:cover;background-position:center 40%;display:flex;align-items:flex-end;overflow:hidden}
+.cxtl-head>div{padding:14px 18px;background:linear-gradient(transparent,#000c);width:100%}
+.cxtl-head small,.cxtl-row small{letter-spacing:.14em;color:#c9a86a;font-size:11px}
+.cxtl-head p{margin:4px 0 0;color:#eadcc0}
+.cxtl-row{border:1px solid rgba(201,168,106,.28);border-radius:8px;padding:12px 16px;background:rgba(20,15,10,.55)}
+.cxtl-row header{display:flex;gap:12px;align-items:center;justify-content:flex-start;padding:0;margin:0;border:0;text-align:left}
+.cxtl-n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #c9a86a;color:#f0d9a8;font-family:Georgia,serif}
+.cxtl-won .cxtl-n{background:#c9a86a;color:#1a140e}
+.cxtl-locked{opacity:.55}
+.cxtl-row h4{margin:2px 0 0;font-size:19px;color:#f0d9a8}
+.cxtl-row p{margin:8px 0 0}
+.cxtl-dim{color:#9c8a6a;font-style:italic}
+.cxtl-cards{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;zoom:.62}
+.cxtl-wit{margin-top:10px;padding:10px 12px;border-left:2px solid #b8955e;background:#0005;display:grid;gap:4px}
+.cxtl-wit b{color:#f0d9a8}
+.cxtl-btn{justify-self:start;background:#3a2e22;border:1px solid #7a6040;color:#f0d9a8;border-radius:5px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
