@@ -20,7 +20,8 @@
   const isFree = (card) => !!freed()[card];
   const ARCS = () => Object.keys(window.tsRunArcs || {});
   const freedCount = () => Object.keys(freed()).filter((c) => ARCS().includes(c)).length;
-  const slots = () => { const n = freedCount(), all = ARCS().length || 29; return n >= Math.ceil(all / 2) ? 2 : n >= 1 ? 1 : 0; };
+  // after the Morning (92): a third slot, for the tales told after the loop broke
+  const slots = () => { const n = freedCount(), all = ARCS().length || 29; return story().morning ? 3 : n >= Math.ceil(all / 2) ? 2 : n >= 1 ? 1 : 0; };
   window.tsFreed = freed;
   window.tsFreedCount = freedCount;
 
@@ -99,6 +100,8 @@
       let enc = priorChoose.apply(this, arguments);
       const a = R?.active;
       if (!a || a.type !== "elite" || !enc?.champion) return enc;
+      // after the Morning, every run is a tale of the old road: the freed are on it again
+      if (story().morning) return enc;
       const roster = window.tsEliteRoster || [];
       const e = roster.find((x) => x.id === enc.champion);
       if (!e || !isFree(e.card) || a.tsGold === "elite") return enc;
