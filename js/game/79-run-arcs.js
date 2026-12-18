@@ -242,7 +242,8 @@
       s.arcs[card] = [...seen];
     });
     R.journal?.push(`${String(C[card]?.name || card).split(",")[0]}: ${beat === "fell" ? "fell in battle" : "part " + beat + " of their story"}.`);
-    window.tsWhenDialogueIdle ? window.tsWhenDialogueIdle(() => say(q.filter(Boolean))) : say(q.filter(Boolean));
+    const then = beat === "III" ? () => window.tsArcEnded?.(card) : undefined; // 81-freedom: let them go?
+    window.tsWhenDialogueIdle ? window.tsWhenDialogueIdle(() => say(q.filter(Boolean), then)) : say(q.filter(Boolean), then);
     window.tsCheckAchievements?.();
   }
 

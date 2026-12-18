@@ -2633,3 +2633,19 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .journey-stop .tsv-voice button { justify-self: start; }
 .tsv-hidden-rite, .tsv-hidden-rite em { font-style: italic; opacity: .7; }
 .tspf .tspf-error { margin: 18px auto; max-width: 900px; padding: 10px 14px; border: 1px solid #b3261e; border-radius: 6px; color: #f0c9c0; background: rgba(60, 14, 10, .6); font-size: 14px; }
+/* ts-freedom (81): letting an elite go, and the keepsakes of the freed */
+.tsfr, .tsks { display: grid; gap: 12px; max-width: 760px; text-align: left; }
+.tsfr small, .tsks small { letter-spacing: 2px; color: #d8b25a; font-size: 12px; }
+.tsfr h2, .tsks h2 { margin: 0; }
+.tsfr-keep { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid rgba(216, 178, 90, .5); border-radius: 6px; background: rgba(28, 20, 12, .6); }
+.tsfr-keep span { font-style: italic; color: #e6d7b8; }
+.tsfr-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.tsks-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; max-height: 60vh; overflow: auto; }
+.tsks-item { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 8px 10px; border: 1px solid rgba(216, 178, 90, .35); border-radius: 6px; background: rgba(28, 20, 12, .55); opacity: .75; }
+.tsks-item.on { opacity: 1; border-color: #e0b862; box-shadow: 0 0 0 2px rgba(224, 184, 98, .35) inset; }
+.tsks-item img { width: 56px; height: 56px; object-fit: cover; object-position: top; border-radius: 4px; flex: none; }
+.tsks-item span { display: grid; gap: 3px; }
+.tsks-item i { color: #e6d7b8; font-size: 14px; }
+.tsks-item small { letter-spacing: 0; font-size: 12px; color: #b59a6a; }
+.tsks-go { justify-self: end; }
+.tsks-item i, .tsks-item small, .tsfr-keep span { font-variant: normal; text-transform: none; font-family: "Crimson Text", Georgia, serif; font-size: 15px; }
