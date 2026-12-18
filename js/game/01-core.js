@@ -849,9 +849,10 @@ function battleHandCard(id, index) {
     id,
     (cost <= B.energy ? "playable" : "exhausted") + (tsDeployChoice === index ? " chosen" : ""),
   );
+  // show the real cost after any discount (Fresh Blood, Hit and Run, free Commands…), not always 0
   return cost === C[id].cost
     ? html
-    : html.replace(/<span class="cost">[^<]*<\/span>/, '<span class="cost" title="Fresh Blood">0</span>');
+    : html.replace(/<span class="cost">[^<]*<\/span>/, `<span class="cost ts-cost-${cost < C[id].cost ? "down" : "up"}" title="${freshBloodDiscount(id) ? "Fresh Blood" : cost < C[id].cost ? "Cheaper this battle" : "Costs more"}">${cost}</span>`);
 }
 function payBase(i) {
   const id = B.hand[i],
