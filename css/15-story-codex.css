@@ -2649,3 +2649,8 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .tsks-item small { letter-spacing: 0; font-size: 12px; color: #b59a6a; }
 .tsks-go { justify-self: end; }
 .tsks-item i, .tsks-item small, .tsfr-keep span { font-variant: normal; text-transform: none; font-family: "Crimson Text", Georgia, serif; font-size: 15px; }
+/* ts-act-four (82) */
+.tsa4 { display: grid; gap: 10px; max-width: 640px; text-align: left; }
+.tsa4 small { letter-spacing: 2px; color: #d8b25a; font-size: 12px; }
+.tsa4 h2 { margin: 0; }
+.tsa4-count { font-style: italic; color: #e6d7b8; }

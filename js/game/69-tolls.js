@@ -9,7 +9,7 @@
      4 Wax       elite fights: enemy units arrive with 2 Armor, the commander has 20% more health
      5 Blood     start 8 maximum health lower, with the curse Fifteen Years in your deck
      6 Ledger    commanders give an order every turn (59 reads R.toll)
-     7 Last Toll Act IV: the Bell Road, ending at Helion under the bells; bosses 10% more health
+     7 Last Toll  bosses 10% more health (Act IV now opens with your first freed elite: 82-act-four.js)
    Texts and cards are first drafts: Christopher will rework them. */
 (function () {
   const story = () => TS_STORE.get("story") || {};
@@ -45,7 +45,7 @@
     { name: "Wax", hard: "In elite fights, enemy units arrive with 2 Armor and +1 Attack, and the commander has 20% more health." },
     { name: "Blood", hard: "Start with 8 less maximum health and the curse Fifteen Years in your deck." },
     { name: "Ledger", hard: "Commanders give an order every turn." },
-    { name: "The Last Toll", hard: "Bosses have 10% more health. After the Abbey: Act IV, the Bell Road, and Helion under the bells." },
+    { name: "The Last Toll", hard: "Bosses have 10% more health." },
   ];
   window.TS_TOLLS = TOLLS;
 
