@@ -52,8 +52,8 @@
       ts_elite_sistervale: ["She sings. No sound. The arrow eases out on its own.", "Let Sister Vale sing him still · heal 10, train Sister Vale", { heal: 10, up: true }, "He sleeps. So do you, a little, standing up. Everyone wakes up feeling better than they should."],
     },
     drill: {
-      "0.2": ["Straw men. Finally, a company that listens. Ranks! Again! Again!", "Kael drills the dummies · train a card, heal 5", { up: true, heal: 5 }, "Two hours. The dummies form perfect squares. So does the company, eventually."],
-      "2.1": ["Alone in a yard full of straw. Home, almost. Watch the third one. It's mine.", "Tariq duels the yard · train a card, +1 max health", { up: true, max: 1 }, "He cuts every dummy in half and bows to each. The yard sergeant asks his name and writes it down."],
+      "0.2": ["Straw men. Finally, a company that listens. Ranks! Again! Again!", "Kael drills the dummies · choose a recruit, heal 5", { card: true, heal: 5 }, "Two hours. The dummies form perfect squares. So does the company, eventually. One of the yard boys asks to come along."],
+      "2.1": ["Alone in a yard full of straw. Home, almost. Watch the third one. It's mine.", "Tariq duels the yard · +2 max health, +15 gold", { max: 2, gold: 15 }, "He cuts every dummy in half and bows to each. The yard sergeant asks his name and writes it down."],
       ts_elite_edris: ["Pikes go here, not there. No, there. You're wrong. Let me show you.", "Let Edris argue the drill · train Edris, heal 6", { up: true, heal: 6 }, "He argues with the sergeant for an hour. Wins on points. Then drills everyone his way."],
       ts_elite_mirelle: ["A yard, a sergeant, an empty pole. I'll fly it here. Just for an afternoon.", "Let Mirelle raise the empty banner · train Mirelle, +2 max health", { up: true, max: 2 }, "Nothing on the pole. Everyone salutes it anyway. You feel taller than you did this morning."],
       ts_elite_dorran: ["I don't sit. So I'll stand here and take hits. Line up.", "Let Dorran take the whole yard's blows · train Dorran, choose a card", { up: true, card: true }, "Two hundred blows on his shield. Not one gets through. A recruit asks to follow him. You let him."],
@@ -100,7 +100,7 @@
       ts_anders: ["Don't let her read me. Please. Read anyone else.", "Shield Anders from her · +1 tale, Corruption −1", { tale: 1, cleanse: 1 }, "She looks at him a long time anyway. Then at you. \"He carried it for you,\" she says. Nothing else."],
     },
     sergeant: {
-      "0.2": ["A drum and a list. That was me once. Give me the list. I'll pick.", "Kael picks the veterans · train two cards", { up: 2 }, "He reads the list like scripture. Picks two names. Both are better than the ones he didn't."],
+      "0.2": ["A drum and a list. That was me once. Give me the list. I'll pick.", "Kael picks a veteran · choose a recruit, +15 gold", { card: true, gold: 15 }, "He reads the list like scripture. Picks one name. Better than the ones he didn't. The sergeant pays him for the favour."],
       "3.1": ["Any of them hurt? I'll take the hurt ones. Nobody else will.", "Abram takes the wounded · choose a card, heal 10", { card: true, heal: 10 }, "Three wounded veterans. He patches all of them. One of them signs on out of plain gratitude."],
       ts_elite_mirelle: ["His drum's got our colours on it. Under the paint. That was my company.", "Let Mirelle claim the drum · train Mirelle, +25 gold", { up: true, gold: 25 }, "The sergeant gives it up without a word. He knew the banner. He thought she was dead."],
       torren_grey: ["The last man on his list. Same as me. I'll buy him a drink. Just one.", "Let Torren drink with him · train Torren, heal 8", { up: true, heal: 8 }, "Two grey men, backs to the wall, not talking. The best evening either of them has had in years."],

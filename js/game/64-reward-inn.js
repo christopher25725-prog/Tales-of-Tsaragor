@@ -108,7 +108,7 @@
       // a road card from the Keeper's regulars (30-keeper) keeps its place
       const special = out.find((id) => !(REWARDS[co] || []).includes(id) && !NEUTRAL.includes(id));
       if (special && !pick.includes(special)) pick[2] = special;
-      if (Math.random() < 0.25) {
+      if (R.act >= 1 && Math.random() < 0.25) { // Seasoned cards only from Act II on (2026-12-18)
         const at = shuffleA([0, 1, 2]).find((i) => pick[i] !== special && (REWARDS[co] || []).includes(pick[i]) && seasoned(pick[i]));
         if (at !== undefined) pick[at] = seasoned(pick[at]) || pick[at];
       }
@@ -121,13 +121,15 @@
 
   /* ════════ 3. training a card: shared by the reward screen and the inn ════════ */
   const trainable = (k) => typeof canTrainCard === "function" && canTrainCard(k) && !String(k).startsWith("trained:");
+  // after a fight only a card that has done its deed can train (2026-12-18): training is earned
+  const deedReady = (i) => { try { return !!window.TS_DEEDS?.recAt?.(i)?.ready; } catch (e) { return false; } };
   function suggestions(n = 3) {
     const co = R.company, top = strongest();
     const D = window.TS_DEEDS;
     const seen = new Set();
     return R.deck
       .map((k, i) => ({ k, i }))
-      .filter(({ k }) => trainable(k) && !seen.has(k) && seen.add(k))
+      .filter(({ k, i }) => trainable(k) && deedReady(i) && !seen.has(k) && seen.add(k))
       .map((x) => {
         let p = 0;
         try { const r = D?.recAt?.(x.i); const need = D?.need?.(x.k) || 1; p = r ? Math.min(1, (r.p || 0) / need) : 0; } catch (e) {}
@@ -139,7 +141,7 @@
   function chooseCardModal(ctx, title, sub) {
     const seen = new Set();
     const list = R.deck
-      .map((k, i) => (trainable(k) && !seen.has(k) && seen.add(k) ? `<button type="button" class="unit-button tsri-pickcard" onclick="tsTrainPaths(${i},'${ctx}')">${card(k)}</button>` : ""))
+      .map((k, i) => (trainable(k) && (ctx !== "reward" || deedReady(i)) && !seen.has(k) && seen.add(k) ? `<button type="button" class="unit-button tsri-pickcard" onclick="tsTrainPaths(${i},'${ctx}')">${card(k)}</button>` : ""))
       .join("");
     modal(`<h2>${esc(title)}</h2><p>${esc(sub)}</p><div class="grid">${list || "<p>No card can be trained.</p>"}</div>`, true);
   }
@@ -173,7 +175,7 @@
 
   /* ════════ 4. the reward screen ════════ */
   const plainFight = (rw) => rw && rw.stage === "card" && !rw.elite && !rw.boss;
-  window.tsRewardTrainAny = () => chooseCardModal("reward", "Train a card instead", "Pick any card from your deck and train it now, free of charge. You take no new card.");
+  window.tsRewardTrainAny = () => chooseCardModal("reward", "Train a card instead", "Only a card that has done its deed can train after a fight. Free of charge; you take no new card.");
   function meterHTML() {
     const L = window.tsStyleLean();
     if (!L.names.length) return "";
@@ -194,7 +196,10 @@
         return `<button type="button" class="tsri-sug" onclick="tsTrainPaths(${i},'reward')">${a ? `<img src="${esc(a)}" alt="">` : ""}<b>${esc(C[k].name)}</b><small>${hasUpgradePaths(k) ? Object.keys(cardUpgradePaths[k]).length + " ways to train" : "+1 / +1"}</small></button>`;
       })
       .join("");
-    const panel = `<div class="tsri-train"><div class="tsri-th"><span class="tssp-k">Or train a card instead</span><small>free · you take no new card</small></div><div class="tsri-sugs">${tiles}<button type="button" class="tsri-sug any" onclick="tsRewardTrainAny()"><b>Another card…</b><small>your whole deck</small></button></div></div>`;
+    const ready = R.deck.filter((k, i) => trainable(k) && deedReady(i)).length;
+    const panel = ready
+      ? `<div class="tsri-train"><div class="tsri-th"><span class="tssp-k">Or train a card instead</span><small>its deed is done · free · you take no new card</small></div><div class="tsri-sugs">${tiles}${ready > sug.length ? `<button type="button" class="tsri-sug any" onclick="tsRewardTrainAny()"><b>Another card…</b><small>${ready} deeds done</small></button>` : ""}</div></div>`
+      : `<div class="tsri-train tsri-none"><div class="tsri-th"><span class="tssp-k">No card can train yet</span><small>a card trains here once it has done its deed</small></div></div>`;
     const cards = sec.querySelector(".tssp-cards");
     if (cards) cards.insertAdjacentHTML("afterend", panel);
     const deck = sec.querySelector(".tssp-deck");
@@ -203,7 +208,7 @@
       const skip = sec.querySelector(".tssp-skip");
       if (skip) skip.textContent = "Take nothing · +10 gold";
       const subl = sec.querySelector(".tssp-sub");
-      if (subl) subl.textContent = "Pick one card for your deck, train one you already have, or march on with 10 gold.";
+      if (subl) subl.textContent = ready ? "Pick one card for your deck, train one whose deed is done, or march on with 10 gold." : "Pick one card for your deck, or march on with 10 gold.";
     }
   }
   const priorRewards = rewards;
