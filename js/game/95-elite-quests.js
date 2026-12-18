@@ -6,7 +6,8 @@
    steps, in order, kept per profile in story.quests[eid] (elites keep what the player carries
    across the loop). At most one step per elite per run, so a quest spans at least three runs.
 
-   A step needs the elite in your deck, plus one of:
+   A "with" step can also happen at the Horned Boar between runs, once both elites have ridden
+   with you in any runs (see below). Otherwise a step needs the elite in your deck, plus one of:
      boss:<id>    win that boss fight            elite:<id>  win the fight against that elite
      with:<card>  rest at an inn with them both  stop:<kind> come to that road stop
      win          win the run                    bellroad    win the run on the Bell Road (Act IV)
@@ -268,7 +269,7 @@
       const [need, , scene, art] = q.steps[s];
       if (!holds(need, ctx)) continue;
       thisRun()[eid] = true;
-      setStory((S) => { S.quests = { ...(S.quests || {}), [eid]: { step: s + 1, at: Date.now() } }; });
+      setStory((S) => { S.quests = { ...(S.quests || {}), [eid]: { step: s + 1, at: Date.now(), run: S.questRun || 0 } }; });
       R.journal?.push(`${(SPK[spk(eid)] || {}).name}: ${q.name}, ${s + 1} of 3.`);
       try { save(); } catch (e) {}
       if (s + 1 >= 3) texts();
@@ -286,6 +287,41 @@
     const off = last && art ? backdrop(art) : () => {};
     say([...head, ...lines(eid, scene), ...gift], () => { off(); setTimeout(flush, 300); });
   }
+
+  /* ── between runs: partners meet at the Horned Boar ──
+     A "with" step can also happen at the Boar, once you've had both elites in any of your runs
+     (not necessarily together). One such scene per visit, and never for a quest that already
+     moved in the run just played. */
+  const met = (card) => !!story().questMet?.[card] || !!story().el?.[EID[card]]?.met;
+  TS_EVENTS.on("run:start", () => {
+    if (!R || R.tsPrologue) return;
+    setStory((S) => { S.questRun = (S.questRun || 0) + 1; });
+  });
+  TS_EVENTS.on("run:end", () => {
+    if (!R || R.tsPrologue) return;
+    const cards = Object.values(CARD).filter((c) => inDeck(c));
+    if (cards.length) setStory((S) => { S.questMet = { ...(S.questMet || {}), ...Object.fromEntries(cards.map((c) => [c, 1])) }; });
+  });
+  TS_EVENTS.on("boar:open", () => {
+    if (window.__autoKeep) return;
+    const now = story().questRun || 0;
+    const ready = Object.entries(Q).filter(([eid, q]) => {
+      if (done(eid) || !met(CARD[eid])) return false;
+      const S = st(eid);
+      if ((S.run || 0) >= now && S.step > 0) return false;
+      const [need] = q.steps[S.step];
+      return need.startsWith("with:") && met(need.slice(5));
+    });
+    if (!ready.length) return;
+    const [eid, q] = ready[Math.floor(Math.random() * ready.length)];
+    const s = st(eid).step;
+    const [need, , scene, art] = q.steps[s];
+    const other = EID[need.slice(5)];
+    setStory((S) => { S.quests = { ...(S.quests || {}), [eid]: { step: s + 1, at: Date.now(), run: now } }; });
+    if (s + 1 >= 3) texts();
+    const names = [spk(eid), spk(other)].map((k) => (SPK[k] || {}).name).join(" and ");
+    pending.push({ eid, q, s, scene: [["keeper", `${names}, at the corner table by the fire. Between your runs, my bar is where they find each other.`], ...scene], art });
+  });
 
   TS_EVENTS.on("battle:won", () => check({ ev: "won" }));
   TS_EVENTS.on("map:shown", () => setTimeout(flush, 600));
@@ -365,7 +401,7 @@
   /* ── the Codex: each face shows its quest ── */
   function questHtml(eid) {
     const q = Q[eid], s = st(eid).step;
-    const steps = q.steps.map(([, hint], i) => `<li class="${i < s ? "on" : i === s ? "next" : ""}">${i < s ? "✦" : i === s ? "◇" : "·"} ${i <= s ? esc(i < s ? hint.replace(/\.$/, "") + "." : hint) : "…"}</li>`).join("");
+    const steps = q.steps.map(([need, hint], i) => `<li class="${i < s ? "on" : i === s ? "next" : ""}">${i < s ? "✦" : i === s ? "◇" : "·"} ${i <= s ? esc(i < s ? hint.replace(/\.$/, "") + "." : hint) : "…"}${i === s && need.startsWith("with:") ? ` <em>Both in one run, or at the Boar once each has ridden with you.</em>` : ""}</li>`).join("");
     return `<div class="tsq-codex"><small>QUEST · ${esc(q.name.toUpperCase())} · ${Math.min(s, 3)} / 3</small><p>${esc(q.want)}</p><ol>${steps}</ol></div>`;
   }
   const priorCodex = window.codex;
