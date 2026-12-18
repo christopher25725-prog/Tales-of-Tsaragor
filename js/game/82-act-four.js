@@ -19,6 +19,20 @@
   const allFree = () => window.__tsAllFree || freedList().length >= Object.keys(window.tsKeepsakes || {}).length;
   const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
   SPK.draghul ||= { name: "Draghul", sub: "who buys what Helion can't", mark: "⛧", tone: "#5a1a14" };
+  /* a full-screen picture behind a scene's dialogue, gone when the dialogue closes */
+  const ART = { draghul: "assets/bb4851f52d31.webp", door: "assets/5da3740ef3e7.webp" }; // ChatGPT, 2026-12-18
+  function backdrop(key) {
+    const src = ART[key];
+    if (!src) return;
+    document.querySelector(".tsa4-scene")?.remove();
+    const el = document.createElement("div");
+    el.className = "tsa4-scene";
+    el.style.backgroundImage = `url("${new URL(src, location.href).href}")`;
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add("on"));
+  }
+  TS_EVENTS.on("dialogue:closed", () => { const el = document.querySelector(".tsa4-scene"); if (el) { el.classList.remove("on"); setTimeout(() => el.remove(), 700); } });
+  window.tsAct4Art = ART;
 
   /* ── the Bell Road, as 69 builds it ── */
   function bellRoad() {
@@ -108,12 +122,12 @@
     if (B?.tsMonster?.id !== "ts_helion_final" || window.__autoKeep) return;
     if (allFree()) {
       const who = shuffle(freedList()).slice(0, 4).map(nameOf);
-      setTimeout(() => say([
+      setTimeout(() => { backdrop("door"); say([
         ["helion", "Alone again, captain? You're always alone. I've made sure of it."],
         ["narrator", "Behind you, the belltower door opens. It hasn't opened in a very long time."],
         ["narrator", `${who.join(", ")}… and the rest of them. Every one you let go. They don't look like ghosts. They look like they've had a good night's sleep.`],
         ["helion", "No. No, you're spent. I spent you. I have the receipts."],
-      ]), 500);
+      ]); }, 500);
     }
   });
   // with every elite free: two of them strike Helion at the start of each of your turns
@@ -138,6 +152,7 @@
     h.atk = (h.atk || 7) + 6;
     addLog("Draghul pays for Helion. He cannot fall.");
     setStory((s) => { s.draghulSaved = (s.draghulSaved || 0) + 1; });
+    backdrop("draghul");
     say([
       ["narrator", "Helion staggers. For one breath, the bells lean toward you."],
       ["draghul", "*the stones under the tower crack, and something old talks through them* Not this one. I've paid for this one. Many times over."],

@@ -2654,3 +2654,5 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .tsa4 small { letter-spacing: 2px; color: #d8b25a; font-size: 12px; }
 .tsa4 h2 { margin: 0; }
 .tsa4-count { font-style: italic; color: #e6d7b8; }
+.tsa4-scene { position: fixed; inset: 0; z-index: 66; background: #0b0908 center / cover no-repeat; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.tsa4-scene.on { opacity: 1; }
