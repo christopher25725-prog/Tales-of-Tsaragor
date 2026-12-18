@@ -2684,3 +2684,22 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .tsin-title small { letter-spacing: 8px; color: #b59a6a; font-size: 16px; }
 .tsin-mark { font-size: 34px; color: #e2bd73; }
 .tsin-skip { position: absolute; right: 28px; bottom: 24px; z-index: 2; background: rgba(20,15,10,.6); border: 1px solid rgba(216,178,90,.45); color: #e6d7b8; padding: 6px 14px; font-size: 15px; letter-spacing: 1px; }
+
+/* ── field notes (89) ── */
+.tsfn{position:fixed;left:18px;bottom:18px;z-index:70;width:min(360px,calc(100vw - 36px));padding:14px 16px 12px;background:linear-gradient(#2a221b,#1c1712);border:1px solid #6b5536;border-radius:8px;box-shadow:0 10px 30px #000a;color:#e8dcc4;font-size:14px;line-height:1.4;transform:translateY(20px);opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:auto}
+.tsfn.in{transform:none;opacity:1}
+.tsfn small{letter-spacing:.14em;color:#b8955e;font-size:11px}
+.tsfn h4{margin:2px 0 6px;font-family:var(--serif,Georgia,serif);font-size:18px;color:#f0d9a8}
+.tsfn p{margin:0 0 6px}
+.tsfn i{display:block;color:#b9a888;font-size:13px;margin-bottom:10px}
+.tsfn div{display:flex;gap:8px;justify-content:flex-end}
+.tsfn button{background:#3a2e22;border:1px solid #7a6040;color:#f0d9a8;border-radius:5px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+.tsfn button[data-a="off"]{background:none;border-color:transparent;color:#9c8a6a}
+.tsfn button:hover{border-color:#c9a061}
+
+/* ── endings that change (91) ── */
+.tsaw{margin:16px auto 0;max-width:720px;padding:14px 18px;border:1px solid rgba(216,178,90,.35);border-radius:6px;background:rgba(20,15,10,.62);text-align:left;display:grid;gap:8px}
+.tsaw small{letter-spacing:2px;color:#d8b25a;font-size:12px}
+.tsaw p{margin:0;font-family:"Crimson Text",Georgia,serif;font-size:18px;color:#eadcc0;line-height:1.45}
+.tsaw .tsaw-cap{font-style:italic;color:#cbb994;font-size:17px}
+

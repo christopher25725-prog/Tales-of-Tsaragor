@@ -40,9 +40,15 @@
     ["ts_ans_spears", 3, 2, "Spear-Setter", "Your units that arrived this turn take 3 damage when they attack it.", "ashpike", "Spears set in the ground, points out. Charge into that, if you like."],
   ];
   const BY = Object.fromEntries(ANSWERS.map((a) => [a[0], a]));
+  // their own pictures (2026-12-18); before that they borrowed a soldier's
+  const OWN_ART = {
+    ts_ans_breaker: "418bf2ea0ac9", ts_ans_reaver: "f476532e69fb", ts_ans_ram: "abdc9a99c053", ts_ans_leech: "92afd22cbc4d",
+    ts_ans_taker: "fb6a41dea660", ts_ans_cautery: "aa0eb55daaac", ts_ans_armourbreak: "fb7288baa640", ts_ans_flanker: "0696931ea813",
+    ts_ans_headsman: "0ba74e1c6eae", ts_ans_wolfspear: "439f13d74417", ts_ans_baiter: "f33fe21733e0", ts_ans_spears: "fe07dcc8ac60",
+  };
   for (const [id, , , name, text, art, lore] of ANSWERS) {
     enemy(id, name, 3, 6, "soldier", { text, tsAnswer: true });
-    if (typeof CARD_ART !== "undefined" && CARD_ART[art]) CARD_ART[id] = CARD_ART[art];
+    if (typeof CARD_ART !== "undefined") CARD_ART[id] = OWN_ART[id] ? "assets/" + OWN_ART[id] + ".webp" : CARD_ART[art] || CARD_ART[id];
     if (typeof CARD_LORE !== "undefined") CARD_LORE[id] = lore;
   }
   window.tsAnswers = ANSWERS;
