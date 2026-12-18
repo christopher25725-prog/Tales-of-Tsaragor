@@ -69,6 +69,21 @@
     }
     return out.slice(0, lim());
   }
+  // a right-click mark sticks to the exact card you clicked: we remember its place in the hand,
+  // and follow it as cards are played (removed) or drawn (added at the end)
+  function pinned() {
+    const old = B.tsPinHand || [], idx = B.tsPinIdx || [];
+    if (!idx.length) return [];
+    const map = new Map();
+    let j = 0;
+    for (let i = 0; i < old.length && j < B.hand.length; i++) {
+      if (old[i] === B.hand[j]) { map.set(i, j); j++; }
+    }
+    const now = idx.map((i) => map.get(i)).filter((x) => x !== undefined && !retained(B.hand[x]));
+    B.tsPinIdx = now;
+    B.tsPinHand = B.hand.slice();
+    return now.slice(0, lim());
+  }
   function suggestion() {
     const last = indicesFor(B.tsLastKept || []);
     if (last.length) return last;
@@ -81,18 +96,18 @@
       const busy = !B || targeting || (typeof tsDeployChoice !== "undefined" && tsDeployChoice !== null) || B.tsPicks?.length || B.tsKeepDone === B.turn || window.__autoKeep;
       const over = B && B.hand.filter((id) => !retained(id)).length > lim();
       if (!busy && over && !B.tsKeepMode) {
-        const pins = indicesFor(B.tsPins || []);
+        const pins = pinned();
         B.tsKeepMode = true;
         if (pins.length) {
           B.tsKeepSel = pins;
           B.tsLastKept = pins.map((i) => B.hand[i]);
-          B.tsPins = [];
+          B.tsPinIdx = [];
           return priorEnd.apply(this, arguments);
         }
         B.tsKeepSel = suggestion();
         return renderBattle();
       }
-      if (B?.tsKeepMode) { B.tsLastKept = (B.tsKeepSel || []).map((i) => B.hand[i]); B.tsPins = []; }
+      if (B?.tsKeepMode) { B.tsLastKept = (B.tsKeepSel || []).map((i) => B.hand[i]); B.tsPinIdx = []; }
     } catch (e) { console.warn("ts-playtest keep", e); }
     return priorEnd.apply(this, arguments);
   };
@@ -100,15 +115,13 @@
     if (!B || B.tsKeepMode || !B.hand[i]) return;
     const id = B.hand[i];
     if (retained(id)) return toast("Retain: this card stays in your hand anyway.");
-    const pins = (B.tsPins ||= []);
-    const at = indicesFor(pins).indexOf(i);
-    if (at >= 0) {
-      // drop one pin of this card
-      const k = pins.indexOf(id);
-      if (k >= 0) pins.splice(k, 1);
-    } else if (indicesFor(pins).length >= lim()) {
-      return toast("You can keep " + lim() + " cards. Right-click a marked card to unmark it.");
-    } else pins.push(id);
+    const pins = pinned();
+    const at = pins.indexOf(i);
+    if (at >= 0) pins.splice(at, 1);
+    else if (pins.length >= lim()) return toast("You can keep " + lim() + " cards. Right-click a marked card to unmark it.");
+    else pins.push(i);
+    B.tsPinIdx = pins;
+    B.tsPinHand = B.hand.slice();
     renderBattle();
   };
   // the hovered card's big preview sits on top of it, so remember which hand card the mouse is on
@@ -132,7 +145,7 @@
       if (!B) return;
       const cards = document.querySelectorAll("#app section.battle .hand .hand-card");
       if (!B.tsKeepMode) {
-        const pins = new Set(indicesFor(B.tsPins || []));
+        const pins = new Set(pinned());
         cards.forEach((el, i) => el.classList.toggle("tsp-pinned", pins.has(i)));
       }
       const bar = document.querySelector("#app .tsr-keep-bar span");
