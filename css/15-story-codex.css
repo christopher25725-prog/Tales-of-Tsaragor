@@ -2732,3 +2732,12 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .cxtl-wit{margin-top:10px;padding:10px 12px;border-left:2px solid #b8955e;background:#0005;display:grid;gap:4px}
 .cxtl-wit b{color:#f0d9a8}
 .cxtl-btn{justify-self:start;background:#3a2e22;border:1px solid #7a6040;color:#f0d9a8;border-radius:5px;padding:5px 12px;cursor:pointer;font:inherit;font-size:13px}
+
+/* ── elite quests (95) ── */
+.tsq-codex{margin-top:12px;padding:10px 12px;border-left:2px solid #c9a86a;background:#0005}
+.tsq-codex small{letter-spacing:.12em;color:#c9a86a;font-size:11px}
+.tsq-codex p{margin:4px 0 6px;font-style:italic}
+.tsq-codex ol{margin:0;padding-left:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.tsq-codex li{color:#7d6e55}
+.tsq-codex li.on{color:#d9c79f}
+.tsq-codex li.next{color:#f0d9a8}
