@@ -110,7 +110,7 @@
         u.armor = Math.min(20, (u.armor || 0) + B.pendingUnitArmor);
         B.pendingUnitArmor = 0;
       }
-      if (["champion", "torren_grey", "garran_vale", "sereth_cinder", "veska_thorn"].includes(id) && !C[id]?.tsV2Base) {
+      if (["garran_vale", "sereth_cinder", "veska_thorn"].includes(id) && !C[id]?.tsV2Base) {
         const n = {
           champion: 5,
           torren_grey: 2,

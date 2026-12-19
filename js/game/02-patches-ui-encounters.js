@@ -358,6 +358,7 @@ function tsRewardClick(event, kind, id) {
     { guard: true },
   );
   tactic("ts_final_resolve", "The Last Oath", 2, 1, "Give an ally +2 attack for this battle.", "buff", "vow");
+  C["ts_final_resolve"].power = 2; // audit 2026-12-19: it had no amount and did nothing
   unitCard(
     "ts_moon_hound",
     "Moon-Scarred Hound",
