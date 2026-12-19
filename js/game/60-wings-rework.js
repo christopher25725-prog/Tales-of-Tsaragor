@@ -357,9 +357,9 @@
   P("combined_assault", "charge", { name: "Charge of the Wings", cost: 3, effect: "rwSpell", target: "none", text: "Ready every ally. Each gains +1 Attack this turn for each different role you control.", rw: { ops: [["custom", "wAssault", { all: true, perRole: true }]] } });
 
   unitBase("field_marshal", { name: "Field Marshal", cost: 4, atk: 3, hp: 6, role: "support", img: "vow", ...RAR("rare"),
-    text: "At the start of your turn, deal 1 damage to the enemy commander for each different role you control.", rw: { turn: [["custom", "wMarshal", {}]] } });
-  P("field_marshal", "wings", { name: "Marshal of the Wings", cost: 4, atk: 3, hp: 7, text: "At the start of your turn, deal 1 damage to the enemy commander for each different role you control. Combined Arms (4): draw a card.", rw: { turn: [["custom", "wMarshal", { drawAt: 4 }]] } });
-  P("field_marshal", "iron", { name: "Iron Marshal", cost: 4, atk: 3, hp: 7, guard: true, text: "Guard. At the start of your turn, deal 1 damage to the enemy commander for each different role you control, and 1 for each ally that has held its field for 2 turns.", rw: { turn: [["custom", "wMarshal", { held: true }]] } });
+    text: "Turn start: 1 damage to the enemy commander for each different role you control.", rw: { turn: [["custom", "wMarshal", {}]] } });
+  P("field_marshal", "wings", { name: "Marshal of the Wings", cost: 4, atk: 3, hp: 7, text: "Turn start: 1 damage to the enemy commander for each different role you control. Combined Arms (4): draw a card.", rw: { turn: [["custom", "wMarshal", { drawAt: 4 }]] } });
+  P("field_marshal", "iron", { name: "Iron Marshal", cost: 4, atk: 3, hp: 7, guard: true, text: "Guard. Turn start: 1 damage to the enemy commander for each different role you control, and 1 for each ally that has held its field 2 turns.", rw: { turn: [["custom", "wMarshal", { held: true }]] } });
 
   // ── The Levy (the Recruiter) ──
   unitBase("recruit", { name: "Recruit", cost: 1, atk: 1, hp: 2, role: "civilian", ...RAR("common"),
@@ -473,9 +473,9 @@
   P("spear_wall", "volley", { name: "Volley of Spears", cost: 2, effect: "rwSpell", target: "none", text: "Every ally deals half its Attack (rounded up) to the enemy across from it.", rw: { ops: [["custom", "wSpearWall", { all: true, half: true }]] } });
 
   unitBase("unbroken_line", { name: "The Unbroken Line", cost: 5, atk: 4, hp: 8, role: "infantry", guard: true, img: "soldier", ...RAR("rare"),
-    text: "Guard. At the start of your turn, deal 1 damage to the enemy commander for each ally that has held its field for 2 turns.", rw: { turn: [["custom", "wLineTurn", { at: 2 }]] } });
-  P("unbroken_line", "ober", { name: "Ober's Line", cost: 5, atk: 4, hp: 9, guard: true, tsToll: 1, text: "Guard. Toll (1). At the start of your turn, deal 1 damage to the enemy commander for each ally that held its field.", rw: { turn: [["custom", "wLineTurn", { at: 1 }]] } });
-  P("unbroken_line", "wings", { name: "Line of the Wings", cost: 5, atk: 4, hp: 8, guard: true, text: "Guard. At the start of your turn, deal 1 damage to the enemy commander for each ally that has held its field for 2 turns, and 1 for each different role you control.", rw: { turn: [["custom", "wLineTurn", { at: 2, roles: true }]] } });
+    text: "Guard. Turn start: 1 damage to the enemy commander for each ally that has held its field 2 turns.", rw: { turn: [["custom", "wLineTurn", { at: 2 }]] } });
+  P("unbroken_line", "ober", { name: "Ober's Line", cost: 5, atk: 4, hp: 9, guard: true, tsToll: 1, text: "Guard. Toll (1). Turn start: 1 damage to the enemy commander for each ally that held its field.", rw: { turn: [["custom", "wLineTurn", { at: 1 }]] } });
+  P("unbroken_line", "wings", { name: "Line of the Wings", cost: 5, atk: 4, hp: 8, guard: true, text: "Guard. Turn start: 1 damage to the enemy commander for each ally that has held its field 2 turns, and 1 for each different role you control.", rw: { turn: [["custom", "wLineTurn", { at: 2, roles: true }]] } });
 
   /* ════════ 4. effects that live on the unit (attack, auras, triggers) ════════ */
   const atkFx = (u) => {

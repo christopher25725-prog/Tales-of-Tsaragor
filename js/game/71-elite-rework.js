@@ -60,7 +60,7 @@
     ts_elite_alwen: { co: 1, style: 0, props: { role: "support", tsEPayAtk: 1 }, line: "Whenever you pay health, she gains +1 Attack this turn." },
     ts_elite_penitent: { co: 1, style: 0, props: { tsEPaidAtk: 4 }, line: "+1 Attack for every 4 health you've paid in blood this battle." },
     // the named mercenaries
-    mara_vesk: { co: 0, style: 0, props: { tsECADraw: 1 }, line: "Combined Arms (4): Deploy: draw a card." },
+    mara_vesk: { co: 0, style: 0, props: { tsECADraw: 1 }, line: "Combined Arms (4): draw a card." },
     isel_ash: { co: 1, style: 1, props: { tsEFallenTwice: true }, line: "When she dies or is sacrificed, she counts as Fallen twice." },
     torren_grey: { co: 2, style: 0, props: { tsSpiked: true }, line: "Spiked." },
     nara_fen: { co: 3, style: 0, props: { tsAdjGang: 2 }, line: "Wolves next to her deal +2 more with Gang Up." },

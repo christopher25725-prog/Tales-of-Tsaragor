@@ -281,7 +281,7 @@
   P("bond", "unbreakable", SP({ name: "Unbreakable Bond", cost: 1, ...CMD(), text: "Command. Give a beast next to a Handler +2 Attack and +3 Health.", rw: { ops: [["custom", "bCommandBoost", { atk: 2, hp: 3 }]] }, keep: "unbreakable" }));
   P("bond", "instinct", SP({ name: "Shared Instinct", cost: 1, target: "beast", text: "Give any beast +1 Attack, +3 Health and 2 Armor. Needs no Handler.", rw: { ops: [["custom", "bCommandBoost", { atk: 1, hp: 3, armor: 2 }]] }, keep: "instinct" }));
 
-  spellBase("cmd_maul", { name: "Maul!", cost: 1, ...CMD("bear"), ...RAR("common"), text: "Command. A bear next to a Handler strikes the enemy unit across from it for its Attack, and the units beside that one for half. It keeps its attack.", rw: { ops: [["custom", "bMaul", {}]] } });
+  spellBase("cmd_maul", { name: "Maul!", cost: 1, ...CMD("bear"), ...RAR("common"), text: "Command. A bear next to a Handler hits the enemy across from it for its Attack, and those beside it for half. It keeps its attack.", rw: { ops: [["custom", "bMaul", {}]] } });
   P("cmd_maul", "savage", SP({ name: "Savage Maul!", cost: 1, ...CMD("bear"), text: "Command. A bear next to a Handler strikes the enemy unit across from it for its Attack +2, and the units beside that one for half.", rw: { ops: [["custom", "bMaul", { plus: 2 }]] } }));
   P("cmd_maul", "trample", SP({ name: "Crush!", cost: 1, ...CMD("bear"), text: "Command. Like Maul!, and damage beyond the kill hits the enemy commander.", rw: { ops: [["custom", "bMaul", { trample: true }]] } }));
 
@@ -321,7 +321,7 @@
 
   unitBase("shadow_lynx", { name: "Shadow Lynx", cost: 2, atk: 3, hp: 2, ...WILD, subtype: "Lynx", entry: "ready", tsHitRun: true, ...RAR("common"), text: "Untamed. Charge. Pounce. Hit and Run." });
   P("shadow_lynx", "ghost", { name: "Ghost Lynx", cost: 2, atk: 4, hp: 2, ...WILD, subtype: "Lynx", entry: "ready", tsHitRun: true, text: "Untamed. Charge. Pounce. Hit and Run." });
-  P("shadow_lynx", "sly", { name: "Sly Lynx", cost: 2, atk: 3, hp: 2, ...WILD, subtype: "Lynx", entry: "ready", tsHitRun: true, tsRunDraw: 1, text: "Untamed. Charge. Pounce. Hit and Run. When it returns to your hand, draw a card." });
+  P("shadow_lynx", "sly", { name: "Sly Lynx", cost: 2, atk: 3, hp: 2, ...WILD, subtype: "Lynx", entry: "ready", tsHitRun: true, tsRunDraw: 1, text: "Untamed. Charge. Pounce. Hit and Run. Back in hand: draw 1." });
 
   unitBase("tusked_boar", { name: "Tusked Boar", cost: 3, atk: 4, hp: 4, ...WILD, subtype: "Boar", entry: "ready", tsPounceDmg: 2, ...RAR("common"), text: "Untamed. Charge. Pounce: deals +2 damage when it pounces." });
   P("tusked_boar", "razor", { name: "Razorback", cost: 3, atk: 4, hp: 5, ...WILD, subtype: "Boar", entry: "ready", tsPounceDmg: 4, text: "Untamed. Charge. Pounce: deals +4 damage when it pounces." });
@@ -331,7 +331,7 @@
   P("raven_swarm", "murder", { name: "Murder of Crows", cost: 2, atk: 1, hp: 2, ...WILD, subtype: "Raven", entry: "ready", text: "Untamed. Charge. Pounce. Deploy: deal 3 damage to every enemy unit.", rw: { deploy: [["custom", "bSwarm", { dmg: 3 }]] } });
   P("raven_swarm", "black", { name: "Black Wings", cost: 2, atk: 1, hp: 2, ...WILD, subtype: "Raven", entry: "ready", tsHitRun: true, text: "Untamed. Charge. Pounce. Hit and Run. Deploy: deal 2 damage to every enemy unit.", rw: { deploy: [["custom", "bSwarm", { dmg: 2 }]] } });
 
-  unitBase("white_stag", { name: "The White Stag", cost: 4, atk: 5, hp: 5, ...WILD, subtype: "Stag", entry: "ready", tsHitRun: true, tsRunDraw: 1, ...RAR("rare"), text: "Untamed. Charge. Pounce. Hit and Run. When it returns to your hand, draw a card." });
+  unitBase("white_stag", { name: "The White Stag", cost: 4, atk: 5, hp: 5, ...WILD, subtype: "Stag", entry: "ready", tsHitRun: true, tsRunDraw: 1, ...RAR("rare"), text: "Untamed. Charge. Pounce. Hit and Run. Back in hand: draw 1." });
   P("white_stag", "king", { name: "King of the Wood", cost: 4, atk: 6, hp: 6, ...WILD, subtype: "Stag", entry: "ready", tsHitRun: true, tsRunDraw: 2, text: "Untamed. Charge. Pounce. Hit and Run. When it returns to your hand, draw 2 cards." });
   P("white_stag", "spirit", { name: "Spirit Stag", cost: 4, atk: 5, hp: 5, ...WILD, subtype: "Stag", entry: "ready", tsHitRun: true, tsRunReadyAll: true, text: "Untamed. Charge. Pounce. Hit and Run. When it returns to your hand, ready every other beast." });
 

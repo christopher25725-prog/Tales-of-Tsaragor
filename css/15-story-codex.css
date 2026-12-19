@@ -2785,3 +2785,7 @@ body.ts-cursor :is(button, a, [onclick], [role="button"], label, select, summary
 }
 body.ts-cursor :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]) { cursor: text !important; }
 body.ts-cursor :is(button, [onclick])[disabled], body.ts-cursor :is(button, [onclick])[disabled] * { cursor: url("../assets/cursor.png") 2 2, not-allowed !important; }
+
+/* ── many keyword badges: let them sit side by side so the rules still fit (2026-12-19) ── */
+html body .card .ts-card-info .ts-keywords:has(.ts-keyword:nth-of-type(3)) { flex-direction: row !important; flex-wrap: wrap !important; gap: 2px 3px !important; }
+html body .card .ts-card-info .ts-keywords:has(.ts-keyword:nth-of-type(3)) .ts-keyword { width: auto !important; min-width: 0 !important; margin: 0 !important; padding-left: 4px !important; padding-right: 4px !important; }

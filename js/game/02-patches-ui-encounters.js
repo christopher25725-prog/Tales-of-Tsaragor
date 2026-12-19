@@ -18,7 +18,7 @@
       "vow",
       "support",
       "maraExpose",
-      "Mark enemies opposite Mara and in the neighboring fields. They take double damage until your turn ends.",
+      "Deploy: the enemy across from her and its neighbours take double damage this turn.",
       "Once a banner bearer, Mara now sells her loyalty one battle at a time.",
     ],
     [

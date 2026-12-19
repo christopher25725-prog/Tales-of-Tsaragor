@@ -331,7 +331,8 @@
   path("isel_ash", "heretic", "Isel, the Ash Heretic", 2, 1, 4, "Deploy: draw 1. You may sacrifice another ally to draw 3.", { death: undefined },
     "The heresy: win a battle with Isel and the Pale Confessor on the field.", "“The Confessor showed me the heresy. It burns beautifully.”");
   E.torren_grey = { short: "Torren", paths: {}, rite: {}, line: {} };
-  C.torren_grey.text = "Guard. Deploy: gain 2 Armor. While Torren lives, your captain takes 2 less damage from every hit.";
+  C.torren_grey.text = "Guard. Deploy: gain 2 Armor. While he lives, your captain takes 2 less damage per hit.";
+  C.torren_grey.entry = null; // the old "maraGuard" entry only drew a stray Deploy label; his armor comes from summon (02)
   path("torren_grey", "shield", "Torren, the Captain's Shield", 3, 2, 7, "Guard. Toll (2). While Torren lives, your captain takes 3 less damage from every hit.", { guard: true, tsToll: 2 },
     "Rite · Guard the captain: beat an act boss without your captain dropping below half health, Torren in your deck.", "“Not a scratch on you, Captain. That's my job.”");
   path("torren_grey", "last", "Torren, the Last Standing", 3, 2, 6, "Guard. Captain takes 2 less damage. Whenever another ally dies, Torren gains 2 Armor and +1 Attack.", { guard: true },
