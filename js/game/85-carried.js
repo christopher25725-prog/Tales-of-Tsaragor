@@ -33,10 +33,10 @@
       "Spend it, or keep it. Either way, I always know where my coin is.",
     ])]]), 1400);
   });
-  TS_EVENTS.on("battle:won", () => {
+  TS_EVENTS.on("battle:won", ({ battle } = {}) => {
     if (off() || carried() !== "coin") return;
     const n = R.active;
-    if (n?.tsGold || B?.encounter?.tsGold) { R.gold += 10; try { addLog("THE COIN: Helion's men carry more gold than they should. +10 gold."); } catch (e) {} }
+    if (n?.tsGold || (battle || B)?.encounter?.tsGold) { R.gold += 10; try { addLog("THE COIN: Helion's men carry more gold than they should. +10 gold."); } catch (e) {} }
   });
 
   /* ── the bell: the Keeper drops hints ── */

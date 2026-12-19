@@ -86,9 +86,9 @@
     window.tsCheckAchievements?.();
     return true;
   }
-  TS_EVENTS.on("battle:won", ({ kind } = {}) => {
+  TS_EVENTS.on("battle:won", ({ kind, battle } = {}) => {
     if (window.__autoKeep || !R || R.over || R.tsPrologue) return;
-    if (B?.tsArcTold) return; // an elite spoke after this fight: the captain waits for the next one
+    if (R.tsArcToldWin === (R.wins || 0)) return; // an elite spoke after this fight: the captain waits for the next one
     const done = R.tsCapArc || {};
     if (!done.I && (kind === "elite" || kind === "boss")) return tell("I");
     if (done.I && !done.II && kind === "boss") return tell("II");

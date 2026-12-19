@@ -77,7 +77,7 @@
   window.finalChoice = finalChoice = function () {
     if (R && !R.over && R.act === 2 && !R.tsAct4 && !R.tsAct4Done) {
       // Act IV is the freed elites' now, not the Last Toll's
-      if (!freedList().length || window.__autoKeep) { R.tsAct4Done = true; return priorFinal.apply(this, arguments); }
+      if (!freedList().length || (window.__autoKeep && !window.__climb)) { R.tsAct4Done = true; return priorFinal.apply(this, arguments); }
       return modal(`<div class="tsa4"><small>THE ABBEY IS QUIET</small><h2>A bell strikes, far up the mountain.</h2>` +
         `<p>Nobody rang it. The Bell Road climbs into the dark. Helion is waiting at the top.</p>` +
         `<p class="tsa4-count">${allFree() ? "Every elite is free. They're waiting for you too." : `${freedList().length} of ${Object.keys(window.tsKeepsakes || {}).length} elites are free. Helion has never been beaten alone.`}</p>` +
@@ -177,8 +177,9 @@
     ]), 1200);
   });
   // the win that breaks the loop
-  TS_EVENTS.on("battle:won", () => {
-    if (B?.tsMonster?.id !== "ts_helion_final" || !allFree()) return;
+  // audit 2026-12-19: battle:won fires after victory() has cleared B, so read the fight from the event
+  TS_EVENTS.on("battle:won", (p = {}) => {
+    if ((p.monster || B?.tsMonster?.id || R?.active?.monster) !== "ts_helion_final" || !allFree()) return;
     R.tsLoopBroken = true;
     setStory((s) => { s.loopBroken = s.loopBroken || Date.now(); });
     R.journal?.push("Helion fell under the bells, and nobody paid for him. The loop is broken.");

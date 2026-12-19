@@ -29,6 +29,7 @@ const NAV = () => {
       const bs = btns(m).filter((b) => !b.classList.contains('close'));
       const pick = (re) => bs.filter((b) => re.test(oc(b)));
       let t;
+      if (window.__climb && (t = pick(/tsClimbBellRoad/)).length) { t[0].click(); return 'm:climb'; }
       if ((t = pick(/^trainInnCard\(\d+\)/)).length) { rnd(t).click(); return 'm:train'; }
       if ((t = pick(/trainInnCard\(\d+,|resolve\w*Upgrade|choose\w*Path/)).length) { rnd(t).click(); return 'm:path'; }
       if ((t = pick(/tsRoadPick/)).length) { rnd(t).click(); return 'm:pick'; }
@@ -152,7 +153,7 @@ const NAV = () => {
     await p.clock.runFor(1500);
     await p.evaluate(BOT); await p.evaluate(NAV);
     await p.evaluate(() => { window.__tsEvCount = {}; for (const n of ['battle:start', 'battle:won', 'unit:deployed', 'unit:died', 'run:end', 'dialogue:closed']) TS_EVENTS.on(n, () => (window.__tsEvCount[n] = (window.__tsEvCount[n] || 0) + 1)); });
-    await p.evaluate(([co, cap, guided, bells, elites, capstep, hap, toll]) => {
+    await p.evaluate(([co, cap, guided, bells, elites, capstep, hap, toll, freedAll, morning]) => {
       window.__guided = !!guided; O.turnAnimations = false; O.motion = true; window.__autoKeep = true;
       if (hap) { window.__tsHapForce = hap.split(','); window.__hapSeek = true; }
       M.unlocks = [3, 3, 3, 3];
@@ -181,10 +182,13 @@ const NAV = () => {
       TS_EVENTS.on('act:intro', ({ act }) => __nav.note('ACT-INTRO ' + act + ' story ' + JSON.stringify(TS_STORE.get('story').cap || {})));
       // TOLL=n: play at that Toll (69-tolls)
       if (toll) TS_STORE.update('story', (s) => { s.tolls = { ...(s.tolls || { won: {}, heard: {} }), max: Math.max(+toll, s.tolls?.max || 0), pick: +toll }; });
+      // FREED=all: every elite already freed (Act IV, the true ending); MORNING=1: after the Morning too
+      window.__climb = freedAll;
+      if (freedAll) TS_STORE.update('story', (s) => { s.seen = { ...(s.seen || {}), prologue: true }; s.freed = Object.fromEntries(Object.keys(window.tsKeepsakes || {}).map((c) => [c, 1])); if (morning) { s.morning = 1; s.loopBroken = 1; } });
       window.__tsBoarPass = true; newGame(); pickCompany(co); pickCaptain(cap); beginRun();
       // ELITES=id,id: start with these elite cards in the deck (to exercise the elite features)
       if (elites) R.deck.push(...elites.split(','));
-    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS, process.env.ELITES || '', process.env.CAPSTEP ?? '', process.env.HAP || '', process.env.TOLL || '']);
+    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS, process.env.ELITES || '', process.env.CAPSTEP ?? '', process.env.HAP || '', process.env.TOLL || '', !!process.env.FREED, !!process.env.MORNING]);
     await p.clock.runFor(2000);
     let steps = 0, battleStarted = false, battles = [], cur = null, last = '', same = 0;
     const t0 = Date.now();

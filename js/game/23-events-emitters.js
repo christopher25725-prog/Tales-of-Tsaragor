@@ -111,6 +111,8 @@
   });
   wrap("victory", (prior) => function () {
     const p = B && R ? battleInfo() : null;
+    // victory() clears B; listeners of battle:won get the finished battle here
+    if (p) p.battle = B;
     if (p) E.emit("battle:ending", p);
     const r = prior.apply(this, arguments);
     if (p) E.emit("battle:won", p);

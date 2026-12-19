@@ -308,8 +308,8 @@
   };
   window.cleanup = cleanup;
   // after the battle: say what changed
-  TS_EVENTS.on("battle:won", () => {
-    const list = B?.tsxDone;
+  TS_EVENTS.on("battle:won", (p = {}) => {
+    const list = (p.battle || B)?.tsxDone;
     if (!list?.length) return;
     setTimeout(() => toast(list.slice(0, 4).join(" · ") + (list.length > 4 ? " …" : "")), 600);
   });
