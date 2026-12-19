@@ -15,10 +15,19 @@
   const price = (n) => Math.round((n * (1 + 0.25 * (R?.act || 0))) / 5) * 5;
   const say = (q, then) => (window.tsStorySay ? window.tsStorySay(q, then) : then && then());
   const SPK = (window.tsStorySpeakers = window.tsStorySpeakers || {});
-  // the pictures arrive in 98b (ChatGPT); until then, borrowed ones
-  const ART = (window.TS_WAGON_ART = window.TS_WAGON_ART || {});
+  // the pictures (ChatGPT, 2026-12-19)
+  const ART = (window.TS_WAGON_ART = Object.assign({
+    scene: "assets/499dad9c9d46.webp", vey: "assets/f2777eca1aa1.webp",
+    ts_bw_gilded: "assets/20da4e1feb14.webp", ts_bw_drum: "assets/d7df50065369.webp",
+    ts_bw_thunder: "assets/77f5ed09fa05.webp", ts_bw_finger: "assets/a70903bb3c4b.webp",
+    ts_bw_contract: "assets/0f436e80320e.webp", ts_bw_clapper: "assets/7c48d128b462.webp",
+    ts_bw_ferry: "assets/5b2d546de224.webp", ts_bw_gauntlet: "assets/3da12af002a6.webp",
+    t_ts_bw_seal: "assets/616e69b4e4c4.webp", t_ts_bw_bell: "assets/3f45e8f72f5d.webp",
+    t_ts_bw_hook: "assets/f13132c08565.webp", t_ts_bw_ring: "assets/ea02d993ee55.webp",
+    t_ts_bw_die: "assets/6cce504dd7bb.webp",
+  }, window.TS_WAGON_ART || {}));
   const SCENE = () => ART.scene || "assets/de1c0fe84a6c.webp";
-  SPK.vey ||= { name: "Mother Vey", sub: "the Black Wagon", img: ART.vey || "assets/80cab172c184.webp" };
+  SPK.vey = { name: "Mother Vey", img: ART.vey, zoom: true };
 
   /* ── the cards ── */
   const rwSpellDef = (id, name, cost, text, rw, extra = {}) => {
