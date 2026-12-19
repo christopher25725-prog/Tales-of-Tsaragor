@@ -2800,3 +2800,6 @@ body ::-webkit-scrollbar-corner { background: transparent; }
 /* dialogs (the back room, the noticeboard, the Codex…) still scroll with the wheel, without a bar */
 #modal .dialog, #modal .dialog * { scrollbar-width: none !important; }
 #modal .dialog::-webkit-scrollbar, #modal .dialog *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* the page itself (behind the Codex and on long screens) scrolls without a bar, too */
+html, body { scrollbar-width: none !important; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
