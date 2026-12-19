@@ -2789,3 +2789,14 @@ body.ts-cursor :is(button, [onclick])[disabled], body.ts-cursor :is(button, [onc
 /* ── many keyword badges: let them sit side by side so the rules still fit (2026-12-19) ── */
 html body .card .ts-card-info .ts-keywords:has(.ts-keyword:nth-of-type(3)) { flex-direction: row !important; flex-wrap: wrap !important; gap: 2px 3px !important; }
 html body .card .ts-card-info .ts-keywords:has(.ts-keyword:nth-of-type(3)) .ts-keyword { width: auto !important; min-width: 0 !important; margin: 0 !important; padding-left: 4px !important; padding-right: 4px !important; }
+
+/* ── scrollbars in the game's colours, everywhere (the back room, the noticeboard, every dialog) ── */
+html, body, body * { scrollbar-width: thin; scrollbar-color: rgba(201, 168, 106, 0.55) transparent; }
+body ::-webkit-scrollbar { width: 8px; height: 8px; }
+body ::-webkit-scrollbar-track { background: transparent; }
+body ::-webkit-scrollbar-thumb { background: rgba(201, 168, 106, 0.45); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+body ::-webkit-scrollbar-thumb:hover { background-color: rgba(222, 190, 120, 0.75); }
+body ::-webkit-scrollbar-corner { background: transparent; }
+/* dialogs (the back room, the noticeboard, the Codex…) still scroll with the wheel, without a bar */
+#modal .dialog, #modal .dialog * { scrollbar-width: none !important; }
+#modal .dialog::-webkit-scrollbar, #modal .dialog *::-webkit-scrollbar { display: none; width: 0; height: 0; }
