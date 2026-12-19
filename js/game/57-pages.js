@@ -286,6 +286,7 @@
         lever("tsop-bigcards", "Large hand cards", "Bigger cards in your hand and bigger Attack and Health numbers.", !!O.bigCards, "bigCards") +
       `</section><section><h3>Reading</h3>` +
         lever("tsop-intro", "Intro when the game starts", "The short opening before the main menu. Click or press any key to skip it.", !O.noIntro, "intro") +
+        lever("tsop-cursor", "Game cursor", "An iron-and-gold pointer instead of your desktop's.", !O.noCursor, "cursor") +
         lever("tsop-notes", "Field notes", "Short notes the first time something new happens on the road. Turning this on again shows every note once more.", !O.noNotes, "notes") +
         lever("tsop-large", "Larger reading text", "For story scenes and card text.", !!O.largeText, "largeText") +
         `<div class="tsop-links"><button type="button" data-act="help">How to Play <span>▸</span></button><button type="button" data-act="credits">Music credits <span>▸</span></button><button type="button" onclick="tsIntro(true)">Watch the intro <span>▸</span></button></div>` +
@@ -301,6 +302,7 @@
       case "music": toggleMusic(); return render();
       case "turns": O.turnAnimations = O.turnAnimations === false; persist(OPT_KEY, O); return render();
       case "intro": O.noIntro = !O.noIntro; persist(OPT_KEY, O); return render();
+      case "cursor": O.noCursor = !O.noCursor; document.body.classList.toggle("ts-cursor", !O.noCursor); persist(OPT_KEY, O); return render();
       case "notes": O.noNotes = !O.noNotes; if (!O.noNotes) window.tsResetFieldNotes?.(); persist(OPT_KEY, O); return render();
       case "bigCards": O.bigCards = !O.bigCards; persist(OPT_KEY, O); prefs(); if (typeof B !== "undefined" && B) renderBattle(); return render();
       case "help": return help();

@@ -2772,3 +2772,16 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .cxlp-pips{grid-row:1/3;grid-column:2;display:flex;gap:3px;align-items:center}
 .cxlp-pips i{width:9px;height:9px;border-radius:50%;border:1px solid #c9a86a}
 .cxlp-pips i.on{background:#c9a86a}
+
+/* ── the game cursor (Options › Reading › Game cursor) ── */
+body.ts-cursor, body.ts-cursor * {
+  cursor: url("../assets/cursor.png") 2 2, auto !important;
+  cursor: image-set(url("../assets/cursor.png") 1x, url("../assets/cursor@2x.png") 2x) 2 2, auto !important;
+}
+body.ts-cursor :is(button, a, [onclick], [role="button"], label, select, summary, .card, .hand-card, .campaign-node, .unit-button, .cxg-frame, .tsmd-card, .tsb-talk, [data-go], [data-tsx]),
+body.ts-cursor :is(button, a, [onclick], [role="button"], label, select, summary, .card, .hand-card, .campaign-node, .unit-button, .cxg-frame, .tsmd-card, .tsb-talk, [data-go], [data-tsx]) * {
+  cursor: url("../assets/cursor-hot.png") 2 2, pointer !important;
+  cursor: image-set(url("../assets/cursor-hot.png") 1x, url("../assets/cursor-hot@2x.png") 2x) 2 2, pointer !important;
+}
+body.ts-cursor :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]) { cursor: text !important; }
+body.ts-cursor :is(button, [onclick])[disabled], body.ts-cursor :is(button, [onclick])[disabled] * { cursor: url("../assets/cursor.png") 2 2, not-allowed !important; }
