@@ -153,7 +153,7 @@ const NAV = () => {
     await p.clock.runFor(1500);
     await p.evaluate(BOT); await p.evaluate(NAV);
     await p.evaluate(() => { window.__tsEvCount = {}; for (const n of ['battle:start', 'battle:won', 'unit:deployed', 'unit:died', 'run:end', 'dialogue:closed']) TS_EVENTS.on(n, () => (window.__tsEvCount[n] = (window.__tsEvCount[n] || 0) + 1)); });
-    await p.evaluate(([co, cap, guided, bells, elites, capstep, hap, toll, freedAll, morning]) => {
+    await p.evaluate(([co, cap, guided, bells, elites, capstep, hap, toll, freedAll, morning, trinkets]) => {
       window.__guided = !!guided; O.turnAnimations = false; O.motion = true; window.__autoKeep = true;
       if (hap) { window.__tsHapForce = hap.split(','); window.__hapSeek = true; }
       M.unlocks = [3, 3, 3, 3];
@@ -188,7 +188,9 @@ const NAV = () => {
       window.__tsBoarPass = true; newGame(); pickCompany(co); pickCaptain(cap); beginRun();
       // ELITES=id,id: start with these elite cards in the deck (to exercise the elite features)
       if (elites) R.deck.push(...elites.split(','));
-    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS, process.env.ELITES || '', process.env.CAPSTEP ?? '', process.env.HAP || '', process.env.TOLL || '', !!process.env.FREED, !!process.env.MORNING]);
+      // TRINKETS=id,id: start with these trinkets
+      if (trinkets) R.trinkets.push(...trinkets.split(','));
+    }, [co, cap, !!process.env.GUIDED, !!process.env.BELLS, process.env.ELITES || '', process.env.CAPSTEP ?? '', process.env.HAP || '', process.env.TOLL || '', !!process.env.FREED, !!process.env.MORNING, process.env.TRINKETS || '']);
     await p.clock.runFor(2000);
     let steps = 0, battleStarted = false, battles = [], cur = null, last = '', same = 0;
     const t0 = Date.now();
