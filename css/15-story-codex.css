@@ -2158,7 +2158,7 @@ html body #modal .dialog .cx-banners .cx-banner.cx-banner.cx-banner.cx-banner.on
 #modal .cx-companies .cx-co-head small { display: none; }
 #modal .cx-companies .cx-co-head > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; }
 #modal .cx-companies .cx-co-head p { margin: 0; flex-basis: 100%; }
-#modal .cx-companies .cx-cap-art img { height: 112px; }
+#modal .cx-companies .cx-cap-art img { height: 210px; object-position: 50% 16%; } /* 2026-12-19: was 112px and cut the faces off */
 #modal .cx-companies .cx-cap-body { padding: 10px 14px 12px; }
 #modal .cx-companies .cx-cap-body :is(p, .cx-rules p) { margin: 0 0 5px; font-size: 14px; line-height: 1.35; }
 #modal .cx-companies .cx-cap-body h4 { margin: 0 0 4px; }
