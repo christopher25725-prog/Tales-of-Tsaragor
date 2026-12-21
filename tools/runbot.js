@@ -146,12 +146,33 @@ const NAV = () => {
     p.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
     p.on('dialog', (d) => d.accept());
     await p.addInitScript(`(()=>{let a=${seed};Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};HTMLMediaElement.prototype.play=function(){return Promise.resolve()};window.__tsNoPrologue=true})()`);
+    // PROFILE=1: count listeners, timers, observers, long tasks and draw times while the run plays
+    if (process.env.PROFILE) await p.addInitScript(() => {
+      const P = (window.__prof = { lis: {}, iv: 0, ivNow: 0, to: 0, raf: 0, mo: 0, long: [], samples: [], draws: [], anim: 0 });
+      const add = EventTarget.prototype.addEventListener, rem = EventTarget.prototype.removeEventListener;
+      EventTarget.prototype.addEventListener = function (t, f, o) { P.lis[t] = (P.lis[t] || 0) + 1; return add.call(this, t, f, o); };
+      EventTarget.prototype.removeEventListener = function (t, f, o) { P.lis[t] = (P.lis[t] || 0) - 1; return rem.call(this, t, f, o); };
+      const si = window.setInterval, ci = window.clearInterval, live = new Set();
+      window.setInterval = function (f, ms, ...a) { P.iv++; const id = si(f, ms, ...a); live.add(id); P.ivNow = live.size; (P.ivAt ||= []).push(String(new Error().stack).split("\n")[2]?.trim()); return id; };
+      window.clearInterval = function (id) { live.delete(id); P.ivNow = live.size; return ci(id); };
+      const st = window.setTimeout; window.setTimeout = function (...a) { P.to++; return st(...a); };
+      const ra = window.requestAnimationFrame; window.requestAnimationFrame = function (f) { P.raf++; return ra(f); };
+      const MO = window.MutationObserver; window.MutationObserver = class extends MO { constructor(cb) { P.mo++; (P.moAt ||= []).push(String(new Error().stack).split("\n")[2]?.trim()); super(cb); } };
+      try { new PerformanceObserver((l) => { for (const e of l.getEntries()) P.long.push([Math.round(e.startTime), Math.round(e.duration), typeof screen !== "undefined" ? screen : ""]); }).observe({ type: "longtask", buffered: true }); } catch (e) {}
+      st(function tick() {
+        try {
+          P.samples.push({ t: Math.round(performance.now() / 1000), nodes: document.getElementsByTagName("*").length, heap: Math.round((performance.memory?.usedJSHeapSize || 0) / 1e6), iv: P.ivNow, to: P.to, raf: P.raf, anim: document.getAnimations ? document.getAnimations().length : 0, wins: window.R?.wins, act: window.R?.act, screen: typeof screen !== "undefined" ? screen : "" });
+        } catch (e) {}
+        st(tick, 5000);
+      }, 5000);
+    });
     await p.clock.install({ time: new Date('2026-01-01T12:00:00Z') });
     await p.clock.pauseAt(new Date('2026-01-01T12:00:01Z'));
     await require('./coverage.js').start(p);
     await p.goto('file://' + require('path').resolve(file));
     await p.clock.runFor(1500);
     await p.evaluate(BOT); await p.evaluate(NAV);
+    if (process.env.PROFILE) await p.evaluate(() => { const rb = window.renderBattle; window.renderBattle = renderBattle = function () { const t = performance.now(); try { return rb.apply(this, arguments); } finally { window.__prof.draws.push([Math.round(performance.now() - t), window.R?.wins || 0, document.getElementsByTagName('*').length]); } }; });
     await p.evaluate(() => { window.__tsEvCount = {}; for (const n of ['battle:start', 'battle:won', 'unit:deployed', 'unit:died', 'run:end', 'dialogue:closed']) TS_EVENTS.on(n, () => (window.__tsEvCount[n] = (window.__tsEvCount[n] || 0) + 1)); });
     await p.evaluate(([co, cap, guided, bells, elites, capstep, hap, toll, freedAll, morning, trinkets]) => {
       window.__guided = !!guided; O.turnAnimations = false; O.motion = true; window.__autoKeep = true;
@@ -239,11 +260,11 @@ const NAV = () => {
       }
       // TRACE=file: the game state after every step, to compare two versions step by step
       if (process.env.TRACE) {
-        const st = await p.evaluate(() => {
+        const st = await p.evaluate((withLog) => {
           const u = (x) => [x.id, x.hp, x.maxHp ?? x.max, x.armor || 0, x.atk ?? x.attack, x.slot].join(':');
           return JSON.stringify([typeof screen !== 'undefined' ? screen : '', R && [R.act, R.row, R.hp, R.max, R.gold, R.deck.length, (R.trinkets || []).join(','), R.active?.id || ''],
-            B && [B.turn, B.hp, B.energy, B.armor || 0, (B.hand || []).join(','), (B.allies || []).map(u).join('|'), (B.foes || []).map(u).join('|'), B.foe?.hp ?? B.enemy?.hp ?? '']]);
-        });
+            B && [B.turn, B.hp, B.energy, B.armor || 0, (B.hand || []).join(','), (B.allies || []).map(u).join('|'), (B.foes || []).map(u).join('|'), B.foe?.hp ?? B.enemy?.hp ?? '', withLog ? (B.log || []).slice(0, 14) : 0]]);
+        }, !!process.env.TRACELOG);
         (global.__trace ||= []).push(r + ' ' + st);
       }
       if (r === 'END') break;
@@ -252,10 +273,10 @@ const NAV = () => {
       await p.clock.runFor(r === 'B:end' ? 9000 : r.startsWith('B:') ? 700 : 1200);
       if (Date.now() - t0 > 14 * 60 * 1000) { errs.push('wallclock'); break; }
     }
-    const ev = await p.evaluate(() => ({ errors: window.__tsEventErrors || [], counts: window.__tsEvCount || {} }));
+    const ev = await p.evaluate(() => ({ errors: window.__tsEventErrors || [], counts: window.__tsEvCount || {}, prof: window.__prof && Object.assign({}, window.__prof, { timings: window.TS_RENDER?.battle?.timings?.().slice(0, 25), draws: window.__prof.draws }) }));
     for (const e of ev.errors) errs.push('event ' + e.event + ': ' + e.message);
     const fin = await p.evaluate(() => ({ hap: R && { list: R.tsHap, state: Object.fromEntries(Object.entries(R).filter(([k, v]) => /^ts(Anders|Crimson|Tigress|Helion|Shep|Msg|Grave|Gold)/.test(k) && v)) }, story: (({ crimsonMet, fever, tigress, gravedigger, shepherd, messenger, anders, helion }) => ({ crimsonMet, fever, tigress, gravedigger, shepherd, messenger, anders, helion }))(TS_STORE.get('story')), cap: TS_STORE.get('story').cap, fires: window.__fires || [], stalls: window.__stalls || [], battles: window.__battles, rescues: window.__rescue, end: window.__end, deckIds: R && R.deck.slice(), trinketIds: R && (R.trinkets || []).slice(), quests: TS_STORE.get('story').quests || {}, rites: Object.keys(TS_STORE.get('story').riteKnown || {}).length, toll: R && R.toll, act4: R && !!R.tsAct4, R: R && { act: R.act, hp: R.hp, max: R.max, gold: R.gold, deck: R.deck.length, wins: R.wins, trinkets: (R.trinkets || []).length, over: R.over }, log: __nav.log, dbg: { screen: typeof screen !== 'undefined' ? screen : null, B: B && { turn: B.turn, hp: B.hp, enemy: B.enemy, foes: B.foes.map((f) => f.id + ':' + f.hp), allies: B.allies.map((u) => u.id + ':' + u.hp + (u.ready ? 'R' : '')), hand: B.hand, energy: B.energy, name: B.name, keep: B.tsKeepMode }, modal: !document.getElementById('modal').classList.contains('hidden') && document.getElementById('modal').innerText.slice(0, 200), app: document.getElementById('app').innerText.slice(0, 300) }, hist: M.history?.[0] && { result: M.history[0].result, act: M.history[0].act, rec: M.history[0].rec && { where: M.history[0].rec.where, deck: M.history[0].rec.deck?.length, bosses: M.history[0].rec.bosses, minutes: M.history[0].rec.minutes } } }));
-    results.push({ co, cap, seed, steps, fin, errs, recent: global.__recent }); global.__recent = [];
+    results.push({ co, cap, seed, steps, fin, errs, prof: ev.prof, recent: global.__recent }); global.__recent = [];
     await require('./coverage.js').stop(p);
     process.stdout.write(`${co}/${cap} s${seed} cap ${JSON.stringify(fin.cap?.[co + ":" + cap] || null)}: ${JSON.stringify(fin.end)} wins ${fin.R?.wins} deck ${fin.R?.deck} steps ${steps} errs ${errs.length} events ${JSON.stringify(ev.counts)}\n`);
     await p.close();

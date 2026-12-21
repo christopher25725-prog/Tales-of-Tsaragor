@@ -761,6 +761,8 @@
 
   // layout sizes that only change when the window (or the zoom) does
   const sizes = new Map();
+  const geo = new Map();
+  const geoSet = (k, v) => { if (geo.size > 40) geo.clear(); geo.set(k, v); };
   function sizeOf(k, node, prop) {
     const key = k + "|" + window.innerWidth + "x" + window.innerHeight + "|" + document.body.className + "|" + (node.closest("section")?.className || "") + "|" + (typeof B !== "undefined" && B ? (B.allies || []).length : 0);
     if (!sizes.has(key)) { if (sizes.size > 40) sizes.clear(); sizes.set(key, node[prop]); }
@@ -882,14 +884,17 @@
     // ── cards whose rules still do not fit get a slightly smaller font
     // perf: measuring forces a layout, so remember the answer per card and hand size
     const zkey = sec.style.getPropertyValue("--tsx-hand-zoom") + "|" + (document.body.classList.contains("ts-small-cards") ? "s" : "b");
+    // read every card first, then mark them: a mark between two reads would force a new layout each time
+    const denseCards = [];
     cards.forEach((c, i) => {
       const card = c.querySelector(".card"), info = card && card.querySelector(".ts-card-info");
       if (!info || card.classList.contains("tsx-dense")) return;
       const key = (B.hand[i] || "") + "|" + zkey + "|" + info.textContent.length;
       let dense = denseSeen.get(key);
       if (dense === undefined) { dense = info.scrollHeight > info.clientHeight + 2; denseSeen.set(key, dense); }
-      if (dense) card.classList.add("tsx-dense");
+      if (dense) denseCards.push(card);
     });
+    denseCards.forEach((card) => card.classList.add("tsx-dense"));
 
     // ── hand size: shrink the fan to fit narrow or short windows
     const handBox = sec.querySelector(":scope > .hand");
@@ -952,16 +957,29 @@
     }
 
     // the ticker fits between the two captains' names and bars
+    // perf 2026-12-21: these positions only change with the window, the zoom or the foe, so
+    // they are measured once per such state (each measurement forced a full layout, and this
+    // runs after every change on the battle screen)
+    const geoKey = window.innerWidth + "x" + window.innerHeight + "|" + document.body.className + "|" + (B.name || "") + "|" + (open || "");
     const tick = mid.querySelector(".tsx-ticker");
     const you = sec.querySelector(".player-vitals"), foeBox = sec.querySelector(".enemy-commander");
-    if (tick && you && foeBox && tick.offsetParent) {
-      const z = (window.tsZoomOf && window.tsZoomOf(sec)) || 1;
-      const m = mid.getBoundingClientRect(), c = (m.left + m.right) / 2;
-      const room = Math.min(c - you.getBoundingClientRect().right, foeBox.getBoundingClientRect().left - c) - 12;
-      const w = Math.max(160, Math.min(420, Math.floor((2 * room) / z))) + "px";
-      if (tick.style.width !== w) tick.style.setProperty("width", w, "important");
-      const ml = Math.round((m.width / z - parseFloat(w)) / 2) + "px"; // centred under "versus", even when wider
-      if (tick.style.marginLeft !== ml) tick.style.marginLeft = ml;
+    if (tick && you && foeBox) {
+      let g = geo.get("tick|" + geoKey);
+      if (!g) {
+        g = { skip: !tick.offsetParent };
+        if (!g.skip) {
+          const z = (window.tsZoomOf && window.tsZoomOf(sec)) || 1;
+          const m = mid.getBoundingClientRect(), c = (m.left + m.right) / 2;
+          const room = Math.min(c - you.getBoundingClientRect().right, foeBox.getBoundingClientRect().left - c) - 12;
+          g.w = Math.max(160, Math.min(420, Math.floor((2 * room) / z))) + "px";
+          g.ml = Math.round((m.width / z - parseFloat(g.w)) / 2) + "px"; // centred under "versus", even when wider
+        }
+        geoSet("tick|" + geoKey, g);
+      }
+      if (!g.skip) {
+        if (tick.style.width !== g.w) tick.style.setProperty("width", g.w, "important");
+        if (tick.style.marginLeft !== g.ml) tick.style.marginLeft = g.ml;
+      }
     }
 
     // ── C: three round icons in the top bar's free corner (wide screens)
@@ -982,11 +1000,18 @@
     });
     // sits beside the enemy captain, centred on his portrait
     const face = sec.querySelector(".enemy-leader-portrait");
-    if (face && icons.offsetParent) {
-      const z = (window.tsZoomOf && window.tsZoomOf(sec)) || 1;
-      const s = sec.getBoundingClientRect(), f = face.getBoundingClientRect();
-      const top = Math.round((f.top + f.height / 2 - s.top) / z - 19) + "px";
-      if (icons.style.top !== top) icons.style.top = top;
+    if (face) {
+      let g = geo.get("icons|" + geoKey);
+      if (!g) {
+        g = { skip: !icons.offsetParent };
+        if (!g.skip) {
+          const z = (window.tsZoomOf && window.tsZoomOf(sec)) || 1;
+          const s = sec.getBoundingClientRect(), f = face.getBoundingClientRect();
+          g.top = Math.round((f.top + f.height / 2 - s.top) / z - 19) + "px";
+        }
+        geoSet("icons|" + geoKey, g);
+      }
+      if (!g.skip && icons.style.top !== g.top) icons.style.top = g.top;
     }
 
     // ── the pause board

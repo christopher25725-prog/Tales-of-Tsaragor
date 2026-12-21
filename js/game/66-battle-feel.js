@@ -78,12 +78,31 @@
     getLayer().appendChild(n);
     setTimeout(() => n.remove(), 1500 + delay);
   }
+  // perf 2026-12-21: jolts are queued and started together after one reflow (each used to
+  // force its own layout, between the reads of the next unit's position)
+  let jolts = null;
   function jolt(el, cls, ms) {
     if (!el) return;
+    if (jolts) { jolts.push([el, cls, ms]); return; }
     el.classList.remove(cls);
     void el.offsetWidth;
     el.classList.add(cls);
     setTimeout(() => el.classList.remove(cls), ms);
+  }
+  function startJolts() {
+    const list = jolts || [];
+    jolts = null;
+    if (!list.length) return;
+    list.forEach(([el, cls]) => el.classList.remove(cls));
+    void document.body.offsetWidth;
+    list.forEach(([el, cls, ms]) => { el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); });
+  }
+  // the red wash over the screen: its own element (a class on body restyled the whole page)
+  function redwash() {
+    const w = document.createElement("div");
+    w.className = "tsbf-wash";
+    getLayer().appendChild(w);
+    setTimeout(() => w.remove(), 600);
   }
   function crack(r) {
     const c = document.createElement("div");
@@ -130,10 +149,19 @@
   function compare(p, s) {
     const fx = motion();
     let delay = 0, loud = 0, death = false, armorSound = false, shatter = false, rotSound = false, buff = false;
+    // read every position before anything is added to the page
+    const rects = new Map();
+    for (const [k, u] of s.units) {
+      const o = p.units.get(k);
+      if (o && (o.hp !== u.hp || o.armor !== u.armor || u.atk > o.atk)) rects.set(k, rect(u.el));
+    }
+    const hurtNow = p.hp - s.hp, dealtNow = (p.enemy ?? 0) - (s.enemy ?? 0);
+    const meRect = hurtNow > 0 ? rect(s.me) : null, foeRect = dealtNow > 0 ? rect(s.foe) : null;
+    jolts = [];
     for (const [k, u] of s.units) {
       const o = p.units.get(k);
       if (!o) continue;
-      const r = rect(u.el);
+      const r = rects.get(k) || null;
       const lost = o.hp - u.hp, soaked = o.armor - u.armor;
       if (lost > 0) {
         const rotTick = o.rot > 0 && s.turn !== p.turn && lost <= o.rot + 1;
@@ -162,10 +190,10 @@
     const hurt = p.hp - s.hp;
     if (hurt > 0) {
       if (fx) {
-        number(rect(s.me), "−" + hurt, hurt >= 8 ? "hit big captain" : "hit captain");
+        number(meRect, "−" + hurt, hurt >= 8 ? "hit big captain" : "hit captain");
         jolt(s.me, "tsbf-hit", 420);
         if (hurt >= 5 && s.board) jolt(s.board, hurt >= 10 ? "tsbf-shake-big" : "tsbf-shake", 450);
-        if (hurt >= 5) jolt(document.body, "tsbf-redwash", 500);
+        if (hurt >= 5) redwash();
       }
       loud = Math.max(loud, hurt + 3);
     }
@@ -173,11 +201,12 @@
     const dealt = (p.enemy ?? 0) - (s.enemy ?? 0);
     if (dealt > 0) {
       if (fx) {
-        number(rect(s.foe), "−" + dealt, dealt >= 8 ? "hit big" : "hit");
+        number(foeRect, "−" + dealt, dealt >= 8 ? "hit big" : "hit");
         jolt(s.foe, "tsbf-hit", 420);
       }
       loud = Math.max(loud, dealt);
     }
+    startJolts();
     if (death) play("death");
     else if (loud >= 8) play("big");
     else if (loud > 0) play("hit", 0.6 + loud / 10);
@@ -194,7 +223,7 @@
     const s = read();
     if (!s) { prev = null; return; }
     if (!prev || prev.B !== s.B) { prev = s; return; }
-    try { compare(prev, s); } catch (e) { console.warn("battle feel", e); }
+    try { compare(prev, s); } catch (e) { console.warn("battle feel", e); } finally { if (jolts) startJolts(); }
     prev = s;
   }
   function start() {

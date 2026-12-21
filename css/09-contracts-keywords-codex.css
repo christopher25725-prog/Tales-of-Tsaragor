@@ -728,8 +728,8 @@ body.ts-battle-screen .battle.act-battle .card .ts-keyword {
 }
 
 /* ── ts-pile-window-and-right-docks-fix ── */
-body:has(#modal:not(.hidden)) .battle.act-battle .formation-slot .card .cost,
-body:has(#modal:not(.hidden)) .battle.act-battle .formation-slot .cost {
+body.ts-modal-open .battle.act-battle .formation-slot .card .cost,
+body.ts-modal-open .battle.act-battle .formation-slot .cost {
   visibility: hidden;
 }
 body.ts-battle-screen .battle.act-battle .ts-pile-dock.ts-draw {

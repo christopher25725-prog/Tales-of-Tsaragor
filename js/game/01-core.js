@@ -393,9 +393,11 @@ function modal(html, wide = false) {
   $("#modal").innerHTML =
     `<section class="dialog ${wide ? "wide" : ""}" role="dialog" aria-modal="true"><button class="close" onclick="closeModal()" aria-label="Close dialog">✕</button>${html}</section>`;
   $("#modal").classList.remove("hidden");
+  document.body.classList.add("ts-modal-open");
 }
 function closeModal() {
   $("#modal").classList.add("hidden");
+  document.body.classList.remove("ts-modal-open");
   if (B && targeting) {
     targeting = null;
     renderBattle();

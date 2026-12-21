@@ -2553,7 +2553,7 @@ body.tsr-drag-active #kw-help { display: none !important; }
 .tsbf-shake-big { animation: tsbf-shake-big .45s ease-out; }
 @keyframes tsbf-shake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-5px,3px); } 40% { transform: translate(5px,-3px); } 60% { transform: translate(-3px,2px); } 80% { transform: translate(2px,-1px); } }
 @keyframes tsbf-shake-big { 0%,100% { transform: translate(0,0); } 15% { transform: translate(-10px,6px); } 35% { transform: translate(9px,-6px); } 55% { transform: translate(-6px,3px); } 75% { transform: translate(4px,-2px); } }
-body.tsbf-redwash::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 940; animation: tsbf-wash .5s ease-out both;
+.tsbf-layer .tsbf-wash, body.tsbf-redwash::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 940; animation: tsbf-wash .5s ease-out both;
   background: radial-gradient(ellipse at center, transparent 45%, #8e1d1066 100%); }
 @keyframes tsbf-wash { from { opacity: 1; } to { opacity: 0; } }
 .tsbf-crack { position: fixed; pointer-events: none; }
@@ -2774,35 +2774,31 @@ svg.tsp-arrow.snap .tsp-shaft { stroke-dasharray: none; stroke-width: 6; }
 .cxlp-pips i.on{background:#c9a86a}
 
 /* ── the game cursor (Options › Reading › Game cursor) ── */
-body.ts-cursor, body.ts-cursor * {
+/* cursor is inherited: set it once on body, let everything inherit, and give clickables the gold one.
+   (no "clickable *" descendant rules: those were the costliest selectors in every style pass) */
+body.ts-cursor {
   cursor: url("../assets/cursor.png") 2 2, auto !important;
   cursor: image-set(url("../assets/cursor.png") 1x, url("../assets/cursor@2x.png") 2x) 2 2, auto !important;
 }
-body.ts-cursor :is(button, a, [onclick], [role="button"], label, select, summary, .card, .hand-card, .campaign-node, .unit-button, .cxg-frame, .tsmd-card, .tsb-talk, [data-go], [data-tsx]),
-body.ts-cursor :is(button, a, [onclick], [role="button"], label, select, summary, .card, .hand-card, .campaign-node, .unit-button, .cxg-frame, .tsmd-card, .tsb-talk, [data-go], [data-tsx]) * {
+body.ts-cursor * { cursor: inherit !important; }
+body.ts-cursor :is(button, a, [onclick], [role="button"], label, select, summary, .card, .hand-card, .campaign-node, .unit-button, .cxg-frame, .tsmd-card, .tsb-talk, [data-go], [data-tsx]) {
   cursor: url("../assets/cursor-hot.png") 2 2, pointer !important;
   cursor: image-set(url("../assets/cursor-hot.png") 1x, url("../assets/cursor-hot@2x.png") 2x) 2 2, pointer !important;
 }
 body.ts-cursor :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]) { cursor: text !important; }
-body.ts-cursor :is(button, [onclick])[disabled], body.ts-cursor :is(button, [onclick])[disabled] * { cursor: url("../assets/cursor.png") 2 2, not-allowed !important; }
+body.ts-cursor :is(button, [onclick])[disabled] { cursor: url("../assets/cursor.png") 2 2, not-allowed !important; }
 
 /* ── many keyword badges: let them sit side by side so the rules still fit (2026-12-19) ── */
 html body .card .ts-card-info .ts-keywords:has(.ts-keyword:nth-of-type(3)) { flex-direction: row !important; flex-wrap: wrap !important; gap: 2px 3px !important; }
 html body .card .ts-card-info .ts-keywords:has(.ts-keyword:nth-of-type(3)) .ts-keyword { width: auto !important; min-width: 0 !important; margin: 0 !important; padding-left: 4px !important; padding-right: 4px !important; }
 
 /* ── scrollbars in the game's colours, everywhere (the back room, the noticeboard, every dialog) ── */
-html, body, body * { scrollbar-width: thin; scrollbar-color: rgba(201, 168, 106, 0.55) transparent; }
-body ::-webkit-scrollbar { width: 8px; height: 8px; }
-body ::-webkit-scrollbar-track { background: transparent; }
-body ::-webkit-scrollbar-thumb { background: rgba(201, 168, 106, 0.45); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
-body ::-webkit-scrollbar-thumb:hover { background-color: rgba(222, 190, 120, 0.75); }
-body ::-webkit-scrollbar-corner { background: transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(201, 168, 106, 0.55) transparent; }
 /* dialogs (the back room, the noticeboard, the Codex…) still scroll with the wheel, without a bar */
 #modal .dialog, #modal .dialog * { scrollbar-width: none !important; }
-#modal .dialog::-webkit-scrollbar, #modal .dialog *::-webkit-scrollbar { display: none; width: 0; height: 0; }
 /* the page itself (behind the Codex and on long screens) scrolls without a bar, too */
 html, body { scrollbar-width: none !important; }
-html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+/* (Chrome uses scrollbar-width/-color when they are set, so no ::-webkit-scrollbar rules are needed) */
 
 /* ── merchant: six services fit as two columns (97-gold) ── */
 .tsm .tsm-signs:has(> .tsm-sign:nth-of-type(5)) { width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
