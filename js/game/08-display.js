@@ -761,12 +761,20 @@
 
   // layout sizes that only change when the window (or the zoom) does
   const sizes = new Map();
-  const geo = new Map();
+  const geo = new Map(), lastGeo = {};
   const geoSet = (k, v) => { if (geo.size > 40) geo.clear(); geo.set(k, v); };
+  // the redraw is first built in a hidden copy of the screen (99-render-batch); nothing can be
+  // measured there, so the copy gets the last values measured on the real screen
+  const hidden = (el) => !!(window.tsRenderHidden && window.tsRenderHidden(el));
+  const lastSize = {};
   function sizeOf(k, node, prop) {
-    const key = k + "|" + window.innerWidth + "x" + window.innerHeight + "|" + document.body.className + "|" + (node.closest("section")?.className || "") + "|" + (typeof B !== "undefined" && B ? (B.allies || []).length : 0);
-    if (!sizes.has(key)) { if (sizes.size > 40) sizes.clear(); sizes.set(key, node[prop]); }
-    return sizes.get(key);
+    const key = k + "|" + window.innerWidth + "x" + window.innerHeight + "|" + document.body.className + "|" + (node.closest("section")?.className.replace(/\btsx[\w-]*\b/g, "") || "") + "|" + (typeof B !== "undefined" && B ? (B.allies || []).length : 0);
+    if (!sizes.has(key)) {
+      if (hidden(node)) return lastSize[k] ?? null;
+      if (sizes.size > 40) sizes.clear();
+      sizes.set(key, node[prop]);
+    }
+    return (lastSize[k] = sizes.get(key));
   }
   function apply() {
     const sec = document.querySelector("#app section.battle.act-battle");
@@ -883,7 +891,7 @@
 
     // ── cards whose rules still do not fit get a slightly smaller font
     // perf: measuring forces a layout, so remember the answer per card and hand size
-    const zkey = sec.style.getPropertyValue("--tsx-hand-zoom") + "|" + (document.body.classList.contains("ts-small-cards") ? "s" : "b");
+    const zkey = (sec.querySelector(":scope > .hand")?.style.getPropertyValue("--tsx-hand-zoom") || "") + "|" + (document.body.classList.contains("ts-small-cards") ? "s" : "b");
     // read every card first, then mark them: a mark between two reads would force a new layout each time
     const denseCards = [];
     cards.forEach((c, i) => {
@@ -891,7 +899,11 @@
       if (!info || card.classList.contains("tsx-dense")) return;
       const key = (B.hand[i] || "") + "|" + zkey + "|" + info.textContent.length;
       let dense = denseSeen.get(key);
-      if (dense === undefined) { dense = info.scrollHeight > info.clientHeight + 2; denseSeen.set(key, dense); }
+      if (dense === undefined) {
+        if (hidden(info)) return; // measured on the real screen right after
+        dense = info.scrollHeight > info.clientHeight + 2;
+        denseSeen.set(key, dense);
+      }
       if (dense) denseCards.push(card);
     });
     denseCards.forEach((card) => card.classList.add("tsx-dense"));
@@ -904,15 +916,21 @@
       const big = typeof O !== "undefined" && !!O.bigCards; // Options › Large hand cards (off by default)
       // perf 2026-12-19: the box only changes size with the window, so measure it once per size
       const hw = sizeOf("hand", handBox, "clientWidth");
+      if (hw != null) {
       const hz = Math.max(0.6, Math.min(big ? 1.5 : 1.25, hw / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / (big ? 760 : 960))).toFixed(3);
-      if (sec.style.getPropertyValue("--tsx-hand-zoom") !== hz) sec.style.setProperty("--tsx-hand-zoom", hz);
+      // set on the hand itself: a value set on the whole battle section restyled every element on it
+      if (handBox.style.getPropertyValue("--tsx-hand-zoom") !== hz) handBox.style.setProperty("--tsx-hand-zoom", hz);
+      }
     }
 
     // ── unit size: scale cards to the height the board rows actually have
     const slot = sec.querySelector(".formation-slot");
     if (slot && window.innerWidth > 900) {
-      const z = Math.max(0.55, Math.min(1.25, (sizeOf("slotH", slot, "clientHeight") - 6) / 256, (sizeOf("slotW", slot, "clientWidth") - 4) / 152)).toFixed(3);
-      if (sec.style.getPropertyValue("--tsx-unit-zoom") !== z) sec.style.setProperty("--tsx-unit-zoom", z);
+      const sh = sizeOf("slotH", slot, "clientHeight"), sw = sizeOf("slotW", slot, "clientWidth");
+      if (sh != null && sw != null) {
+        const z = Math.max(0.55, Math.min(1.25, (sh - 6) / 256, (sw - 4) / 152)).toFixed(3);
+        if (sec.style.getPropertyValue("--tsx-unit-zoom") !== z) sec.style.setProperty("--tsx-unit-zoom", z);
+      }
     }
 
     // ── pile counts as badges
@@ -964,8 +982,8 @@
     const tick = mid.querySelector(".tsx-ticker");
     const you = sec.querySelector(".player-vitals"), foeBox = sec.querySelector(".enemy-commander");
     if (tick && you && foeBox) {
-      let g = geo.get("tick|" + geoKey);
-      if (!g) {
+      let g = geo.get("tick|" + geoKey) || (hidden(tick) ? lastGeo.tick : null);
+      if (!g && !hidden(tick)) {
         g = { skip: !tick.offsetParent };
         if (!g.skip) {
           const z = (window.tsZoomOf && window.tsZoomOf(sec)) || 1;
@@ -976,7 +994,8 @@
         }
         geoSet("tick|" + geoKey, g);
       }
-      if (!g.skip) {
+      if (g) lastGeo.tick = g;
+      if (g && !g.skip) {
         if (tick.style.width !== g.w) tick.style.setProperty("width", g.w, "important");
         if (tick.style.marginLeft !== g.ml) tick.style.marginLeft = g.ml;
       }
@@ -1001,8 +1020,8 @@
     // sits beside the enemy captain, centred on his portrait
     const face = sec.querySelector(".enemy-leader-portrait");
     if (face) {
-      let g = geo.get("icons|" + geoKey);
-      if (!g) {
+      let g = geo.get("icons|" + geoKey) || (hidden(icons) ? lastGeo.icons : null);
+      if (!g && !hidden(icons)) {
         g = { skip: !icons.offsetParent };
         if (!g.skip) {
           const z = (window.tsZoomOf && window.tsZoomOf(sec)) || 1;
@@ -1011,7 +1030,8 @@
         }
         geoSet("icons|" + geoKey, g);
       }
-      if (!g.skip && icons.style.top !== g.top) icons.style.top = g.top;
+      if (g) lastGeo.icons = g;
+      if (g && !g.skip && icons.style.top !== g.top) icons.style.top = g.top;
     }
 
     // ── the pause board
@@ -1101,6 +1121,8 @@
   const app = document.getElementById("app");
   if (app) new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
   schedule();
+  // also decorate a redraw before it reaches the screen (99-render-batch), so the screen changes once
+  (window.tsPostRender ||= []).push(() => { if (document.querySelector("#app section.battle.act-battle")) apply(); });
 })();
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1392,5 +1414,6 @@
   };
   new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
   apply();
+  (window.tsPostRender ||= []).push(apply);
 })();
 /* ── end ts-ui-woodcut-v1 ── */

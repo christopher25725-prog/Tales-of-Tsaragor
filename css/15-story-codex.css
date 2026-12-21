@@ -2800,12 +2800,6 @@ html body .card .ts-card-info .ts-keywords:has(.ts-keyword:nth-of-type(3)) .ts-k
 html, body { scrollbar-width: none !important; }
 /* (Chrome uses scrollbar-width/-color when they are set, so no ::-webkit-scrollbar rules are needed) */
 
-/* ── merchant: six services fit as two columns (97-gold) ── */
-.tsm .tsm-signs:has(> .tsm-sign:nth-of-type(5)) { width: 560px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-content: start; }
-.tsm .tsm-signs:has(> .tsm-sign:nth-of-type(5)) > :not(.tsm-sign) { grid-column: 1 / -1; }
-#app .tsm .tsm-signs:has(> .tsm-sign:nth-of-type(5)) button.tsm-sign { padding: 6px 10px; }
-#app .tsm .tsm-signs:has(> .tsm-sign:nth-of-type(5)) button.tsm-sign .tsm-st { font-size: 12px; line-height: 1.25; }
-
 
 /* the Black Wagon (98) */
 #app .journey-stop.tsbw { position: relative; min-height: calc(100vh - 70px); padding: 34px 40px 40px; background-size: cover; background-position: center; display: block; }
