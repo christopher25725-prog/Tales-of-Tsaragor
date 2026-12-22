@@ -755,13 +755,18 @@
         R.journal.push(e.short + " fulfilled their obligation. The company gains 20 gold.");
       }
     }
-    if (defeated && R.reward) {
+    // met again on the same run (the Bell Road can do that): their fate is settled, so no fate screen
+    // (its buttons did nothing and the run was stuck, 2026-12-22)
+    if (defeated && R.reward && !R.tsEliteFates[defeated.id]) {
       R.reward.champion = defeated.id;
       R.reward.stage = "ts-elite-fate";
       R.reward.trinkets = [];
       save();
       showFate();
-    } else save();
+    } else {
+      if (defeated && R.reward) { R.reward.champion = null; R.reward.stage = "card"; if (!R.reward.ids?.length) R.reward.ids = cardChoices(true); save(); rewards(); }
+      save();
+    }
   };
   function showFate() {
     const e = roster.find((x) => x.id === R?.reward?.champion);
@@ -801,6 +806,7 @@
   };
   const oldRewards = rewards;
   rewards = function () {
+    if (R?.reward?.stage === "ts-elite-fate" && R.tsEliteFates?.[R.reward.champion]) { R.reward.champion = null; R.reward.stage = "card"; if (!R.reward.ids?.length) R.reward.ids = cardChoices(true); save(); } // frees a save that was stuck there
     if (R?.reward?.stage === "ts-elite-fate") return showFate();
     return oldRewards();
   };

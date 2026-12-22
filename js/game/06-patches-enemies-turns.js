@@ -1262,7 +1262,8 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
     for (const row of R.route)
       for (const node of row) {
         if (node.type !== "elite") continue;
-        const options = pool(R.act);
+        const all = pool(R.act), fresh = all.filter((e) => !R.tsEliteFates?.[e.id] || e.id === node.tsEliteId);
+        const options = fresh.length ? fresh : all; // someone whose fate isn't settled yet, if there is anyone
         if (!options.length) continue;
         const prior = options.find((e) => e.id === node.tsEliteId);
         const e =

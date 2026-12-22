@@ -93,7 +93,7 @@ module.exports = () => {
     },
     cardStep() {
       const capk = R.company * 3 + R.captain;
-      const reserve = [7, 8, 10, 11].includes(capk) && !B.tsCaptainUsed && B.turn >= 2 ? 2 : 0;
+      const reserve = [7, 8, 10, 11].includes(capk) && !B.tsCaptainUsed && B.turn >= 2 && B.allies.filter((u) => u.hp > 0).length >= 3 ? 2 : 0; // with a thin field, deploy first
       const order = B.hand.map((id, i) => [id, i]).filter(([id, i]) => battleCardCost(id) <= B.energy - reserve && !this.tried.has(id + ':' + B.turn + ':' + B.hand.length) && this.wants(id))
         .sort((a, b) => this.score(b[0]) - this.score(a[0]));
       for (const [id, i] of order) {

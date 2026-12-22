@@ -8,7 +8,7 @@
                           From now on the bells toll every second enemy turn and hurt all your units (harder
                           the more Tolls you carry).
      III Under the Bells  Below one third. The bosses you beat on this road owed him: every enemy turn he
-                          calls in one of their tricks, in order, and his Attack grows by 1.
+                          calls in one of their tricks, in order, and every second one his Attack grows by 1.
 
    He can't be skipped through: each part ends exactly at its line, however hard you hit.
    The freed answer: once a turn you may call one of two freed elites. Each comes once per fight and does
@@ -158,9 +158,10 @@
     if (p >= 2) {
       const t = nextTrick();
       t[2](m);
-      m.atk += 1;
       s.trick = (s.trick || 0) + 1;
-      addLog(t[0].toUpperCase() + ": Helion " + t[1] + ". (+1 Attack)");
+      const up = s.trick % 2 === 0;
+      if (up) m.atk += 1;
+      addLog(t[0].toUpperCase() + ": Helion " + t[1] + "." + (up ? " (+1 Attack)" : ""));
     }
   };
   H.danger = () => {
