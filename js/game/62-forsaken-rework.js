@@ -24,7 +24,7 @@
   const liveFoes = () => (B?.foes || []).filter((u) => u.hp > 0);
   const pop = window.tsKw.pop || (() => {});
   const nm = (u) => cd(u).name || "Your unit";
-  const isForsaken = () => !!(R && R.company === 2);
+  const isForsaken = () => !!(R && (R.company === 2 || R.tsBanner?.co === 2)); // or a hired Forsaken banner (100)
   const grow = (u, a = 0, h = 0) => { if (u) { u.atk += a; u.hp += h; u.max += h; } };
   const temp = (u, n) => { if (u && n) { u.atk += n; u.rwTemp = (u.rwTemp || 0) + n; } };
   const armor = (u, n) => { if (u && n > 0) u.armor = Math.max(0, Math.min(20, (u.armor || 0) + n)); };

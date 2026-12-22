@@ -2820,3 +2820,33 @@ html, body { scrollbar-width: none !important; }
 #app .journey-stop.tsbw::before { display: none; }
 #app .tsbw-in { position: relative; z-index: 1; }
 #app .tsbw-box p, #app .tsbw-box i { font-family: "Crimson Text", Georgia, serif; }
+
+/* rules running for the rest of the battle (97) */
+#app section.battle .player-vitals .tsbk-on { order: 5; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+#app section.battle .player-vitals .tsbk-on span { padding: 2px 8px; font: 600 11px Inter, Arial, sans-serif; color: #f3dfb0; background: rgba(110, 30, 22, .72); border: 1px solid rgba(224, 160, 90, .6); border-radius: 3px; }
+#app .hand .cost.tsbk-blood { background: #7c1410 !important; color: #ffe9d8 !important; }
+/* the hired banner (98b) */
+.tshb { text-align: center; }
+.tshb small { letter-spacing: .2em; color: #c39b58; }
+.tshb h3 { margin: 18px 0 6px; font-weight: 400; }
+.tshb-flags { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0 4px; }
+#modal .tshb button.tshb-flag { all: unset; box-sizing: border-box; padding: 18px 16px; border: 1px solid var(--co); border-top-width: 5px; border-radius: 4px; background: linear-gradient(180deg, color-mix(in srgb, var(--co) 24%, #17110c), #120d09); text-align: center; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+#modal .tshb button.tshb-flag:hover, #modal .tshb button.tshb-flag.on { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--co), 0 12px 26px rgba(0, 0, 0, .55); }
+#modal .tshb button.tshb-flag:focus-visible { outline: 3px solid #e5bb67; outline-offset: 3px; }
+.tshb-flag i { display: block; font: normal 30px/1 Georgia, serif; color: var(--co); }
+.tshb-flag b { display: block; margin-top: 8px; font: 400 22px "TS Cardo", Georgia, serif; color: #f6e9cd; }
+.tshb-flag small { display: block; margin-top: 2px; font: 600 10.5px Inter, sans-serif; letter-spacing: .1em !important; text-transform: uppercase; }
+.tshb-flag p { margin: 8px 0 0; font: 15.5px/1.35 "TS Crimson", Georgia, serif; color: #d8c9ab; }
+/* Helion: calling the freed (98c) */
+#app section.battle .tshe-call { position: absolute; left: 50%; top: 43.8%; transform: translate(-50%, -50%); z-index: 6; display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: rgba(12, 9, 7, .86); border: 1px solid rgba(224, 184, 98, .55); border-radius: 6px; }
+#app section.battle .tshe-call small { font: 600 11px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #d9b977; }
+#app section.battle .tshe-call button { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 9px; max-width: 290px; padding: 4px 12px 4px 4px; border: 1px solid rgba(224, 184, 98, .4); border-radius: 5px; background: rgba(48, 36, 22, .9); cursor: pointer; }
+#app section.battle .tshe-call button:hover, #app section.battle .tshe-call button:focus-visible { background: #5a4322; border-color: #e5bb67; }
+#app section.battle .tshe-call img { width: 44px; height: 44px; object-fit: cover; object-position: 50% 20%; border-radius: 3px; }
+#app section.battle .tshe-call span { font: 13px/1.3 Inter, sans-serif; color: #e6dac2; }
+#app section.battle .tshe-call b { display: block; color: #fbf2dc; }
+#modal .tshb > p, #modal .tshb h2, #modal .tshb h3 { text-align: center; margin-left: auto; margin-right: auto; }
+#modal .tshb .grid.tshb-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+#modal .tshb .actions { justify-content: center; margin-top: 18px; }
+#modal .tshb button.tshb-flag { border-color: var(--co) !important; background: linear-gradient(180deg, color-mix(in srgb, var(--co) 24%, #17110c), #120d09) !important; }
+#modal .tshb button.tshb-flag.on { box-shadow: 0 0 0 2px var(--co), 0 12px 26px rgba(0, 0, 0, .55) !important; }

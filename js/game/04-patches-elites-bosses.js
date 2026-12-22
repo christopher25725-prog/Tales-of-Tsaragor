@@ -875,7 +875,7 @@
     {
       id: "castellan",
       name: "The Iron Castellan",
-      hp: 48,
+      hp: 42,
       kind: "ts_boss",
       subtitle: "The Gate That Will Not Fall",
       art: "tollguard",
@@ -883,7 +883,7 @@
       cards: ["ts_cast_bulwark", "ts_cast_standard", "ts_cast_halberd", "ts_cast_hold"],
       waves: [
         [
-          ["ts_cast_bulwark", "guard"],
+          ["ts_cast_bulwark"],
           ["ts_cast_standard", "tollguard"],
           ["ts_cast_halberd", "veteran"],
         ],

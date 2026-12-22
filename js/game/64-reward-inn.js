@@ -76,6 +76,7 @@
     return n[R.captain] === top ? R.captain : n.indexOf(top);
   }
   window.tsStyleOf = styleOf;
+  window.tsAddStyleCard = (co, st, id) => STYLE_CARDS[co]?.[st]?.add(id); // 97-broken-rares
   window.tsStyleNames = STYLE_NAMES;
   window.tsStyleLean = () => ({ names: STYLE_NAMES[R?.company] || [], counts: styleCounts(), top: R ? strongest() : -1 });
 

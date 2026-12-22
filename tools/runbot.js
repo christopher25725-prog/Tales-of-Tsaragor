@@ -280,6 +280,7 @@ const NAV = () => {
     await require('./coverage.js').stop(p);
     process.stdout.write(`${co}/${cap} s${seed} cap ${JSON.stringify(fin.cap?.[co + ":" + cap] || null)}: ${JSON.stringify(fin.end)} wins ${fin.R?.wins} deck ${fin.R?.deck} steps ${steps} errs ${errs.length} events ${JSON.stringify(ev.counts)}\n`);
     await p.close();
+    if (out) fs.writeFileSync(out, JSON.stringify(results, null, 1));
   }
   if (out) fs.writeFileSync(out, JSON.stringify(results, null, 1));
   if (process.env.TRACE) fs.writeFileSync(process.env.TRACE, (global.__trace || []).join('\n'));

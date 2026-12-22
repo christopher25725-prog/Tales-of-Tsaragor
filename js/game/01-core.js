@@ -77,7 +77,7 @@ const CO = [
       ],
       [
         "The Drillmaster",
-        "At turn start, train positions 1 through 6 in order (+1 attack to an occupied position; empty positions are skipped). Active: Breakthrough: Mark a formation position. Its unit ignores Guard when attacking but takes double damage from all sources. (2 energy, once per battle).",
+        "At turn start, train the next unit in formation order (+1 Attack and +1 Health). Active: Breakthrough: Mark a formation position. Its unit ignores Guard when attacking but takes double damage from all sources. (2 energy, once per battle).",
       ],
     ],
   },

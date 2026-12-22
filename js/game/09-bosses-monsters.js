@@ -40,8 +40,8 @@
 
   /* ── cards ─────────────────────────────────────────────────────────── */
   // Act I · the Iron Castellan takes the field
-  bossUnit("ts_castellan_unit", "The Iron Castellan", 4, 18, "assets/3d21a1c87f71.jpg",
-    { guard: true, text: "Guard. Enters with 6 Armor. Unbreakable: while he stands, the boss cannot fall below 1 health." },
+  bossUnit("ts_castellan_unit", "The Iron Castellan", 4, 15, "assets/3d21a1c87f71.jpg",
+    { guard: true, text: "Guard. Enters with 4 Armor. Unbreakable: while he stands, the boss cannot fall below 1 health." },
     "Nineteen winters on that gate. He means to hold it for one more.");
 
   // Act II · the Oath Collector
@@ -57,7 +57,7 @@
   bossTactic("ts_col_call", "Call in the Debt", 2, "Deal 5 damage to an enemy. Heal your captain for the damage dealt.", "drain",
     { target: "enemy", damaging: true, rw: { ops: [["hitTarget", 5], ["healDealt"]] } },
     "Interest compounds. So does resentment.");
-  bossUnit("ts_collector_unit", "The Oath Collector", 4, 20, "assets/6838cf8008b2.webp",
+  bossUnit("ts_collector_unit", "The Oath Collector", 4, 15, "assets/6838cf8008b2.webp",
     { text: "Foreclose: units he kills join his side. Unbreakable: while he stands, the boss cannot fall below 1 health." },
     "He has come for what remains of every oath your company ever broke.");
 
@@ -74,7 +74,7 @@
   bossTactic("ts_mar_raise", "Raise the Broken Standard", 2, "Give your units +1 Attack and 2 Armor.", "laststand",
     { target: "none", rw: { ops: [["atkAllies", 1], ["armorAllies", 2]] } },
     "A torn flag is still a flag.");
-  bossUnit("ts_marshal_unit", "The Ash Marshal", 5, 18, art("ashen_sergeant") || art("bannerman"),
+  bossUnit("ts_marshal_unit", "The Ash Marshal", 5, 14, art("ashen_sergeant") || art("bannerman"),
     { text: "Last Charge: attacks twice each enemy turn. Unbreakable: while he stands, the boss cannot fall below 1 health." },
     "Lost a war. A king. An army. Hasn't lost his nerve yet.");
 
@@ -91,7 +91,7 @@
   bossTactic("ts_pit_barrage", "Pitch Barrage", 2, "Deal 2 damage to every enemy, including their captain.", "volley",
     { target: "none", damaging: true, rw: { ops: [["hitAll", 2]] } },
     "The sky goes dark, then bright, then very loud.");
-  bossUnit("ts_pitch_unit", "The Pitchmaster", 3, 16, art("arbalest"),
+  bossUnit("ts_pitch_unit", "The Pitchmaster", 3, 13, art("arbalest"),
     { text: "Marks two fields each enemy turn. Unbreakable: while he stands, the boss cannot fall below 1 health." },
     "Measures distance in heartbeats. Mercy in barrels.");
 
@@ -163,15 +163,15 @@
 
   const NEW = [
     {
-      id: "collector", act: 2, name: "The Oath Collector", hp: 50, kind: "ts_boss",
+      id: "collector", act: 2, name: "The Oath Collector", hp: 46, kind: "ts_boss",
       subtitle: "Every Promise Has a Price", unitId: "ts_collector_unit", portrait: "assets/6838cf8008b2.webp",
-      rule: "Each of your fallen units is a Debt. Every third enemy turn he collects: 2 health plus 1 per Debt, and 8 gold per Ledger Scribe.",
+      rule: "Each of your fallen units is a Debt. Every third enemy turn he collects: 2 health plus 1 per Debt, and 8 gold per Ledger Scribe. While he counts it he is Open: on your next turn he takes half again as much damage.",
       cards: ["ts_col_scribe", "ts_col_enforcer", "ts_col_hound", "ts_col_call"],
       phases: ["The Ledger Opens", "Interest Accrues", "Foreclosure"],
       notes: ["His clerks tally every fallen soldier.", "The enforcers come for payment.", "The Collector comes in person."],
       waves: [
         [["ts_col_scribe", "ashpike"], ["ts_col_hound", "bannerman"], ["ts_col_enforcer", "asharcher"]],
-        [["ts_col_enforcer", "ts_col_hound"], ["ts_col_scribe", "shieldwall"], ["ts_col_hound", "asharcher"]],
+        [["ts_col_enforcer", "ts_col_hound"], ["ts_col_scribe"], ["ts_col_hound", "asharcher"]],
         [["ts_col_hound", "ts_col_enforcer"], ["ts_col_scribe", "ashen_sergeant"], ["ts_col_hound", "warhound"]],
       ],
       pre() {
@@ -180,7 +180,7 @@
         const debts = Math.min(6, s.debts || 0);
         const amount = 2 + debts;
         B.hp -= amount;
-        B.enemy = Math.min(B.enemyMax, B.enemy + amount);
+        s.openTurn = B.turn + 1; // 2026-12-22: he no longer heals from it; he counts it, and that's your moment
         const scribes = count("ts_col_scribe");
         const gold = Math.min(R.gold, scribes * 8);
         R.gold -= gold;
@@ -192,15 +192,15 @@
       lines() { return ["Debts: " + (B.tsBoss.debts || 0) + " (each fallen unit adds 1, max 6) · Ledger Scribes: " + count("ts_col_scribe")]; },
     },
     {
-      id: "marshal", act: 2, name: "The Ash Marshal", hp: 52, kind: "ts_boss",
+      id: "marshal", act: 2, name: "The Ash Marshal", hp: 46, kind: "ts_boss",
       subtitle: "The Banner Still Stands", unitId: "ts_marshal_unit", portrait: art("ashen_sergeant") || art("bannerman"),
-      rule: "Every Torn Standard gives his other units +1 damage. Every second enemy turn his marksmen volley your two weakest units.",
+      rule: "Every Torn Standard gives his other units +1 damage. Every second enemy turn his marksmen volley your two weakest units. While they reload he is Open: on your next turn he takes half again as much damage.",
       cards: ["ts_mar_bearer", "ts_mar_lancer", "ts_mar_marksman", "ts_mar_raise"],
       phases: ["Form the Line", "The Volley", "The Last Charge"],
       notes: ["Deserters rally beneath torn banners.", "The marksmen find their range.", "The Marshal rides at the head of his men."],
       waves: [
         [["ts_mar_bearer", "ashpike"], ["ts_mar_marksman", "ts_mar_lancer"], ["ashpike", "ts_mar_marksman"]],
-        [["ts_mar_lancer", "ts_mar_bearer"], ["ts_mar_marksman", "shieldwall"], ["ts_mar_lancer", "war_drummer"]],
+        [["ts_mar_lancer", "ts_mar_bearer"], ["ts_mar_marksman"], ["ts_mar_lancer", "war_drummer"]],
         [["ts_mar_lancer", "ts_mar_marksman"], ["ts_mar_bearer", "ts_mar_lancer"], ["ts_mar_marksman", "ashen_sergeant"]],
       ],
       pre() {
@@ -221,6 +221,7 @@
           if (!B) return;
         }
         if (!every(2)) return;
+        B.tsBoss.openTurn = B.turn + 1;
         const bonus = Math.min(2, count("ts_mar_marksman"));
         const targets = live(B.allies).sort((a, b) => a.hp - b.hp || a.slot - b.slot).slice(0, 2);
         targets.forEach((u) => tsDamageUnit(u, 2 + bonus));
@@ -231,16 +232,16 @@
       lines() { return ["Torn Standards: " + count("ts_mar_bearer") + " (each gives his other units +1 damage)"]; },
     },
     {
-      id: "pitchmaster", act: 2, name: "The Pitchmaster", hp: 50, kind: "ts_boss",
+      id: "pitchmaster", act: 2, name: "The Pitchmaster", hp: 46, kind: "ts_boss",
       subtitle: "Fire from the Hill", unitId: "ts_pitch_unit", portrait: art("arbalest"),
-      rule: "Each enemy turn he marks one of your fields; the shot lands next enemy turn (6 damage, 2 to neighbours). Withdraw or keep the field empty.",
+      rule: "Each enemy turn he marks one of your fields; the shot lands next enemy turn (6 damage, 2 to neighbours). Withdraw or keep the field empty: a shot that hits nothing leaves him Open, and on your next turn he takes half again as much damage.",
       cards: ["ts_pit_sapper", "ts_pit_arbalist", "ts_pit_mantlet", "ts_pit_barrage"],
       phases: ["Ranging Shots", "The Bombardment", "Fire from the Hill"],
       notes: ["Spotters chalk your positions.", "The engines find their rhythm.", "The Pitchmaster lights the barrels himself."],
       waves: [
         [["ts_pit_mantlet", "sapper"], ["ts_pit_arbalist", "ashpike"], ["ts_pit_sapper", "ts_pit_mantlet"]],
-        [["ts_pit_arbalist", "ts_pit_sapper"], ["ts_pit_mantlet", "arbalest"], ["ts_pit_sapper", "asharcher"]],
-        [["ts_pit_sapper", "ts_pit_arbalist"], ["ts_pit_mantlet", "ts_pit_sapper"], ["arbalest", "ts_pit_arbalist"]],
+        [["ts_pit_arbalist", "ts_pit_sapper"], ["arbalest"], ["ts_pit_sapper", "asharcher"]],
+        [["ts_pit_sapper", "ts_pit_arbalist"], ["ts_pit_mantlet"], ["arbalest", "ts_pit_arbalist"]],
       ],
       pre() {
         const s = B.tsBoss;
@@ -249,7 +250,7 @@
           if (u) {
             tsDamageUnit(u, 6);
             addLog("PITCH SHOT lands on field " + (slot + 1) + ": " + name(u) + " takes 6.");
-          } else addLog("PITCH SHOT lands on empty field " + (slot + 1) + ".");
+          } else { s.openTurn = B.turn + 1; addLog("PITCH SHOT lands on empty field " + (slot + 1) + ". He's Open while he reloads."); }
           live(B.allies).filter((x) => Math.abs(x.slot - slot) === 1).forEach((x) => tsDamageUnit(x, 2));
           fx(slotSel(true, slot), "Pitch!");
         }
@@ -376,7 +377,7 @@
   ];
   const castellan = {
     id: "castellan", act: 1, unitId: "ts_castellan_unit", name: "The Iron Castellan",
-    rule: "Gate Armor: he gains 2 per Guard on his side each enemy turn and it absorbs damage to him. Every third enemy turn, Boiling Pitch hits your units standing opposite his.",
+    rule: "Gate Armor: he gains 2 per Guard on his side each enemy turn and it absorbs damage to him. Every third enemy turn, Boiling Pitch hits your units standing opposite his. To pour it he opens the gate: his Gate Armor is gone, and on your next turn his Guards can't block and he takes half again as much damage.",
     pre() {
       const s = B.tsBoss;
       const guards = live(B.foes).filter((u) => unitGuard(u)).length;
@@ -385,14 +386,20 @@
         addLog("GATE ARMOR: the Castellan raises his gate (" + s.gate + " armor).");
       }
       if (!every(3)) return;
+      s.gate = 0; // 2026-12-22: to pour the pitch he has to open the gate
+      s.openTurn = B.turn + 1;
       const hit = live(B.allies).filter((u) => live(B.foes).some((f) => f.slot === u.slot));
       hit.forEach((u) => tsDamageUnit(u, 3));
       addLog(hit.length ? "BOILING PITCH: " + hit.map(name).join(", ") + " take 3 damage." : "BOILING PITCH splashes on empty ground.");
       hit.forEach((u) => fx(slotSel(true, u.slot), "Pitch −3"));
     },
-    danger() { return "Boiling Pitch " + inTurns(3) + " · don't stand opposite his soldiers"; },
+    danger() { return (B.tsBoss.openTurn === B.turn ? "GATE OPEN: hit him past his Guards, for half again as much · " : "") + "Boiling Pitch " + inTurns(3) + ", then his gate stands open"; },
     lines() { return ["Gate Armor: " + (B.tsBoss.gate || 0) + " (absorbs damage to him; 2 per Guard each enemy turn)"]; },
   };
+  for (const d of NEW) if (d.act === 2) {
+    const danger = d.danger;
+    d.danger = function () { return (B.tsBoss.openTurn === B.turn ? "OPEN NOW: he takes half again as much damage · " : "") + danger.call(d); };
+  }
   const ALL = Object.fromEntries([...NEW, castellan].map((d) => [d.id, d]));
   const isMine = () => !!(B && B.tsBoss && ALL[B.tsBoss.id] && R?.active?.type === "boss");
   const def = () => (isMine() ? ALL[B.tsBoss.id] : null);
@@ -443,7 +450,7 @@
       const u = unit(d.unitId);
       u.slot = freeFoeSlot();
       u.tsArrived = B.turn;
-      if (d.id === "castellan") u.armor = 6;
+      if (d.id === "castellan") u.armor = 4;
       B.foes.push(u);
       addLog(d.name.toUpperCase() + " TAKES THE FIELD. While " + (d.id === "saint" ? "it stands" : "he stands") + ", the boss cannot fall below 1 health.");
       fx(slotSel(false, u.slot), "Takes the field");
@@ -459,6 +466,13 @@
       B.enemy += absorb;
       s.gate -= absorb;
       if (absorb) addLog("Gate Armor absorbs " + absorb + " damage.");
+    }
+    // Open (Act II bosses, 2026-12-22): half again as much damage on this one turn
+    if (s.openTurn === B.turn && s.preTurn !== B.turn && Number.isFinite(s.lastEnemy) && B.enemy < s.lastEnemy) {
+      const more = Math.ceil((s.lastEnemy - B.enemy) / 2);
+      B.enemy -= more;
+      addLog("OPEN: " + more + " more damage.");
+      fx(".enemy-commander", "Open −" + more);
     }
     if (d.unitId && alive(d.unitId) && B.enemy < 1) B.enemy = 1;
     s.lastEnemy = B.enemy;
@@ -494,6 +508,8 @@
   const priorGuard = unitGuard;
   unitGuard = function (u) {
     if (u && u.tsSilencedNow) return false;
+    // the Castellan's gate stands open for one turn: his Guards don't block it
+    if (B?.tsBoss?.id === "castellan" && B.tsBoss.openTurn === B.turn && B.tsBoss.preTurn !== B.turn && B.foes.includes(u) && isMine()) return false;
     return priorGuard.apply(this, arguments);
   };
   const priorHit = hitAllyFromEnemy;

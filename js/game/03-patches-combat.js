@@ -704,7 +704,7 @@
   const PASSIVES = [
     "Combined Arms: Once per turn, draw a card after playing a unit if you have at least three distinct allied unit roles on the battlefield.",
     "Fresh Blood: The first Civilian you play each turn costs 0 energy. The first allied death each turn adds a Recruit to your hand (maximum 6 cards).",
-    "At turn start, give +1 attack to the unit in positions 1 through 6 in order, then repeat. Empty positions receive no bonus.",
+    "At turn start, train the next unit in formation order, left to right, then start again: +1 Attack and +1 Health.",
     "Blood Rites: Your damaging rituals deal +1 damage. The first one each turn deals +2 instead.",
     "Martyrdom: The first time an ally dies or is sacrificed each turn, your other allies gain +1 Attack.",
     "Rot: The first time an enemy unit takes damage each turn, it loses 1 Attack (to a minimum of 1).",
@@ -851,13 +851,15 @@
     B.tsWildCharge = false;
     const k = capIndex();
     if (k === 2) {
-      const drillSlot = (B.turn - 1) % 6;
-      const u = bySlot(drillSlot);
+      // balance 2026-12-22: empty positions are skipped, and the drill gives Health too
+      const drillSlot = window.tsNextDrill();
+      const u = drillSlot === null ? null : bySlot(drillSlot);
       if (u) {
         boost(u, 1);
-        addLog("Drillmaster trains " + C[u.cardId || u.id].name + " in position " + (drillSlot + 1) + " (+1 attack).");
+        u.hp += 1; u.max += 1;
+        addLog("Drillmaster trains " + C[u.cardId || u.id].name + " in position " + (drillSlot + 1) + " (+1/+1).");
+        B.tsDrillSlot = drillSlot;
       }
-      B.tsDrillSlot = drillSlot;
     }
     for (const u of [...allies()]) {
       const c = C[u.cardId || u.id] || {};
@@ -1860,11 +1862,11 @@
     const slots = Array.from(
       document.querySelectorAll(".battle.act-battle .allied-formation .formation-slot"),
     );
-    const next = B.turn % 6;
+    const next = window.tsNextDrill();
     slots.forEach((el, i) => {
       el.classList.remove("ts-drill-current");
       el.classList.toggle("ts-drill-next", i === next);
-      if (i === next) el.title = "Drillmaster: +1 attack here next turn";
+      if (i === next) el.title = "Drillmaster: +1/+1 here next turn";
     });
     return result;
   }
@@ -2140,7 +2142,7 @@
       panel.append(detail);
     }
     detail.textContent =
-      "Rotating Training: At turn start, give +1 attack to the unit in positions 1 through 6 in order, then repeat. Empty positions receive no bonus. Breakthrough (2 energy, once per battle): Mark a formation position. Its unit ignores Guard when attacking, but takes double damage from all sources. Enemies prioritize that position unless Guard protects it.";
+      "Rotating Training: At turn start, train the next unit in formation order, left to right, then start again: +1 Attack and +1 Health. Breakthrough (2 energy, once per battle): Mark a formation position. Its unit ignores Guard when attacking, but takes double damage from all sources. Enemies prioritize that position unless Guard protects it.";
 
     let hint = panel.querySelector(".ts-drill-action");
     if (!hint) {
@@ -2223,3 +2225,10 @@
   }
   });
 })();
+/* the next occupied position the Drillmaster trains (after the last one, wrapping round) */
+window.tsNextDrill = function () {
+  if (!B) return null;
+  const last = Number.isInteger(B.tsDrillSlot) ? B.tsDrillSlot : -1;
+  for (let k = 1; k <= 6; k++) { const at = (last + k + 6) % 6; if (B.allies.some((u) => u.hp > 0 && u.slot === at)) return at; }
+  return null;
+};

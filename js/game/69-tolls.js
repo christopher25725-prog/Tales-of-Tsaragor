@@ -414,6 +414,7 @@
     B.foes.push(e);
     return C[id]?.name || "your unit";
   };
+  window.tsHelionBuy = buy; // 98c-helion
   Object.assign(window.tsMonsters, {
     ts_helion_final: {
       name: "Helion, Under the Bells", unit: "ts_helion_final", lair: "The Belltower",

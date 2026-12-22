@@ -8,7 +8,27 @@ module.exports = () => {
       if (cap === 7) return [0, 2, 4, 5, 3, 1]; // Exile: keep units apart
       return [2, 3, 1, 4, 0, 5];
     },
-    nextSlot() { const e = this.empties(); return this.slotOrder().find((s) => e.includes(s)); },
+    nextSlot(id) {
+      const e = this.empties(), order = this.slotOrder();
+      const c = id && C[id];
+      if (!c || c.type !== 'unit' || !e.length) return order.find((s) => e.includes(s));
+      // position like a player would (2026-12-22): Handlers beside beasts, loners apart, Guards in front of the hardest hitter
+      const at = (s) => B.allies.find((u) => u.hp > 0 && u.slot === s);
+      const isH = (x) => !!(x.handler || x.role === 'handler');
+      const cap = R.company * 3 + R.captain;
+      const val = (s) => {
+        let v = -order.indexOf(s) * 0.1;
+        const near = [at(s - 1), at(s + 1)].filter(Boolean), nc = near.map((u) => C[u.cardId || u.id] || {});
+        if (isH(c)) v += 3 * nc.filter((x) => x.beast).length + [s - 1, s + 1].filter((x) => x >= 0 && x < 6 && !at(x)).length;
+        if (c.beast) v += 3 * nc.filter(isH).length;
+        if (/next to it|adjacent|beside it/i.test(c.text || '')) v += near.length;
+        if (cap === 7 || /Alone/.test(c.text || '')) v -= 3 * near.length;
+        const f = B.foes.find((x) => x.hp > 0 && x.slot === s);
+        if (c.guard && f) v += enemyAttack(f) * 0.3;
+        return v;
+      };
+      return e.slice().sort((a, b) => val(b) - val(a))[0];
+    },
     val(u) { return effectiveAttack(u) + u.hp; },
     pickFoe(dmg) {
       const foes = B.foes.map((f, i) => [f, i]).filter(([f]) => f.hp > 0);
@@ -81,7 +101,7 @@ module.exports = () => {
         this.tried.add(id + ':' + B.turn + ':' + n);
         play(i);
         if (!B) return true;
-        if (tsDeployChoice !== null) { tsSelectDeployment(this.nextSlot()); }
+        if (tsDeployChoice !== null) { tsSelectDeployment(this.nextSlot(id)); }
         if (B && targeting) {
           if (isEnemyEffect(c)) { const dmg = c.effect === 'targetShot' ? (c.amount ?? 6) : c.effect === 'duel' ? 2 * Math.max(0, ...B.allies.map((u) => effectiveAttack(u))) : 4; enemyTarget(this.pickFoe(dmg)); }
           else { const a = this.pickAlly(c); if (a >= 0) allyTarget(a); }
@@ -171,8 +191,14 @@ module.exports = () => {
           // aggressive: units that cannot kill anything go for the enemy captain,
           // unless a big enemy would otherwise go unanswered and we can survive hitting it
           const big = safe.filter(([f]) => enemyAttack(f) >= 4);
-          target = big.length && B.enemy > a * 3 ? big[0][1] : -1;
+          // race the commander while the captain can take what's coming (2026-12-22); trade only when hurt
+          const incoming = foes.reduce((n, [f]) => n + enemyAttack(f), 0);
+          target = big.length && B.enemy > a * 3 && B.hp - incoming < R.max * 0.35 ? big[0][1] : -1;
         }
+        // a boss who took the field can't fall while he stands there: bring him down before the last health
+        if (B.tsBoss && B.tsBoss.openTurn === B.turn && !guards.length && B.enemy > 1) target = -1; // his opening
+        const lord = foes.find(([f]) => /_unit$/.test(f.id) && B.tsBoss);
+        if (lord && B.enemy <= 14 && (!guards.length || unitSneaks(u) || unitGuard(lord[0]))) target = lord[1];
         const before = JSON.stringify([B.enemy, B.foes.map((f) => f.hp)]);
         const e0 = B.enemy, n0 = B.foes.length;
         this.tried.add('atk:' + u.uid + ':' + B.turn);
@@ -200,7 +226,7 @@ module.exports = () => {
       if (this.cardStep()) return 'card';
       if (B.energy >= 2 && (B.warPreparations || 0) < 2 && B.turn <= 5 && !B.warPreparedThisTurn && typeof tsWarPrepare === 'function') { const e = B.energy; tsWarPrepare(); if (B.energy < e) { this.stats.warPrep++; return 'prep'; } }
       this.stats.wasted += B.energy; this.stats.turns++;
-      (this.stats.trace ||= []).push('T' + B.turn + ' hp' + B.hp + ' cmd' + B.enemy + ' E' + B.energy + ' hand' + B.hand.length + ' pile' + B.pile.length + ' foes[' + B.foes.map((f) => C[f.id].name.slice(0, 10) + ' ' + enemyAttack(f) + '/' + f.hp + (unitGuard(f) ? 'G' : '')).join(', ') + '] allies[' + B.allies.map((u) => C[u.id].name.slice(0, 10) + ' ' + effectiveAttack(u) + '/' + u.hp).join(', ') + ']');
+      (this.stats.trace ||= []).push('T' + B.turn + ' hp' + B.hp + ' cmd' + B.enemy + ' E' + B.energy + ' hand' + B.hand.length + (B.energy >= 3 ? '(' + B.hand.join(',') + ')' : '') + ' pile' + B.pile.length + ' foes[' + B.foes.map((f) => C[f.id].name.slice(0, 10) + ' ' + enemyAttack(f) + '/' + f.hp + (unitGuard(f) ? 'G' : '')).join(', ') + '] allies[' + B.allies.map((u) => C[u.id].name.slice(0, 10) + ' ' + effectiveAttack(u) + '/' + u.hp).join(', ') + ']');
       const lost = B.discard.length;
       endTurn();
       return 'end';

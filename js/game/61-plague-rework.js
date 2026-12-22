@@ -22,7 +22,7 @@
   const liveFoes = () => (B?.foes || []).filter((u) => u.hp > 0);
   const grow = (u, a = 0, h = 0) => { if (u) { u.atk += a; u.hp += h; u.max += h; } };
   const pop = window.tsKw.pop || (() => {});
-  const isPlague = () => !!(R && R.company === 1);
+  const isPlague = () => !!(R && (R.company === 1 || R.tsBanner?.co === 1)); // or a hired Plague banner (100)
 
   /* ════════ 1. Blood Paid, Fallen, Rot ════════ */
   const paid = () => Number(B?.tsBloodPaid) || 0;
@@ -321,9 +321,9 @@
   P("ts_cap_15", "crier", { name: "Plague Crier", cost: 2, atk: 1, hp: 4, text: "Deploy: deal 1 damage to every enemy unit and add Rot 1 to each.", rw: { deploy: [["custom", "pFoesRot", { dmg: 1, rot: 1 }]] }, keep: "crier" });
   P("ts_cap_15", "thrall", { name: "Whispering Thrall", cost: 1, atk: 1, hp: 3, text: "Deploy: add Rot 1 to every enemy unit. Death or sacrifice: again.", rw: { deploy: [["custom", "pRotAll", 1]], death: [["custom", "pRotAll", 1]] }, keep: "thrall" });
 
-  spellBase("blight", { name: "Plague Wind", cost: 2, retain: true, damaging: true, ...RAR("common"), text: "Retain. Deal 2 damage to the enemy commander and add Rot 1 to every enemy unit.", rw: { ops: [["custom", "pWind", { cap: 2, rot: 1 }]] } });
-  P("blight", "tempest", SP({ name: "Plague Tempest", cost: 3, retain: true, damaging: true, text: "Retain. Deal 3 damage to the enemy commander and add Rot 2 to every enemy unit.", rw: { ops: [["custom", "pWind", { cap: 3, rot: 2 }]] }, keep: "tempest" }));
-  P("blight", "miasma", SP({ name: "Lingering Miasma", cost: 2, retain: true, damaging: true, text: "Retain. Deal 2 damage to the enemy commander, add Rot 1 to every enemy unit, and they lose 1 Attack.", rw: { ops: [["custom", "pWind", { cap: 2, rot: 1, weaken: 1 }]] }, keep: "miasma" }));
+  spellBase("blight", { name: "Plague Wind", cost: 2, retain: true, damaging: true, ...RAR("common"), text: "Retain. Deal 3 damage to the enemy commander and add Rot 1 to every enemy unit.", rw: { ops: [["custom", "pWind", { cap: 3, rot: 1 }]] } });
+  P("blight", "tempest", SP({ name: "Plague Tempest", cost: 3, retain: true, damaging: true, text: "Retain. Deal 4 damage to the enemy commander and add Rot 2 to every enemy unit.", rw: { ops: [["custom", "pWind", { cap: 4, rot: 2 }]] }, keep: "tempest" }));
+  P("blight", "miasma", SP({ name: "Lingering Miasma", cost: 2, retain: true, damaging: true, text: "Retain. Deal 3 damage to the enemy commander, add Rot 1 to every enemy unit, and they lose 1 Attack.", rw: { ops: [["custom", "pWind", { cap: 3, rot: 1, weaken: 1 }]] }, keep: "miasma" }));
 
   unitBase("ts_cap_16", { name: "Rotbound Wretch", cost: 3, atk: 3, hp: 5, role: "horror", ...RAR("uncommon"), tsVsRot: 2, tsRotHit: 1, text: "Deals +2 damage to units with Rot. Its hits add Rot 1." });
   P("ts_cap_16", "ravager", { name: "Rotbound Ravager", cost: 3, atk: 3, hp: 5, tsVsRot: 2, tsRotHit: 2, text: "Deals +2 damage to units with Rot. Its hits add Rot 2.", keep: "ravager" });
@@ -423,7 +423,7 @@
   if (priorPower) window.tsCaptainPower = function () {
     const hp = B?.hp;
     const r = priorPower.apply(this, arguments);
-    if (B && isPlague() && R.captain === 0 && B.hp < hp) B.tsBloodPaid = paid() + (hp - B.hp);
+    if (B && R.company === 1 && R.captain === 0 && B.hp < hp) B.tsBloodPaid = paid() + (hp - B.hp);
     return r;
   };
   // badges: Rot on enemies

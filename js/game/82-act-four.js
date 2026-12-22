@@ -7,7 +7,7 @@
      - while any elite is still in the loop, Draghul steps in when Helion is nearly done. Helion can't
        fall after that, and the run ends under the bells. The Keeper says: count the empty chairs.
      - once every elite is free, they come back through the door for the last fight. Helion can't buy
-       anyone, and each turn two of them strike him. Beating him breaks the loop (story.loopBroken). */
+       anyone, and once a turn you may call one of them in (98c-helion). Beating him breaks the loop (story.loopBroken). */
 (function () {
   const story = () => TS_STORE.get("story");
   const setStory = (fn) => TS_STORE.update("story", fn);
@@ -130,18 +130,7 @@
       ]); }, 500);
     }
   });
-  // with every elite free: two of them strike Helion at the start of each of your turns
-  TS_EVENTS.on("turn:start", () => {
-    if (!allFree() || !freedList().length) return;
-    const h = helion();
-    if (!h || h.hp <= 0) return;
-    const two = shuffle(freedList()).slice(0, 2);
-    for (const c of two) {
-      h.hp = Math.max(1, h.hp - 4);
-      addLog(`${nameOf(c)} strikes Helion for 4.`);
-    }
-    try { renderBattle(); } catch (e) {}
-  });
+  // with elites free, you call them in one at a time: 98c-helion
   // while anyone is still in the loop: Draghul pays for Helion
   TS_EVENTS.on("battle:rendered", () => {
     if (allFree() || B?.tsDraghul) return;
