@@ -23,11 +23,17 @@
   const log = (t) => typeof addLog === "function" && addLog(t);
 
   /* ── bridge cards: one for each pair of companies ── */
+  // the pictures (ChatGPT, 2026-12-22)
+  const ART = {
+    br_volunteers: "assets/b3e17882f163.webp", br_oldnew: "assets/b8811287b311.webp",
+    br_kennel: "assets/b3a30c8ddc6b.webp", br_bloodiron: "assets/005b5a5eeb6f.webp",
+    br_feast: "assets/1b444d12b337.webp", br_collar: "assets/db5f0a1cf3fe.webp",
+  };
   const def = (pair, id, name, cost, text, art, lore, extra) => {
     if (extra.type === "unit") troop(id, name, cost, extra.atk, extra.hp, "soldier", extra.role, { ...extra, text });
     else spell(id, name, cost, text, "rwSpell", "rites", extra);
     Object.assign(C[id], { eventOnly: true, uncommon: true, rare: false, rarity: "uncommon", tsBridge: pair });
-    CARD_ART[id] = CARD_ART[art] || CARD_ART.veteran;
+    CARD_ART[id] = ART[id] || CARD_ART[art] || CARD_ART.veteran;
     CARD_LORE[id] = lore;
   };
   def("01", "br_volunteers", "Volunteers", 1, "Sacrifice an ally. Deploy two Recruits with +1/+1.", "gather", "The priest asked who'd go first. The sergeant said that was no way to run an army. They worked something out.",

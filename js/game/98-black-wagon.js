@@ -25,6 +25,7 @@
     t_ts_bw_seal: "assets/616e69b4e4c4.webp", t_ts_bw_bell: "assets/3f45e8f72f5d.webp",
     t_ts_bw_hook: "assets/f13132c08565.webp", t_ts_bw_ring: "assets/ea02d993ee55.webp",
     t_ts_bw_die: "assets/6cce504dd7bb.webp",
+    ts_hired_blade: "assets/fd9480462706.webp",
   }, window.TS_WAGON_ART || {}));
   const SCENE = () => ART.scene || "assets/de1c0fe84a6c.webp";
   SPK.vey = { name: "Mother Vey", img: ART.vey, zoom: true };

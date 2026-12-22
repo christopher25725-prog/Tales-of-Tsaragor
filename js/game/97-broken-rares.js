@@ -37,10 +37,19 @@
     [3, 2, "bk_master", "No Master", 3, "For the rest of the battle, the first time you deploy each kind of beast every turn, it's free and you draw a card. Exhaust.", "white_stag", "Someone cut the ropes in the night. Nobody was angry. Everybody looked at the dark a bit longer."],
   ];
   const RULE = { bk_band: "Every Deploy twice", bk_everybody: "Everybody fights", bk_nobody: "Nobody moves", bk_drink: "Blood for energy", bk_pew: "The empty pew", bk_spreads: "The Rot spreads", bk_wall: "The wall walks", bk_bury: "Bury me standing", bk_wind: "Blood on the wind", bk_master: "No master" };
+  // the pictures (ChatGPT, 2026-12-22)
+  const ART = {
+    bk_band: "assets/08e6aca6c569.webp", bk_everybody: "assets/33fe6a4cea85.webp",
+    bk_nobody: "assets/d48a4cd3beae.webp", bk_drink: "assets/b2cc6868d933.webp",
+    bk_pew: "assets/a3d1d99b2e9f.webp", bk_spreads: "assets/3f4f4bf24e7d.webp",
+    bk_wall: "assets/110680cd5502.webp", bk_one: "assets/bcc894af1ae0.webp",
+    bk_bury: "assets/f3b125dda101.webp", bk_wind: "assets/ee0447c72a58.webp",
+    bk_winter: "assets/cae91af0f068.webp", bk_master: "assets/267cea4bcb5d.webp",
+  };
   for (const [co, st, id, name, cost, text, art, lore] of LIST) {
     const ops = id === "bk_one" ? [["custom", "bkOne"]] : id === "bk_winter" ? [["custom", "bkWinter"]] : [["custom", "bkRule", id]];
     spell(id, name, cost, text, "rwSpell", "rites", { company: co, target: id === "bk_one" ? "ally" : id === "bk_winter" ? "beast" : "none", rare: true, uncommon: false, rarity: "rare", exhaust: true, tsBroken: true, rw: { ops } });
-    CARD_ART[id] = CARD_ART[art] || CARD_ART.veteran;
+    CARD_ART[id] = ART[id] || CARD_ART[art] || CARD_ART.veteran;
     CARD_LORE[id] = lore;
     if (!REWARDS[co].includes(id)) REWARDS[co].push(id);
     window.tsAddStyleCard?.(co, st, id);
