@@ -266,6 +266,15 @@
       d.innerHTML = `<div class="tsop-board"><small>Game settings</small><h2>Music credits</h2><ul class="tsop-credits">${list.map((c) => `<li><b>${esc(c.title)}</b> by ${esc(c.who)} · <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.lic)}</a></li>`).join("")}</ul><p class="tsop-note">Free music from OpenGameArt.org. The bard's songs were made for this game.</p></div>${close}`;
       return;
     }
+    if (page === "saves") {
+      const n = TS_STORE.profiles().list.length;
+      d.innerHTML = `<div class="tsop-board"><small>Game settings</small><h2>Your saves</h2><p class="tsop-note">Your saves live only in this browser. A backup is one file with ${n === 1 ? "your profile" : `all ${n} profiles`}: runs, unlocks, story, records and options.</p>` +
+        (restoring
+          ? `<p class="tsop-note"><b>Restore the backup from ${esc(restoring.when)}?</b> It replaces every profile and save you have now.</p><div class="tsop-links"><button type="button" data-act="restore-yes">Replace my saves with this backup <span>▸</span></button><button type="button" data-act="restore-no">Keep my saves as they are <span>▸</span></button></div>`
+          : `<div class="tsop-links"><button type="button" data-act="backup">Back up to a file <span>▸</span></button><button type="button" data-act="restore">Restore from a file <span>▸</span></button></div>`) +
+        `<p class="tsop-note" role="status">${esc(saveMsg)}</p></div>${close}`;
+      return;
+    }
     const vol = Math.round((O.musicVolume ?? 0.28) * 10);
     const sp = O.enemySpeed === 0 ? 0 : O.enemySpeed === 2 ? 2 : 1;
     let playing = "";
@@ -278,6 +287,7 @@
         `<div class="tsop-row tsop-vol"><div><b>Music volume</b><span id="music-volume-label">${vol * 10}%</span></div>` +
         `<div class="tsop-pips" role="slider" tabindex="0" aria-label="Music volume" aria-valuemin="0" aria-valuemax="10" aria-valuenow="${vol}">${Array.from({ length: 10 }, (_, i) => `<button type="button" tabindex="-1" data-vol="${i + 1}" style="--i:${i}" class="${i < vol ? "on" : ""}" aria-label="${(i + 1) * 10}%"></button>`).join("")}</div></div>` +
         (playing ? `<p class="tsop-now">Now playing · <b id="music-current-track">${esc(playing)}</b></p>` : "") +
+        `<div class="tsop-links"><button type="button" data-act="saves">Back up your saves <span>▸</span></button></div>` +
       `</section><section><h3>Battle</h3>` +
         lever("tsop-motion", "Combat animations", "Cards lunge, hits shake.", !O.motion, "motion") +
         `<div class="tsop-row tsop-seg-row"><div><b>Enemy turn</b><span>How the enemy plays out its turn.</span></div><div class="tsop-seg" role="radiogroup" aria-label="Enemy turn">` +
@@ -291,6 +301,37 @@
         lever("tsop-large", "Larger reading text", "For story scenes and card text.", !!O.largeText, "largeText") +
         `<div class="tsop-links"><button type="button" data-act="help">How to Play <span>▸</span></button><button type="button" data-act="credits">Music credits <span>▸</span></button><button type="button" onclick="tsIntro(true)">Watch the intro <span>▸</span></button></div>` +
       `</section></div><p class="tsop-note">Preferences, captain unlocks and your current run are saved in this browser. <button type="button" class="tsop-dev" data-act="dev">Developer mode</button></p></div>${close}`;
+  }
+  // Options → Your saves: every profile to one file and back
+  let restoring = null, saveMsg = "";
+  function backupSaves() {
+    try {
+      const n = new Date(), p = (v) => String(v).padStart(2, "0"), a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([TS_STORE.backupAll()], { type: "application/json" }));
+      a.download = `Tales of Tsaragor backup ${n.getFullYear()}-${p(n.getMonth() + 1)}-${p(n.getDate())}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      saveMsg = "Saved to your Downloads folder.";
+    } catch (e) { saveMsg = "The backup couldn't be made: " + e.message; }
+    render();
+  }
+  function pickBackup() {
+    const i = document.createElement("input");
+    i.type = "file"; i.accept = ".json,application/json";
+    i.onchange = async () => {
+      if (!i.files[0]) return;
+      try {
+        const json = await i.files[0].text(), b = TS_STORE.readBackup(json), when = new Date(b.exported);
+        restoring = { json, when: isNaN(when) ? "that file" : when.toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" }) };
+        saveMsg = "";
+      } catch (e) { restoring = null; saveMsg = "That file isn't a Tales of Tsaragor backup. Nothing was changed."; }
+      if (page === "saves") render();
+    };
+    i.click();
+  }
+  function restoreSaves() {
+    try { TS_STORE.restoreAll(restoring.json); return location.reload(); }
+    catch (e) { restoring = null; saveMsg = "The backup couldn't be restored. Your saves are unchanged."; render(); }
   }
   function act(e) {
     const t = e.target.closest("[data-act], [data-vol], [data-speed]");
@@ -307,6 +348,11 @@
       case "bigCards": O.bigCards = !O.bigCards; persist(OPT_KEY, O); prefs(); if (typeof B !== "undefined" && B) renderBattle(); return render();
       case "help": return help();
       case "credits": page = "credits"; return render();
+      case "saves": page = "saves"; restoring = null; saveMsg = ""; return render();
+      case "backup": return backupSaves();
+      case "restore": return pickBackup();
+      case "restore-yes": return restoreSaves();
+      case "restore-no": restoring = null; saveMsg = "Nothing was changed."; return render();
       case "main": page = "main"; return render();
       case "close": return closeModal();
       case "dev": closeModal(); return tsDevHub();

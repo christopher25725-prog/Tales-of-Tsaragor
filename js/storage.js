@@ -17,6 +17,9 @@
                                  features never overwrite each other.
      TS_STORE.exportAll()        every store as one JSON string (a backup)
      TS_STORE.importAll(json)    restore a backup; returns the names restored
+     TS_STORE.backupAll()        every profile with all its saves, as one JSON string (Options → Your saves)
+     TS_STORE.restoreAll(json)   put such a backup back in place of the current saves; all or nothing.
+                                 Afterwards nothing more is written until the page reloads.
      TS_STORE.onError = fn       called once per failing store with (name, error)
 
    Profiles: every store except options belongs to the active profile. The "default"
@@ -115,8 +118,10 @@ window.TS_STORE = (function () {
       return fill(d, null);
     }
   }
+  let locked = false; // after restoreAll: the old game in memory must not write over the restored saves
   function set(name, value) {
     const d = def(name);
+    if (locked) return true;
     try {
       if (value === null || value === undefined) localStorage.removeItem(keyOf(d));
       else localStorage.setItem(keyOf(d), JSON.stringify(value));
@@ -149,6 +154,35 @@ window.TS_STORE = (function () {
     const done = [];
     for (const [name, value] of Object.entries(data.stores)) if (STORES[name] && set(name, value)) done.push(name);
     return done;
+  }
+  // every key the game may own: the profile list, and each store for the default and for named profiles
+  const isSaveKey = (k) => k === PROFILES_KEY || Object.values(STORES).some((d) => k === d.key || (!d.shared && k.startsWith(d.key + "@") && /^p[a-z0-9]+$/.test(k.slice(d.key.length + 1))));
+  function saveKeys() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (isSaveKey(k)) out.push(k); }
+    return out;
+  }
+  function backupAll() {
+    const saves = {};
+    for (const k of saveKeys()) saves[k] = localStorage.getItem(k);
+    return JSON.stringify({ game: "tales-of-tsaragor", backup: 1, exported: new Date().toISOString(), saves });
+  }
+  function readBackup(json) {
+    const bad = () => new Error("Not a Tales of Tsaragor backup");
+    let data;
+    try { data = JSON.parse(json); } catch (e) { throw bad(); }
+    if (!data || data.game !== "tales-of-tsaragor" || data.backup !== 1 || !data.saves || typeof data.saves !== "object") throw bad();
+    const saves = Object.entries(data.saves).filter(([k]) => isSaveKey(k));
+    if (!saves.length) throw bad();
+    for (const [, v] of saves) { if (typeof v !== "string") throw bad(); try { JSON.parse(v); } catch (e) { throw bad(); } }
+    return { exported: data.exported, saves };
+  }
+  function restoreAll(json) {
+    const { saves } = readBackup(json);
+    const before = saveKeys().map((k) => [k, localStorage.getItem(k)]);
+    const put = (list) => { for (const k of saveKeys()) localStorage.removeItem(k); for (const [k, v] of list) localStorage.setItem(k, v); };
+    try { put(saves); } catch (e) { put(before); throw e; }
+    locked = true;
   }
   function peek(id, name) {
     const d = def(name);
@@ -187,7 +221,7 @@ window.TS_STORE = (function () {
     return saveProfiles(p);
   }
   return Object.assign(api, {
-    get, set, update, exportAll, importAll, names: () => Object.keys(STORES), key: (n) => def(n).key,
+    get, set, update, exportAll, importAll, backupAll, readBackup, restoreAll, names: () => Object.keys(STORES), key: (n) => def(n).key,
     profiles, peek, createProfile, renameProfile, useProfile, resetProfile, deleteProfile,
   });
 })();
