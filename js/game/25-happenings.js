@@ -461,7 +461,7 @@
       spared: ["You look like someone who once let me live. Stupid thing to say. Drink?", "I keep dreaming about a ford. I'm sitting in the water with a bottle, and somebody walks away from me. Was that you?"],
       recruited: ["Have we marched together? I'd swear we have. You walk like someone I'd follow.", "I still have the key. I don't open anything with it. I just like knowing where it is."],
       sold: ["Grey cloaks. I dream about grey cloaks, and you're standing there counting coins. …Sorry. Too much ale.", "Don't sit there. I don't know why. Just don't."],
-      killed: ["He flinches when you sit down. Doesn't know why. Rubs his throat.", "I'm on water now. Mostly. The keeper waters the wine anyway. Hard to tell the difference."],
+      killed: ["He flinches when you sit down. Doesn't know why. Rubs his throat.", "I had a dream about the river last night. Cold. I couldn't get up. You were there, I think, but you weren't helping. Forget it. Drink?"],
     }[fate] || ["I'm on water now. Mostly. The keeper waters the wine anyway. Hard to tell the difference."];
     return {
       key: "anders", name: "Anders", img: ART.anders,

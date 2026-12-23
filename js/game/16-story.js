@@ -188,7 +188,7 @@
         ...(runs >= 5 ? [["reiner", "I keep a list, you know. Everyone in here who owes me a drink. You're on it. Twice. Don't ask how."]] : []),
         ...(seen7() ? [["reiner", rnd(["I knew. Everyone at the bar knew. We drink to forget the part where we knew. Mostly we drink.", "Thirty silver a company? *slaps the table* I'd have sold you for twenty. Cheaper ale, that's my price."])]] : []),
         ...(ST?.seen?.[8] && !load()?.found?.bells ? [["reiner", "Bells! In shifts! Day and night! …Can I volunteer for the night? I'm up anyway."]] : []),
-        ...(ST?.seen?.[9] ? [["reiner", rnd(["He's a god. A god! Pours a short measure, though. Gods should pour a full measure. I've said so.", "Thirty years I've drunk at a god's bar and he never once let me off my tab. *burp* Typical.", "Orsound, Orsound. I'm still calling him Keeper. He still won't give me credit. Nothing's changed."])]] : []),
+        ...(ST?.seen?.[9] ? [["reiner", rnd(["He's a god. A god! Pours a short measure, though. Gods should pour a full measure. I've said so.", "Fifteen years I've drunk at a god's bar and he never once let me off my tab. *burp* Typical.", "Orsound, Orsound. I'm still calling him Keeper. He still won't give me credit. Nothing's changed."])]] : []),
       ],
       stravos: [
         ["stravos", rnd(["You! Have you found my goods? A carpet. Thorian silk. Worth more than everything you own, and everything your mother owns. If you find it, it is mine. Mine, I say!", "I ride out with every company now. Someone has to sell you bandages at a fair price. Fair to me, at least.", "Do not look at me like that. I am a merchant, not a coward. The two are often confused. Usually by cowards."])],
@@ -279,7 +279,7 @@
     ["keeper", "I caught you in Helion's camp, the night the gate opened. Everyone else was screaming. You were listening. I needed someone who'd listen."],
     ["keeper", "Sorry about the prices. Somebody had to make you walk out that door angry enough to come back."],
     ["keeper", "Ask Helion what he opened that night, if you ever see him again. I don't think he's ever asked himself."],
-    ["reiner", "A god. *burp* I've been drinking at a god's bar for thirty years and he never once let me off my tab."],
+    ["reiner", "A god. *burp* I've been drinking at a god's bar for fifteen years and he never once let me off my tab."],
     ["keeper", "You're still not off it, Reiner. I'm keeping the name, captain. The inn needs a keeper more than the sky needs another god."],
   ];
 
@@ -819,7 +819,7 @@
       R.gold -= 60;
       R.deck.push("ts_brakkus");
       if (typeof discover === "function") discover("ts_brakkus");
-      a.tsBrakkusDone = "Brakkus counts the coins twice and pockets them. \"Skrall can wait. He's waited four years.\"";
+      a.tsBrakkusDone = "Brakkus counts the coins twice and pockets them. \"Skrall can wait. He's waited fifteen years.\"";
     }
     if (opt === "leave") a.tsBrakkusDone = "Brakkus nods and walks into the fog alone. Somewhere in the woods, something starts to sing. Steel on steel.";
     save();

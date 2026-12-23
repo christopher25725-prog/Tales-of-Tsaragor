@@ -159,7 +159,7 @@
     free: {
       h: "Off the Leash.",
       p: "Tigress was waiting at the abbey gate. She told you what she worked out the night she sold her pack. A leash only works on something that comes back. So you went back to the Horned Boar once, to say it to the Keeper's face. You know who he is. You're not coming back. He didn't laugh. He poured you one. Then he told you to go. You walked past the last farm on the Riverside road and into the trees, where the Beastmasters' old hunting songs are still sung by things that never learned the words. Behind you, the night turned back. You weren't in it.",
-      ep: "\"Poured myself one the night they left. First time in a hundred years.\" — the keeper",
+      ep: "\"Poured myself one the night they left. First one since I took this place on.\" — the keeper",
     },
   };
 
@@ -251,7 +251,7 @@
     voice: (name, comp) => `${name} took ${comp} to the abbey and came home without a word. Not one. They sit by the north window now and listen to the whole room, and when Reiner calls their name across the bar, they don't even turn round.`,
     golden: (name, comp) => `${name} took ${comp} to the abbey, and Helion didn't come back from it. ${name} did, in gold, with his banner. The buyers have a new name to write to now. I won't say it in here.`,
     unnamed: (name, comp) => `${comp[0].toUpperCase() + comp.slice(1)} came back from the abbey without a captain. They swear they had one. Nobody can remember the name, and there's nothing in my book where it should be. Just a scorch mark.`,
-    free: (name, comp) => `${name} brought ${comp} back from the abbey, stood at my bar long enough to tell me to my face they weren't coming back, and walked out towards the trees. I poured myself one. First time in a hundred years.`,
+    free: (name, comp) => `${name} brought ${comp} back from the abbey, stood at my bar long enough to tell me to my face they weren't coming back, and walked out towards the trees. I poured myself one. First one since I took this place on.`,
     iron: (name, comp) => `${name} came back from the abbey with ${comp} and Helion behind them, on his knees for part of the road. They smell of the forge now, all of them. Even the ones who were never near one.`,
   });
   window.tsEndingSummary = Object.assign(window.tsEndingSummary || {}, {

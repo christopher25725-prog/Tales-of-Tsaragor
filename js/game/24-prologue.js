@@ -70,28 +70,28 @@
 
   /* ── the night, by origin ── */
   const CAMP = {
-    open: "The camp sat in a bend of the river. Three hundred souls under one banner. Soldiers, cooks, farriers, and children who hauled water up from the river for a copper a day. Helion's company. They called him the Golden Captain. Nobody in that camp could remember a contract he'd lost.",
-    merc: "Four years under his banner. You knew the watchwords. The songs. Which of the cooks watered the ale. That night you had the second watch at the river gate.",
-    cult: "You came to the camp the way the goddess's people go everywhere. Quietly. Under another name. You carried water. Mended harness. Listened. The quiet goddess wanted to know what the Golden Captain was about to buy.",
-    prisoner: "You weren't one of his. You were something he carried. A cage on the back of a wagon, five others in it with you, the straw stinking of all six. Fed once a day. Counted every morning. Nobody told you who had paid for you. Or who was going to.",
-    close: "A warm night. Flies over the water barrels. A boy singing beside them. You remember that. You remember almost nothing after.",
+    open: "The camp sat in a bend of the river, three hundred souls under one banner. There were soldiers, cooks and farriers, and children who hauled water up from the river for a copper a day. This was Helion's company. They called him the Golden Captain, and nobody in that camp could remember a contract he'd lost.",
+    merc: "You had been under his banner for four years. You knew the watchwords, the songs, and which of the cooks watered the ale. That night you had the second watch at the river gate.",
+    cult: "You came to the camp the way the goddess's people go everywhere, quietly and under another name. You carried water, you mended harness, and you listened. The quiet goddess wanted to know what the Golden Captain was about to buy.",
+    prisoner: "You weren't one of his. You were something he carried, in a cage on the back of a wagon with five others, the straw stinking of all six. They fed you once a day and counted you every morning. Nobody told you who had paid for you. Or who was going to.",
+    close: "It was a warm night. Flies hung over the water barrels, and a boy was singing beside them. You remember that. You remember almost nothing after.",
   };
   // who you were, a little more than one line (2026-12-17)
   const PAST = {
     merc: {
       title: "A sword under the gold",
       text: [
-        "You took the Golden Captain's coin at nineteen. Everyone did, that year. Two silver a week, paid on the day. More than the farms paid in a season.",
-        "Helion knew your name by the end of the first month. He knew everyone's. That was the trick of him. You'd die for a man who remembered your name. Most of you nearly did.",
-        "Four years. Three contracts in the hill country. A siege you don't talk about. A scar across your knuckles from a farrier's tongs. The company was the only home you ever paid rent to.",
-        "You thought you'd die in it. You were right. Just not how.",
+        "You took the Golden Captain's coin at nineteen. Everyone did that year. It was two silver a week, paid on the day, and that was more than the farms paid in a season.",
+        "Helion knew your name by the end of the first month. He knew everyone's. That was the trick of him, because you'd die for a man who remembered your name. Most of you nearly did.",
+        "In four years you saw three contracts in the hill country and one siege you don't talk about. A farrier's tongs left a scar across your knuckles. The company was the only home you ever paid rent to, and you always thought you'd die in it.",
+        "You were right. Just not how.",
       ],
     },
     cult: {
       title: "Wax in your ears",
       text: [
-        "Your mother pressed the wax into your ears when you were six. Not hard. Kindly. \"So you'll hear her,\" she said. You didn't hear anything for a year. Then you did.",
-        "The quiet goddess doesn't speak. She listens. Her people listen for her. In markets. In barracks. In the back rooms of inns. You learned to be furniture. Nobody remembers the face of somebody carrying a bucket.",
+        "Your mother pressed the wax into your ears when you were six. She was gentle about it. \"So you'll hear her,\" she said. For a year you didn't hear anything at all. Then you did.",
+        "The quiet goddess doesn't speak, she listens, and her people do the listening for her. They sit in markets, in barracks, in the back rooms of inns. You learned to be furniture. Nobody remembers the face of somebody carrying a bucket.",
         "In spring the temple sent you to Helion's camp. \"He's buying something,\" they said. \"Find out what. And from whom.\"",
         "You found out. You just found out too late.",
       ],
@@ -99,48 +99,48 @@
     prisoner: {
       title: "Twelve silver and a bad tooth",
       text: [
-        "You don't remember being sold. You remember the first morning after. A wagon. A chain. A man with ink on his fingers saying a number that was you.",
-        "Debt, they said. Your father's, or his father's. It didn't matter whose. Debts in Faraday outlive the people who make them.",
-        "Bought. Sold. Bought again. A little cheaper every time. By the time you came to Helion's camp you were twelve silver and a bad tooth.",
-        "Six of you in the cage wagon. You learned their names. Then you learned not to. Somebody had paid for all six of you. Nobody said who was coming to collect.",
+        "You don't remember being sold. You remember the morning after, the wagon and the chain, and a man with ink on his fingers saying a number that was you.",
+        "It was a debt, they said. Your father's, or his father's, it didn't matter whose. Debts in Faraday outlive the people who make them.",
+        "You were bought and sold and bought again, a little cheaper every time. By the time you came to Helion's camp you were worth twelve silver and had a bad tooth.",
+        "There were six of you in the cage wagon. You learned their names, and later you wished you hadn't. Somebody had paid for all six of you. Nobody said who was coming to collect.",
       ],
     },
   };
   // the last evening: the faces you'll meet again, seen from where you stood (2026-12-17)
   const EVENING = {
     merc: {
-      intro: "You walk the lanes before your watch. You always do. It's the only quiet hour a camp has.",
+      intro: "You walk the lanes before your watch, like you always do. It's the only quiet hour a camp has.",
       a: [
-        "The waterboy finds you before you find him. Brakkus. Ten years old, all elbows. He presses a cup into your hand. \"From the good barrel,\" he says. It isn't. You drink it anyway and flick him a copper. He bites it, the way he's seen you do.",
-        "At the big fire Skrall is telling the bear story again, laughing with his whole chest. He's whittling a little horse for the boy. Big hands. Clever hands. He points the knife at you. \"Second watch? Bad luck. The river talks at night.\"",
-        "Behind the horse lines Tigress and the captain are arguing. Low voices. Her hounds lie flat with their ears back. You catch one thing she says. \"Not the pack. You don't sell the pack.\" Helion puts a hand on her shoulder. She shakes it off.",
+        "The waterboy finds you before you find him. Brakkus is ten years old and all elbows. He presses a cup into your hand. \"From the good barrel,\" he says. It isn't, but you drink it anyway and flick him a copper. He bites it, the way he's seen you do.",
+        "At the big fire Skrall is telling the bear story again, laughing with his whole chest while he whittles a little horse for the boy. You wouldn't think hands that big could do it. He points the knife at you. \"Second watch? Bad luck. The river talks at night.\"",
+        "Behind the horse lines Tigress and the captain are arguing in low voices. Her hounds lie flat with their ears back. You only catch one thing she says. \"Not the pack. You don't sell the pack.\" Helion puts a hand on her shoulder, and she shakes it off.",
       ],
       b: [
-        "Anders has the gate with you tonight. He keeps touching the bar. Like a man checking his pocket for something he's afraid he's lost. He doesn't meet your eye.",
-        "Later Helion walks the lines alone. Gold on his shoulders, a word for every man by name. He stops by you. \"Four years,\" he says. \"I remember the day you signed.\" He does. He remembers everyone's.",
+        "Anders has the gate with you tonight. He keeps touching the bar, like a man checking his pocket for something he's afraid he's lost. \"Long night,\" you say. \"Is it?\" he says, and doesn't meet your eye.",
+        "Later Helion walks the lines alone, gold on his shoulders, with a word for every man by name. He stops beside you. \"Four years,\" he says. \"I remember the day you signed.\" He does, too. He remembers everyone's.",
       ],
     },
     cult: {
-      intro: "You carry water from lane to lane. A bucket makes you invisible. That's what the temple sent you for.",
+      intro: "You carry water from lane to lane. Nobody looks twice at a bucket, which is why the temple gave you one.",
       a: [
-        "You share the barrels with the waterboy. Brakkus. Ten years old, all elbows, and he sings while he works. Loud. Badly. \"You never sing,\" he says. You smile at him. You never will.",
-        "At the big fire Skrall is whittling a little horse for the boy. He holds his cup out without looking. You fill it. Nobody looks at the one filling the cup. That's how you hear him say the captain's been down to the river three nights running.",
-        "Behind the horse lines the beast-captain feeds her pack. Tigress stops when you pass. Sniffs. \"You smell of wax,\" she says. Not a question. Her hounds watch you all the way back to the tents.",
+        "You share the barrels with the waterboy. Brakkus is ten years old and all elbows, and he sings while he works, loudly and badly. \"You never sing,\" he says. You smile at him. You never will.",
+        "At the big fire Skrall is whittling a little horse for the boy. He holds his cup out without looking and you fill it. That's how you hear him say the captain has been down to the river three nights running. \"Fishing, is he?\" somebody asks. Nobody laughs.",
+        "Behind the horse lines the beast-captain is feeding her pack. Tigress stops when you pass and sniffs the air. \"You smell of wax,\" she says, and she isn't asking. Her hounds watch you all the way back to the tents.",
       ],
       b: [
-        "At the river gate Anders is oiling the bar. It doesn't need oiling. He looks at your buckets, then at the dark water, then at nothing at all.",
-        "And Helion. You see him once, coming up from the river with a man in a grey cloak. They're laughing. The grey cloak's ears are full of wax. The same as yours. Now you know what he's buying. And who from.",
+        "At the river gate Anders is oiling the bar, though it doesn't need oiling. He looks at your buckets, then at the dark water, then at nothing at all.",
+        "You see Helion only once, coming up from the river with a man in a grey cloak. They're laughing. The man's ears are full of wax, the same as yours. Now you know what he's buying. And who from.",
       ],
     },
     prisoner: {
       intro: "From the cage you see more than they think. Nobody guards what they're sure of.",
       a: [
-        "Once a day the waterboy comes with a ladle. Brakkus. Ten years old, all elbows. He isn't supposed to talk to the cage. He does anyway. Tonight he slips an extra ladle through the bars. \"Don't tell,\" he says. Who would you tell?",
-        "At the big fire a man with big hands laughs at his own story. Skrall. He carves a little wooden horse and gives it to the boy. Nobody has ever carved you anything. You watch that horse all evening.",
-        "Behind the horse lines, close enough to the cage to hear, the beast-captain and the Golden Captain argue. \"Not the pack,\" Tigress says. Helion looks at the cage when he answers. You can't hear what he says. You can see what he means.",
+        "Once a day the waterboy comes with a ladle. Brakkus is ten years old and all elbows. He isn't supposed to talk to the cage, but he does anyway. Tonight he slips an extra ladle through the bars. \"Don't tell,\" he says. Who would you tell?",
+        "At the big fire a man with big hands laughs at his own story. They call him Skrall. He carves a little wooden horse and gives it to the boy. Nobody has ever carved you anything. You watch that horse all evening.",
+        "Behind the horse lines, close enough for you to hear, the beast-captain and the Golden Captain argue. \"Not the pack,\" Tigress says. Helion looks at the cage when he answers. You can't hear what he says, but you can see what he means.",
       ],
       b: [
-        "Past dusk Anders walks the wagon line with a lantern and counts the cage. Twice. He's never counted it twice before.",
+        "Past dusk Anders walks the wagon line with a lantern and counts the cage. Then he counts it again. He's never done that before.",
         "Then Helion himself stops at the bars, gold on his shoulders. He looks at you the way a man looks at a horse he's already sold. \"Keep that one fed,\" he tells the boy. \"Someone's paying.\"",
       ],
     },
@@ -149,21 +149,21 @@
   const GATE = {
     merc: {
       art: "gate",
-      text: "Past midnight, a knock at the river gate. Three short. One long. Anders has the gate with you. He doesn't ask for the watchword. He lifts the bar, and men in grey cloaks come through without a lantern between them. \"Captain's guests,\" Anders says. \"Don't look at them.\"",
+      text: "Past midnight there's a knock at the river gate, three short and one long. Anders doesn't ask for the watchword. He lifts the bar, and men in grey cloaks come through without a lantern between them. \"Captain's guests,\" Anders says. \"Don't look at them.\"",
       stop: "Draw your sword and call the watch.",
       away: "Look away. The captain's business is the captain's.",
       help: "Help Anders with the bar.",
     },
     cult: {
       art: "gate",
-      text: "Past midnight. You're down at the river with the water skins when Anders lifts the bar of the river gate. Men in grey cloaks. No lantern. The last one passes close. Under his hood, one finger draws the quiet goddess's sign at you. He knows what you are.",
+      text: "Past midnight you're down at the river with the water skins when Anders lifts the bar of the river gate. Men in grey cloaks come through, without a lantern. The last one passes close. Under his hood, one finger draws the quiet goddess's sign at you. He knows what you are.",
       stop: "Shout for the watch.",
       away: "Lower your eyes and keep filling the skins.",
       help: "Answer the sign.",
     },
     prisoner: {
       art: "cage",
-      text: "Past midnight the cage wagon rocks. Someone on the step. Anders, with a lantern, and behind him men in grey cloaks. They don't look at the others. They look at you. One of them counts on his fingers. Nods. Writes something down. \"That one,\" he says. \"Alive.\"",
+      text: "Past midnight the cage wagon rocks as someone climbs the step. It's Anders with a lantern, and the men behind him wear grey cloaks. They don't bother with the others. One of them looks at you, counts something on his fingers and writes it down. \"That one,\" he says. \"Alive.\"",
       stop: "Rattle the cage and scream for anyone.",
       away: "Stay silent. Make yourself small.",
       help: "Hold the stranger's eye.",
@@ -171,23 +171,23 @@
   };
   const AFTER_GATE = {
     stop: "Nobody comes. Nobody was ever going to. Somewhere behind the tents, the first fire catches.",
-    away: "Easiest thing you've ever done. A moment later, behind the tents, the first fire catches.",
-    help: "Whatever it meant, it changed nothing. Or it changed everything. Behind the tents, the first fire catches.",
+    away: "It's the easiest thing you've ever done. A moment later, behind the tents, the first fire catches.",
+    help: "Maybe it changed nothing. Maybe it changed everything. Behind the tents, the first fire catches.",
   };
   const RAID = {
-    merc: "Raiders come over the palisade, torches in their teeth. Your squad is already running to you. Somebody shoves a shield into your hands. It smells of someone else's sweat.",
+    merc: "Raiders come over the palisade with torches. Your squad is already running to you, and somebody shoves a shield into your hands. It smells of someone else's sweat.",
     cult: "Raiders come over the palisade with torches. The cooks and farriers look around for someone to tell them what to do. For some reason, they look at you.",
-    prisoner: "Raiders come over the palisade with torches. A burning tent comes down on the cage wagon and the door springs open. Somebody throws you a sword. Hilt first. The others are already out.",
+    prisoner: "Raiders come over the palisade with torches. A burning tent comes down on the cage wagon and the door springs open. The others are out before you've stood up. Somebody throws you a sword, hilt first.",
   };
   const GUARD = {
-    open: "The raiders break and run. Only then do you see it. They were never the attack. They were the noise. Down the main lane, between the burning tents, the Golden Guard walks in step. Helion's own. They aren't fighting the fire. They're killing everyone who runs from it.",
-    merc: "Your own banner. Your own brothers. One of them raises a hand to you, like a greeting. Then he levels his spear.",
-    cult: "The man in the grey cloak walks behind them. Writing names.",
+    open: "The raiders break and run, and only then do you see that they were never the real attack. They were there to make noise. Down the main lane, between the burning tents, comes the Golden Guard, walking in step. They're Helion's own, and they aren't fighting the fire. They're killing everyone who runs from it.",
+    merc: "It's your own banner, and your own brothers under it. One of them raises a hand to you, like a greeting. Then he levels his spear.",
+    cult: "The man in the grey cloak walks behind them, writing names.",
     prisoner: "The man in the grey cloak points at you.",
   };
   const HELION = {
-    merc: "You were one of my best. I'm sorry it has to be you. No. I'm sorry it has to be tonight.",
-    cult: "The goddess's little mouse. Squeak all the way home and tell her she was outbid.",
+    merc: "You were one of my best. I'm sorry it has to be you. No, that's a lie. I'm sorry it has to be tonight.",
+    cult: "The goddess's little mouse. Run all the way home, then, and tell her she was outbid.",
     prisoner: "Not that one. That one's already paid for. Leave it breathing.",
   };
   const TIPS = [
@@ -345,10 +345,10 @@
     document.body.insertAdjacentHTML("beforeend", '<div class="tspro-veil"></div>');
     setTimeout(() => window.tsStorySay(
       [
-        ["memory", "The Golden Guard steps aside. All of them at once. Like they heard an order you didn't."],
+        ["memory", "The Golden Guard steps aside, all of them at once, as if they'd heard an order you didn't."],
         ["helion", HELION[who]],
         ["helion", "Draghul pays. He always pays."],
-        ["memory", "He opens his hand. Something in the iron answers him. In the swords. In the nails. In the buckles of your coat."],
+        ["memory", "He opens his hand, and something in the iron answers him. You feel it in the swords, in the nails, in the buckles of your coat."],
       ],
       () => {
         if (B) {
@@ -360,7 +360,7 @@
         window.tsStorySay(
           [
             ["memory", "Everyone beside you falls at once."],
-            ["memory", "The last thing you see is the boy from the water barrels. Staring at the Golden Captain, mouth open."],
+            ["memory", "The last thing you see is the boy from the water barrels, staring at the Golden Captain with his mouth open."],
             ["memory", "Then nothing."],
           ],
           stumble,
@@ -376,8 +376,8 @@
     R = null;
     TS_STORE.set("run", null);
     scene("faraday", "LATER. YOU DON'T KNOW HOW MUCH LATER.", "What did you carry out of the camp?", [
-      "Days. A season. Longer. You don't remember the road. Only that your feet are bleeding and the boots aren't yours.",
-      "Your hand is closed around something. It has been the whole way. It won't open.",
+      "It could have been days, or a season, or longer. You don't remember the road, only that your feet are bleeding and the boots aren't yours.",
+      "Your hand is closed around something. It has been the whole way, and it won't open.",
     ], Object.entries(CARRIED).map(([k, c], i) => choice(i, `tsPrologueAnswer('carried','${k}')`, c.label)).join(""));
   }
   function door() {
@@ -385,8 +385,8 @@
     const held = CARRIED[o.carried]?.later || "something you can't name";
     scene("faraday", "LATER. YOU DON'T KNOW HOW MUCH LATER.", "Faraday", [
       `${held[0].toUpperCase() + held.slice(1)}. You keep it. You couldn't let go if you tried.`,
-      "Under a lamp you catch your face in a puddle. It's the face you had in the camp. Not a line more, not a day. You don't know yet why that should frighten you.",
-      "A town at the head of a trade road. Lamps in the rain. Mud to the ankles. A sign creaking over a door. A boar, with a pair of horns nobody asked it to have. You stumble in. It smells of sour ale and wet dog. It smells warm.",
+      "Under a lamp you catch your face in a puddle. It's the same face you had in the camp, not a day older. You don't know yet why that should frighten you.",
+      "It's a town at the head of a trade road, with lamps in the rain and mud to the ankles. A sign creaks over a door. There's a boar on it, with a pair of horns nobody asked it to have. You stumble in. It smells of sour ale and wet dog. It smells warm.",
     ], btn("Push the door open →", "tsPrologueDone()", true));
   }
   window.tsPrologueDone = () => {
