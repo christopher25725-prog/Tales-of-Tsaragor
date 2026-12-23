@@ -78,7 +78,7 @@ window.TS_DATA = {
     corven: { card: "ts_elite_corven", act: 0, bio: "A hard, upright officer who hangs deserters and sleeps well.", tie: "Wren paid him per neck, and the Castellan was his old commander." },
     sereth: { card: "sereth_cinder", act: 1, bio: "A Scarlet Plague confessor. Smells of smoke. Speaks softly. You lean in, and wish you hadn't.", tie: "His confessors burn villages that sell to the abbey before the silence can take them. “A burned man can't be silenced.”" },
     dorran: { card: "ts_elite_dorran", act: 1, bio: "A scarred shield-bearer who doesn't sit down in taverns.", tie: "Ashen Pike Square, where his unit held for nine days, was sold to the enemy on the tenth. The Reliquary Warden keeps his men's bones on a shelf." },
-    kestrel: { card: "ts_elite_kestrel", act: 1, bio: "A soot-faced sapper with burnt fingertips and a nervous laugh.", tie: "The Pitchmaster taught her, and together they burned the villages that wouldn't sell." },
+    kestrel: { card: "ts_elite_kestrel", act: 1, bio: "A soot-faced sapper with burnt fingertips and a nervous laugh.", tie: "Gideon Tarr, the Pitchmaster, was her captain. At Graincross he told her to light the fuse, and she lit it without checking who was still in the mill." },
     mirelle: { card: "ts_elite_mirelle", act: 1, bio: "A tall, proud standard-bearer with an empty pole.", tie: "She carried the Ash Marshal's banner on the night he marched his own army into the Collector's camp." },
     varric: { card: "ts_elite_varric", act: 1, bio: "An ash-grey wolf with a split muzzle and a mane of old scars, leader of the Red-Maw pack. He cannot speak; Nara, Tova Halden and the keeper tell his story.", tie: "The collectors breed Black-Maw wolves on abbey corpses, and Rimefang's pack is what they hunt to stock their kennels." },
     tamsin: { card: "ts_elite_tamsin", act: 1, bio: "Sharp-tongued and precise, with ink on his fingers and blood on his ledger.", tie: "He pays the Oath Collector, routing soldiers' wages into debts he can buy." },
@@ -337,7 +337,7 @@ TS_DATA.eliteArcs = [
 
   { a: "kestrel", b: "dorran", title: "The Fuse that Didn't Burn",
     meet: [["elite:kestrel", "Ashen Pike Square. Ninth night. That was my mine under your east wall."], ["elite:dorran", "It didn't go off."], ["elite:kestrel", "I didn't check the fuse. First and last time I was glad of that."]],
-    rift: [["elite:dorran", "The Pitchmaster ordered that mine. The same man who ordered your granary."], ["elite:kestrel", "If it had gone off, you'd be dead, and I'd have been more careful. I'd have checked the granary. Forty-three people would be alive."], ["elite:dorran", "Don't you dare. Don't you trade me for them, Kestrel. I won't carry that too."]],
+    rift: [["elite:dorran", "The Pitchmaster ordered that mine. The same man who told you to light the mill."], ["elite:kestrel", "If it had gone off, you'd be dead, and I'd have been more careful afterwards. I'd have checked the mill. She'd be alive."], ["elite:dorran", "Don't you dare. Don't you trade me for her, Kestrel. I won't carry that too."]],
     ends: [
       { if: ["path:kestrel:tunnel"], is: "bond", lines: [["elite:kestrel", "I dig tunnels now. Out, not under. Dorran holds the mouth while they crawl through."], ["elite:dorran", "Nine days I held a square for nothing. I'll hold a hole in the ground for something."]] },
       { if: ["path:dorran:wall"], is: "bond", lines: [["elite:dorran", "She stands behind my wall when the powder goes. She checks the fuse three times. I count with her."]] },
@@ -498,9 +498,9 @@ TS_DATA.eliteArcs = [
       { is: "peace", lines: [["keeper", "They fought the same war on the same hill for the same man, and never met. Now they argue about it every night. It's the closest either of them has to a regiment."]] },
     ] },
 
-  { a: "kestrel", b: "pale", title: "Forty-Three",
-    meet: [["elite:pale", "Kestrel Greyfield. I recorded you once. The granary."], ["elite:kestrel", "Recorded?"], ["elite:pale", "As a sale. Forty-three souls, sold to fire, in the Pitchmaster's name. The abbey bought the ash."]],
-    rift: [["elite:kestrel", "Read it to me. The record."], ["elite:pale", "Forty-three names. Then the price. Then your name, as the instrument."], ["elite:kestrel", "Instrument."], ["elite:pale", "I'm sorry. That's the word we use. It's meant to make it easier for the instrument."], ["elite:kestrel", "It doesn't."]],
+  { a: "kestrel", b: "pale", title: "One Child",
+    meet: [["elite:pale", "Kestrel Greyfield. I've written you down once already. Graincross."], ["elite:kestrel", "Written me down as what?"], ["elite:pale", "Part of a sale. Gideon Tarr sold us the ash of the mill afterwards. He sells everything afterwards."]],
+    rift: [["elite:kestrel", "Read it to me. The record."], ["elite:pale", "One mill, and the price. Gideon Tarr's name, and then yours, as the instrument."], ["elite:kestrel", "Instrument."], ["elite:pale", "I'm sorry. It's the word we use. It's meant to make it easier for the instrument."], ["elite:kestrel", "It doesn't. What about the girl?"], ["elite:pale", "There's a line for her too. It says 'one child'. Nobody gave me a name."]],
     ends: [
       { if: ["path:pale:absolver"], is: "bond", lines: [["elite:pale", "I absolved her. Then I struck 'instrument' out and wrote 'witness'."], ["elite:kestrel", "It's still my name on the page."], ["elite:pale", "Yes. But now it's on the right side of it."]] },
       { if: ["path:kestrel:fuse"], is: "rival", lines: [["elite:kestrel", "I don't want absolving. I want the Pitchmaster's name on that page instead of mine."], ["elite:pale", "Then light your fuse, Kestrel. I'll record that too."]] },
@@ -697,7 +697,7 @@ TS_DATA.eliteInStory = {
     },
     kestrel: {
       expose: "Kestrel brought the council hall's doors down with one charge, checked twice. The Pitchmaster was inside. She checked that too.",
-      sell: "Kestrel took the money and rebuilt the granary, stone by stone. Forty-three names over the door.",
+      sell: "Kestrel took the money and rebuilt the mill at Graincross. There's a bakery next to it now. She has never gone in.",
       helion: "Kestrel keeps a fuse lit on Draghul's road. She doesn't check it any more. It always goes off.",
       bells: "Kestrel rebuilt the ringing-house over the bells, and shored the old crypt. It'll stand for two hundred years. She checked.",
     },

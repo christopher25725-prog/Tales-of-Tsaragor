@@ -205,7 +205,7 @@
       ],
       kind: "warcry",
       hp: 40,
-      link: "Greyfield sappers · lost workshop",
+      link: "Gideon Tarr's old band · lost workshop",
       lore: TS_DATA.elites.kestrel.bio,
       quest: "Win two more battles with Kestrel Greyfield in your company.",
       trinket: "Kestrel Greyfield’s War Token",

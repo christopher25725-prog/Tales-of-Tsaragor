@@ -62,7 +62,7 @@
     },
     kestrel: {
       to: ["Ha— don't smoke near me, {b}. I mean it. I'm carrying.", "Sister— Brother— {b}. Is that incense? Put it OUT. Please.", "Hold this, {b}. No, steady. Steady! Ha. Ha.", "Your beast sniffed my fuses, {b}. He's very lucky. We all are."],
-      re: ["Ha. Ha. Yes. Good. Right, {b}.", "The abbey made me, {b}. I unmade a bit of it. Bang.", "You're not scared of me, {b}? Most people are. Sensible people.", "Good beast. Good. Nice beast. Away from the barrel."],
+      re: ["Ha. Ha. Yes. Good. Right, {b}.", "I tried praying once, {b}, after Graincross. Nobody answered. Ha.", "You're not scared of me, {b}? Most people are. Sensible people.", "Good beast. Good. Nice beast. Away from the barrel."],
     },
     mirelle: {
       to: ["Would you fly a colour, {b}, if I gave you one? It's empty, but it's ours.", "You've a banner, {b}. A red one. Mine's nothing. Same weight.", "No colours, {b}? Then we're the same company. The one with no flag.", "{b}, your beasts walk like a regiment. Better than most."],

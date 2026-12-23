@@ -94,8 +94,8 @@
     },
     ts_elite_kestrel: {
       I: ["laugh", [["me", "Ha— ha. Did you see the bang? Did you? I didn't mean it that big. I meant it a bit big."], ["narrator", "Kestrel laughs when she's nervous. She laughs a lot."]]],
-      II: ["grim", [["me", "Fuse went short today. Like at Greyfield. I had nine fingers then. Ten before that."], ["me", "My hands shake now. Don't tell anyone. I'll still do it."]]],
-      III: ["warm", [["me", "Lit it with steady hands. First time since Greyfield. Didn't laugh. Didn't need to."], ["me", "Still lost an eyebrow. Can't have everything."]]],
+      II: ["grim", [["me", "The fuse went short today. Last time that happened to me I still had ten fingers."], ["me", "My hands shake now. Don't tell anyone. I'll still do it."]]],
+      III: ["warm", [["me", "I lit it with steady hands today. First time since Graincross. I didn't even laugh."], ["me", "Still lost an eyebrow. Can't have everything."]]],
       fell: "Should've… cut it… longer…",
     },
     ts_elite_mirelle: {

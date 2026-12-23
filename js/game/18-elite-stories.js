@@ -571,14 +571,14 @@
   S.kestrel = {
     short: "Kestrel", doing: "checking a fuse, then checking it again",
     deploy: ["Stand back. No, further.", "Fuse is lit. Probably."],
-    s1: [["me", "Kestrel Greyfield, sapper! Stand back. No, further. Further."], ["keeper", "Soot on her face. Burnt fingertips. She laughs before anything explodes. Every time."], ["me", "The Pitchmaster taught me. Best teacher in the March. Worst man."]],
-    s2: [["me", "I check now. I check everything. Twice."], ["me", "There was a granary. The Pitchmaster said the village wouldn't sell, so it had to burn. I laid the charges."], ["me", "I didn't check inside. I didn't check."], ["keeper", "Forty-three people were inside."]],
+    s1: [["me", "Kestrel Greyfield, sapper! Stand back. No, further. Further than that."], ["keeper", "She has soot on her face and burnt fingertips, and she laughs before anything explodes. Every time."], ["me", "Gideon Tarr taught me. Calls himself the Pitchmaster these days. Best teacher I ever had, and the worst man."]],
+    s2: [["me", "I check everything now. Twice. You want to know why, don't you?"], ["me", "We were hired to guard a village called Graincross. When the enemy came we ran, and when there was nowhere left to run we ran back. Gideon said we'd make our stand by the old mill. I'd already laid the powder."], ["me", "There was a girl in that village who used to bring me bread. She'd sit down and ask me things nobody asks a sellsword. I saw her leave on the cart with her mother. I saw that much."], ["me", "He told me to light the fuse, so I lit it. I didn't check who had come back with us."], ["keeper", "She doesn't laugh when she tells that one. I knew it already, but I let her tell it."]],
     s3: {
       powder: [["me", "I perfected it. Clean charges, measured, aimed. Nobody dies who shouldn't."], ["me", "I check every building. Every time. I knock on every door."], ["keeper", "Black Powder. The most careful explosion in Tsáragor."]],
       tunnel: [["me", "I dug under his hill. My old teacher's. It took me a month."], ["me", "Hello, teacher. Surprise."], ["keeper", "Sapper's Tunnel. She doesn't laugh before this one goes off."]],
       fuse: [["me", "I've been blown up three times. Next time, I'm the bomb."], ["me", "It's alright, captain. I checked. There's nobody inside but me."], ["keeper", "The Burning Fuse. She finally found a target she's sure of."]],
     },
-    talk: [["Stand back. No, further.", "The Pitchmaster said fire is honest. Fire's never honest."], ["I check everything. Twice.", "Forty-three. I count them when I can't sleep."], ["Everything's checked.", "Boom, captain. Quietly, though."]],
+    talk: [["Stand back. No, further.", "Gideon used to say fire is honest. He'd say that and then lie about the pay."], ["I check everything. Twice.", "She always brought it warm, the bread. I can't eat it warm any more."], ["Everything's checked.", "Boom, captain. Quietly, though."]],
     react: { boss: { pitchmaster: "Hello, teacher." }, pact: "That's a fuse you can't put out, captain." },
   };
   S.mirelle = {
