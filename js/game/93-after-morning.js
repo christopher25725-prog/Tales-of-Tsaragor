@@ -32,17 +32,17 @@
 
   /* ── the Boar in the morning ── */
   const ORS = [
-    [["keeper", "Morning. Still strange to say it and mean it."], ["keeper", "You want a tale? Five silver. Same as ever. The price was never the problem."]],
-    [["keeper", "*polishing a glass, which comes clean now, first wipe* Look at that. Fifteen years I polished this one."]],
-    [["keeper", "A god needs somewhere to sit. I tried a mountain. Draughty. I tried a belltower. Noisy. I came back for the apron."]],
-    [["keeper", "The tales are true, mind. Every one. They just happened before the morning. Telling them keeps the road honest."]],
-    [["keeper", "*a bell rings somewhere in the valley. He smiles.* That one's mine. Someone's getting married. I like those."]],
+    [["keeper", "Morning. Still strange to say it and mean it."], ["keeper", "You want a tale? It's five silver, same as ever. The price was never the problem."]],
+    [["keeper", "*polishing a glass, and it comes clean on the first wipe* Would you look at that. Fifteen years I've been polishing this one."]],
+    [["keeper", "A god needs somewhere to sit. I tried a mountain, but it was draughty. I tried a belltower, and I couldn't hear myself think. So I came back for the apron."]],
+    [["keeper", "The tales are all true, mind. They just happened before the morning. Telling them keeps the road honest."]],
+    [["keeper", "*a bell rings somewhere in the valley, and he smiles* That one's mine. Somebody's getting married. I like those."]],
   ];
   const REI = [
-    [["reiner", "Tab's cleared! Cleared! *slaps the table* So I've started a new one. Fresh page. It's beautiful."]],
-    [["reiner", "Day after day after day, boy. Different ones! I had a Tuesday last week. Never had one of those before."]],
-    [["reiner", "I don't drink to forget any more. I drink to remember. *burp* Mostly I remember drinking."]],
-    [["reiner", "The keeper's a god. A god! Pours a short measure all the same. Divine short measures. Can't even complain to anyone higher up."]],
+    [["reiner", "My tab's cleared! Cleared! *slaps the table* So I've started a new one. It's got a fresh page and everything."]],
+    [["reiner", "It's one day after another now, boy, and they're all different ones! I had a Tuesday last week. I'd never had one of those before."]],
+    [["reiner", "I don't drink to forget any more, I drink to remember. *burp* Mostly I remember drinking."]],
+    [["reiner", "The keeper's a god, a real one, and he still pours a short measure! And who am I supposed to complain to? There's nobody higher up!"]],
   ];
   const priorTalk = window.tsBoarTalk;
   window.tsBoarTalk = function (who) {
@@ -79,23 +79,23 @@
     if (!after() || story().morningBoar || window.__autoKeep) return;
     setStory((s) => { s.morningBoar = Date.now(); });
     setTimeout(() => say([
-      ["narrator", "The door of the Horned Boar is open. Sunlight on the floorboards, on the boar's head, on the cards on the big table. Somebody has put flowers on the bar."],
-      ["keeper", "*behind the bar, apron on, a glass in his hand. His eyes are still the colour of old bronze.* You came back. Good. So did I."],
-      ["keeper", "A god needs somewhere to sit, it turns out. I tried a mountain. Draughty. I came back for the apron."],
-      ["reiner", "Tab's cleared, boy! Cleared! I've started a new one. *raises his cup to you* To the first page."],
-      ["keeper", "Here's how it works now. You sit. I tell you a tale of the old road, from before the morning. Wren's table, the contract, all of it. You live it."],
-      ["keeper", "The ones you freed are in the tales again. Of course they are. That's where they were. They'll know you. A little."],
-      ["keeper", "Nothing's at stake but the telling. So tell it well. Five silver. The price was never the problem."],
+      ["narrator", "The door of the Horned Boar is open. There's sunlight on the floorboards and on the boar's head and on the cards on the big table. Somebody has put flowers on the bar."],
+      ["keeper", "*he's behind the bar with his apron on and a glass in his hand, and his eyes are still the colour of old bronze* You came back. Good. So did I."],
+      ["keeper", "It turns out a god needs somewhere to sit. I tried a mountain, but it was draughty. So I came back for the apron."],
+      ["reiner", "My tab's cleared, boy! Cleared! So I've started a new one. *raises his cup to you* To the first page!"],
+      ["keeper", "Here's how it works now. You sit down, and I tell you a tale of the old road, from before the morning, with Wren's table and the contract and all of it. And you live it."],
+      ["keeper", "The ones you freed are in the tales again. Of course they are, that's where they were. They'll know you, a little."],
+      ["keeper", "There's nothing at stake any more but the telling, so tell it well. Five silver. The price was never the problem."],
     ]), 900);
   });
 
   /* ── each tale opens with a line from Orsound ── */
   const OPEN = [
-    "A tale, then. From before the morning. You'll know some of the faces.",
-    "This one starts the way they all did. Mud, a contract, and a captain who didn't know any better.",
-    "Sit back. This happened. Fifteen years ago, and also yesterday, and also never again.",
-    "Let me tell you about a company that went down the Riverside Road. You'll like them. You were one.",
-    "I've told this one a hundred times. It's different every time. That's how you know it's true.",
+    "A tale, then, from before the morning. You'll know some of the faces.",
+    "This one starts the way they all did, with mud and a contract and a captain who didn't know any better.",
+    "Sit back. This happened fifteen years ago, and it also happened yesterday, and it won't ever happen again.",
+    "Let me tell you about a company that went down the Riverside road. You'll like them. You were one of them.",
+    "I've told this one a hundred times, and it's different every time. That's how you know it's true.",
   ];
   TS_EVENTS.on("run:start", () => {
     if (!after() || !R || R.tsPrologue || window.__autoKeep) return;

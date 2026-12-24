@@ -826,7 +826,8 @@ html body #app .tsre-won .tsre-top { gap: 6px; }
 html body #app .tsre-won .tsre-sub { margin-top: 0 !important; }
 html body #app .tsre-ending { font: italic 21px "TS Crimson", Georgia, serif !important; color: #f3dca8 !important; }
 html body #app .tsre-ending b { font: normal 21px "TS Cardo", Georgia, serif; color: #fbefd2; }
-html body #app .tsre-won .tsre-text { text-align: center; font-size: 17px !important; }
+/* the ending itself: it carries real text now, so it gets a dark ground and upright type (2026-12-24) */
+html body #app .tsre-won .tsre-text { box-sizing: border-box; width: 100%; max-width: 760px; margin: 10px 0 0; padding: 18px 24px; text-align: left; font-style: normal !important; font-size: 20px !important; line-height: 1.5 !important; color: #f3e6c8 !important; background: rgba(14,10,7,.8); border-radius: 6px; }
 html body #app .tsre-won .tsre-road { display: flex; justify-content: center; }
 html body #app .tsre-won .tsre-acts { width: min(900px, 100%); }
 html body #app .tsre-won .tsre-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }

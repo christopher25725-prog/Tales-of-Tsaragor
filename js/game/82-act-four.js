@@ -59,10 +59,10 @@
     save();
     const n = freedList().length, all = Object.keys(window.tsKeepsakes || {}).length;
     say([
-      ["narrator", "The Abbey is quiet. Then, far up the mountain, a bell strikes. Once. Nobody rang it."],
-      ["keeper", "*my voice, from nowhere, far from my bar* That's the last one, captain. The Bell Road. He's waiting at the top. He always was."],
-      allFree() ? ["keeper", "Every chair at my bar is empty. Every cup is clean. Go on. You won't be alone up there."]
-        : ["keeper", `${n} of ${all} chairs empty. It's not enough. It's never been enough. Go anyway, if you have to. Just count the chairs.`],
+      ["narrator", "The abbey is quiet. Then a bell strikes, once, far up the mountain. Nobody rang it."],
+      ["keeper", "*it's my voice, though my bar is a long way from here* That's the last one, captain, on the Bell Road. He's waiting at the top. He always was."],
+      allFree() ? ["keeper", "Every chair at my bar is empty and every cup is clean. Go on. You won't be alone up there."]
+        : ["keeper", `There ${n === 1 ? "is one empty chair" : `are ${n} empty chairs`} at my bar, out of ${all}. It isn't enough. It's never been enough. Go anyway, if you have to, but count the chairs first.`],
     ], () => map());
   }
   window.tsClimbBellRoad = climb;
@@ -86,9 +86,9 @@
     if (R?.tsLoopBroken && !R.tsLoopTold) {
       R.tsLoopTold = true;
       return say([
-        ["narrator", "The bells ring. Nobody touches them. They ring anyway, all of them, down the whole mountain."],
+        ["narrator", "The bells ring. Nobody is touching them, and they ring anyway, all of them, down the whole mountain."],
         ["keeper", "*far below, at my bar, a cup cracks on the shelf. Then another. Then every one.*"],
-        ["keeper", "There. That's the sound of a door that doesn't close again. Go on, captain. You're late for something. For the first time in a very long time."],
+        ["keeper", "Do you hear that? That's a door that won't close again. Go on, captain. You're late for something, for the first time in a very long time."],
       ], () => priorFinal.apply(this, arguments));
     }
     return priorFinal.apply(this, arguments);
@@ -106,7 +106,7 @@
           s.unbeaten = true;
           m.hp = Math.min(m.max, m.hp + 15);
           addLog("Unbeaten: Helion pays for time. Nobody takes his coin.");
-          say([["helion", "Not yet. I've paid for more than this. …Why won't they take it?"]]);
+          say([["helion", "Not yet. I've paid for more time than this. …Why won't they take it?"]]);
         }
         return;
       }
@@ -123,10 +123,10 @@
     if (allFree()) {
       const who = shuffle(freedList()).slice(0, 4).map(nameOf);
       setTimeout(() => { backdrop("door"); say([
-        ["helion", "Alone again, captain? You're always alone. I've made sure of it."],
+        ["helion", "Alone again, captain? You're always alone up here. I've made sure of it."],
         ["narrator", "Behind you, the belltower door opens. It hasn't opened in a very long time."],
-        ["narrator", `${who.join(", ")}… and the rest of them. Every one you let go. They don't look like ghosts. They look like they've had a good night's sleep.`],
-        ["helion", "No. No, you're spent. I spent you. I have the receipts."],
+        ["narrator", `${who.join(", ")}… and the rest of them, every one you let go. They don't look like ghosts. They look like they've had a good night's sleep.`],
+        ["helion", "No. No, you're spent. I spent you! I have the receipts!"],
       ]); }, 500);
     }
   });
@@ -143,10 +143,10 @@
     setStory((s) => { s.draghulSaved = (s.draghulSaved || 0) + 1; });
     backdrop("draghul");
     say([
-      ["narrator", "Helion staggers. For one breath, the bells lean toward you."],
-      ["draghul", "*the stones under the tower crack, and something old talks through them* Not this one. I've paid for this one. Many times over."],
-      ["helion", "Took your time, old friend. Put it on my account."],
-      ["narrator", "Helion's wounds close. He smiles. You've seen that smile before. Every time."],
+      ["narrator", "Helion staggers. For the length of a breath the bells lean towards you."],
+      ["draghul", "*the stones under the tower crack, and something old speaks through them* Not this one. I've paid for this one many times over."],
+      ["helion", "You took your time, old friend. Put it on my account."],
+      ["narrator", "Helion's wounds close, and he smiles at you. You've seen that smile before. You've seen it every time."],
     ]);
   });
   // the defeat under the bells: the Keeper has a word
@@ -160,8 +160,8 @@
     setStory((x) => { x.bellLossTold = x.bellLosses; });
     const n = freedList().length, all = Object.keys(window.tsKeepsakes || {}).length;
     setTimeout(() => say([
-      ["keeper", "You went up the Bell Road. I heard it. Everyone down here heard it."],
-      ["keeper", `Draghul pays for him, captain. Every time. You can't outbid a thing like that alone. ${n} chairs empty. ${all - n} still full.`],
+      ["keeper", "You went up the Bell Road. I heard it. We all heard it down here."],
+      ["keeper", `Draghul pays for him, captain, every time, and you can't outbid a thing like that alone. ${n === 1 ? "One of my chairs is" : n + " of my chairs are"} empty and ${all - n} are still full.`],
       ["reiner", "*raises his glass to the full ones* To the ones still drinking. Poor sods."],
     ]), 1200);
   });

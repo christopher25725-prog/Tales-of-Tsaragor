@@ -79,37 +79,37 @@
 
     // 1. Helion falls
     const one = () => { scene("fall"); say([
-      ["narrator", "Helion goes down on one knee under the bells. The gold on his armour is flaking off like old paint. Under it, just iron. Under that, just a man."],
-      ["helion", "I paid. I paid every time. Why didn't anyone take it?"],
-      ["narrator", "Above him, the bells swing. Nobody is pulling the ropes."],
-      ["helion", "*he opens his glove. A lock of hair falls out. He looks at it like he's seeing it for the first time.* Hers. Of course. My sister's. Forty names, and hers was first. I'd forgotten."],
-      ["helion", "I'll wake up somewhere, captain. Outside all this. I'll remember dying here, every time I close my eyes. That's the price. Fair. For once, fair."],
-      ["narrator", "He doesn't get up. He doesn't need to. For the first time in fifteen years, nobody comes to pay for him."],
+      ["narrator", "Helion goes down on one knee under the bells. The gold is flaking off his armour like old paint. There's only iron under it, and under the iron there's only a man."],
+      ["helion", "I paid. I paid every single time. Why didn't anyone take it?"],
+      ["narrator", "The bells are swinging above him, and nobody is pulling the ropes."],
+      ["helion", "*he pulls off his glove, and a lock of hair falls out. He looks at it for a long time.* That's hers. My sister's. There were forty names in that ledger, and hers was the first. How could I forget that?"],
+      ["helion", "I'll wake up somewhere outside all this, and I'll remember dying here every time I close my eyes. That's the price, then. It's fair. For once it's actually fair."],
+      ["narrator", "He doesn't get up. For the first time in fifteen years, nobody comes to pay for him."],
     ], two); };
     // 2. the freed
     const two = () => { scene("freed"); say([
-      ["narrator", `They're all here. Every one you let go${all.length ? ", " + all.length + " of them" : ""}, standing in the belltower door with the morning behind them.`],
-      ...four.map((c) => ["arc:" + c, BYE[c] || "Go on, captain. We'll be right behind you. Then we won't. That's how it should be."]),
-      ["narrator", "One by one they turn and go down the mountain. Not back to my bar. Somewhere else. Somewhere with a tomorrow in it."],
+      ["narrator", `They're all here, every one you let go${all.length ? ", " + all.length + " of them" : ""}, standing in the door of the belltower with the morning behind them.`],
+      ...four.map((c) => ["arc:" + c, BYE[c] || "Go on, captain. We'll be right behind you for a bit, and then we won't. That's how it should be."]),
+      ["narrator", "One by one they turn and go down the mountain. They aren't going back to my bar. They all have somewhere else to be tomorrow."],
     ], three); };
     // 3. the Keeper becomes Orsound
     const three = () => { scene("orsound"); say([
       ["narrator", "Far below, at the Horned Boar, I put down the glass I've been polishing for fifteen years."],
-      ["keeper", "*the bells reach me, all of them at once. They're saying my name. My real one. I'd almost forgotten how it sounds.*"],
-      ["narrator", "The apron goes first. Then the stool, the bar, the bottles. Then the walls. What's left is bronze, and sound, and very old."],
+      ["keeper", "*the bells reach me, all of them at once, and they're saying my name* …That's right. That's how it sounded. I'd almost forgotten."],
+      ["narrator", "The apron goes first, then the bar and the bottles, and then the walls. What's left is bronze and sound, and it's very old."],
       ["orsound", "ORSOUND. OF THE TOLLING. *the whole valley rings with it, and every cup in Faraday hums on its shelf*"],
-      ["orsound", "I held you, captain. Fifteen years in my hand, because you were the only one listening. I'm sorry. I didn't know how long a man can be held."],
+      ["orsound", "I held you in my hand for fifteen years, captain, because you were the only one listening. I'm sorry. I didn't know how long a person can be held."],
       ["orsound", "I'm opening my hand now."],
-      ["reiner", "*somewhere in the ringing* Does this mean my tab's cleared? …It does, doesn't it? Oh, that's beautiful. That's the most beautiful thing. *burp*"],
+      ["reiner", "*somewhere in the ringing* Does this mean my tab's cleared? …It does, doesn't it? Oh, that's beautiful. That's the most beautiful thing I've ever heard. *burp*"],
     ], four4); };
     // 4. out into Tsáragor
     const four4 = () => { scene("dawn"); say([
-      ["narrator", "The door of the Horned Boar is open. It's always been open. You just never went through it the right way."],
-      ["narrator", "Outside: mud, birdsong, a cart going past with a squeaky wheel. Same road. Different day. A day nobody's seen before."],
-      ...(brakkus ? [["arc:ts_brakkus", "You coming, captain? It's only the world. It's not that big."]] : []),
-      ["narrator", "Your company is waiting in the road. They don't know it's the first morning. They just know it's morning."],
-      ["orsound", "*very far, very quiet, like a bell at the edge of hearing* Go on. Tsáragor's out there. It doesn't know your name yet. Give it a good one."],
-      ["narrator", "You walk out into Tsáragor. Behind you, the door stays open. Nobody turns the night back. Nobody ever will again."],
+      ["narrator", "The door of the Horned Boar is open. It was always open. You just never got further than the step."],
+      ["narrator", "Outside there's mud and birdsong, and a cart going past with a squeaky wheel. It's the same road, but nobody has ever seen this day before."],
+      ...(brakkus ? [["arc:ts_brakkus", "Are you coming, captain? It's only the world. It's not that big."]] : []),
+      ["narrator", "Your company is waiting in the road. They don't know it's the first morning. They only know it's morning, and they're cold, and somebody forgot the bread."],
+      ["orsound", "*very far away and very quiet, like a bell at the edge of hearing* Go on. Tsáragor is out there, and it doesn't know your name yet. Give it a good one."],
+      ["narrator", "You walk out into Tsáragor. The door stays open behind you, and nobody turns the night back."],
     ], done); };
     if (brakkus) SPK["arc:ts_brakkus"] ||= { name: "Brakkus", img: CARD_ART.ts_brakkus || "" };
     one();
@@ -132,14 +132,14 @@
   window.tsEndingNames = Object.assign(window.tsEndingNames || {}, { morning: "The Morning" });
   window.tsEndingSummary = Object.assign(window.tsEndingSummary || {}, { morning: "Broke the loop under the bells, and walked out into Tsáragor." });
   window.tsEndingTales = Object.assign(window.tsEndingTales || {}, {
-    morning: (name, comp) => `${name} took ${comp} up the Bell Road and didn't come back. Not to the stool, not to my bar. Somewhere out there it's morning, and they're in it. I'm not a keeper any more. I still keep that story.`,
+    morning: (name, comp) => `${name} took ${comp} up the Bell Road and didn't come back to my bar. It's morning out there somewhere, and they're in it. I'm not much of a keeper any more, but I'm keeping that story.`,
   });
   TS_EVENTS.on("run:end", ({ win, ending } = {}) => {
     if (!win || ending !== "morning") return;
     const sec = document.querySelector("#app .journey-stop");
     const h = sec?.querySelector("h1"), p = sec?.querySelector("article > p"), ep = sec?.querySelector(".tsb-epitaph");
     if (h) h.textContent = "The Morning.";
-    if (p) p.textContent = "Helion fell under the bells, and nobody paid for him. Every elite you freed walked down the mountain into a life of their own. The Keeper became Orsound of the Tolling again and opened his hand. You walked out of the Horned Boar into Tsáragor, and behind you the night stayed where it was: over.";
+    if (p) p.textContent = "Helion fell under the bells, and nobody paid for him. Every elite you freed walked down the mountain into a life of their own. The Keeper became Orsound of the Tolling again, and he opened his hand. You walked out of the Horned Boar into Tsáragor. Behind you the night was over, and it stayed over.";
     if (ep) ep.textContent = "\"No more tales from me. Go and make some.\" — Orsound";
     if (sec) { sec.classList.add("tse-ending-art", "tse-ending-morning"); sec.style.setProperty("--tse-art", `url("${abs(ART.dawn)}")`); }
     TS_STORE.update("story", (s) => { s.morning = (s.morning || 0) + 1; });

@@ -29,8 +29,8 @@
   const ROADS = {
     voice: {
       origin: "cult", co: 1, name: "The Voice Given", tag: "Give her your voice",
-      title: "Give her your voice.", line: "Not the abbey's price, and not Faraday's. Yours, given freely. The night can't call back someone who can't answer.",
-      hint: "Give her your voice. Not to the abbey. To her.",
+      title: "Give her your voice.", line: "It isn't the abbey's price, and it isn't Faraday's. You give it freely, and the night can't call back someone who can't answer.",
+      hint: "Give your voice to her. Not to the abbey.",
       art: "assets/de7b2cecebd1.webp", pos: "38% center", tone: "#d0605a",
     },
     golden: {
@@ -105,60 +105,60 @@
   /* ── the scenes ── */
   const SCENES = {
     voice: () => [
-      ["narrator", "The Saint is quiet. The black water is quiet. A tongueless monk comes down the steps with a bowl of wax. The way one came for Brother Holloway."],
-      ["narrator", "You know this rite. You knew it before the Horned Boar. Before Helion's camp burned. Your hands remember the words your mouth was taught to stop saying."],
-      ["narrator", "Far away, in a tavern in Faraday, I put a glass down too hard. It cracks. I don't sweep it up."],
-      ["keeper", "No. Not that one. Not her."],
-      ["narrator", "You give her your voice. Nobody takes it. That's the difference. The one thing the goddess has never once been given."],
+      ["narrator", "The Saint is quiet, and so is the black water. A monk without a tongue comes down the steps with a bowl of wax, just like the one who came for Brother Holloway."],
+      ["narrator", "You know this rite. You knew it before the Horned Boar and before Helion's camp burned. Your hands still remember the words your mouth was taught to stop saying."],
+      ["narrator", "Far away, in a tavern in Faraday, I put a glass down too hard and it cracks. I don't sweep it up."],
+      ["keeper", "No. Not her. Captain, you don't have to…"],
+      ["narrator", "You give her your voice. The abbey has brought her thousands, and every one of them was taken. This is the first one anybody ever gave her."],
     ],
     golden: () => [
-      ["narrator", "Helion holds out his hand. The way he always does. You've watched him do it a hundred times. You stood behind him the night he did it to the buyers."],
-      ["helion", "I know your face. I know all of them, captain. Three hundred."],
-      ...((story().roadsOut?.golden || 0) > 0 ? [["helion", "And we've done this before. I remember the floor. I woke in my tent with the banner back in my hand. It doesn't stay, captain. Not for us two."]] : []),
-      ...(helionRides() ? [["helion", "And you let me ride with you all this way. I thought you'd learned nothing."]] : []),
+      ["narrator", "Helion holds out his hand, the way he always does. You've watched him do it a hundred times. You stood behind him the night he did it to the buyers."],
+      ["helion", "I know your face, captain. I know all three hundred of them."],
+      ...((story().roadsOut?.golden || 0) > 0 ? [["helion", "And we've done this before, you and I. I remember the floor. I woke up in my tent with the banner back in my hand. It doesn't last, captain. Not for us two."]] : []),
+      ...(helionRides() ? [["helion", "And you let me ride with you all this way. I thought you'd learned something."]] : []),
       ["narrator", "Sergeant Kael taught the Wings one command that doesn't end in a rout. You give it."],
       ["helion", "…Ah. So that's how it feels from this side."],
-      ["narrator", "The golden banner falls from his hand. You catch it before it touches the floor. Heavier than it looks. It always was."],
+      ["narrator", "The golden banner falls from his hand, and you catch it before it touches the floor. It's heavier than it looks."],
     ],
     unnamed: () => [
-      ["narrator", "Under the abbey there's a room the Saint kept for the buyers. One ledger. Chained to one desk. A page for every soul Faraday ever sold."],
-      ["narrator", "Yours is near the front. \"One, from Helion's camp. Held for the buyers. Not yet collected.\""],
-      ["keeper", "You know what's worse than an empty chair, captain? A book with a hole in it."],
-      ["narrator", "You hold the page to the candle. Your name goes up. With it, every place it was ever written. Wren's books. The toll fort's. An old book behind a bar in Faraday. Mine."],
+      ["narrator", "Under the abbey there's a room the Saint kept for the buyers. There's one desk in it, and one ledger chained to the desk, with a page for every soul Faraday ever sold."],
+      ["narrator", "Yours is near the front. \"One, from Helion's camp,\" it says. \"Held for the buyers. Not yet collected.\""],
+      ["keeper", "Do you know what's worse than an empty chair, captain? A book with a hole in it. Think about it."],
+      ["narrator", "You've thought about it. You hold the page to the candle and your name goes up, and it burns everywhere it was ever written, in Wren's books and the toll fort's and an old book behind a bar in Faraday. Mine."],
     ],
     free: () => {
       const met = (story().tigress?.beaten || 0) > 0;
       return [
-        ["narrator", met ? "Tigress is waiting at the abbey gate, licking the last of the road off her claws." : "A woman is waiting at the abbey gate. Mostly a woman. Striped skin. Amber eyes. Claws as long as knives. Your handlers say her name before they can stop themselves. Tigress."],
-        ["tigress", "You've noticed it, haven't you? Every time you finish, you walk back through that door."],
-        ["tigress", "The man behind the bar whistles, and you come. I know that whistle. I used one on my pack for twenty years."],
-        ["tigress", "A leash only works on something that comes back. So don't."],
-        ["narrator", "You go back to the Horned Boar one last time, only to say it out loud."],
-        ["keeper", "Leaving? Nobody leaves the Boar. They walk out that door and they walk back in. Everybody knows that."],
-        ["narrator", "You tell me you know who I am. You tell me you're not coming back. I don't laugh. I've had a long time to practise not laughing. I pour you one anyway."],
-        ["keeper", "…Go on, then. Go. I'll find another one who listens."],
+        ["narrator", met ? "Tigress is waiting at the abbey gate, licking the last of the road off her claws." : "There's a woman waiting at the abbey gate. Mostly a woman. She has striped skin, amber eyes and claws as long as knives. Your handlers say her name before they can stop themselves. Tigress."],
+        ["tigress", "You've noticed it too, haven't you? Every time you finish, you walk back in through that door."],
+        ["tigress", "The man behind the bar whistles, and you come. I know that whistle. I used one just like it on my pack for twenty years."],
+        ["tigress", "A leash only works on something that comes back. So don't come back."],
+        ["narrator", "You do go back to the Horned Boar, one last time, only to say it out loud."],
+        ["keeper", "Leaving? Nobody leaves the Boar. They walk out that door and then they walk back in. Ask anyone."],
+        ["narrator", "You tell me you know who I am, and that you're not coming back. I've had a long time to practise not laughing at that. This time I don't need the practice. I pour you one."],
+        ["keeper", "…Go on, then. Before I think of something to say."],
       ];
     },
   };
   const ENDS = {
     voice: {
       h: "The Voice Given.",
-      p: "You kneel at the black water and give Ca'lestra your voice. The way you were taught before the Boar, before the camp burned. Nobody takes it. You give it. The silence that closes over you isn't the abbey's. It isn't Faraday's. It's yours, and hers, and it is very quiet. Your company carries you home. You sit by the window at the Horned Boar and you don't speak. When the night tries to turn back, it calls your name. Nobody answers. Mother Wax lights one more candle. The first one she has ever been handed.",
-      ep: "\"Sits by the north window now. Listens to everything. Never says a word. Best customer I've ever had.\" — the keeper",
+      p: "You kneel at the black water and give Ca'lestra your voice, the way you were taught before the camp burned. She has had thousands of voices, and nobody ever gave her one before. Then it's quiet. It isn't the abbey's silence, and it isn't Faraday's. It belongs to you and to her. Your company carries you home, and you sit by the window at the Horned Boar and don't speak. When the night tries to turn back it calls your name, and nobody answers. Mother Wax lights one more candle. It's the first one she has ever been handed.",
+      ep: "\"They sit by the north window now and listen to everything, and they never say a word. Best customer I've ever had.\" — the keeper",
     },
     golden: {
       h: "The Golden Captain.",
-      p: "Helion holds out his hand. The Wings give Sergeant Kael's one command. The Golden Captain dies on the abbey floor looking mildly surprised, and you catch his banner before it touches the stone. The night of the camp was always his night. Now it's yours. It never turns back for the one holding the gold. Only for the ones who were sold. You walk out of the loop at the head of a golden company. The buyers start writing to you within the month. They know your price before you do. Somewhere far from the abbey, a man wakes in a gold tent with a banner in his hand, and remembers the cold of the floor.",
-      ep: "\"New captain in gold at the corner table last night. Ordered for three hundred. Paid for one.\" — the keeper",
+      p: "Helion holds out his hand, and the Wings carry out Sergeant Kael's one command. The Golden Captain dies on the abbey floor looking mildly surprised, and you catch his banner before it touches the stone. The night of the camp was always his night, and now it's yours. It never turned back for the one holding the gold, only for the people he sold. You walk out of the loop at the head of a golden company. The buyers write to you within the month, and they already know your price. Somewhere far from the abbey a man wakes up in a gold tent with a banner in his hand, and remembers how cold the floor was.",
+      ep: "\"There was a new captain in gold at the corner table last night. Ordered for three hundred and paid for one.\" — the keeper",
     },
     unnamed: {
       h: "Unnamed.",
-      p: "Under the abbey you find the buyers' ledger, chained to its desk. A page for every soul Faraday ever sold. Yours is near the front. One, from Helion's camp. Held for the buyers. Never collected. You hold it to a candle. Your name burns out of every book it was ever written in. Wren's. The toll fort's. The Collector's. An old book kept behind a bar. You leave Faraday by the north gate. Nobody stops you. Nobody knows who to stop. Behind you, Orsound turns the night back for a company without a captain, and can't find you to bring you home. You don't look back. You wouldn't know what to call yourself if you did.",
-      ep: "\"Someone left a coin on the bar and a stool still warm. Didn't catch the name. I don't think there was one.\" — the keeper",
+      p: "You find the buyers' ledger under the abbey, chained to its desk, with a page in it for every soul Faraday ever sold. You hold yours to a candle, and your name burns out of every book it was ever written in. Then you leave Faraday by the north gate. The guard opens his mouth to stop you, and closes it again, because he can't think who it is he'd be stopping. Behind you, Orsound turns the night back for a company without a captain, and he can't find you to bring you home. You don't look back. If somebody called after you, you wouldn't know it was you they meant.",
+      ep: "\"Someone left a coin on the bar, and the stool was still warm. I didn't catch the name. I don't think there was one.\" — the keeper",
     },
     free: {
       h: "Off the Leash.",
-      p: "Tigress was waiting at the abbey gate. She told you what she worked out the night she sold her pack. A leash only works on something that comes back. So you went back to the Horned Boar once, to say it to the Keeper's face. You know who he is. You're not coming back. He didn't laugh. He poured you one. Then he told you to go. You walked past the last farm on the Riverside road and into the trees, where the Beastmasters' old hunting songs are still sung by things that never learned the words. Behind you, the night turned back. You weren't in it.",
+      p: "Tigress was waiting at the abbey gate, and she told you what she'd worked out about leashes. They only work on something that comes back. So you went back to the Horned Boar once, to tell the Keeper to his face that you knew who he was and that you were leaving. He poured you one, and then he told you to go. You walked past the last farm on the Riverside road and into the trees, where the Beastmasters' old hunting songs are still sung by things that never learned the words. Behind you the night turned back, and you weren't in it.",
       ep: "\"Poured myself one the night they left. First one since I took this place on.\" — the keeper",
     },
   };
@@ -195,29 +195,29 @@
   const BOAR = {
     voice: [
       null,
-      [["reiner", "Plague priests in here again. They hum. Did you know they hum? Like a kettle that's found god. *burp*"], ["keeper", "One of the Plague's captains came back quieter than they left. Funny. You looked at them like you knew the feeling."]],
-      [["reiner", "You know what's quieter than a well? Nothing. Nothing in the world is quieter than a well. *burp* Remember that."], ["narrator", "He says it to his cup. I say nothing at all. That's the point of my side of the bar."]],
-      [["narrator", "I don't look at you tonight. When you sit down at the bar, I move a glass an inch further away."], ["keeper", "You've got her look again. The quiet one's. I've seen it on people who don't come back."], ["keeper", "Whatever you're thinking of doing at that abbey, captain, think about it twice. Then do what you like. Everyone does."]],
+      [["reiner", "Plague priests in here again! They hum. Did you know they hum? Like a kettle that's found god. *burp*"], ["keeper", "One of the Plague's captains came back quieter than they left. You looked at them like you knew the feeling."]],
+      [["reiner", "You know what's quieter than a well, boy? Nothing. Nothing in the world is quieter than a well. *burp* You remember that."], ["narrator", "He says it to his cup, and I say nothing at all. That's the good thing about my side of the bar."]],
+      [["narrator", "I don't look at you tonight. When you sit down at the bar, I move a glass an inch further away."], ["keeper", "You've got her look again, the quiet one's. I've seen it on people who don't come back."], ["keeper", "Whatever you're thinking of doing at that abbey, captain, think about it twice. Then do what you like. You will anyway."]],
     ],
     golden: [
       null,
-      [["reiner", "A Wing! *slaps the table* Look at the little badge. Murrow's lot always did dress for a funeral."]],
-      [["reiner", "Murrow's boys keep asking me about the Golden Captain. I tell them he's taller in the stories. Everyone is."], ["keeper", "The Wings drink to absent friends here every night. Lately they've been looking at you when they do it."]],
-      [["narrator", "I watch you come in the way I watched Helion come in, a long time ago. He didn't notice either."], ["keeper", "Gold suits some people. Mostly the ones who don't have to carry it."], ["keeper", "Sergeant Kael says you know his command now. The one that doesn't end in a rout. He says it's good for one use."]],
+      [["reiner", "A Wing! *slaps the table* Look at the little badge! Murrow's lot always did dress for a funeral."]],
+      [["reiner", "Murrow's boys keep asking me about the Golden Captain. I tell them he's taller in the stories. Everyone's taller in the stories."], ["keeper", "The Wings drink to absent friends in here every night. Lately they've been looking at you when they do it."]],
+      [["narrator", "I watch you come in the way I watched Helion come in, a long time ago. He didn't notice either."], ["keeper", "Gold suits some people. It's mostly the ones who don't have to carry it."], ["keeper", "Sergeant Kael tells me you know his command now, the one that doesn't end in a rout. He says it's good for one use."]],
     ],
     unnamed: [
       null,
-      [["reiner", "Forsaken. Lovely name for a company. *burp* Did they pick it, or did somebody pick it for them?"]],
-      [["reiner", "I keep a list, you know. Everyone in here who owes me a drink. *taps his head* It's all up here. Mostly."], ["narrator", "I keep a book. It isn't up there. It's under the bar, and I look at your page for a long time after you've gone up."]],
-      [["narrator", "I'm turning the pages of my book when you come in, the way other men count money. I close it when I see you."], ["keeper", "Names are funny things. Burn one and it's gone from everywhere at once. Not that anybody would."], ["keeper", "Old Mercy told me something tonight. Said a man nobody owns can stand anywhere he likes. I didn't ask him what he meant."]],
+      [["reiner", "Forsaken. Lovely name for a company. *burp* Did they pick that themselves, or did somebody pick it for them?"]],
+      [["reiner", "I keep a list, you know, of everyone in here who owes me a drink. *taps his head* It's all up here. Mostly."], ["narrator", "I keep mine in a book, under the bar. After you've gone up to bed, I look at your page for a long time."]],
+      [["narrator", "I'm turning the pages of my book when you come in, the way other men count money. I close it when I see you."], ["keeper", "Names are funny things. Burn one, and it's gone from everywhere at once. Not that anybody would."], ["keeper", "Old Mercy told me something tonight. A man nobody owns can stand anywhere he likes, he said. I didn't ask him what he meant."]],
     ],
     free: [
       null,
-      [["keeper", "The Beastmasters' handlers have started singing the old hunting songs again. Don't know who taught them. Nobody's sung those in this room for years."]],
-      [["keeper", "Funny thing about dogs. You whistle, they come. Even when they don't want to. Especially then."], ["narrator", "I whistle, two notes, to my old dog under the table. He comes. He always does."]],
+      [["keeper", "The Beastmasters' handlers have started singing the old hunting songs again. I don't know who taught them. Nobody has sung those in this room for years."]],
+      [["keeper", "It's a funny thing about dogs. You whistle and they come, even when they don't want to. Especially then."], ["narrator", "I whistle two notes to my old dog under the table, and he comes. He always does."]],
       () => (story().tigress?.beaten
-        ? [["tigress", "You've heard the whistle, haven't you? Every time you finish, you walk back through that door."], ["tigress", "Next time you get to the abbey, find me at the gate. I'll show you a door that isn't this one."]]
-        : [["keeper", "Claw marks on my door this morning. Deep ones. Something big has been sniffing round the Boar, looking for you."], ["keeper", "Left a message, too, if you can call it that. Scratched into the step: the abbey gate. I'd go armed."]]),
+        ? [["tigress", "You've heard the whistle, haven't you? Every time you finish, you walk back in through that door."], ["tigress", "Next time you get to the abbey, find me at the gate. I'll show you a door that isn't this one."]]
+        : [["keeper", "There were claw marks on my door this morning, deep ones. Something big has been sniffing round the Boar, looking for you."], ["keeper", "She left a message too, if you can call it that. It's scratched into the step: the abbey gate. I'd go armed."]]),
     ],
   };
   const priorBoar = window.tsBoar;
@@ -248,11 +248,11 @@
 
   /* ── the keeper's tale of a company that took one of these roads ── */
   window.tsEndingTales = Object.assign(window.tsEndingTales || {}, {
-    voice: (name, comp) => `${name} took ${comp} to the abbey and came home without a word. Not one. They sit by the north window now and listen to the whole room, and when Reiner calls their name across the bar, they don't even turn round.`,
-    golden: (name, comp) => `${name} took ${comp} to the abbey, and Helion didn't come back from it. ${name} did, in gold, with his banner. The buyers have a new name to write to now. I won't say it in here.`,
-    unnamed: (name, comp) => `${comp[0].toUpperCase() + comp.slice(1)} came back from the abbey without a captain. They swear they had one. Nobody can remember the name, and there's nothing in my book where it should be. Just a scorch mark.`,
+    voice: (name, comp) => `${name} took ${comp} to the abbey and came home without a word. They sit by the north window now and listen to the whole room, and when Reiner calls their name across the bar, they don't even turn round.`,
+    golden: (name, comp) => `${name} took ${comp} to the abbey, and Helion didn't come back from it. ${name} did, in gold, carrying his banner. The buyers have a new name to write to now. I won't say it in here.`,
+    unnamed: (name, comp) => `${comp[0].toUpperCase() + comp.slice(1)} came back from the abbey without a captain. They swear they had one, but nobody can remember the name, and where it should be in my book there's only a scorch mark.`,
     free: (name, comp) => `${name} brought ${comp} back from the abbey, stood at my bar long enough to tell me to my face they weren't coming back, and walked out towards the trees. I poured myself one. First one since I took this place on.`,
-    iron: (name, comp) => `${name} came back from the abbey with ${comp} and Helion behind them, on his knees for part of the road. They smell of the forge now, all of them. Even the ones who were never near one.`,
+    iron: (name, comp) => `${name} came back from the abbey with ${comp} and Helion behind them, on his knees for part of the road. They all smell of the forge now, even the ones who were never near one.`,
   });
   window.tsEndingSummary = Object.assign(window.tsEndingSummary || {}, {
     voice: "Gave Ca'lestra their voice, freely. The night can't call them back.",

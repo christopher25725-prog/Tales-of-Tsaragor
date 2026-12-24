@@ -65,7 +65,7 @@
       if (!R.tsBellsTold) {
         R.tsBellsTold = true;
         // after the boss's last words, chapter 6 and Helion (all queued)
-        setTimeout(() => say([["narrator", "Under the old ringing-house, a fathom down, Veska's bells are waiting where she said they would be."], [sefHere() ? "captain" : "sef", "They're asking, captain. All of them, down in the water. Ring them."]]), 500);
+        setTimeout(() => say([["narrator", "Under the old ringing-house, a fathom down, Veska's bells are waiting where she said they would be."], [sefHere() ? "captain" : "sef", "They're asking for it, captain, all of them, down in the water. Ring them."]]), 500);
       }
     } else if (TS_STORE.get("story").seen?.[8]) {
       box.insertAdjacentHTML("beforeend", `<p class="tsb-bells-hint"><i>Veska knows where the bells lie, and Isel knows the hymn. But nobody here can hear which rope the dead want pulled first. Sef could.</i></p>`);
@@ -77,14 +77,14 @@
     R.tsBells = true;
     const dead = ghosts();
     const scene = [
-      ["narrator", "Veska leads the company down under the old ringing-house. The bells lie where she said. Green with age. Cold and wet. The great bell among them, the Bell-Eater's teeth marks still in the bronze."],
-      [sefHere() ? "captain" : "sef", "Pull. Not that one. That one. They're telling me the order."],
-      ["narrator", "Somebody starts the old hymn. The one that names the dead. The company sings it badly. All at once."],
+      ["narrator", "Veska leads the company down under the old ringing-house, and the bells lie where she said they would, green with age, cold and wet. The great bell is among them. You can still see the Bell-Eater's teeth marks in the bronze."],
+      [sefHere() ? "captain" : "sef", "Pull. No, not that one, that one! They're telling me the order."],
+      ["narrator", "Somebody starts the old hymn, the one that names the dead. The company joins in, badly, and all at once."],
       ...(window.tsEliteRingLines?.() || []),
-      ["narrator", "The first bell speaks. Under the abbey, the black water begins to boil with voices."],
+      ["narrator", "The first bell speaks, and under the abbey the black water begins to boil with voices."],
       ...(dead.length
-        ? [["narrator", `Out of the water they come, the ones you lost: ${dead.map((f) => f.name).join(", ")}. They take up their old places in the line.`]]
-        : [["narrator", "Out of the water come the silenced. More than anyone could count. They stand with your company."]]),
+        ? [["narrator", `The ones you lost come out of the water: ${dead.map((f) => f.name).join(", ")}. Nobody has to tell them where to stand. They remember their places in the line.`]]
+        : [["narrator", "The silenced come out of the water, more of them than anyone could count, and stand with your company."]]),
     ];
     say(scene, () => {
       R.hp = R.max;
@@ -98,8 +98,8 @@
   // The Saint knows exactly what the bells mean.
   window.tsBellsBefore = () => [
     ["boss", "No. No. Quiet. Be QUIET."],
-    ["boss", "Do you hear what you've done? Every one of them, talking at once. Do you know how long it took to make them still?"],
-    ["narrator", "The Saint rises out of the black water, woken. The dead stand with you."],
+    ["boss", "Do you hear what you've done? They're all talking at once! Do you know how long it took me to make them still?"],
+    ["narrator", "The Saint rises out of the black water, awake. The dead stand with you."],
   ];
 
   /* ── the fight: the Saint woken, the dead at your side ── */
@@ -169,13 +169,13 @@
       if (p)
         p.textContent =
           "The bells ring, and the silence breaks. Every voice Ca'lestra took cries out at once in the black water" +
-          (dead.length ? `, ${dead.join(" and ")} among them,` : "") +
-          " and then goes quiet in the ordinary way, the way the dead are meant to. The goddess's hold on Faraday breaks with her silence, and the plague turns towards the clean town. It stops at the abbey gates. The only thing it fears more than silence is a bell that never stops. Your company stays. They ring in shifts, day and night, and they will for the rest of their lives. Faraday lives. Nobody there will ever know why. At the Horned Boar, Reiner's stool is empty for the first time anyone can remember.";
-      if (ep) ep.textContent = "\"Best story I ever sold. Shame none of them will hear me tell it.\" — the keeper";
+          (dead.length ? `, ${dead.join(" and ")} among them,` : ",") +
+          " and then they go quiet again, in the ordinary way, the way the dead are meant to. The goddess loses her hold on Faraday, and the plague turns towards the cleanest town on the road. It gets as far as the abbey gates. There it hears the bells, and it stops. So your company stays. They ring in shifts, day and night, and they'll do it for the rest of their lives. Faraday lives, and nobody there will ever know why. At the Horned Boar, Reiner gets off his stool for the first time anyone can remember and goes to stand at the north window.";
+      if (ep) ep.textContent = "\"It's the best story I ever sold. A shame none of them will ever hear me tell it.\" — the keeper";
       TS_STORE.update("story", (s) => { s.found.bells = (s.found.bells || 0) + 1; });
     } else if (!win) {
       if (h) h.textContent = "The Bells Fall Silent.";
-      if (p) p.textContent = "The Saint drags the ropes back down into the black water, and the voices with them. One by one the bells stop. Your company joins the choir it came to free, and the abbey is quiet again, the way the goddess likes it.";
+      if (p) p.textContent = "The Saint drags the ropes back down into the black water, and the voices go with them. One by one the bells stop. Your company joins the choir it came to free, and the abbey is quiet again, the way the goddess likes it.";
       if (ep) ep.textContent = "\"They rang. For a little while, they rang.\" — the keeper";
     }
   });

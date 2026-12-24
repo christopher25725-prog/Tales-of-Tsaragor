@@ -172,22 +172,22 @@
     const sec = document.querySelector("#app .journey-stop");
     const h = sec?.querySelector("h1"), p = sec?.querySelector("article > p"), ep = sec?.querySelector(".tsb-epitaph");
     if (h) h.textContent = "Draghul's Own.";
-    if (p) p.textContent = "The Saint falls, and Helion turns to you with his hand out, the way he always does. This time you don't take it. The iron in your blood has been waiting for this for a hundred loops. It answers you, not him. The floor of the abbey splits, and the iron comes up through the stone like roots, and Helion, the Golden Captain, goes down on one knee. Your company walks out of the abbey and doesn't stop walking. Nobody in Tsáragor will ever sell them again. Nobody will ever be safe from them again either.";
+    if (p) p.textContent = "The Saint falls, and Helion turns to you with his hand out, the way he always does. This time you don't take it. The iron in your blood has been waiting for this for a hundred loops, and it answers you now, not him. The abbey floor splits, iron comes up through the stone like roots, and Helion, the Golden Captain, goes down on one knee. He looks almost relieved. Your company walks out of the abbey and doesn't stop walking. Nobody in Tsáragor will ever sell them again, and nobody in Tsáragor will ever be safe from them.";
     if (ep) ep.textContent = "\"I kept your stool for you. You won't need it now.\" — the keeper";
     if (sec) { sec.classList.add("tse-ending-art", "tse-ending-iron"); sec.style.setProperty("--tse-art", `url("${new URL(ART.ending, location.href).href}")`); }
     setIron({ crowned: (IR().crowned || 0) + 1 });
   });
   TS_EVENTS.on("final:choice", () => {
     if (tier() < 3) return;
-    setTimeout(() => say([["helion", "There's more iron in you than in me now, captain. I can feel it from here."], ["helion", "Draghul's own. I wanted that name for a hundred loops."]]), 2600);
+    setTimeout(() => say([["helion", "There's more iron in you than in me now, captain. I can feel it from here."], ["helion", "Draghul's own. I wanted that name for a hundred loops, and he gives it to you."]]), 2600);
   });
 
   /* ── the Keeper weakens at the Horned Boar (he is the one turning the night back) ── */
   const REINER = [
     null,
-    [["narrator", "I cough when you come in. Dry. Metal. Like a knife on a whetstone. Reiner looks at me as if I've grown a second head."], ["reiner", "You smell like a forge, boy. Sit downwind. Even the keeper's coughing, and he never does anything."]],
-    [["narrator", "My hands shake round the glass I'm polishing. Grey at my temples that wasn't there last loop. I drop a cup. I never drop cups."], ["keeper", "Every loop you bring a little more of him back with you. I can't turn the night back as far as I used to."]],
-    [["narrator", "I'm leaning on the bar when you come in, because standing is harder than it was. In the glass behind me my eyes are the colour of old bronze."], ["keeper", "He's in you now, all the way down. I can still turn the night back. I don't know for how many more."]],
+    [["narrator", "I cough when you come in, a dry cough, like a knife on a whetstone. Reiner looks at me as if I'd grown a second head."], ["reiner", "You smell like a forge, boy. Sit over there. Even the keeper's coughing, and nothing ever happens to him."]],
+    [["narrator", "My hands shake round the glass I'm polishing, and there's grey at my temples that wasn't there last loop. I drop a cup. I never drop cups."], ["keeper", "Every loop you bring a little more of him back with you. I can't turn the night back as far as I used to."]],
+    [["narrator", "I'm leaning on the bar when you come in, because standing is harder than it was. In the glass behind me my eyes are the colour of old bronze."], ["keeper", "He's in you now, all the way down. I can still turn the night back, but I don't know how many more times."]],
   ];
   const priorBoar = window.tsBoar;
   if (priorBoar) window.tsBoar = function () {
@@ -195,7 +195,7 @@
     const t = tier(), seen = IR().reinerSeen || 0;
     if (t !== seen) {
       setIron({ reinerSeen: t });
-      const lines = t > seen ? REINER[t] : [["narrator", "My hands are steady tonight. Some colour back in my face. I pour a full measure without thinking about it. Reiner notices. Reiner notices free ale."], ["keeper", "Whatever you did out there, captain, do it again."]];
+      const lines = t > seen ? REINER[t] : [["narrator", "My hands are steady tonight, and there's some colour back in my face. I pour a full measure without thinking about it. Reiner notices. Reiner always notices free ale."], ["keeper", "Whatever you did out there, captain, do it again."]];
       if (lines) (window.tsWhenDialogueIdle || ((f) => setTimeout(f, 1500)))(() => say(lines));
     }
     return r;

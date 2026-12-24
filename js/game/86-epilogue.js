@@ -24,21 +24,21 @@
     if (want === "paid") out.push("You said you wanted paying. Fifteen years of wages. " + (R?.gold > 200 ? "Looks like you're collecting." : "Faraday still hasn't paid. Faraday never does."));
     // what you did (memory 5)
     const did = mem(5);
-    if (did === "own") out.push("You own what you did that night. You don't flinch at the river any more.");
-    if (did === "blame") out.push("You still say it was Helion's order. Maybe it was. You read the roster all the same.");
-    if (did === "bury") out.push("You buried what you did again. It keeps. It always keeps. It'll be there next time.");
+    if (did === "own") out.push("You own what you did that night. You can walk past the river now without looking away.");
+    if (did === "blame") out.push("You still say it was Helion's doing. Maybe it was. " + ({ cult: "You wrote those letters all the same.", prisoner: "You told them about the gold all the same." }[s.origin?.who] || "You read them the roster all the same."));
+    if (did === "bury") out.push("You buried what you did again. It'll keep, and it'll be there next time.");
     // the waterboy (memory 1)
     const boy = mem(1);
     const brakkus = (R?.deck || []).some((d) => baseCardId(d) === "ts_brakkus");
     if (boy === "carry") out.push(brakkus ? "The waterboy you carried to the reeds rode home beside you today. He doesn't know it was you. I do." : "The waterboy you carried to the reeds grew up. He has an axe now, and a name: Brakkus.");
-    if (boy === "leave" && brakkus) out.push("Brakkus fought for you today. You left him at the barrels once. He doesn't remember. You do.");
+    if (boy === "leave" && brakkus) out.push("Brakkus fought for you today. You left him standing at the barrels once. He doesn't remember it, and you do.");
     // freed elites
-    if (!s.loopBroken && freed) out.push(freed >= all ? "Every chair at my bar is empty. Every cup is clean. Only the bells are left now." : `${freed === 1 ? "One empty chair" : freed + " empty chairs"} at my bar. ${all - freed} still full. I keep count. You should too.`);
+    if (!s.loopBroken && freed) out.push(freed >= all ? "Every chair at my bar is empty and every cup is clean. Only the bells are left now." : `There ${freed === 1 ? "is one empty chair" : "are " + freed + " empty chairs"} at my bar, and ${all - freed} are still full. I keep count, and so should you.`);
     // what you carried
     const c = s.origin?.carried;
-    if (c === "coin") out.push("And the coin with his face worn off: still in your pocket. Helion will want it back one day.");
-    if (c === "bell") out.push("And that little bell with no tongue. It rang today. Don't tell me you didn't hear it.");
-    if (c === "nail") out.push("And the iron nail, still warm. Draghul keeps his accounts in iron. So do you, now.");
+    if (c === "coin") out.push("You still have that coin with his face worn off. Helion will want it back one day.");
+    if (c === "bell") out.push("And that little bell with no tongue rang today. Don't tell me you didn't hear it.");
+    if (c === "nail") out.push("And the iron nail is still warm. Draghul keeps his accounts in iron. So do you, now.");
     return out.slice(0, 4);
   }
   window.tsEpilogueLines = lines;
