@@ -15,8 +15,8 @@
 
   // key: [title, rule, keeper's line]
   const N = {
-    road: ["The road", "Pick where you go next on the map. Fights give cards and gold, elites give more and are harder, inns let you rest or train, and road stops are a gamble. The boss waits at the top.", "Every road ends at the same place. How you get there is yours."],
-    fields: ["The six fields", "Units go into fields. Each one fights the enemy across from it at the end of your turn; with nobody across, it hits the commander. Bring the commander's health to 0 to win.", "Put the strong ones where the danger is. Simple. Nobody does it."],
+    road: ["The road", "Pick where you go next on the map. Fights give cards and gold, elites give more and are harder, inns let you rest or train, and road stops are a gamble. The boss waits at the end.", "Every road ends at the same place. How you get there is yours."],
+    fields: ["The six fields", "Units go into fields. From the turn after it arrives, a unit can attack once a turn: click it, then an enemy unit or their commander. Units you give no order stay put, and an enemy unit you attack strikes back. Bring the commander's health to 0 to win.", "Put the strong ones where the danger is. Simple. Nobody does it."],
     energy: ["Energy and the hand", "Cards cost Energy, which refills every turn. Cards you don't play are discarded at End Turn. Right-click a card to keep it for next turn instead.", "Keep one good card back. Spend the rest."],
     hold: ["Hold", "A unit that stays in the same field counts its turns there (Held). Hold effects switch on once it has held long enough. Moving it starts the count again.", "The line that doesn't move is the line that wins. Murrow knew that."],
     deeds: ["Deeds", "Every card has a deed: Guards take hits, archers deal damage, cavalry kill. A card that has done its deed is Ready, and only Ready cards can train. Train them at an inn, or after a fight.", "A card earns its stripes. Nobody gets them for turning up."],
@@ -25,7 +25,7 @@
     answer: ["They've heard about you", "Word of how you fight travels ahead. This enemy was hired against your strongest style. It only pushes back: beat it for 10 gold.", "You fight the same way twice, somebody starts taking notes."],
     elite: ["Elites", "Elite fights are harder and their commander can join your company. Elites don't train like other cards: each one has rites, things to do in a run that open their paths. Nobody tells you the rites. Listen on the road.", "They've all sat at my bar. Each of them wants something. Find out what."],
     rite: ["A rite revealed", "You've learned how one of an elite's paths is earned. It's marked in the Codex and on the map panel now, and the road leans that way.", "Somebody told you something they shouldn't. Use it."],
-    inn: ["The inn", "One thing a night: rest, train your Ready cards, or deal with an elite. Talking at the fire is free.", "Beds upstairs, fire down here. Don't try to do everything. Nobody can."],
+    inn: ["The inn", "You always rest, and your Ready cards always train. On top of that you get one thing for the evening. Talking at the fire is free.", "Beds upstairs, fire down here. Don't try to do everything. Nobody can."],
     stop: ["Road stops", "Road stops are small stories. Who rides with you changes what's said, and sometimes what's on offer.", "Same road, different company, different story."],
     boss: ["The boss", "Each act ends with a boss. Beat it to go on, and take one of its rewards.", "They're waiting. They've always been waiting."],
     loss: ["You fell", "A lost run still counts. Your captain, your elites and the Keeper remember. Start again at the Horned Boar.", "Sit down. Drink. It's the same night again. It always is."],

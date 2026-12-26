@@ -68,7 +68,7 @@
   }
 
   function foeBar(rw, big) {
-    const f = rw.tsFoe || {};
+    const f = rw.tsFoe || pendingFoe || {}; // the very first draw happens before the reward knows who was beaten
     const stops = R.route?.length || 0;
     const actName = (typeof ACTS !== "undefined" && ACTS[R.act]?.name) || "Act " + (ROMAN[R.act] || R.act + 1);
     const kind = rw.boss ? "Finale won" : rw.elite ? "Elite victory" : "Victory";

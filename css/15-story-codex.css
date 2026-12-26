@@ -1869,6 +1869,7 @@ body.tsz-on #art-preview {
 
 /* the boss's signature cards: big enough to read at a glance */
 html body #app .tsbw .tsbw-cards .card { width: 228px !important; min-height: 344px; }
+@media (max-width: 1600px) { html body #app .tsbw .tsbw-cards .card { width: 200px !important; } }
 
 /* ── the contract board fits one screen: the Accept buttons are visible without scrolling ── */
 @media (min-width: 901px) {
@@ -2851,3 +2852,7 @@ html, body { scrollbar-width: none !important; }
 #modal .tshb .actions { justify-content: center; margin-top: 18px; }
 #modal .tshb button.tshb-flag { border-color: var(--co) !important; background: linear-gradient(180deg, color-mix(in srgb, var(--co) 24%, #17110c), #120d09) !important; }
 #modal .tshb button.tshb-flag.on { box-shadow: 0 0 0 2px var(--co), 0 12px 26px rgba(0, 0, 0, .55) !important; }
+
+/* ── Sneak and Hunt labels under your units: beside the Withdraw button, never on top of it ── */
+html body #app section.battle.tsx .allied-formation .formation-slot.occupied > .wing-field-effect.ts-keyword-sneak { left: 4px; right: auto; transform: none; }
+html body #app section.battle.tsx .allied-formation .formation-slot.occupied > .wing-field-effect.neutral-hunt { left: auto; right: 4px; transform: none; }

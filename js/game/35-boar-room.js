@@ -174,6 +174,7 @@
     }
   }
   window.addEventListener("resize", layout);
+  window.addEventListener("tsz:change", layout); // again once the interface has its new size (55-ui-scale)
   window.tsBoarRoomLayout = layout;
 
   const priorBoar = window.tsBoar;

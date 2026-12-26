@@ -2472,7 +2472,7 @@ function relicHelp() {
     .querySelector(".dialog")
     ?.insertAdjacentHTML(
       "beforeend",
-      '<div class="rule"></div><h3>New: hand flow and rewards</h3><p>Unplayed cards stay in hand. Start with six cards and draw two each later turn, up to six cards. You may cycle one card for free on the first turn of each battle only, using the button below the card.</p><p>Withdraw a unit at any time to free a battlefield slot. It returns to your discard pile and loses its buffs. Withdrawal does not trigger death or sacrifice effects.</p><p>Beastmasters begin with a handler in their opening hand whenever one is in their deck. Tracking and Whistle find handlers later.</p><p>Elites grant 35 gold, a guaranteed rare card choice, and a trinket choice. Act I and II bosses also grant rare cards and trinkets. Trinkets remain active for the current run only.</p>',
+      '<div class="rule"></div><h3>New: hand flow and rewards</h3><p>You may cycle one card for free on the first turn of each battle only, using the button below the card.</p><p>Withdraw a unit at any time to free a battlefield slot. It returns to your discard pile and loses its buffs. Withdrawal does not trigger death or sacrifice effects.</p><p>Beastmasters begin with a handler in their opening hand whenever one is in their deck. Tracking and Whistle find handlers later.</p><p>Elites grant 35 gold, a guaranteed rare card choice, and a trinket choice. Act I and II bosses also grant rare cards and trinkets. Trinkets remain active for the current run only.</p>',
     );
 }
 

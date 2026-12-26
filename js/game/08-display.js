@@ -822,15 +822,7 @@
     const act = typeof R !== "undefined" && R && typeof ACTS !== "undefined" && ACTS[R.act] ? ACTS[R.act].name : "";
     const kind = typeof R !== "undefined" && R && R.active ? R.active.type : "";
     const phaseIx = B.tsBoss ? Number(B.tsBoss.phase) || 0 : -1;
-    const mid = put(sec, "tsx-mid", () => {
-      const m = el("div", "tsx-mid");
-      m.addEventListener("click", (e) => {
-        if (!e.target.closest(".tsx-ticker")) return;
-        open = open === "log" ? null : "log";
-        apply();
-      });
-      return m;
-    });
+    const mid = put(sec, "tsx-mid", () => el("div", "tsx-mid"));
     // the last two moves, under "versus" (click for the whole log)
     const plain = (h) => { const d = document.createElement("div"); d.innerHTML = String(h == null ? "" : h); return d.textContent.replace(/\s+/g, " ").trim(); };
     const recent = (B.log || []).slice(0, 2).map(plain).filter(Boolean);
@@ -1003,19 +995,10 @@
 
     // ── C: three round icons in the top bar's free corner (wide screens)
     const icons = put(sec, "tsx-icons", () => {
-      const e = el("div", "tsx-icons",
+      return el("div", "tsx-icons",
         `<button type="button" data-tsx="journal" aria-label="Journal" title="Journal">${ICON.journal}</button>` +
         `<button type="button" data-tsx="guide" aria-label="How to Play" title="How to Play">${ICON.guide}</button>` +
         `<button type="button" data-tsx="pause" aria-label="Pause menu" title="Pause menu (Esc)">${ICON.gear}</button>`);
-      e.addEventListener("click", (ev) => {
-        const b = ev.target.closest("button[data-tsx]");
-        if (!b) return;
-        if (b.dataset.tsx === "journal") return void (typeof journal === "function" && journal());
-        if (b.dataset.tsx === "guide") return void (typeof help === "function" && help());
-        open = open === "pause" ? null : "pause";
-        apply();
-      });
-      return e;
     });
     // sits beside the enemy captain, centred on his portrait
     const face = sec.querySelector(".enemy-leader-portrait");
@@ -1103,6 +1086,18 @@
     });
   }
   window.addEventListener("resize", schedule);
+  // The icons and the battle log line are built in a hidden copy of the screen and merged into the real one
+  // (99-render-batch), so a listener on the element itself gets lost. The page listens for them instead.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest?.("#app .tsx-icons button[data-tsx], #app .tsx-ticker");
+    if (!b) return;
+    const what = b.dataset.tsx;
+    if (what === "journal") return void (typeof journal === "function" && journal());
+    if (what === "guide") return void (typeof help === "function" && help());
+    const next = what === "pause" ? "pause" : "log";
+    open = open === next ? null : next;
+    apply();
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (open) {
