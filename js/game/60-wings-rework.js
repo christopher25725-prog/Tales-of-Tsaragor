@@ -30,6 +30,7 @@
   const ROLES = ["civilian", "infantry", "archer", "cavalry", "support"];
   const isCiv = (u) => cd(u).role === "civilian";
   function roleSet() {
+    if (B && B.tsAllRoles === B.turn) return new Set(ROLES); // Murrow's Wings (69): every role this turn
     const s = new Set();
     let conscripts = 0;
     for (const u of live()) {
@@ -71,7 +72,8 @@
   X.wCivGrow = (ctx, a) => {
     const others = civs().filter((u) => u !== ctx.self);
     const list = a?.all ? others : others.length ? [randomOf(others)] : [];
-    list.forEach((u) => { grow(u, 1); pop(u, true, "+1 Attack"); });
+    const n = 1 + civilianBuffBoost(); // Peasants' Revolt
+    list.forEach((u) => { grow(u, n); pop(u, true, "+" + n + " Attack"); });
     if (list.length) log(cd(ctx.self).name + " falls; " + (a?.all ? "the other Civilians" : cd(list[0]).name) + " fight harder.");
   };
   X.wRecruitsAdj = (ctx, a) => {
@@ -87,7 +89,8 @@
     }
   };
   X.wPressLevy = (ctx, a) => {
-    const n = Math.min(3, Math.max(0, civs().length - 1));
+    let n = Math.min(3, Math.max(0, civs().length - 1));
+    if (n) n += civilianBuffBoost(); // Peasants' Revolt
     civs().forEach((u) => { grow(u, n + (a?.plus || 0), n + (a?.plus || 0)); if (a?.armor) armor(u, a.armor); });
     log("The Levy stands together: Civilians +" + (n + (a?.plus || 0)) + "/+" + (n + (a?.plus || 0)) + ".");
   };
@@ -552,7 +555,8 @@
       if (u) {
         if (u.tsHeldSlot === undefined) { u.tsHeldSlot = u.slot; u.tsHeld = 0; }
         // the reworked Archer family shoots on every Deploy, also a repeated one
-        if (cd(u).tsShot && liveFoes().length && (B.archerShots || 0) === shotsBefore) {
+        // (and so does any other unit that aims a shot when it arrives, like the Watch Crossbowman: 1 damage, 06)
+        if ((cd(u).tsShot || cd(u).entry === "archerShot") && liveFoes().length && (B.archerShots || 0) === shotsBefore) {
           B.archerDeployQueue ??= [];
           B.archerDeployQueue.push(K(u));
           B.archerShots = (B.archerShots || 0) + 1;

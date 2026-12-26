@@ -989,7 +989,7 @@
     const id = B?.hand?.[i],
       c = C[id];
     if (!c || c.effect !== "ts_captain_tactic") return oldPlay(i);
-    if (B.energy < c.cost) return toast("Not enough energy.");
+    if (B.energy < battleCardCost(id)) return toast("Not enough energy.");
     if (
       ["martyr_bargain", "single_combat", "iron_oath", "refuse_grave"].includes(
         CARDS.find((x) => x.id === baseCardId(id))?.ability,
@@ -1648,7 +1648,7 @@
     if (wait.list) return toast("Place the summoned creatures first.");
     const c = C[B.hand[i]];
     if (c.effect === "armor") {
-      if (c.cost > B.energy) return toast("Not enough energy.");
+      if (battleCardCost(B.hand[i]) > B.energy) return toast("Not enough energy.");
       if (!B.allies.length) return toast("Deploy an ally before granting armor.");
       targeting = { i, tsArmor: true };
       attack = null;
@@ -1657,7 +1657,7 @@
       return;
     }
     if (!summonEffects.has(c.effect)) return basePlay(i);
-    if (c.cost > B.energy) return toast("Not enough energy.");
+    if (battleCardCost(B.hand[i]) > B.energy) return toast("Not enough energy.");
     let ids = [];
     if (c.effect === "reinforce") ids = ["recruit", "recruit"];
     if (c.effect === "callMilitia") ids = ["trained:recruit:militia", "trained:recruit:militia"];
@@ -1693,7 +1693,7 @@
       if (j >= 0) ids = [B.discard.splice(j, 1)[0]];
     }
     if (c.effect === "beastcall") {
-      for (let n = 0; n < 2; n++) {
+      for (let n = 0; n < Math.min(2, 6 - B.allies.length); n++) { // only as many as there are free fields
         const id = takeFromPiles((x) => x.beast);
         if (id) ids.push(id);
       }

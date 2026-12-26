@@ -244,8 +244,12 @@
 
   // hits on your units: the Giant-Killer ignores Armor; the Looter strips; a marked field doubles
   const priorHit = hitAllyFromEnemy;
+  // extra damage that depends on whom it hits (the intent label asks too)
+  window.tsHitBonus = (f, t) => (B && f?.id === "silent_executioner" && B.foes.includes(f) && t && t.hp < t.max ? 2 : 0);
   hitAllyFromEnemy = function (attacker, target, damage) {
     if (!B || !attacker || !target) return priorHit.apply(this, arguments);
+    const more = damage > 0 ? window.tsHitBonus(attacker, target) : 0;
+    if (more) arguments[2] = damage = damage + more;
     const pierce = attacker.id === "giant_killer";
     const arm = target.armor;
     if (pierce) target.armor = 0;
@@ -439,6 +443,26 @@
             B.enemy = Math.min(B.enemyMax, B.enemy + 4);
             log("The Reliquary Bearer's relic heals the enemy commander for 4.");
             break;
+          // older enemies whose cards promise this
+          case "surgeon":
+          case "field_medic":
+          case "flesh_stitcher": {
+            const near = f.id === "field_medic";
+            const t = foes().filter((o) => o !== f && o.hp < o.max && (!near || Math.abs(o.slot - f.slot) === 1)).sort((a, b) => (b.max - b.hp) - (a.max - a.hp))[0];
+            if (t) { t.hp = Math.min(t.max, t.hp + 2); log(name(f) + " heals " + name(t) + " for 2."); pop(t, false, "+2 Health"); }
+            break;
+          }
+          case "hollow_novice": {
+            f.tsRite = (f.tsRite || 0) + 1;
+            if (f.tsRite < 3) break;
+            const t = foes().filter((o) => o !== f && !NO_ATTACK.has(o.id)).sort((a, b) => enemyAttack(b) - enemyAttack(a))[0];
+            if (!t) break;
+            t.atk += 2;
+            f.hp = 0;
+            log(name(f) + " gives itself up: " + name(t) + " gains 2 Attack.");
+            pop(t, false, "+2 Attack");
+            break;
+          }
           case "grave_hook":
             f.tsHookTurn = (f.tsHookTurn || 0) + 1;
             if (f.tsHookTurn % 2 === 0) hook(f);
@@ -639,7 +663,7 @@
       case "deserter_paymaster":
       case "gilded_reliquary": {
         const left = f.tsFlee ?? LOOT[f.id].flee;
-        if (f.id === "strongbox_mule") return { cls: "wait", text: "Flees " + n(left) + " · 30 gold" };
+        if (f.id === "strongbox_mule") return { cls: "wait", text: "Flees " + n(left) + " · " + LOOT[f.id].gold + " gold" };
         return null;
       }
       case "rope_crew": { const t = strongest(); return t && (f.tsCount ?? 1) <= 1 ? { cls: "load", text: "Ropes " + name(t) + " · then hits" } : null; }

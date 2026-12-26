@@ -42,7 +42,7 @@
   rwSpellDef("ts_bw_contract", "A Contract in Blood", 0, "Lose 4 health. Gain 2 energy and draw 2 cards.", { target: "none", ops: [["loseHp", 4], ["energy", 2], ["draw", 2]] });
   rwSpellDef("ts_bw_clapper", "Orsound's Spare Clapper", 2, "Deal 8 damage to the enemy commander. Exhaust.", { target: "none", ops: [["hitCommander", 8]] }, { exhaust: true });
   rwSpellDef("ts_bw_ferry", "The Ferryman's Coin", 2, "Summon two Hired Blades. Exhaust.", { target: "none", ops: [["summon", "ts_hired_blade", 2]] }, { exhaust: true });
-  rwSpellDef("ts_bw_gauntlet", "Helion's Spare Gauntlet", 1, "Give an ally +3 Attack and +3 Health for this battle.", { target: "ally", ops: [["growTarget", 3, 3]] });
+  rwSpellDef("ts_bw_gauntlet", "Helion's Spare Gauntlet", 1, "Give an ally +3 Attack and +3 Health for this battle.", { ops: [["growTarget", 3, 3]] }, { target: "ally" });
   const CARDS = ["ts_bw_gilded", "ts_bw_drum", "ts_bw_thunder", "ts_bw_finger", "ts_bw_contract", "ts_bw_clapper", "ts_bw_ferry", "ts_bw_gauntlet"];
   const COST = { ts_bw_gilded: 140, ts_bw_drum: 120, ts_bw_thunder: 130, ts_bw_finger: 110, ts_bw_contract: 120, ts_bw_clapper: 100, ts_bw_ferry: 120, ts_bw_gauntlet: 100 };
   const LORE = {

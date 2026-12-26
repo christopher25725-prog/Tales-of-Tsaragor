@@ -244,7 +244,7 @@
   const CARDS = [];
   function card(n, co, id, kind, name, cost, a, h, text, more, ref) {
     const refC = C[ref] || {};
-    const extra = { company: co, rarity: "rare", rare: true, uncommon: false, tsToll: n, ...more };
+    const extra = { company: co, rarity: "rare", rare: true, uncommon: false, tsTollPrize: n, ...more }; // not "tsToll": that is the Toll keyword
     if (kind === "unit") troop(id, name, cost, a, h, refC.img || "soldier", more.role || refC.role || "infantry", { text, ...extra });
     else spell(id, name, cost, text, "rwSpell", refC.img || "rites", { target: "none", ...extra });
     if (typeof CARD_ART !== "undefined" && CARD_ART[ref] && !CARD_ART[id]) CARD_ART[id] = CARD_ART[ref];
@@ -281,13 +281,13 @@
   card(3, 3, "tl_feral_spring", "spell", "Feral Spring", 0, 0, 0, "Every beast that arrived this turn is ready again and gains +2 Attack this turn.", { rw: { ops: [["custom", "tlFeralSpring"]] } }, "stampede");
   card(4, 3, "tl_alpha", "unit", "Alpha of Alphas", 4, 4, 5, "Wolf. Wolves you deploy arrive ready and with +1/+1.", { beast: true, wolf: true, subtype: "Wolf", role: "beast", tsAlpha: true }, "packmaster");
   card(5, 3, "tl_bear_king", "spell", "The Bear King's Roar", 2, 0, 0, "Your strongest bear hits every enemy unit for its Attack.", { rw: { ops: [["custom", "tlBearKing"]] } }, "bear_fury");
-  card(6, 3, "tl_endless_hunt", "unit", "Hunt Without End", 3, 3, 3, "Charge. Hunt. Each kill: +2 Attack for this battle.", { beast: true, role: "beast", charge: true, hunt: true, tsEndless: true }, "shadow_lynx");
+  card(6, 3, "tl_endless_hunt", "unit", "Hunt Without End", 3, 3, 3, "Charge. Hunt. Each kill: +2 Attack for this battle.", { beast: true, role: "beast", charge: true, entry: "ready", hunt: true, tsEndless: true }, "shadow_lynx");
   card(7, 3, "tl_horn", "spell", "The Beastmaster's Horn", 2, 0, 0, "Every beast of yours hits the enemy across from it (or the commander) for its Attack.", { rw: { ops: [["custom", "tlHorn"]] } }, "white_stag");
 
   // which Toll cards are unlocked (first win at their Toll); the rest stay out of every pool
   function syncCards() {
     const won = TL().won || {};
-    for (const id of CARDS) C[id].eventOnly = !won[C[id].tsToll];
+    for (const id of CARDS) C[id].eventOnly = !won[C[id].tsTollPrize];
   }
   syncCards();
   for (const id of CARDS) if (REWARDS[C[id].company] && !REWARDS[C[id].company].includes(id)) REWARDS[C[id].company].push(id);
@@ -387,7 +387,7 @@
   effectiveAttack = function (u, foe = false) {
     let a = priorAtk.apply(this, arguments);
     if (!B || !u || foe || !B.allies.includes(u)) return a;
-    if (has("tsHoldsAll").length) a += Math.max(0, (Number(u.tsHeld) || 0) - 3);
+    if (has("tsHoldsAll").length) a += Number(u.tsHeld) || 0;
     if (cd(u).tsDuellist && window.tsAlone?.(u)) a += window.tsTrophies?.(u) || 0;
     if (has("tsFBanner").length) a += Math.floor((u.armor || 0) / 3);
     return a;

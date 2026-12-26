@@ -102,7 +102,7 @@
     ts_pit_sapper: { mine: L.paidAtk(3) },
     ts_pit_arbalist: { heavy: L.spiked() },
     ts_pit_mantlet: { iron: L.holdArmor(1) },
-    ts_pit_barrage: { burning: L.op(["custom", "xRotAllX", 1], "Every enemy unit gets Rot 1 more.") },
+    ts_pit_barrage: { burning: L.op(["custom", "xRotAll", 1], "Every enemy unit gets Rot 1 more.") /* xRotAll, not X: the same effect twice in one card is only kept once */ },
     ts_sai_choir: { cantor: L.civAtk(), embers: L.fallenTwice() },
     ts_sai_penitent: { chained: L.alone(2) },
     ts_sai_toll: { final: L.op(["custom", "xFallenDraw", { at: 3, n: 1 }], "Fallen 3: draw a card.") },

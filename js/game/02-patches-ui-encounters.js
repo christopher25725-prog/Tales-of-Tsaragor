@@ -97,7 +97,7 @@
     const success = baseSummon(id);
     if (!success || !B) return success;
     if (id === "isel_ash") draw(1);
-    if (id === "torren_grey") tsGrantArmor(2);
+    if (id === "torren_grey") tsGrantArmor(2, B.allies.findLast((u) => u.id === id));
     if (id === "nara_fen") B.allies.filter((u) => u.id !== id && C[u.id].beast).forEach((u) => u.atk++);
     return success;
   };

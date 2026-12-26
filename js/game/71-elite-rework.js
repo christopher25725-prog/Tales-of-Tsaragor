@@ -197,7 +197,7 @@
   enemyTarget = function (i) {
     const a = B && !targeting && attack !== null ? B.allies[attack] : null;
     const f = B?.foes?.[i];
-    const watch = a && f && cd(a).tsTrophyAny && R?.company !== 2 && alone(a) && f.hp > 0;
+    const watch = a && f && cd(a).tsTrophyAny && R?.company !== 2 && R?.tsBanner?.co !== 2 && alone(a) && f.hp > 0;
     const r = priorEnemy.apply(this, arguments);
     try {
       if (watch && f.hp <= 0 && a.hp > 0 && B.allies.includes(a) && window.tsAddTrophy) window.tsAddTrophy(a, (f.max || 0) >= 10 ? 2 : 1);

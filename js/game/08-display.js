@@ -756,7 +756,7 @@
     } catch (e) {}
     const extra = card.erase ? " · Erase" : card.wither ? " · Wither" : "";
     if (!t) return { cls: "captain", text: "Hits your captain for " + dmg + extra };
-    return { cls: "", text: "Hits " + (C[t.id]?.name || "a unit") + " for " + dmg + extra };
+    return { cls: "", text: "Hits " + (C[t.cardId || t.id]?.name || "a unit") + " for " + (dmg + (window.tsHitBonus?.(f, t) || 0)) + extra };
   }
 
   // layout sizes that only change when the window (or the zoom) does

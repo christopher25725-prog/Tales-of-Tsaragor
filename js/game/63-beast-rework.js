@@ -374,7 +374,7 @@
     const r = priorHitFoe.call(this, attacker, enemy, n);
     try {
       if (isWolf(attacker)) { enemy.tsWolfTurn = B.turn; enemy.tsWolfBy = attacker; }
-      attacker.tsLastAtk = B.turn;
+      if (inAttack(attacker)) attacker.tsLastAtk = B.turn; // striking back is not attacking: it may still hibernate
       if (hasMove(attacker, "maul")) besideOf(enemy).forEach((x) => tsDamageUnit(x, Math.floor(n / 2)));
       if (hasMove(attacker, "trample") && n > before) { B.enemy -= n - before; log("TRAMPLE: " + (n - before) + " damage rolls on into the enemy commander."); }
       if (cd(attacker).tsKillPup && before > 0 && enemy.hp <= 0) summonPup(1);

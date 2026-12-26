@@ -78,7 +78,7 @@
     if (t === "commander") ctx.dealt = n;
     return n;
   };
-  X.pPay = (ctx, n) => pay(n, ctx);
+  X.pPay = (ctx, n) => window.tsPlaguePay(n, ctx); // through the window: later files add "when you pay health" there
   X.pHitRot = (ctx, a) => { hit(ctx, a.dmg || 0); if (ctx.target && ctx.target !== "commander") addRot(ctx.target, a.rot); };
   X.pFoesRot = (ctx, a) => { liveFoes().forEach((f) => { if (a.dmg) tsDamageUnit(f, a.dmg + (ctx.bonus || 0)); addRot(f, a.rot); }); if (a.heal) B.hp = Math.min(R.max, B.hp + a.heal); };
   X.pWind = (ctx, a) => { B.enemy -= a.cap + (ctx.bonus || 0); rotAll(a.rot); if (a.weaken) liveFoes().forEach((f) => (f.atk = Math.max(1, f.atk - a.weaken))); };

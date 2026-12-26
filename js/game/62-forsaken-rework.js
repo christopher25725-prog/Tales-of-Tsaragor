@@ -119,7 +119,7 @@
     const t = ctx.target;
     if (!best || !t) return;
     const n = effectiveAttack(best) * (a.mult || 2) + (ctx.bonus || 0);
-    if (t === "commander") { B.enemy -= n; return; }
+    if (t === "commander") { B.enemy -= n; if (a.draw) draw(a.draw); return; }
     const before = t.hp;
     tsDamageUnit(t, n);
     if (a.armor) armor(best, Math.min(10, Math.floor(n / 2)));

@@ -35,7 +35,7 @@
       const d = T[n];
       if (!d) continue;
       const open = n <= (t.max || 0), won = !!t.won?.[n], heard = !!t.heard?.[n];
-      const mine = cards.filter((id) => C[id]?.tsToll === n);
+      const mine = cards.filter((id) => C[id]?.tsTollPrize === n);
       const state = won ? "Won" : open ? "Open" : "Locked";
       const cardsHtml = won
         ? `<div class="cxtl-cards">${mine.map((id) => { try { return card(id); } catch (e) { return `<span>${esc(C[id]?.name)}</span>`; } }).join("")}</div>`

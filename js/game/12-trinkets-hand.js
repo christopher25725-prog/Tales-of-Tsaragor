@@ -244,6 +244,28 @@
   window.chooseTrinket = chooseTrinket;
 
   /* ── battle hooks ────────────────────────────────────────────────── */
+  // "at the start of each battle" against the enemy line: most battles open with no enemy on the field yet,
+  // so these wait for the first wave (like the Scout's Compass)
+  function openers(s) {
+    if (s.opened || !foesA().length) return;
+    s.opened = true;
+    if (own("ts_token_maela")) {
+      const f = strongest();
+      if (f) {
+        f.tsSnared = true;
+        log("Snare Kit: " + (C[f.id]?.name || "an enemy") + " is snared.");
+      }
+    }
+    if (own("tr_bribe") && R.active?.type === "elite") foesA().forEach((f) => (f.tsSnared = true));
+    if (own("ts_token_kestrel")) {
+      const f = strongest();
+      if (f) (B.tsFuses ??= []).push({ uid: f.uid, slot: f.slot, at: B.turn + 2, dmg: 5, splash: 2, cap: 0 }), (f.tsFuse = B.turn + 2);
+    }
+    if (own("ts_token_sistervale")) {
+      const f = strongest();
+      if (f) f.tsHymn = true;
+    }
+  }
   const priorBegin = window.beginBattle;
   window.beginBattle = beginBattle = function () {
     const r = priorBegin.apply(this, arguments);
@@ -268,22 +290,7 @@
         }
       }
       if (own("ts_token_ysolda")) B.pile.splice(Math.floor(Math.random() * (B.pile.length + 1)), 0, "ts_tok_ration");
-      if (own("ts_token_maela")) {
-        const f = strongest();
-        if (f) {
-          f.tsSnared = true;
-          log("Snare Kit: " + (C[f.id]?.name || "an enemy") + " is snared.");
-        }
-      }
-      if (own("tr_bribe") && R.active?.type === "elite") foesA().forEach((f) => (f.tsSnared = true));
-      if (own("ts_token_kestrel")) {
-        const f = strongest();
-        if (f) (B.tsFuses ??= []).push({ uid: f.uid, slot: f.slot, at: B.turn + 2, dmg: 5, splash: 2, cap: 0 }), (f.tsFuse = B.turn + 2);
-      }
-      if (own("ts_token_sistervale")) {
-        const f = strongest();
-        if (f) f.tsHymn = true;
-      }
+      openers(s);
       s.hpStart = B.hp;
       renderBattle();
     } catch (e) {
@@ -537,6 +544,7 @@
     try {
       const s = S();
       const al = alive();
+      openers(s);
       if (own("tr_crown")) {
         B.energy++;
         if (B.turn > 1 && B.hand.length > handBefore) B.pile.unshift(B.hand.pop());

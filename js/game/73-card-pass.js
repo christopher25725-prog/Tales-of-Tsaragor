@@ -43,7 +43,7 @@
   X.xScarTarget = (ctx) => { const t = tgt(ctx); if (t) { t.tsScarred = true; pop(t, true, "Scarred"); } };
   X.xSpikeTarget = (ctx) => { const t = tgt(ctx); if (t) { t.tsSpiked = true; pop(t, true, "Spiked"); } };
   X.xHeldTemp = (ctx, n) => live().filter((u) => held(u) >= 2).forEach((u) => temp(u, n));
-  X.xCivAdj = (ctx, n) => adj(ctx.self).filter(isCiv).forEach((u) => (u.atk += n));
+  X.xCivAdj = (ctx, n) => adj(ctx.self).filter(isCiv).forEach((u) => (u.atk += n + civilianBuffBoost()));
   X.xArmorSpikedAll = (ctx, n) => live().filter((u) => u !== ctx.self).forEach((u) => armor(u, spiked(u) ? n * 2 : n));
   X.xPayX = (ctx, n) => window.tsPlaguePay?.(n, ctx);
   X.xFallenEnergy = (ctx, a) => { if (fallen() >= a.at) { B.energy += a.n; log("Fallen " + a.at + ": +" + a.n + " energy."); } };
@@ -97,10 +97,12 @@
     // ── the Keeper's road cards ──
     ts_boar_orders: { s: [0, 2], ops: [["custom", "xHeldTemp", 1]], line: "Units that held their field 2 turns gain +1 more." },
     ts_boar_tankard: { s: null, props: { retain: true }, line: "Retain." },
-    ts_boar_bard: { s: [0, 1], props: { role: "civilian", rw: { deploy: [["atkAdj", 1], ["custom", "xCivAdj", 1]] } }, line: "Civilians next to it gain +1 more." },
+    ts_boar_bard: { s: [0, 1], props: { role: "civilian", rw: { deploy: [["atkAdj", 1], ["custom", "xCivAdj", 1]] } }, line: "Civilians next to it gain +1 more.",
+      paths: { battle: { rw: { deploy: [["atkAdj", 1], ["armorAdj", 1], ["custom", "xCivAdj", 1]] } }, song: { rw: { deploy: [["atkAdj", 1], ["draw", 1], ["custom", "xCivAdj", 1]] } } } },
     ts_boar_dog: { s: [3, 0], props: { wolf: true, subtype: "Wolf" }, line: "Gang Up." },
     ts_boar_brawler: { s: [2, 2], unit: { tsScarred: true }, line: "Scarred." },
-    ts_boar_cobbler: { s: [2, 0], props: { rw: { deploy: [["custom", "xArmorSpikedAll", 1]] } }, line: "Spiked allies gain 2 instead." },
+    ts_boar_cobbler: { s: [2, 0], props: { rw: { deploy: [["custom", "xArmorSpikedAll", 1]] } }, line: "Spiked allies gain 2 instead.",
+      paths: { master: { rw: null, line: "" }, debt: { rw: { deploy: [["custom", "xArmorSpikedAll", 1], ["custom", "tsGold", 10]] } } } },
     ts_pat_deserters: { s: [2, 1], props: { tsEAlone: 2 }, line: "Alone: +2 Attack." },
     ts_pat_wagonguard: { s: [0, 2], props: { tsEHoldArmor: 1 }, line: "Hold (2): gains 1 Armor at the start of each of your turns." },
     ts_pat_seal: { s: [2, 0], ops: [["custom", "xSpikeTarget"]], line: "It becomes Spiked." },
@@ -145,8 +147,11 @@
     if (!C[id]) continue;
     patch(C[id], d, id);
     for (const p of Object.keys(cardUpgradePaths?.[id] || {})) {
-      patch(cardUpgradePaths[id][p], d, null);
-      patch(C["trained:" + id + ":" + p], d, "trained:" + id + ":" + p);
+      // an upgrade with an effect of its own keeps it (d.paths) instead of getting the base card's
+      const own = d.paths?.[p];
+      const dp = own ? { ...d, line: own.line ?? d.line, props: { ...d.props, rw: own.rw || undefined } } : d;
+      patch(cardUpgradePaths[id][p], dp, null);
+      patch(C["trained:" + id + ":" + p], dp, "trained:" + id + ":" + p);
     }
   }
 

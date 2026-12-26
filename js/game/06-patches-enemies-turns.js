@@ -1460,7 +1460,7 @@ function archerDeployPrompt() {
       if (B) delete B.fieldVolley;
       return priorPlay.apply(this, arguments);
     }
-    if (B.energy < C[id].cost) return toast("Not enough energy.");
+    if (B.energy < battleCardCost(id)) return toast("Not enough energy.");
     if (B.fieldVolley?.index === i) delete B.fieldVolley;
     else B.fieldVolley = { id, index: i, fields: [] };
     tsDeployChoice = null;
@@ -1474,7 +1474,7 @@ function archerDeployPrompt() {
     if (isArcherTargeting()) return toast(archerDeployPrompt() + ".");
     if (baseCardId(order.id) === "ts_crossroads") {
       delete B.fieldVolley;
-      if (B.hand[order.index] !== order.id || B.energy < C[order.id].cost) return renderBattle();
+      if (B.hand[order.index] !== order.id || B.energy < battleCardCost(order.id)) return renderBattle();
       spend(order.index);
       const fields = [slot - 1, slot, slot + 1].filter((field) => field >= 0 && field < 6);
       B.crossroadsFields = [...new Set([...(B.crossroadsFields || []), ...fields])];
@@ -1494,7 +1494,7 @@ function archerDeployPrompt() {
     fields.push(slot);
     if (fields.length < (C[order.id].effect === "rainshower" ? 3 : 2)) return renderBattle();
     delete B.fieldVolley;
-    if (B.hand[order.index] !== order.id || B.energy < C[order.id].cost) return renderBattle();
+    if (B.hand[order.index] !== order.id || B.energy < battleCardCost(order.id)) return renderBattle();
     spend(order.index);
     for (const field of fields) {
       const enemy = B.foes.find((u) => u.slot === field && u.hp > 0);

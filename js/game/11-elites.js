@@ -464,7 +464,6 @@
   fx("ts_elite_hessa", "fog", { attacked: () => draw(1) });
   // Bram
   fx("ts_elite_bram", "sworn", { atk: (u) => (alive().some((a) => a !== u) ? 2 : 0) });
-  fx("ts_elite_bram", "lone", { atk: (u) => (alive().length === 1 && alive()[0] === u ? 3 : 0) });
   // Ysolda
   fx("ts_elite_ysolda", null, { deploy: () => shuffleIn("ts_tok_ration", 2) });
   fx("ts_elite_ysolda", "factor", { deploy: () => (shuffleIn("ts_tok_ration_f", 2), (B.warPreparations = (B.warPreparations || 0) + 1), B.energy++) });
