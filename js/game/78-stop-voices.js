@@ -138,6 +138,7 @@
     if (boss && st && st.forceBoss?.id !== boss) {
       for (let a = R.act; a <= 2; a++) {
         if (!TS_BOSSES.forAct(a).some((d) => d.id === boss)) continue;
+        if (window.tsBossClaim?.(b, boss, a)) continue; // someone who joined earlier already chose this act's boss
         const bn = R.route[R.route.length - 1]?.[0];
         if (a === R.act && bn && !bn.done) { bn.tsBossId = boss; st.forceBoss = { id: boss, act: a, set: true }; return "The road bends: " + (TS_BOSSES.name?.(boss) || "that boss") + " waits at the end of this act."; }
         if (a > R.act) { st.forceBoss = { id: boss, act: a }; return "The road bends: " + (TS_BOSSES.name?.(boss) || "that boss") + " will wait at the end of Act " + (a + 1) + "."; }

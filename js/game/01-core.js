@@ -73,7 +73,7 @@ const CO = [
       ],
       [
         "The Recruiter",
-        "Fresh Blood: The first Civilian you play each turn costs 0 energy. When an ally dies, add a Recruit to your hand (once per turn). Active: Rally the Desperate: Summon up to 3 Recruits into chosen empty positions. (2 energy, once per battle).",
+        "Fresh Blood: Every second turn, the first Civilian you play costs 0 energy. When an ally dies, add a Recruit to your hand (once per turn). Active: Rally the Desperate: Summon up to 3 Recruits into chosen empty positions. (2 energy, once per battle).",
       ],
       [
         "The Drillmaster",
@@ -840,7 +840,7 @@ function cancelTarget() {
 }
 function freshBloodDiscount(id) {
   return (
-    !!B && R.company === 0 && R.captain === 1 && C[id]?.role === "civilian" && B.tsRecruitFreeTurn !== B.turn
+    !!B && R.company === 0 && R.captain === 1 && C[id]?.role === "civilian" && !(B.turn - B.tsRecruitFreeTurn < 2) // every second turn
   );
 }
 function battleCardCost(id) {

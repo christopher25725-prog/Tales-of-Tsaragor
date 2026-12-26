@@ -703,7 +703,7 @@
   ];
   const PASSIVES = [
     "Combined Arms: Once per turn, draw a card after playing a unit if you have at least three distinct allied unit roles on the battlefield.",
-    "Fresh Blood: The first Civilian you play each turn costs 0 energy. The first allied death each turn adds a Recruit to your hand (maximum 6 cards).",
+    "Fresh Blood: Every second turn, the first Civilian you play costs 0 energy. The first allied death each turn adds a Recruit to your hand (maximum 6 cards).",
     "At turn start, train the next unit in formation order, left to right, then start again: +1 Attack and +1 Health.",
     "Blood Rites: Your damaging rituals deal +1 damage. The first one each turn deals +2 instead.",
     "Martyrdom: The first time an ally dies or is sacrificed each turn, your other allies gain +1 Attack.",

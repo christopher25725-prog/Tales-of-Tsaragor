@@ -81,7 +81,7 @@
     ["tr_veil", "The Ashen Abbess’s Veil", "The first tactic you play each turn costs 0. Your maximum health is 10 lower.", "boss:abbess", { onGain: () => ((R.max -= 10), (R.hp = Math.min(R.hp, R.max))) }],
     ["tr_collector", "The Collector’s Ledger", "Every victory pays 25 extra gold. Merchants charge 25% more.", "boss:collector"],
     ["tr_marshal", "The Marshal’s Banner", "All your units have +2 Attack. Enemy units have +1 Attack.", "boss:marshal"],
-    ["tr_kettle", "The Pitchmaster’s Kettle", "At the start of your turn, deal 2 damage to every enemy unit and 1 to every allied unit.", "boss:pitchmaster"],
+    ["tr_kettle", "The Pitchmaster’s Kettle", "At the start of your turn, deal 1 damage to every unit, enemy and allied.", "boss:pitchmaster"],
     // event prizes
     ["ts_crowsign", "Crow-Signed Contract", "Elite battles pay 20 extra gold.", "event"],
     ["ts_bonewhistle", "Bone Whistle", "The first beast you deploy each battle gains +2 Attack and Charge.", "event"],
@@ -589,7 +589,7 @@
         }
       }
       if (own("tr_kettle")) {
-        foesA().forEach((f) => tsDamageUnit(f, 2));
+        foesA().forEach((f) => tsDamageUnit(f, 1));
         al.forEach((u) => tsDamageUnit(u, 1));
         log("The Pitchmaster’s Kettle boils over.");
       }

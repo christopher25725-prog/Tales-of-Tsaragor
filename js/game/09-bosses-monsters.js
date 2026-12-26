@@ -1298,7 +1298,7 @@ window.TS_BOSSES = (function () {
     },
     // Act I · the Black-Maw Matriarch
     ts_maw_stalker: {
-      pack: U("Pack Stalker", 3, 4, 5, "Gains +1 attack for each other allied Wolf. Deploy: your Wolves gain +1 Attack this turn.", { rw: { deploy: [["tempAllies", 1, "wolf"]] } }),
+      pack: U("Stalker of the Pack", 3, 4, 5, "Gains +1 attack for each other allied Wolf. Deploy: your Wolves gain +1 Attack this turn.", { rw: { deploy: [["tempAllies", 1, "wolf"]] } }),
       alpha: U("Black-Maw Alpha", 4, 5, 5, "Charge. Gains +1 attack for each other allied Wolf.", { entry: "ready" }),
     },
     ts_maw_cub: {

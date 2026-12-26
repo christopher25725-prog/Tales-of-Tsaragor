@@ -249,28 +249,28 @@
     "Berserk: Grond survives a battle with 3 Health or less.", "(Grond's scars have opened. He no longer feels them.)");
 
   base("ts_elite_edris", "Edris", { cost: 2, atk: 3, hp: 6 }, "Pike Wall: allies next to Edris have Toll (2).");
-  path("ts_elite_edris", "pass", "Edris, Warden of the Pass", 3, 3, 6, "Guard. Pike Wall: allies next to Edris have Toll (3). The first hit on each of them each turn is halved.", { guard: true },
+  path("ts_elite_edris", "pass", "Edris, Warden of the Pass", 2, 3, 6, "Guard. Pike Wall: allies next to Edris have Toll (3). The first hit on each of them each turn is halved.", { guard: true },
     "Rite · Hold the Pass: a mountain pass appears on the next map — survive 6 turns there.", "“Six turns in the pass and not a step back. The pikes remember.”");
-  path("ts_elite_edris", "doctrine", "Edris, Doctrine of the Pike", 3, 3, 6, "Pike Wall: allies next to Edris have Toll (2). Rally: the deployed unit gains Pike Wall.", {},
+  path("ts_elite_edris", "doctrine", "Edris, Doctrine of the Pike", 2, 3, 6, "Pike Wall: allies next to Edris have Toll (2). Rally: the deployed unit gains Pike Wall.", {},
     "Disputed doctrine: beat an act boss as the Drillmaster.", "“Your drills were right, Drillmaster. Let me teach the pike your way.”");
-  path("ts_elite_edris", "line", "Edris, the Bristling Line", 3, 3, 6, "All your units have Toll (2).", {},
+  path("ts_elite_edris", "line", "Edris, the Bristling Line", 2, 3, 6, "All your units have Toll (2).", {},
     "The bristling line: Pike Wall kills 6 enemy units.", "“Every soldier a pike. Every pike a wall.”");
 
   // ── Act III ──
   base("veska_thorn", "Veska", { cost: 2, atk: 2, hp: 4 }, "Handler. Bounty (4) for kills by your beasts while Veska lives.");
-  path("veska_thorn", "hunt", "Veska, the Old Hunt", 3, 2, 5, "Handler. Bounty (4) for beast kills. While Nara Fen is on the field, your beasts gain +1/+1 when deployed.", {},
+  path("veska_thorn", "hunt", "Veska, the Old Hunt", 2, 2, 5, "Handler. Bounty (4) for beast kills. While Nara Fen is on the field, your beasts gain +1/+1 when deployed.", {},
     "Rite · The old hunt: Nara Fen is also in your deck. At the next Inn they reconcile.", "“Nara and I hunted these hills for six winters. Let's make it seven.”");
-  path("veska_thorn", "coin", "Veska, the Coin-Hunter", 3, 3, 4, "Hunt. Bounty (8).", { tsHunt: true },
+  path("veska_thorn", "coin", "Veska, the Coin-Hunter", 2, 3, 4, "Hunt. Bounty (8).", { tsHunt: true },
     "Sold to the abbey: the same reckoning, but Veska sells Nara to the abbey's collectors. Nara leaves; you gain 150 gold.", "“The abbey pays well for wolf-sisters. Business is business.”");
-  path("veska_thorn", "bell", "Veska, the Bell-Hunter", 3, 3, 4, "Handler. Bounty (4) for beast kills. Every third turn the bell tolls: 3 damage to every enemy unit.", {},
+  path("veska_thorn", "bell", "Veska, the Bell-Hunter", 2, 3, 4, "Handler. Bounty (4) for beast kills. Every third turn the bell tolls: 3 damage to every enemy unit.", {},
     "The bell's sound: the Bell-Eater's lair appears on this map. Slay it with Veska alive.", "“I followed that bell for years. Now I ring it.”");
 
   base("ts_elite_motherwax", "Mother Wax", { cost: 2, atk: 3, hp: 5 }, "Lights a candle each turn (up to 3). Each unit you deploy snuffs one and gains +2 Health.");
-  path("ts_elite_motherwax", "effigy", "Mother Wax, the Effigy-Maker", 3, 2, 5, "Candles (up to 3, +2 Health). Once per turn, when an ally dies, a 1/1 wax copy of it takes its place.", {},
+  path("ts_elite_motherwax", "effigy", "Mother Wax, the Effigy-Maker", 2, 2, 5, "Candles (up to 3, +2 Health). Once per turn, when an ally dies, a 1/1 wax copy of it takes its place.", {},
     "Rite · Poured in wax: at an Inn she pours one unit card from your deck into wax. It is gone for good.", "“Hold still. The wax remembers what the flesh forgets.”");
   path("ts_elite_motherwax", "choir", "Mother of the Choir", 3, 3, 5, "Lights a candle each turn (up to 5). Each unit you deploy snuffs one and gains +2/+2.", {},
     "The Waxen Choir: win a battle with Mother Wax and Alwen on the field.", "“Five candles for five voices. Sing.”");
-  path("ts_elite_motherwax", "wick", "Mother Wax, the Wick", 3, 3, 5, "Candles (up to 3, +2 Health). Death: all allies gain +2/+2 for each lit candle.", {},
+  path("ts_elite_motherwax", "wick", "Mother Wax, the Wick", 2, 3, 5, "Candles (up to 3, +2 Health). Death: all allies gain +2/+2 for each lit candle.", {},
     "The wick: win 3 battles with all 3 candles lit at the end.", "“When I burn out, I burn for all of you.”");
 
   base("ts_elite_othren", "Othren", { cost: 5, atk: 8, hp: 9 }, "Stitch: on Deploy you may sacrifice an adjacent ally; Othren gains its Attack and Health.");
@@ -663,6 +663,13 @@
       grow(s, gain[0], gain[1]);
       bump("stitches");
       log("STITCH: Othren takes " + nm(target) + " into himself (+" + gain[0] + "/+" + gain[1] + ").");
+      // the Colossus may take the ally on his other side as well
+      if (C[K(s)]?.tsStitchTwice && !p.again) {
+        p.again = true;
+        cleanup();
+        if (!checkEnd()) renderBattle();
+        return;
+      }
     }
     if (p.kind === "heresy") {
       sacrifice(target);
@@ -1333,7 +1340,7 @@
     if (!C[key] || !s?.stitched) return;
     C[key].atk = 8 + s.stitched.atk;
     C[key].hp = 9 + s.stitched.hp;
-    C[key].text = "Guard. Stitch. Carries " + s.stitched.names.join(" and ") + " (+" + s.stitched.atk + "/+" + s.stitched.hp + ").";
+    C[key].text = "Guard. Stitch, twice. Carries " + s.stitched.names.join(" and ") + " (+" + s.stitched.atk + "/+" + s.stitched.hp + ").";
   }
 
   window.tsSyncColossus = syncColossus; // 98e: again after a reload, before a saved battle comes back
@@ -1349,14 +1356,29 @@
     if (b === "veska_thorn" && !anyForm("nara_fen")) s.wantLair = R.act;
     if (b === "ts_elite_othren") s.wantStop = { kind: "victims", act: R.act };
     if (b === "ts_elite_rhett") s.wantStop = { kind: "grave", act: R.act };
-    if (b === "ts_elite_pale") s.forceBoss = { id: "saint", act: R.act };
+    // two of them want a boss of their own at the end of an act: whoever joined first keeps theirs
+    const wantBoss = (id, act) => {
+      const first = window.tsBossClaim(b, id, act);
+      if (first) {
+        s.bossLost = first;
+        R.journal.push(E[b].short + " wanted " + bossName(id) + " at the end of Act " + ["I", "II", "III"][act] + ". " + E[first].short + " was here first, and the road is already set.");
+      } else s.forceBoss = { id, act };
+    };
+    if (b === "ts_elite_pale") wantBoss("saint", R.act);
     if (["ts_elite_kestrel"].includes(b)) s.wantStop = { kind: "workshop", act: R.act + 1 };
     if (["ts_elite_edris"].includes(b)) s.wantStop = { kind: "pass", act: R.act + 1 };
     if (b === "ts_elite_varric") s.wantLair = R.act + 1;
-    if (b === "ts_elite_dorran") s.forceBoss = { id: "warden", act: R.act + 1 };
+    if (b === "ts_elite_dorran") wantBoss("warden", R.act + 1);
     if (b === "ts_elite_hessa") s.chooseBoss = R.act + 1;
     if (["ts_elite_maela", "ts_elite_ysolda", "ts_elite_mirelle"].includes(b)) s.contract = { act: R.act + 1 };
   }
+  const bossName = (id) => [0, 1, 2].flatMap((a) => bossPool(a)).find((d) => d.id === id)?.name || "a boss";
+  // who already decided a different boss for that act, if anyone
+  window.tsBossClaim = (b, id, act) =>
+    Object.keys(R?.tsR || {}).find((o) => {
+      const x = R.tsR[o];
+      return o !== b && x?.forceBoss?.act === act && x.forceBoss.id !== id && !x.done && !x.gone && E[o] && anyForm(o);
+    }) || null;
   function bossNode() {
     const rows = R.route || [];
     return rows[rows.length - 1]?.[0];
@@ -1516,7 +1538,7 @@
         a.abs = (a.abs || 0) + (S.c.dorranAbsorb || 0);
         if (a.abs >= 30) offer("ts_elite_dorran", "bastion");
       },
-      prog: (s) => ({ unmoving: s.forceBoss?.set ? "The Warden waits at the finale" : "The Warden comes in Act III", wall: "Win with 3 Guards on the field", bastion: (actC(s).abs || 0) + "/30 damage absorbed this act" }),
+      prog: (s) => ({ unmoving: s.bossLost ? E[s.bossLost].short + " was here first: another boss waits" : s.forceBoss?.set ? "The Warden waits at the finale" : "The Warden comes in Act III", wall: "Win with 3 Guards on the field", bastion: (actC(s).abs || 0) + "/30 damage absorbed this act" }),
     },
     ts_elite_kestrel: {
       victory: (s, S) => {
@@ -1602,7 +1624,7 @@
         s.kills = (s.kills || 0) + (S.c.paleKills || 0);
         if (s.kills >= 6) offer("ts_elite_pale", "inquisitor");
       },
-      prog: (s) => ({ absolver: s.forceBoss?.set ? "The Saint waits at the finale" : "The Saint comes as this act's boss", due: "Win with Isel on the field", inquisitor: (s.kills || 0) + "/6 confessions" }),
+      prog: (s) => ({ absolver: s.bossLost ? E[s.bossLost].short + " was here first: another boss waits" : s.forceBoss?.set ? "The Saint waits at the finale" : "The Saint comes as this act's boss", due: "Win with Isel on the field", inquisitor: (s.kills || 0) + "/6 confessions" }),
     },
     ts_elite_rhett: {
       victory: (s, S) => { const a = actC(s); a.rises = (a.rises || 0) + (S.c.rhettRises || 0); if (a.rises >= 4) offer("ts_elite_rhett", "risen"); },
@@ -2812,7 +2834,7 @@
     ts_maw_stalker: {
       base: { text: "Hunt. Devour (3). Gains +1 Attack for each other allied Wolf.", tsx: { hunt: true, devour: 3 } },
       paths: {
-        pack: U("Pack Stalker", 3, 4, 5, "Hunt. Devour (3). Gains +1 Attack for each other allied Wolf. Your other Wolves have +1 Attack.", { tsx: { hunt: true, devour: 3, aura: { n: 1, f: "wolf" } } }),
+        pack: U("Stalker of the Pack", 3, 4, 5, "Hunt. Devour (3). Gains +1 Attack for each other allied Wolf. Your other Wolves have +1 Attack.", { tsx: { hunt: true, devour: 3, aura: { n: 1, f: "wolf" } } }),
         alpha: U("Black-Maw Alpha", 4, 5, 6, "Charge. Hunt. Devour (4). Gains +1 Attack for each other allied Wolf.", { entry: "ready", tsx: { hunt: true, devour: 4 } }),
       },
     },
@@ -3117,7 +3139,7 @@
     },
     ts_final_resolve: {
       blood: S("Blood Oath", 1, "Give an ally +2 Attack and +2 Health for this battle.", [["growTarget", 2, 2]], { target: "ally" }),
-      iron: S("Oath of Iron", 1, "Give an ally +2 Attack and 3 Armor.", [["growTarget", 2], ["armorTarget", 3]], { target: "ally" }),
+      iron: S("Sworn on Iron", 1, "Give an ally +2 Attack and 3 Armor.", [["growTarget", 2], ["armorTarget", 3]], { target: "ally" }),
     },
     // The Beastmasters
     ts_moon_hound: {

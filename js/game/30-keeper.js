@@ -339,7 +339,7 @@
   troop("ts_pat_knife", "A Grey Knife for Hire", 2, 3, 2, "soldier", "infantry", { tsSneak: true, tsPatron: "buyers", text: "Sneak." });
   spell("ts_pat_ledger", "The Buyers' Ledger", 1, "Sacrifice an allied unit. Gain 2 energy and draw 2 cards.", "rwSpell", "rites", { target: "ally", rw: { ops: [["sacTarget"], ["draw", 2]] }, uncommon: true, tsPatron: "buyers" });
   // the Keeper's bell jobs (patron id stays "reiner")
-  spell("ts_pat_toll", "The Last Toll", 3, "Deal 2 damage to every enemy unit. Your captain loses 2 health.", "rwSpell", "rites", { target: "none", rw: { ops: [["hitFoes", 2], ["loseHp", 2]] }, rare: true, tsPatron: "reiner" });
+  spell("ts_pat_toll", "One Toll Too Many", 3, "Deal 2 damage to every enemy unit. Your captain loses 2 health.", "rwSpell", "rites", { target: "none", rw: { ops: [["hitFoes", 2], ["loseHp", 2]] }, rare: true, tsPatron: "reiner" });
   troop("ts_pat_ringer", "Bell-Ringer of the Old Tower", 2, 1, 5, "vow", "support", { guard: true, tsToll: 2, tsPatron: "reiner", text: "Guard. Toll (2)." });
   Object.assign(CARD_ART, {
     ts_pat_book: "assets/802570327634.webp", ts_pat_deserters: "assets/b7c266e093c1.webp",
@@ -418,7 +418,7 @@
   spell("ts_kit_wings", "Murrow's Standard", 1, "Deal 4 damage to an enemy. Your units gain 1 Armor.", "rwSpell", "vow", { target: "enemy", rw: { ops: [["hitTarget", 4], ["armorAllies", 1]] }, company: 0, tsKit: true, damaging: true });
   spell("ts_kit_plague", "The Fever's Kiss", 1, "Deal 4 damage to an enemy. Heal your captain for 2.", "rwSpell", "rites", { target: "enemy", rw: { ops: [["hitTarget", 4], ["healCaptain", 2]] }, company: 1, tsKit: true, damaging: true });
   spell("ts_kit_forsaken", "An Old Soldier's Blow", 1, "Deal 4 damage to an enemy. If it dies, draw a card.", "rwSpell", "supplies", { target: "enemy", rw: { ops: [["hitTarget", 4], ["custom", "ifKilledDraw", 1]] }, company: 2, tsKit: true, damaging: true });
-  spell("ts_kit_beasts", "Blood on the Wind", 1, "Deal 4 damage to an enemy. Ready your beasts.", "rwSpell", "supplies", { target: "enemy", rw: { ops: [["hitTarget", 4], ["readyAllies", "beast"]] }, company: 3, tsKit: true, damaging: true });
+  spell("ts_kit_beasts", "The Scent of Blood", 1, "Deal 4 damage to an enemy. Ready your beasts.", "rwSpell", "supplies", { target: "enemy", rw: { ops: [["hitTarget", 4], ["readyAllies", "beast"]] }, company: 3, tsKit: true, damaging: true });
   const KITS = ["ts_kit_wings", "ts_kit_plague", "ts_kit_forsaken", "ts_kit_beasts"];
   Object.assign(CARD_ART, { ts_kit_wings: "assets/e988bb4db178.webp", ts_kit_plague: "assets/60f119b7cf2f.webp", ts_kit_forsaken: "assets/6e230e14ac1f.webp", ts_kit_beasts: "assets/56702d47b2e0.webp" });
   Object.assign(CARD_LORE, {
@@ -469,7 +469,7 @@
     },
     ts_boar_brawler: {
       chair: U("The Chair-Breaker", 3, 4, 4, "Charge. Deploy: deal 1 damage to every enemy unit.", { lore: "I keep a stack of spare chairs. For him." }),
-      last: U("Last One Standing", 3, 3, 5, "Charge. Guard. Deploy: deal 1 damage to every enemy unit.", { guard: true, lore: "When it's over, he's always the one still on his feet." }),
+      last: U("The Last at the Bar", 3, 3, 5, "Charge. Guard. Deploy: deal 1 damage to every enemy unit.", { guard: true, lore: "When it's over, he's always the one still on his feet." }),
     },
     ts_boar_cobbler: {
       master: U("The Master Cobbler", 2, 1, 5, "Deploy: give all other allies 2 Armor.", { rw: { deploy: [["armorAllies", 2]] }, rwReplace: true, lore: "Good boots are armour too. Ask anyone who's had bad ones. Ask their feet." }),

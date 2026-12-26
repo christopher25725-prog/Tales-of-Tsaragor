@@ -252,8 +252,8 @@
   P("ts_cap_19", "fallen", { name: "Wall of the Fallen", cost: 2, atk: 1, hp: 6, guard: true, tsSpiked: true, text: "Guard. Spiked. Deploy: gain 3 Armor and give allies next to it 2 Armor.", rw: { deploy: [["armorSelf", 3], ["armorAdj", 2]] }, keep: "fallen" });
   P("ts_cap_19", "ironclad", { name: "Shattering Wall", cost: 2, atk: 1, hp: 5, guard: true, tsSpiked: true, tsShatter: true, text: "Guard. Spiked. Shatter. Deploy: gain 4 Armor.", rw: { deploy: [["armorSelf", 4]] }, keep: "ironclad" });
 
-  spellBase("ts_cap_20", { name: "Oath of Iron", cost: 2, target: "ally", ...RAR("uncommon"), text: "Give an ally 3 Armor and Spiked.", rw: EQ({ spiked: true }, ["armorTarget", 3]) });
-  P("ts_cap_20", "steel", SP({ name: "Oath of Steel", cost: 2, target: "ally", text: "Give an ally 5 Armor and Spiked.", rw: EQ({ spiked: true }, ["armorTarget", 5]), keep: "steel" }));
+  spellBase("ts_cap_20", { name: "Oath of Iron", cost: 2, target: "ally", ...RAR("uncommon"), text: "Give an ally 3 Armor and Spiked, then +1 Attack for every 2 Armor it carries.", rw: EQ({ spiked: true }, ["armorTarget", 3], ["atkPerArmorTarget", 2]) });
+  P("ts_cap_20", "steel", SP({ name: "Oath of Steel", cost: 2, target: "ally", text: "Give an ally 5 Armor and Spiked, then +1 Attack for every 2 Armor it carries.", rw: EQ({ spiked: true }, ["armorTarget", 5], ["atkPerArmorTarget", 2]), keep: "steel" }));
   P("ts_cap_20", "thorns", SP({ name: "Oath of Thorns", cost: 2, target: "ally", text: "Give an ally 3 Armor and Spiked. Its Spikes deal double damage.", rw: EQ({ spiked: true, spikeMult: 2 }, ["armorTarget", 3]), keep: "quick" }));
 
   spellBase("plate", { name: "Fitted Armour", cost: 1, target: "ally", ...RAR("common"), text: "Equipment. Give an ally +4 Health and 2 Armor.", rw: EQ({}, ["growTarget", 0, 4], ["armorTarget", 2]) });

@@ -1,14 +1,9 @@
 /* ════════════════════════════════════════════════════════════════════
    ts-path-leans — every upgrade goes somewhere of its own
-   The company reworks' rule for upgrades: both paths keep the base card's keywords
-   and lean into a style; never just +1. This applies it to the rest of the cards:
-     · the elites', the named mercenaries' and the story characters' rite paths keep
-       their own mechanic and rite, and each path now leans a different way (one
-       deeper into the elite's style, the others into neighbouring styles);
-     · the 46 upgrades of boss, mercenary and road cards that only changed numbers
-       now each go in a direction of their own.
+   Upgrades of elites and named characters already have a rule of their own and get nothing here.
+   The upgrades of boss, mercenary and road cards that only changed numbers get one small rule
+   each, and no rule is used twice (2026-12-27; before that, 90 lines came from 25 stock ones).
    Built on the style hooks of 71–73; adds Hold for neighbours and Rot on hit.
-   First draft (2026-12-16).
    ════════════════════════════════════════════════════════════════════ */
 (function () {
   if (typeof C === "undefined" || typeof cardUpgradePaths === "undefined" || !window.tsKw) return;
@@ -20,108 +15,71 @@
 
   // shorthands for the style leans
   const L = {
-    holdAtk: (a = 2) => [{ tsEHoldAtk: a }, `Hold (2): +${a} Attack.`],
-    holdArmor: (a = 1) => [{ tsEHoldArmor: a }, `Hold (2): gains ${a} Armor at the start of each of your turns.`],
     holdAdj: () => [{ tsEHoldAdj: true }, "Allies next to it hold their field a turn faster."],
-    ca: (at, a) => [{ tsECAAtk: { at, a } }, `Combined Arms (${at}): +${a} Attack.`],
-    caDraw: () => [{ tsECADraw: 1 }, "Combined Arms (4): Deploy: draw a card."],
     civAtk: () => [{ tsECivAtk: 1 }, "Your other Civilians have +1 Attack."],
     recruit: () => [{ tsEDeploySummon: "recruit" }, "Deploy: summon a Recruit."],
-    payAtk: () => [{ tsEPayAtk: 1 }, "Whenever you pay health, it gains +1 Attack this turn."],
-    paidAtk: (n = 3) => [{ tsEPaidAtk: n }, `+1 Attack for every ${n} health you've paid in blood this battle.`],
-    fallen: (at, a) => [{ tsEFallen: { at, a } }, `Fallen ${at}: +${a} Attack.`],
     fallenTwice: () => [{ tsEFallenTwice: true }, "When it dies or is sacrificed, it counts as Fallen twice."],
     rotAll: () => [{ tsEDeployRotAll: 1 }, "Deploy: Rot 1 on every enemy unit."],
-    rotHit: (n = 2) => [{ tsEAttackRot: n }, `Enemy units it damages gain Rot ${n}.`],
     rotTurn: () => [{ tsEPaleRot: 1 }, "Start of your turn: Rot 1 on the weakest enemy unit."],
     spiked: () => [{ tsSpiked: true }, "Spiked."],
     shatter: () => [{ tsShatter: true }, "Shatter."],
-    alone: (a = 2) => [{ tsEAlone: a }, `Alone: +${a} Attack.`],
-    aloneTwice: () => [{ tsAloneTwice: true }, "Alone: attacks twice."],
     scarred: () => [{ tsScarred: true }, "Scarred."],
-    wounded: () => [{ tsEWoundedAura: 1 }, "Your wounded units have +1 Attack."],
-    beastAura: () => [{ tsEAdjBeast: 1 }, "Beasts next to it have +1 Attack."],
-    gang: (n) => [{ tsAdjGang: n }, `Wolves next to it deal +${n} more with Gang Up.`],
-    pounce: (n = 2) => [{ tsPounceDmg: n }, `On the turn it arrives, it deals +${n} damage.`],
-    charge: (n = 2) => [{ entry: "ready", tsPounceDmg: n }, `Charge. On the turn it arrives, it deals +${n} damage.`],
-    teach: (m) => [{ tsTeach: [m] }, `Bears next to it know ${m[0].toUpperCase() + m.slice(1)}.`],
-    moves: (m) => [{ tsMoves: m }, m.map((x) => x[0].toUpperCase() + x.slice(1)).join(". ") + "."],
     // spells: an extra op
-    op: (o, line) => [{ __op: o }, line],
+    op: (o, line, into) => [{ __op: o }, line, into],
+    // units: something extra on Deploy, on death, at the start of the turn, or a battle rule
+    dep: (ops, line, into) => [{ __rw: { deploy: ops } }, line, into],
+    death: (ops, line, into) => [{ __rw: { death: ops } }, line, into],
+    turn: (ops, line, into) => [{ __rw: { turn: ops } }, line, into],
+    rw: (o, line) => [{ __rw: o }, line],
   };
 
-  /* ════════ 1. the elites, the named mercenaries and the story characters ════════ */
+  /* ════════ 1. the elites, the named mercenaries and the story characters ════════
+     No repeated lines (his decision, 2026-12-27): a path that already has a rule of its own gets
+     nothing extra. Only the four paths that were just numbers, or just a keyword, are listed. */
   const ELITE = {
-    garran_vale: { oath: L.holdAdj(), paid: L.spiked(), living: L.ca(4, 2) },
-    ts_elite_maela: { queen: L.charge(), snare: L.rotHit(2), turncoat: L.aloneTwice() },
-    ts_elite_orric: { gate: L.holdArmor(2), keeper: L.shatter(), revenant: L.scarred() },
-    ts_elite_rusk: { paid: L.civAtk(), sergeant: L.holdAtk(2), last: L.fallen(3, 3) },
-    ts_elite_hessa: { crows: L.caDraw(), trail: L.beastAura(), fog: L.alone(2) },
-    ts_elite_bram: { sworn: L.holdAtk(2), bitter: L.scarred(), lone: [{ entry: "ready" }, "Charge."] },
-    ts_elite_ysolda: { factor: L.caDraw(), hoard: L.shatter(), kitchen: L.recruit() },
-    ts_elite_corven: { lord: L.ca(5, 3), breaker: L.charge(), iron: L.spiked() },
-    sereth_cinder: { sole: L.payAtk(), reconciled: L.scarred(), pyre: L.rotAll() },
-    ts_elite_dorran: { unmoving: L.holdAtk(2), wall: L.spiked(), bastion: L.scarred() },
-    ts_elite_kestrel: { powder: L.paidAtk(3), tunnel: L.alone(2), fuse: L.fallenTwice() },
-    ts_elite_mirelle: { standard: L.civAtk(), twin: L.ca(4, 2), black: L.fallen(3, 2) },
-    ts_elite_varric: { alpha: L.beastAura(), father: L.charge(), maw: L.scarred() },
-    ts_elite_tamsin: { general: L.caDraw(), levy: L.recruit(), ledger: L.payAtk() },
-    ts_elite_halvek: { awake: [{ tsMoves: ["maul", "hibernate"] }, "Hibernate."], den: L.spiked(), berserk: L.pounce(3) },
-    ts_elite_edris: { pass: L.spiked(), doctrine: L.ca(4, 2), line: L.holdAdj() },
-    veska_thorn: { hunt: L.gang(2), coin: L.pounce(2), bell: L.rotAll() },
-    ts_elite_motherwax: { effigy: L.fallen(3, 2), choir: L.civAtk(), wick: L.wounded() },
-    ts_elite_othren: { colossus: L.spiked(), procession: L.scarred(), surgeon: L.wounded() },
-    ts_elite_sistervale: { hymn: L.rotTurn(), cantor: L.holdAtk(2), unsung: L.paidAtk(3) },
-    ts_elite_pale: { absolver: L.payAtk(), due: L.fallen(3, 2), inquisitor: L.rotHit(2) },
-    ts_elite_rhett: { peace: L.spiked(), lord: L.fallenTwice(), risen: L.wounded() },
-    ts_elite_alwen: { saint: L.paidAtk(3), keeper: L.caDraw(), thief: L.alone(2) },
-    ts_elite_penitent: { aldric: L.spiked(), hask: L.rotAll(), nameless: L.scarred() },
-    mara_vesk: { soldout: L.rotAll(), standard: L.shatter(), heartless: L.alone(2) },
-    isel_ash: { voice: [{ tsEDeployRot: 2 }, "Deploy: Rot 2 on the enemy across from her."], reconciled: L.paidAtk(3), heretic: L.recruit() },
-    torren_grey: { shield: L.holdArmor(1), last: L.scarred(), sold: L.shatter() },
-    nara_fen: { mother: L.teach("hibernate"), hunt: L.beastAura(), pack: [{ tsEDeploySummon: "pup" }, "Deploy: summon a Young March Wolf."] },
-    ts_brakkus: { pupil: L.pounce(2), avenged: L.spiked(), draghul: L.payAtk() },
-    ts_anders: { gatewarden: L.holdAtk(2), debt: L.scarred(), turncoat: L.alone(2) },
+    ts_elite_bram: { bitter: L.scarred(), lone: [{ entry: "ready" }, "Charge."] },
+    ts_elite_othren: { colossus: [{ tsStitchTwice: true }, "He stitches twice: both allies beside him, if you like."] },
+    torren_grey: { sold: L.dep([["custom", "tsGold", 10]], "Deploy: gain 10 gold.") },
   };
 
-  /* ════════ 2. upgrades that only changed numbers ════════ */
+  /* ════════ 2. upgrades that only changed numbers: each gets one small rule, and no two get the same ════════ */
   const DULL = {
-    ts_cast_bulwark: { doorward: L.holdAtk(2) },
-    ts_cast_standard: { rallying: L.civAtk() },
+    ts_cast_bulwark: { doorward: L.dep([["armorAdj", 2]], "Deploy: allies next to it gain 2 Armor.", ["Deploy: gain 5 Armor.", "Deploy: gain 5 Armor, and allies next to it gain 2."]) },
+    ts_cast_standard: { rallying: L.dep([["tempAllies", 1]], "Deploy: your units gain +1 Attack this turn.") },
     ts_cast_hold: { line: L.op(["custom", "xHeldTemp", 1], "Units that held their field 2 turns gain +1 Attack this turn.") },
-    ts_maw_cub: { runt: L.fallenTwice() },
-    ts_abb_devotee: { zealot: L.paidAtk(3) },
+    ts_maw_cub: { runt: L.dep([["tempOtherBeast", 1]], "Deploy: another beast gains +1 Attack this turn.") },
+    ts_abb_devotee: { zealot: L.dep([["custom", "xPay", 2], ["ready"]], "Deploy: pay 2 health, and it can attack at once.") },
     ts_abb_martyr: { saint: L.rotAll(), kindled: [{ entry: "ready" }, "Charge."] },
-    ts_col_scribe: { keeper: L.holdArmor(1), auditor: L.fallenTwice() },
-    ts_col_hound: { collar: L.scarred() },
-    ts_col_call: { foreclose: L.op(["custom", "xFallenEnergy", { at: 3, n: 1 }], "Fallen 3: gain 1 more energy.") },
-    ts_mar_bearer: { ragged: L.civAtk() },
-    ts_mar_lancer: { outrider: L.alone(2) },
-    ts_mar_marksman: { volley: L.rotAll() },
-    ts_mar_raise: { rises: L.op(["custom", "xSpikeBonus", 2], "Spiked units gain 2 more Armor.") },
-    ts_pit_sapper: { mine: L.paidAtk(3) },
-    ts_pit_arbalist: { heavy: L.spiked() },
-    ts_pit_mantlet: { iron: L.holdArmor(1) },
-    ts_pit_barrage: { burning: L.op(["custom", "xRotAll", 1], "Every enemy unit gets Rot 1 more.") /* xRotAll, not X: the same effect twice in one card is only kept once */ },
-    ts_sai_choir: { cantor: L.civAtk(), embers: L.fallenTwice() },
-    ts_sai_penitent: { chained: L.alone(2) },
+    ts_col_scribe: { keeper: L.dep([["custom", "tsGold", 5]], "Deploy: gain 5 gold.", ["Deploy: draw a card.", "Deploy: draw a card and gain 5 gold."]), auditor: L.dep([["hitCommander", 2]], "Deploy: deal 2 damage to the enemy captain.", ["Deploy: draw a card.", "Deploy: draw a card and deal 2 damage to the enemy captain."]) },
+    ts_col_hound: { collar: [{ guard: true }, "Guard."] },
+    ts_col_call: { foreclose: L.op(["weakenTarget", 2], "If it lives, it loses 2 Attack.") },
+    ts_mar_bearer: { ragged: L.recruit() },
+    ts_mar_lancer: { outrider: L.shatter() },
+    ts_mar_marksman: { volley: L.dep([["custom", "xVolley", 1]], "Deploy: deal 1 more damage to all enemy units.", ["Deploy and at the start of your turn: deal 1 damage to all enemy units.", "Deploy: deal 2 damage to all enemy units. At the start of your turn: deal 1."]) },
+    ts_mar_raise: { rises: L.op(["healAllies", 2], "Heal your units for 2.") },
+    ts_pit_sapper: { mine: L.death([["hitCommander", 2]], "Death: deal 2 damage to the enemy captain too.", ["Death: deal 2 damage to all enemy units.", "Death: deal 2 damage to every enemy, including their captain."]) },
+    ts_pit_arbalist: { heavy: [{ guard: true }, "Guard."] },
+    ts_pit_mantlet: { iron: L.death([["armorAllies", 2]], "Death: your other allies gain 2 Armor.") },
+    ts_pit_barrage: { burning: L.op(["custom", "xRotAll", 1], "Every enemy unit gets Rot 1 more.", ["Every enemy unit gets Rot 1.", "Every enemy unit gets Rot 2."]) /* xRotAll, not X: the same effect twice in one card is only kept once */ },
+    ts_sai_choir: { cantor: L.dep([["draw", 1]], "Deploy: draw a card."), embers: L.fallenTwice() },
+    ts_sai_penitent: { chained: [{ tsEDeploySnare: true }, "Deploy: Snare the enemy across from it."] },
     ts_sai_toll: { final: L.op(["custom", "xFallenDraw", { at: 3, n: 1 }], "Fallen 3: draw a card.") },
-    ts_rel_acolyte: { reliquarist: L.shatter() },
-    ts_abt_brother: { elder: L.holdAtk(2), hush: L.alone(2) },
+    ts_rel_acolyte: { reliquarist: L.death([["healCaptain", 2]], "Death or sacrifice: heal your captain for 2.", ["draw a card and your units gain 2 Armor.", "draw a card, heal your captain for 2, and your units gain 2 Armor."]) },
+    ts_abt_brother: { elder: L.turn([["custom", "xWeakAcross", 1]], "At the start of your turn, the enemy across from it loses 1 Attack.") },
     ts_abt_vowkeeper: { sworn: L.spiked(), breaker: L.scarred() },
-    ts_abt_herald: { silent: L.paidAtk(3) },
-    ts_merc_merra: { trail: L.holdAtk(2) },
-    ts_merc_hale: { surgeon: L.holdArmor(1) },
-    ts_merc_gorm: { cleaver: L.scarred() },
-    ts_boar_orders: { lockin: L.op(["custom", "xCATemp", { at: 4, n: 1 }], "Combined Arms (4): +1 more Attack this turn.") },
-    ts_boar_tankard: { bottomless: L.op(["custom", "xFallenDraw", { at: 3, n: 1 }], "Fallen 3: draw a card.") },
-    ts_boar_dog: { old: L.spiked() },
-    ts_boar_brawler: { chair: L.alone(2) },
-    ts_boar_cobbler: { master: L.holdArmor(1) },
-    ts_pat_wagonguard: { strongbox: L.spiked(), paymaster: L.civAtk() },
+    ts_abt_herald: { silent: L.dep([["weakenFoes", 1]], "Deploy: all enemy units lose 1 Attack.") },
+    ts_merc_merra: { trail: [{ tsSneak: true }, "Sneak."] },
+    ts_merc_hale: { surgeon: L.turn([["armorAllies", 1, "wounded"]], "Those still wounded gain 1 Armor.", ["heal all your units for 3.", "heal all your units for 3. Those still wounded gain 1 Armor."]) },
+    ts_merc_gorm: { cleaver: L.rw({ killReady: true }, "The first kill each turn readies him.") },
+    ts_boar_orders: { lockin: L.op(["draw", 1], "Draw a card.") },
+    ts_boar_tankard: { bottomless: L.op(["tempAllies", 1], "Your units gain +1 Attack this turn.") },
+    ts_boar_dog: { old: [{ tsToll: 1 }, "Toll (1)."] },
+    ts_boar_brawler: { chair: L.dep([["custom", "xHitAcross", 2]], "Deploy: deal 2 damage to the enemy across from it.", ["Deploy: deal 1 damage to every enemy unit.", "Deploy: deal 1 damage to every enemy unit, and 2 more to the one across from it."]) },
+    ts_boar_cobbler: { master: L.holdAdj() },
+    ts_pat_wagonguard: { strongbox: L.dep([["armorSelf", 4]], "Deploy: gain 4 Armor."), paymaster: L.civAtk() },
     ts_pat_seal: { great: L.op(["custom", "xHoldTarget", 2], "It counts as holding its field 2 turns."), broken: L.op(["custom", "xScarTarget"], "It becomes Scarred.") },
-    ts_pat_warrant: { dead: L.op(["custom", "xFallenEnergy", { at: 3, n: 1 }], "Fallen 3: gain 1 energy.") },
-    ts_pat_crossbow: { marksman: L.holdAtk(2) },
+    ts_pat_warrant: { dead: L.op(["custom", "ifKilledDraw", 1], "If it dies, draw a card.", ["If it dies, gain 15 gold.", "If it dies, gain 15 gold and draw a card."]) },
+    ts_pat_crossbow: { marksman: L.rw({ vsWounded: 2 }, "Deals +2 damage to wounded enemy units.") },
     ts_pat_ledger: { name: L.op(["custom", "xPayDraw", 2], "Pay 2 health: draw 1 more.") },
     ts_pat_toll: { true: L.op(["custom", "xRotAllX", 1], "Every enemy unit gets Rot 1.") },
     ts_pat_ringer: { orsound: L.rotTurn() },
@@ -130,9 +88,13 @@
   /* ════════ 3. apply ════════ */
   const X = (window.TS_RW_CUSTOM ??= {});
   X.xHoldTarget = (ctx, n) => { const t = ctx.target && ctx.target !== "commander" ? ctx.target : null; if (t) { t.tsHeld = (Number(t.tsHeld) || 0) + n; pop(t, true, "Held +" + n); } };
+  const foeAcross = (u) => (B?.foes || []).find((f) => f.hp > 0 && f.slot === u?.slot);
+  X.xVolley = (ctx, n) => (B?.foes || []).filter((f) => f.hp > 0).forEach((f) => tsDamageUnit(f, n));
+  X.xHitAcross = (ctx, n) => { const f = foeAcross(ctx.self); if (f) tsDamageUnit(f, n); };
+  X.xWeakAcross = (ctx, n) => { const f = foeAcross(ctx.self); if (f && f.atk > 0) { f.atk = Math.max(0, f.atk - n); pop(f, false, "−" + n + " Attack"); } };
   X.xPayDraw = (ctx, n) => { window.tsPlaguePay?.(n, ctx); draw(1); };
 
-  const kw = /^(Spiked|Shatter|Scarred|Charge|Maul|Hibernate)\./;
+  const kw = /^(Spiked|Shatter|Scarred|Charge|Guard|Sneak|Toll \(1\))\./;
   function addLine(t, line, flags) {
     t = String(t || "").trim();
     if (flags.entry === "ready" && /(^|\. )Charge\./.test(t)) line = line.replace(/^Charge\. ?/, "");
@@ -145,17 +107,23 @@
     }
     return t + " " + line;
   }
-  function lean(b, p, [props, line]) {
+  // into: [sentence already on the card, the sentence that replaces it], so one thing is said once
+  function lean(b, p, [props, line, into]) {
     const targets = [cardUpgradePaths[b]?.[p], C["trained:" + b + ":" + p]].filter(Boolean);
     if (!targets.length) return false;
     for (const c of targets) {
-      const { __op, ...flags } = props;
+      const { __op, __rw, ...flags } = props;
       if (__op) {
         if (!Array.isArray(c.rw?.ops)) continue;
         if (!c.rw.ops.some((o) => JSON.stringify(o) === JSON.stringify(__op))) c.rw = { ...c.rw, ops: [...c.rw.ops, __op] };
       }
+      if (__rw) {
+        c.rw = { ...(c.rw || {}) };
+        for (const [k, v] of Object.entries(__rw))
+          c.rw[k] = Array.isArray(v) ? [...(c.rw[k] || []), ...v.filter((o) => !(c.rw[k] || []).some((x) => JSON.stringify(x) === JSON.stringify(o)))] : v;
+      }
       Object.assign(c, flags);
-      c.text = addLine(c.text, line, flags);
+      c.text = into && String(c.text).includes(into[0]) ? c.text.replace(into[0], into[1]) : addLine(c.text, line, flags);
     }
     return true;
   }

@@ -9,7 +9,7 @@
      4 Wax       elite fights: enemy units arrive with 2 Armor, the commander has 20% more health
      5 Blood     start 8 maximum health lower, with the curse Fifteen Years in your deck
      6 Ledger    commanders give an order every turn (59 reads R.toll)
-     7 Last Toll  bosses 10% more health (Act IV now opens with your first freed elite: 82-act-four.js)
+     7 Last Toll  bosses 25% more health, their units +1 Attack (Act IV now opens with your first freed elite: 82-act-four.js)
    Texts and cards are first drafts: Christopher will rework them. */
 (function () {
   const story = () => TS_STORE.get("story") || {};
@@ -45,7 +45,7 @@
     { name: "Wax", hard: "In elite fights, enemy units arrive with 2 Armor and +1 Attack, and the commander has 20% more health." },
     { name: "Blood", hard: "Start with 8 less maximum health and the curse Fifteen Years in your deck." },
     { name: "Ledger", hard: "Commanders give an order every turn." },
-    { name: "The Last Toll", hard: "Bosses have 10% more health." },
+    { name: "The Last Toll", hard: "Bosses have 25% more health, and their units arrive with +1 Attack." },
   ];
   window.TS_TOLLS = TOLLS;
 
@@ -149,7 +149,7 @@
     const type = R.active?.type;
     let f = 1;
     if (toll() >= 4 && type === "elite") f *= 1.2;
-    if (toll() >= 7 && (type === "boss" || B.tsBoss)) f *= 1.1;
+    if (toll() >= 7 && (type === "boss" || B.tsBoss)) f *= 1.25;
     if (R.tsAct4 && !B.tsMonster) f *= 1.25;
     if (f > 1 && !B.tsMonster) {
       B.enemy = Math.round(B.enemy * f);
@@ -160,6 +160,13 @@
     if (!B || toll() < 4 || R.active?.type !== "elite") return;
     for (const f of liveFoes()) if (!f.tsWaxed) { f.tsWaxed = true; armor(f, 2); f.atk += 1; }
   };
+  const lastFoes = () => {
+    if (!B || toll() < 7 || !(R.active?.type === "boss" || B.tsBoss)) return;
+    for (const f of liveFoes()) if (!f.tsTolled) { f.tsTolled = true; f.atk += 1; }
+  };
+  TS_EVENTS.on("turn:start", lastFoes);
+  // after every other file has placed its units (75 adds one at battle start)
+  addEventListener("load", () => TS_EVENTS.on("battle:start", lastFoes));
   TS_EVENTS.on("turn:start", waxFoes);
   TS_EVENTS.on("battle:start", waxFoes);
 
@@ -257,32 +264,32 @@
   card(3, 0, "tl_holds", "unit", "The Stone That Holds", 3, 1, 7, "Guard. Your units gain +1 Attack for every turn they've held their field, without limit.", { guard: true, tsHoldsAll: true, lore: "Drillmasters swear by it. Nobody has ever seen it move." }, "unbroken_line");
   card(4, 0, "tl_every_arm", "spell", "Every Arm at Once", 3, 0, 0, "Each of your units hits the enemy across from it (or the commander) for its Attack. With all five roles, twice.", { rw: { ops: [["custom", "tlEveryArm"]] } }, "combined_assault");
   card(5, 0, "tl_last_bell", "unit", "Hettie's Last Bell", 2, 1, 4, "Whenever a Civilian of yours dies, a Recruit takes its field with +1/+1.", { role: "support", tsLastBell: true }, "alarm_bell");
-  card(6, 0, "tl_ober", "unit", "Ober, Who Held the Ford", 5, 4, 9, "Guard. Turn start: every unit that has held its field 2 turns hits the enemy across from it for its Attack.", { guard: true, tsOber: true, lore: "He drove the stake into the mud and said the line ended there. It did." }, "unbroken_line");
-  card(7, 0, "tl_wings", "spell", "Murrow's Wings", 1, 0, 0, "This turn your units count as every role. Draw 2.", { rw: { ops: [["custom", "tlAllRoles"], ["draw", 2]] } }, "orders");
+  card(6, 0, "tl_ober", "unit", "Ober, Who Held the Ford", 5, 3, 8, "Guard. Turn start: every unit that has held its field 2 turns hits the enemy across from it for its Attack.", { guard: true, tsOber: true, lore: "He drove the stake into the mud and said the line ended there. It did." }, "unbroken_line");
+  card(7, 0, "tl_wings", "spell", "Murrow's Wings", 1, 0, 0, "This turn your units count as every role and gain +1 Attack. Draw 2.", { rw: { ops: [["custom", "tlAllRoles"], ["tempAllies", 1], ["draw", 2]] } }, "orders");
   // The Scarlet Plague
   card(1, 1, "tl_unpaid", "spell", "The Unpaid Debt", 0, 0, 0, "Pay 3 health. Deal damage equal to all the health you've paid this battle to the enemy commander.", { rw: { ops: [["custom", "tlUnpaid"]] }, lore: "The Red Debt always comes due. Tonight it comes due for someone else." }, "red_debt");
-  card(2, 1, "tl_hundredth", "unit", "The Hundredth Martyr", 3, 2, 4, "Deploy and whenever a unit of yours falls: +1/+1 for each Fallen this battle (counted once each).", { role: "follower", tsHundredth: true }, "martyr_reliquary");
-  card(3, 1, "tl_plague_pit", "spell", "The Plague Pit", 2, 0, 0, "Double the Rot on every enemy unit.", { rw: { ops: [["custom", "tlDoubleRot"]] } }, "pestilence");
+  card(2, 1, "tl_hundredth", "unit", "The Hundredth Martyr", 4, 2, 4, "Deploy and whenever a unit of yours falls: +1/+1 for each Fallen this battle (counted once each).", { role: "follower", tsHundredth: true }, "martyr_reliquary");
+  card(3, 1, "tl_plague_pit", "spell", "The Plague Pit", 2, 0, 0, "Every enemy unit gets Rot 2. For the rest of the battle, so does every enemy unit that arrives. Exhaust.", { exhaust: true, tsRule: "The Plague Pit", rw: { ops: [["custom", "tlPit"], ["custom", "bkRule", "tl_plague_pit"]] } }, "pestilence");
   card(4, 1, "tl_communion", "unit", "Red Communion", 2, 2, 3, "Whenever you pay health, a random enemy unit takes that much damage.", { role: "follower", tsCommunion: true }, "cantor_wounds");
-  card(5, 1, "tl_ossuary", "unit", "The Ossuary Bell", 4, 0, 8, "Guard. Whenever a unit of yours dies, 2 damage to every enemy unit.", { guard: true, role: "follower", tsOssuary: true }, "bone_choir");
+  card(5, 1, "tl_ossuary", "unit", "The Ossuary Bell", 5, 0, 8, "Guard. Whenever a unit of yours dies, 2 damage to every enemy unit.", { guard: true, role: "follower", tsOssuary: true }, "bone_choir");
   card(6, 1, "tl_sermon", "unit", "The Crimson Sermon", 4, 3, 6, "Rot ticks twice: turn start, every enemy unit takes its Rot again.", { role: "follower", tsSermon: true }, "mother_rot");
   card(7, 1, "tl_faraday", "spell", "Faraday's Price", 2, 0, 0, "Pay 10 health. Your units gain +4 Attack this turn. Draw 2.", { rw: { ops: [["custom", "tlFaraday"], ["draw", 2]] }, lore: "The city stays clean because somebody pays. Tonight it's you." }, "red_debt");
   // The Forsaken
   card(1, 2, "tl_iron_oath", "spell", "The Iron Oath", 1, 0, 0, "Double the Armor of every unit of yours.", { rw: { ops: [["custom", "tlDoubleArmor"]] } }, "iron_reckoning");
   card(2, 2, "tl_duellist", "unit", "The Last Duellist", 3, 3, 5, "Alone: its Trophies count double. When it kills while Alone, it may strike again.", { role: "veteran", tsDuellist: true, tsTrophyReady: true }, "headtaker");
   card(3, 2, "tl_grave_oath", "spell", "The Grave Oath", 1, 0, 0, "Every wounded unit of yours gains +2 Attack for this battle.", { rw: { ops: [["custom", "tlGraveOath"]] } }, "the_unkillable");
-  card(4, 2, "tl_bastion", "unit", "The Spiked Bastion", 4, 1, 9, "Guard. Spiked. Turn start: allies beside it become Spiked.", { guard: true, role: "veteran", tsSpiked: true, tsBastion: true }, "spiked_pavise");
+  card(4, 2, "tl_bastion", "unit", "The Spiked Bastion", 4, 1, 8, "Guard. Spiked. Turn start: allies beside it become Spiked.", { guard: true, role: "veteran", tsSpiked: true, tsBastion: true }, "spiked_pavise");
   card(5, 2, "tl_hall_heads", "spell", "The Hall of Heads", 2, 0, 0, "Each Trophy on your units deals 2 damage to the enemy commander.", { rw: { ops: [["custom", "tlHallHeads"]] } }, "hang_trophies");
-  card(6, 2, "tl_refuses", "unit", "The One Who Refuses", 5, 4, 10, "Scarred. Rise.", { role: "veteran", tsScarred: true, tsRise: "once" }, "the_unkillable");
-  card(7, 2, "tl_forsaken_banner", "unit", "The Forsaken Banner", 3, 0, 6, "Your units have +1 Attack for every 3 Armor they carry.", { role: "veteran", tsFBanner: true, lore: "No name on it. Every man under it was struck off a list somewhere." }, "nameless_champion");
+  card(6, 2, "tl_refuses", "unit", "The One Who Refuses", 5, 4, 10, "Scarred. When it would die and your captain has more than 5 health, your captain loses 5 health and it stays with 5 Health.", { role: "veteran", tsScarred: true, tsRefuses: true }, "the_unkillable");
+  card(7, 2, "tl_forsaken_banner", "unit", "The Forsaken Banner", 3, 0, 6, "Your units have +1 Attack for every 2 Armor they carry.", { role: "veteran", tsFBanner: true, lore: "No name on it. Every man under it was struck off a list somewhere." }, "nameless_champion");
   // Beastmasters
   card(1, 3, "tl_blood_moon", "spell", "Blood Moon Howl", 1, 0, 0, "This turn every Wolf gains +1 Attack for each Wolf on the field.", { rw: { ops: [["custom", "tlBloodMoon"]] } }, "great_hunt");
-  card(2, 3, "tl_old_sow", "unit", "The Old Sow-Bear", 5, 6, 12, "Guard. Maul. Trample.", { guard: true, beast: true, subtype: "Bear", role: "beast", tsMoves: ["maul", "trample"] }, "cave_mother");
+  card(2, 3, "tl_old_sow", "unit", "The Old Sow-Bear", 5, 5, 11, "Guard. Maul. Trample. When she kills an enemy unit, she heals fully and your other bears gain +1 Attack.", { tsSow: true, guard: true, beast: true, subtype: "Bear", role: "beast", tsMoves: ["maul", "trample"] }, "cave_mother");
   card(3, 3, "tl_feral_spring", "spell", "Feral Spring", 0, 0, 0, "Every beast that arrived this turn is ready again and gains +2 Attack this turn.", { rw: { ops: [["custom", "tlFeralSpring"]] } }, "stampede");
   card(4, 3, "tl_alpha", "unit", "Alpha of Alphas", 4, 4, 5, "Wolf. Wolves you deploy arrive ready and with +1/+1.", { beast: true, wolf: true, subtype: "Wolf", role: "beast", tsAlpha: true }, "packmaster");
-  card(5, 3, "tl_bear_king", "spell", "The Bear King's Roar", 2, 0, 0, "Your strongest bear hits every enemy unit for its Attack.", { rw: { ops: [["custom", "tlBearKing"]] } }, "bear_fury");
+  card(5, 3, "tl_bear_king", "spell", "The Bear King's Roar", 2, 0, 0, "Every enemy unit with less Attack than your strongest bear skips its next attack.", { rw: { ops: [["custom", "tlBearKing"]] } }, "bear_fury");
   card(6, 3, "tl_endless_hunt", "unit", "Hunt Without End", 3, 3, 3, "Charge. Hunt. Each kill: +2 Attack for this battle.", { beast: true, role: "beast", charge: true, entry: "ready", hunt: true, tsEndless: true }, "shadow_lynx");
-  card(7, 3, "tl_horn", "spell", "The Beastmaster's Horn", 2, 0, 0, "Every beast of yours hits the enemy across from it (or the commander) for its Attack.", { rw: { ops: [["custom", "tlHorn"]] } }, "white_stag");
+  card(7, 3, "tl_horn", "spell", "The Beastmaster's Horn", 1, 0, 0, "For the rest of the battle, your beasts count as standing next to every Handler you have. Draw a Handler. Exhaust.", { exhaust: true, tsRule: "The Beastmaster’s Horn", rw: { ops: [["custom", "bkRule", "tl_horn"], ["tutor", "handler", 1]] } }, "white_stag");
 
   // which Toll cards are unlocked (first win at their Toll); the rest stay out of every pool
   function syncCards() {
@@ -314,15 +321,21 @@
   X.tlEveryArm = () => { const twice = (window.tsWingsRoles?.() || 0) >= 5; live().forEach((u) => hitAcross(u, twice ? 2 : 1)); cleanup(); };
   X.tlAllRoles = () => { B.tsAllRoles = B.turn; log("Murrow's Wings: every role takes the field."); };
   X.tlUnpaid = (ctx) => { window.tsPlaguePay?.(3, ctx); B.enemy -= Number(B.tsBloodPaid) || 0; log("The Unpaid Debt comes due: " + (Number(B.tsBloodPaid) || 0) + " damage."); };
-  X.tlDoubleRot = () => liveFoes().forEach((f) => { if (f.tsRot > 0) window.tsAddRot?.(f, f.tsRot); });
+  // The Plague Pit: everyone standing falls in now, everyone who arrives later falls in at the start of your turn
+  X.tlPit = () => { B.tsPit = (B.tsPit || 0) + 2; liveFoes().forEach((f) => { f.tsPitSeen = true; window.tsAddRot?.(f, 2); }); };
+  const pitTurn = () => { if (B?.tsPit) liveFoes().filter((f) => !f.tsPitSeen).forEach((f) => { f.tsPitSeen = true; window.tsAddRot?.(f, B.tsPit); }); };
   X.tlFaraday = (ctx) => { window.tsPlaguePay?.(10, ctx); live().forEach((u) => temp(u, 4)); };
   X.tlDoubleArmor = () => live().forEach((u) => armor(u, u.armor || 0));
   X.tlGraveOath = () => live().filter((u) => u.hp < u.max).forEach((u) => { u.atk += 2; pop(u, true, "+2"); });
   X.tlHallHeads = () => { const n = live().reduce((s, u) => s + (window.tsTrophies?.(u) || 0), 0); B.enemy -= 2 * n; log("The Hall of Heads: " + 2 * n + " damage to the commander."); };
   X.tlBloodMoon = () => { const w = live().filter(isWolf); w.forEach((u) => temp(u, w.length)); };
   X.tlFeralSpring = () => live().filter((u) => isBeast(u) && u.tsArrTurn === B.turn).forEach((u) => { u.ready = true; temp(u, 2); });
-  X.tlBearKing = () => { const b = live().filter(isBear).sort((a, c) => effectiveAttack(c) - effectiveAttack(a))[0]; if (b) { const a = effectiveAttack(b); liveFoes().forEach((f) => tsDamageUnit(f, a)); cleanup(); } };
-  X.tlHorn = () => { live().filter(isBeast).forEach((u) => hitAcross(u)); cleanup(); };
+  X.tlBearKing = () => {
+    const best = Math.max(0, ...live().filter(isBear).map((u) => effectiveAttack(u)));
+    const cowed = liveFoes().filter((f) => (typeof enemyAttack === "function" ? enemyAttack(f) : f.atk) < best);
+    cowed.forEach((f) => { f.tsSnared = true; pop(f, false, "Cowed"); });
+    log("The Bear King roars: " + cowed.length + " enemy unit" + (cowed.length === 1 ? "" : "s") + " will not attack.");
+  };
 
   const has = (flag) => live().filter((u) => cd(u)[flag]);
   TS_EVENTS.on("unit:deployed", ({ unit: u }) => {
@@ -352,6 +365,12 @@
           if (add > 0) { grow(u, add, add); u.tsHundredthSeen = n; }
         }
       } else {
+        // The Old Sow-Bear eats what she kills
+        const k = d.tsKiller;
+        if (k && k.hp > 0 && cd(k).tsSow && B.allies.includes(k)) {
+          k.hp = k.max; pop(k, true, "Fed");
+          live().filter((u) => u !== k && isBear(u)).forEach((u) => { grow(u, 1); pop(u, true, "+1 Attack"); });
+        }
         // Hunt Without End: whoever lands the kill, the hunter feeds if it's on the field
         for (const u of has("tsEndless")) if (u.tsLastAtk === B.turn || u.ready === false) { u.atk += 2; pop(u, true, "+2"); break; }
       }
@@ -369,6 +388,17 @@
       if (hit) cleanup();
     } catch (e) { console.warn("ts-tolls turn", e); }
   });
+  TS_EVENTS.on("turn:start", pitTurn);
+  // The One Who Refuses: your captain pays, and it stays
+  const priorCleanT = cleanup;
+  window.cleanup = cleanup = function () {
+    try {
+      for (const u of B?.allies || []) if (u.hp <= 0 && cd(u).tsRefuses && !u.sacrificed && !u.rwDeathDone && B.hp > 5) {
+        B.hp -= 5; u.hp = Math.min(5, u.max); pop(u, true, "Refuses"); log((cd(u).name || "It") + " refuses to die. Your captain pays 5 health.");
+      }
+    } catch (e) { console.warn("ts-tolls refuses", e); }
+    return priorCleanT.apply(this, arguments);
+  };
   // blood paid → Red Communion
   let paidSeen = 0;
   const communion = () => {
@@ -389,7 +419,7 @@
     if (!B || !u || foe || !B.allies.includes(u)) return a;
     if (has("tsHoldsAll").length) a += Number(u.tsHeld) || 0;
     if (cd(u).tsDuellist && window.tsAlone?.(u)) a += window.tsTrophies?.(u) || 0;
-    if (has("tsFBanner").length) a += Math.floor((u.armor || 0) / 3);
+    if (has("tsFBanner").length) a += Math.floor((u.armor || 0) / 2);
     return a;
   };
   window.effectiveAttack = effectiveAttack;

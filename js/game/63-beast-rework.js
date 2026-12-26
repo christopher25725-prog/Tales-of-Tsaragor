@@ -34,7 +34,7 @@
   const isBear = (u) => (cd(u).subtype || C[u?.id]?.subtype) === "Bear";
   const isHandler = (u) => !!(cd(u).handler || cd(u).role === "handler");
   const adj = (u) => live().filter((x) => x !== u && Math.abs((x.slot ?? -9) - (u.slot ?? 9)) === 1);
-  const handlersBeside = (u) => adj(u).filter(isHandler);
+  const handlersBeside = (u) => (B?.tsBig?.tl_horn ? live().filter((x) => x !== u) : adj(u)).filter(isHandler); // the Beastmaster's Horn: every Handler counts
   const noHandler = () => !live().some(isHandler);
   const across = (u) => liveFoes().find((f) => f.slot === u?.slot) || null;
   const besideOf = (f) => liveFoes().filter((x) => x !== f && Math.abs(x.slot - f.slot) === 1);
@@ -101,6 +101,7 @@
     if (a.draw && t.hp <= 0) draw(a.draw);
   };
   X.bCallPups = (ctx, a = {}) => summonPup(a.n || 1, a.atk || 0);
+  X.bAntlers = (ctx, n) => adj(ctx.self).filter(isBeast).forEach((u) => { u.atk += n; u.rwTemp = (u.rwTemp || 0) + n; pop(u, true, "+" + n); });
   X.bLitter = (ctx, a = {}) => {
     const s = ctx.self;
     if (!s) return;
@@ -315,9 +316,9 @@
   P("raven", "flock", { name: "Carrion Flock", cost: 1, atk: 2, hp: 1, ...WILD, subtype: "Raven", entry: "ready", tsHitRun: true, text: "Untamed. Charge. Pounce. Hit and Run. Death: draw a card.", rw: { death: [["draw", 1]] }, keep: "flock" });
   P("raven", "scout", { name: "Scout Raven", cost: 1, atk: 2, hp: 1, ...WILD, subtype: "Raven", entry: "ready", tsHitRun: true, text: "Untamed. Charge. Pounce. Hit and Run. Deploy: draw a card.", rw: { deploy: [["draw", 1]] }, keep: "scout" });
 
-  unitBase("ts_cap_34", { name: "Wildhorn Stag", cost: 3, atk: 4, hp: 3, ...WILD, subtype: "Stag", entry: "ready", ...RAR("uncommon"), text: "Untamed. Charge. Pounce." });
-  P("ts_cap_34", "great", { name: "Great Wildhorn", cost: 3, atk: 5, hp: 4, ...WILD, subtype: "Stag", entry: "ready", text: "Untamed. Charge. Pounce.", keep: "great" });
-  P("ts_cap_34", "runner", { name: "Wildhorn Runner", cost: 3, atk: 4, hp: 3, ...WILD, subtype: "Stag", entry: "ready", tsHitRun: true, text: "Untamed. Charge. Pounce. Hit and Run.", keep: "runner" });
+  unitBase("ts_cap_34", { name: "Wildhorn Stag", cost: 3, atk: 4, hp: 3, ...WILD, subtype: "Stag", entry: "ready", ...RAR("uncommon"), text: "Untamed. Charge. Pounce. Deploy: beasts next to it gain +2 Attack this turn.", rw: { deploy: [["custom", "bAntlers", 2]] } });
+  P("ts_cap_34", "great", { name: "Great Wildhorn", cost: 3, atk: 5, hp: 4, ...WILD, subtype: "Stag", entry: "ready", text: "Untamed. Charge. Pounce. Deploy: beasts next to it gain +2 Attack this turn.", rw: { deploy: [["custom", "bAntlers", 2]] }, keep: "great" });
+  P("ts_cap_34", "runner", { name: "Wildhorn Runner", cost: 3, atk: 4, hp: 3, ...WILD, subtype: "Stag", entry: "ready", tsHitRun: true, text: "Untamed. Charge. Pounce. Hit and Run. Deploy: beasts next to it gain +2 Attack this turn.", rw: { deploy: [["custom", "bAntlers", 2]] }, keep: "runner" });
 
   unitBase("shadow_lynx", { name: "Shadow Lynx", cost: 2, atk: 3, hp: 2, ...WILD, subtype: "Lynx", entry: "ready", tsHitRun: true, ...RAR("common"), text: "Untamed. Charge. Pounce. Hit and Run." });
   P("shadow_lynx", "ghost", { name: "Ghost Lynx", cost: 2, atk: 4, hp: 2, ...WILD, subtype: "Lynx", entry: "ready", tsHitRun: true, text: "Untamed. Charge. Pounce. Hit and Run." });
@@ -347,9 +348,9 @@
   P("ts_cap_35", "frenzy", SP({ name: "Frenzy of the Wild", cost: 2, text: "Give all beasts +2 Attack this turn (+4 if you control no Handler) and ready them.", rw: { ops: [["custom", "bWildBuff", { temp: 4, small: 2, ready: true }]] }, keep: "frenzy" }));
   P("ts_cap_35", "surge", SP({ name: "Untamed Surge", cost: 1, text: "Give all beasts +1 Attack this turn; +3 if you control no Handler.", rw: { ops: [["custom", "bWildBuff", { temp: 3, small: 1 }]] }, keep: "surge" }));
 
-  spellBase("tracking", { name: "Follow the Tracks", cost: 1, ...RAR("common"), text: "Draw a beast and a Handler from your draw or discard pile.", rw: { ops: [["tutor", "beast", 1], ["tutor", "handler", 1]] } });
-  P("tracking", "fresh", SP({ name: "Fresh Tracks", cost: 1, text: "Draw a beast and a Handler from your draw or discard pile, then draw a card.", rw: { ops: [["tutor", "beast", 1], ["tutor", "handler", 1], ["draw", 1]] }, keep: "fresh" }));
-  P("tracking", "quick", SP({ name: "Wild Tracks", cost: 1, text: "Draw two beasts from your draw or discard pile.", rw: { ops: [["tutor", "beast", 2]] }, keep: "quick" }));
+  spellBase("tracking", { name: "Follow the Tracks", cost: 1, ...RAR("common"), text: "Draw two beasts and a Handler from your draw or discard pile.", rw: { ops: [["tutor", "beast", 2], ["tutor", "handler", 1]] } });
+  P("tracking", "fresh", SP({ name: "Fresh Tracks", cost: 1, text: "Draw two beasts and a Handler from your draw or discard pile, then draw a card.", rw: { ops: [["tutor", "beast", 2], ["tutor", "handler", 1], ["draw", 1]] }, keep: "fresh" }));
+  P("tracking", "quick", SP({ name: "Wild Tracks", cost: 1, text: "Draw three beasts from your draw or discard pile.", rw: { ops: [["tutor", "beast", 3]] }, keep: "quick" }));
 
   /* ════════ 3. the rules ════════ */
   const gangFor = (w) => {

@@ -186,11 +186,11 @@
     after() {
       const v = document.querySelector("#app section.battle .player-vitals");
       if (!v) return;
-      const ids = Object.keys(B?.tsBig || {}).filter((k) => RULE[k]);
+      const ids = Object.keys(B?.tsBig || {}).filter((k) => RULE[k] || C[k]?.tsRule);
       let el = v.querySelector(".tsbk-on");
       if (!ids.length) { el?.remove(); return; }
       if (!el) { el = document.createElement("div"); el.className = "tsbk-on"; v.appendChild(el); }
-      const h = ids.map((k) => `<span title="${C[k].text.replace(/"/g, "&quot;")}">${RULE[k]}</span>`).join("");
+      const h = ids.map((k) => `<span title="${C[k].text.replace(/"/g, "&quot;")}">${RULE[k] || C[k].tsRule}</span>`).join("");
       if (el.innerHTML !== h) el.innerHTML = h;
     },
   });

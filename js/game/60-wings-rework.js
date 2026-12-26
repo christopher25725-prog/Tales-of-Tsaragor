@@ -433,7 +433,7 @@
 
   unitBase("ts_cap_0", { name: "Shieldwall Sergeant", cost: 3, atk: 2, hp: 5, role: "support", ...RAR("uncommon"),
     text: "At the start of your turn, allies next to it gain 1 Armor, 2 if they held their field.", rw: { turn: [["custom", "wShieldwall", { held: 2 }]] } });
-  P("ts_cap_0", "medic", { name: "Field Medic", cost: 3, atk: 2, hp: 6, text: "At the start of your turn, allies next to it heal 2 and gain 1 Armor, 2 if they held their field.", rw: { turn: [["custom", "wShieldwall", { held: 2, heal: 2 }]] }, keep: "medic" });
+  P("ts_cap_0", "medic", { name: "Shieldwall Surgeon", cost: 3, atk: 2, hp: 6, text: "At the start of your turn, allies next to it heal 2 and gain 1 Armor, 2 if they held their field.", rw: { turn: [["custom", "wShieldwall", { held: 2, heal: 2 }]] }, keep: "medic" });
   P("ts_cap_0", "organizer", { name: "Shieldwall Organizer", cost: 2, atk: 1, hp: 5, text: "At the start of your turn, allies next to it gain 1 Armor, 2 if they held their field. Combined Arms (4): every ally does.", rw: { turn: [["custom", "wShieldwall", { held: 2, allAt: 4 }]] }, keep: "organizer" });
 
   spellBase("ts_cap_2", { name: "Hold the Line", cost: 2, ...RAR("uncommon"),

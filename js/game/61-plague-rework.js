@@ -123,7 +123,7 @@
         if (C[B.discard[j]]?.type === "unit" && B.allies.length < 6) { summon(B.discard.splice(j, 1)[0]); break; }
   };
   X.pLastRites = (ctx, a) => {
-    draw(fallen() >= 3 ? 2 : 1);
+    draw(fallen() >= 3 ? 3 : 2);
     if (a?.heal) B.hp = Math.min(R.max, B.hp + a.heal);
     if (a?.ritual) X.ritualPlus?.(ctx, a.ritual);
   };
@@ -299,9 +299,9 @@
   P("return", "again", SP({ name: "Rise Again", cost: 3, text: "Deploy the two most recent units in your discard pile.", rw: { ops: [["returnUnits", 2]] }, keep: "again" }));
   P("return", "fallen", SP({ name: "Return of the Fallen", cost: 2, text: "Deploy the most recent unit in your discard pile; Fallen (4): the two most recent.", rw: { ops: [["custom", "pReturn", { small: 1, big: 2, at: 4 }]] }, keep: "unholy" }));
 
-  spellBase("last_rites", { name: "Last Rites", cost: 0, target: "ally", ...RAR("common"), text: "Sacrifice an ally. Draw a card; Fallen (3): draw 2.", rw: { ops: [["custom", "sac"], ["custom", "pLastRites", {}]] } });
-  P("last_rites", "final", SP({ name: "Final Rites", cost: 0, target: "ally", text: "Sacrifice an ally. Draw a card (2 with Fallen (3)) and heal your captain for 2.", rw: { ops: [["custom", "sac"], ["custom", "pLastRites", { heal: 2 }]] } }));
-  P("last_rites", "red", SP({ name: "Red Rites", cost: 0, target: "ally", text: "Sacrifice an ally. Draw a card (2 with Fallen (3)); your next damaging ritual this turn deals +2.", rw: { ops: [["custom", "sac"], ["custom", "pLastRites", { ritual: 2 }]] } }));
+  spellBase("last_rites", { name: "Last Rites", cost: 0, target: "ally", ...RAR("common"), text: "Sacrifice an ally. Draw 2 cards; Fallen (3): draw 3.", rw: { ops: [["custom", "sac"], ["custom", "pLastRites", {}]] } });
+  P("last_rites", "final", SP({ name: "Final Rites", cost: 0, target: "ally", text: "Sacrifice an ally. Draw 2 cards (3 with Fallen (3)) and heal your captain for 2.", rw: { ops: [["custom", "sac"], ["custom", "pLastRites", { heal: 2 }]] } }));
+  P("last_rites", "red", SP({ name: "Red Rites", cost: 0, target: "ally", text: "Sacrifice an ally. Draw 2 cards (3 with Fallen (3)); your next damaging ritual this turn deals +2.", rw: { ops: [["custom", "sac"], ["custom", "pLastRites", { ritual: 2 }]] } }));
 
   unitBase("bone_choir", { name: "Bone Choir", cost: 3, atk: 2, hp: 4, ...RAR("uncommon"), tsChoir: 6, text: "Has +1 Attack for each of your units fallen this battle (up to +6)." });
   P("bone_choir", "dead", { name: "Choir of the Dead", cost: 3, atk: 2, hp: 5, guard: true, tsChoir: 6, text: "Guard. Has +1 Attack for each of your units fallen this battle (up to +6)." });
