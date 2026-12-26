@@ -525,7 +525,7 @@
   /* ── the twelve crimson cards, one per captain ── */
   const custom = (window.TS_RW_CUSTOM ??= {});
   const allies = () => live(B?.allies);
-  custom.crimTempAll = (ctx, n) => allies().forEach((u) => { u.atk += n; (B.tsCrimTemp ||= []).push([u, n]); });
+  custom.crimTempAll = (ctx, n) => allies().forEach((u) => { u.atk += n; u.rwTemp = (u.rwTemp || 0) + n; });
   custom.crimGrowAll = (ctx, n) => allies().forEach((u) => (u.atk += n));
   custom.crimHurtAllies = (ctx, n) => allies().forEach((u) => tsDamageUnit(u, n));
   custom.crimReadyAll = () => allies().forEach((u) => (u.ready = true));

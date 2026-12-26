@@ -1587,7 +1587,11 @@
    ════════════════════════════════════════════════════════════════════ */
 /* Player-selected targets for single-target armor and positions for spell-created allies. */
 (function () {
-  let pending = null;
+  // the units still to be placed live in the battle, so a reload in the middle of placing keeps them
+  const wait = {
+    get list() { return B?.tsPending || null; },
+    set list(v) { if (!B) return; if (v) B.tsPending = v; else delete B.tsPending; },
+  };
   const basePlay = play,
     baseAlly = allyTarget,
     
@@ -1604,18 +1608,18 @@
     "ringBells",
   ]);
   function openPlacement(ids, label) {
-    pending = { ids: ids.filter(Boolean), label };
-    if (!pending.ids.length) {
-      pending = null;
+    wait.list = { ids: ids.filter(Boolean), label };
+    if (!wait.list.ids.length) {
+      wait.list = null;
       renderBattle();
       return;
     }
     renderBattle();
   }
   function finish() {
-    if (!pending) return;
-    const name = pending.label;
-    pending = null;
+    if (!wait.list) return;
+    const name = wait.list.label;
+    wait.list = null;
     addLog("Played " + name);
     if (typeof afterRitual === "function") afterRitual();
     cleanup();
@@ -1623,17 +1627,17 @@
   }
   window.tsOpenPlacement = openPlacement;
   window.tsPickSummonSlot = function (slot) {
-    if (!B || !pending) return;
+    if (!B || !wait.list) return;
     if (B.allies.some((u) => u.slot === slot) || slot < 0 || slot >= 6)
       return toast("Choose an empty position.");
-    const id = pending.ids.shift();
+    const id = wait.list.ids.shift();
     tsRequestedSlot = slot;
     try {
       summon(id);
     } finally {
       tsRequestedSlot = null;
     }
-    if (!pending.ids.length || B.allies.length >= 6) {
+    if (!wait.list.ids.length || B.allies.length >= 6) {
       finish();
       return;
     }
@@ -1641,7 +1645,7 @@
   };
   play = function (i) {
     if (!B || !B.hand?.[i]) return basePlay(i);
-    if (pending) return toast("Place the summoned creatures first.");
+    if (wait.list) return toast("Place the summoned creatures first.");
     const c = C[B.hand[i]];
     if (c.effect === "armor") {
       if (c.cost > B.energy) return toast("Not enough energy.");
@@ -1669,7 +1673,7 @@
         .filter((role) => ["infantry", "archer", "cavalry", "support"].includes(role));
       const count = c.effect === "cityCouncil" ? Math.min(3, new Set(roles).size) : roles.length;
       ids = Array(Math.min(count, 6 - B.allies.length)).fill(
-        c.effect === "cityCouncil" ? "trained:recruit:farmer" : "trained:recruit:militia",
+        c.effect === "cityCouncil" ? "recruit" : "trained:recruit:militia",
       );
       if (!ids.length) return toast("You need a soldier and an empty field.");
     }
@@ -1728,12 +1732,12 @@
     return baseAlly(i);
   };
   tsSelectDeployment = function (slot) {
-    if (pending) return window.tsPickSummonSlot(slot);
+    if (wait.list) return window.tsPickSummonSlot(slot);
     return baseSelect(slot);
   };
   TS_RENDER.battle.step("targeted-armor-summons-fix", {
     after() {
-    if (!B || !pending) return;
+    if (!B || !wait.list) return;
     const board = document.querySelector(".allied-formation");
     if (!board) return;
     // The active battle renderer uses DIV.formation-slot.vacant, not
@@ -1753,7 +1757,7 @@
         "if(event.key==='Enter'||event.key===' '){event.preventDefault();tsPickSummonSlot(" + slot + ")}",
       );
       cell.innerHTML = "<span>✣</span><small>Deploy here</small>";
-      cell.title = "Place " + (C[pending.ids[0]]?.name || "summoned unit") + " here";
+      cell.title = "Place " + (C[wait.list.ids[0]]?.name || "summoned unit") + " here";
     });
     // Use the same highlighted formation cells as ordinary unit deployment.
     // Keep instructions in the existing battlebar instead of a floating popup
@@ -1762,9 +1766,9 @@
     if (hint)
       hint.textContent =
         "Select a glowing empty position for " +
-        (C[pending.ids[0]]?.name || "the summoned unit") +
+        (C[wait.list.ids[0]]?.name || "the summoned unit") +
         " (" +
-        pending.ids.length +
+        wait.list.ids.length +
         " remaining).";
   }
   });

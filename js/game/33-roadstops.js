@@ -128,8 +128,10 @@
         btn("Share their fire · heal 8", "tsStop('rivals','fire')"),
       act: {
         trade() {
-          const other = rnd([0, 1, 2, 3].filter((c) => c !== R.company));
-          const ids = shuffle(REWARDS[other].filter((id) => C[id] && !tsNamedOwned?.(id))).slice(0, 3);
+          const { other, ids } = tsStopOffer("trade", () => {
+            const other = rnd([0, 1, 2, 3].filter((c) => c !== R.company));
+            return { other, ids: shuffle(REWARDS[other].filter((id) => C[id] && !tsNamedOwned?.(id))).slice(0, 3) };
+          });
           if (!ids.length) return toast("They've nothing to trade.");
           // 52-road-picks shows both sides at once; the old two-step pickers stay as the fallback
           if (window.tsTradeView?.(`${CO[other].name}`, ids, (i, id) => {
@@ -177,7 +179,7 @@
         btn("Wish him luck", "tsStop('sergeant','leave')"),
       act: {
         hire() {
-          const ids = [...new Set([seasoned(), seasoned(), seasoned()].filter(Boolean))].slice(0, 2);
+          const ids = tsStopOffer("veterans", () => [...new Set([seasoned(), seasoned(), seasoned()].filter(Boolean))].slice(0, 2));
           if (!ids.length) return toast("He's got nobody left.");
           pick("What's left of his company", ids, (id) => { R.gold -= 35; addCard(id); done(`${C[id].name} signs on. They already know the drill. (−35 gold)`); });
         },

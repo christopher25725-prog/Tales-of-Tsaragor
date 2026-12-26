@@ -64,8 +64,8 @@
     x.tsGold || x.tsGoldOffer || x.tsRed || x.tsGreyCloaks || x.tsShepCart || x.tsShepMeet || x.tsShepGate || x.tsMsgMeet || x.tsMsgHorse ||
     x.tsMsgLetter || x.tsGraveNode || x.tsJob || x.type === "boss" || x.type === "camp" || x.type === "shop";
   // one node in rows [a, b) of the current act, preferring the given type
-  function mark(a, b, type, fields) {
-    const rows = R.route.slice(a, b).flat().filter((x) => !x.done && !special(x));
+  function mark(a, b, type, fields, ok = () => true) {
+    const rows = R.route.slice(a, b).flat().filter((x) => !x.done && !special(x) && ok(x));
     const n = rnd(rows.filter((x) => x.type === type)) || rnd(rows.filter((x) => x.type === "event" || x.type === "battle"));
     if (!n) return null;
     if (type === "event" && n.type !== "event") n.type = "event";
@@ -76,6 +76,13 @@
     return n;
   }
   window.tsJobMark = mark;
+  // every stop you can still get to from this one, following the roads on the map
+  function ahead(n) {
+    const out = new Set([n]);
+    for (const row of R.route.slice(n.row + 1)) for (const x of row) if ((R.route[n.row + 1] === row ? [n] : R.route[x.row - 1]).some((p) => out.has(p) && routeConnected(p.lane, x))) out.add(x);
+    out.delete(n);
+    return out;
+  }
   tsMapMark({
     when: (n) => !!n.tsJobMark, cls: (n) => ["tsj-node", "tsj-" + (JOBS[n.tsJob]?.patron || "job")],
     glyph: (n) => n.tsJobMark.icon, name: (n) => n.tsJobMark.name, title: (n) => n.tsJobMark.title || "",
@@ -149,8 +156,12 @@
     accept() {
       begin("stravos", 1);
       R.tsStravos = { clues: 0 };
-      mark(2, 5, "event", { tsJob: "stravos1", tsClue: 0, tsJobMark: { icon: "✒", name: "The Escort's Trail", title: "A sign of Wren's missing escort" } });
-      mark(5, 9, "event", { tsJob: "stravos1", tsClue: 1, tsJobMark: { icon: "✒", name: "The Escort's Trail", title: "A sign of Wren's missing escort" } });
+      // both stops must lie on one road, or the trail can't be followed to its end
+      const open = (x) => !x.done && !special(x) && (x.type === "event" || x.type === "battle");
+      const second = (n) => { const to = ahead(n); return R.route.slice(5, 9).flat().filter((x) => open(x) && to.has(x)); };
+      const first = mark(2, 5, "event", { tsJob: "stravos1", tsClue: 0, tsJobMark: { icon: "✒", name: "The Escort's Trail", title: "A sign of Wren's missing escort" } }, (n) => second(n).length > 0) ||
+        mark(1, 8, "event", { tsJob: "stravos1", tsClue: 0, tsJobMark: { icon: "✒", name: "The Escort's Trail", title: "A sign of Wren's missing escort" } }, (n) => R.route.slice(n.row + 1, 9).flat().some((x) => open(x) && ahead(n).has(x)));
+      mark(first && !second(first).length ? first.row + 1 : 5, 9, "event", { tsJob: "stravos1", tsClue: 1, tsJobMark: { icon: "✒", name: "The Escort's Trail", title: "A sign of Wren's missing escort" } }, first ? (x) => ahead(first).has(x) : undefined);
     },
     progress: () => R.tsStravos?.clues || 0,
     stop(a) {
@@ -310,7 +321,7 @@
     label: `THE SEALED WAGONS · ${["I", "II", "III"][n - 1]}`,
     quote: () => wrenQuote(n),
     chain: n === 1 ? "A chain of three. The best pay on the road, and every stage adds Corruption." : n === 2 ? "Part two of three." : "The last part.",
-    fail() { if (!W().opened) failed("wren"); },
+    fail() { if (W().wagon === "riding") W().wagon = "missed"; if (!W().opened) failed("wren"); }, // a missed drop-off: the wagon leaves your line
   });
 
   // the wagon: rides in your formation until the drop-off, and can't fight

@@ -196,6 +196,7 @@
     const c = trinketPrice(id);
     if (R.gold < c) return;
     R.gold -= c;
+    window.tsSpentAtShop?.(c);
     gain(id);
     save();
     shop();

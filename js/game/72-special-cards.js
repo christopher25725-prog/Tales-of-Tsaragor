@@ -72,7 +72,7 @@
   const X = (window.TS_RW_CUSTOM ??= {});
   X.xRolesTemp = (ctx) => X.crimTempAll?.(ctx, Math.max(1, Math.min(4, roles())));
   X.xFeverDrill = () => live().forEach((u) => {
-    if (held(u) >= 2) { u.atk += 1; (B.tsCrimTemp ||= []).push([u, 1]); }
+    if (held(u) >= 2) { u.atk += 1; u.rwTemp = (u.rwTemp || 0) + 1; }
     else tsDamageUnit(u, 1);
   });
   X.xPay = (ctx, n) => window.tsPlaguePay?.(n, ctx);

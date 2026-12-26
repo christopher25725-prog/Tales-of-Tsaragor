@@ -1260,6 +1260,12 @@
     R.tsSpend = R.tsSpend?.act === R.act ? R.tsSpend : { act: R.act, all: 0, shop: 0 };
     R.tsSpend.all += n;
   }
+  // gold paid at a merchant for anything but a card (buy() counts itself): trinkets, services
+  window.tsSpentAtShop = function (n) {
+    spent(n);
+    R.tsSpend.shop += n;
+    riteEvent("buy");
+  };
   const inDeck = (b) => R.deck.includes(b);
   const anyForm = (b) => R.deck.some((id) => baseCardId(id) === b);
   const capName = () => CO[R.company]?.caps?.[R.captain]?.[0] || "";
@@ -1330,6 +1336,8 @@
     C[key].hp = 9 + s.stitched.hp;
     C[key].text = "Guard. Stitch. Carries " + s.stitched.names.join(" and ") + " (+" + s.stitched.atk + "/+" + s.stitched.hp + ").";
   }
+
+  window.tsSyncColossus = syncColossus; // 98e: again after a reload, before a saved battle comes back
 
   // which next-act/this-act setups each elite needs when they join or when an act starts
   function onJoin(b) {

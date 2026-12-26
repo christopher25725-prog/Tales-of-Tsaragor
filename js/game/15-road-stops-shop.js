@@ -27,6 +27,14 @@
     save();
     beginBattle();
   }
+  // what a stop has to offer is rolled once: closing the window and coming back shows the same cards
+  window.tsStopOffer = function (key, roll) {
+    const a = A();
+    if (!a) return roll();
+    const all = (a.tsOffers ??= {});
+    if (!all[key]) { const o = roll(); if (Array.isArray(o) && !o.length) return o; all[key] = o; save(); }
+    return all[key];
+  };
   function picker(title, ids, onpick, note = "") {
     window.__tsRoadPick = onpick;
     modal(
@@ -75,7 +83,7 @@
       act: {
         candle() { R.gold -= 15; R.hp = Math.min(R.max, R.hp + 15); done("The candle gutters, and the ache in your bones eases. (+15 health)"); },
         bleed() {
-          const ids = cardChoices(true);
+          const ids = tsStopOffer("saint", () => cardChoices(true));
           if (!ids.length) return toast("The saint has nothing to give.");
           picker("The saint answers", ids, (id) => { hurt(8); addCard(id); done("Your blood darkens the stone. " + C[id].name + " joins the company. (−8 health)"); }, "Choose one. The blood is paid when you choose.");
         },
@@ -162,7 +170,7 @@
           showInnTraining();
         },
         hire() {
-          const ids = [...new Set([...cardChoices(false), ...cardChoices(false)])].slice(0, 4);
+          const ids = tsStopOffer("recruits", () => [...new Set([...cardChoices(false), ...cardChoices(false)])].slice(0, 4));
           picker("The sergeant's last recruits", ids, (id) => { R.gold -= 20; addCard(id); done(C[id].name + " joins the company. (−20 gold)"); });
         },
         rest() { R.hp = Math.min(R.max, R.hp + 5); done("An afternoon in the shade. (+5 health)"); },
@@ -177,7 +185,7 @@
         btn("Move on", "tsRoad('market','leave')"),
       act: {
         buy() {
-          const ids = cardChoices(true);
+          const ids = tsStopOffer("tarp", () => cardChoices(true));
           if (!ids.length) return toast("Nothing rare today.");
           picker("Under the tarp", ids, (id) => { R.gold -= 45; addCard(id); done(C[id].name + " changes hands. (−45 gold)"); });
         },
@@ -378,6 +386,7 @@
 
   function pay(n) {
     R.gold -= n;
+    window.tsSpentAtShop?.(n);
     R.journal.push("Paid the merchant " + n + " gold.");
   }
   window.tsShopService = function (key) {
