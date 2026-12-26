@@ -159,12 +159,12 @@
   path("ts_elite_rusk", "last", "Rusk, the Last Levy", 2, 1, 3, "Deploy: add 2 Recruits to your hand. Whenever an allied Recruit dies, Rusk gains +1/+1 and deals 1 damage to the enemy captain.", {},
     "Never paid: 6 of your Recruits fall in one battle you win.", "“Nobody paid them either. I'll carry them now.”");
 
-  base("ts_elite_hessa", "Hessa", { cost: 2, atk: 3, hp: 3 }, "Sneak. Deploy: the enemy's next wave arrives with −1 Attack.", { tsSneak: true });
-  path("ts_elite_hessa", "crows", "Hessa, Mistress of Crows", 2, 3, 3, "Sneak. Deploy: summon two Ravens and reveal every fog stop on the map.", { tsSneak: true },
+  base("ts_elite_hessa", "Hessa", { cost: 2, atk: 3, hp: 3 }, "Charge. Sneak. Deploy: the enemy's next wave arrives with −1 Attack.", { tsSneak: true });
+  path("ts_elite_hessa", "crows", "Hessa, Mistress of Crows", 2, 3, 3, "Charge. Sneak. Deploy: summon two Ravens and reveal every fog stop on the map.", { tsSneak: true },
     "Rite · Choose the hunt: at the start of the next act you pick its boss. Beat it with Hessa on the field.", "“My crows found it for you. My crows will feast on it.”");
-  path("ts_elite_hessa", "trail", "Hessa, Trail-Sister", 2, 3, 3, "Sneak. Deploy: your beasts gain Sneak and +1 Attack this turn.", { tsSneak: true },
+  path("ts_elite_hessa", "trail", "Hessa, Trail-Sister", 2, 3, 3, "Charge. Sneak. Deploy: your beasts gain Sneak and +1 Attack this turn.", { tsSneak: true },
     "Hunting trails: win a battle with Hessa and Nara Fen on the field.", "“Nara showed me the old trails. The pack follows them now.”");
-  path("ts_elite_hessa", "fog", "Hessa, the Fogwalker", 2, 3, 4, "Sneak. Whenever she attacks, draw a card.", { tsSneak: true },
+  path("ts_elite_hessa", "fog", "Hessa, the Fogwalker", 2, 3, 4, "Charge. Sneak. Whenever she attacks, draw a card.", { tsSneak: true },
     "Into the fog: visit 4 fog stops in one act.", "“Fog is just a map no one else can read.”");
 
   base("ts_elite_bram", "Bram", { cost: 3, atk: 4, hp: 4 }, "Last Stand: attacks twice. Desertion.", { tsLS: 1, tsDesert: true });
@@ -273,7 +273,7 @@
   path("ts_elite_motherwax", "wick", "Mother Wax, the Wick", 2, 3, 5, "Candles (up to 3, +2 Health). Death: all allies gain +2/+2 for each lit candle.", {},
     "The wick: win 3 battles with all 3 candles lit at the end.", "“When I burn out, I burn for all of you.”");
 
-  base("ts_elite_othren", "Othren", { cost: 5, atk: 8, hp: 9 }, "Stitch: on Deploy you may sacrifice an adjacent ally; Othren gains its Attack and Health.");
+  base("ts_elite_othren", "Othren", { cost: 5, atk: 8, hp: 9, guard: false }, "Stitch: on Deploy you may sacrifice an adjacent ally; Othren gains its Attack and Health.");
   path("ts_elite_othren", "colossus", "Othren, the Stitched Colossus", 5, 8, 9, "Guard. Stitch.", { guard: true },
     "Rite · The great stitching: at an Inn he stitches two unit cards from your deck into himself. Both are gone; he keeps their stats.", "“Two lives, one body. The procession grows.”");
   path("ts_elite_othren", "procession", "Othren, Master of the Procession", 5, 8, 10, "Stitch. Whenever another ally dies, Othren gains +1/+2.", {},
@@ -305,7 +305,7 @@
   path("ts_elite_rhett", "risen", "Rhett, the Grave-Risen", 3, 4, 6, "Rise every time he dies, not just once, with +2 Attack each time.", { tsRise: "always" },
     "Again and again: Rhett rises 4 times in one act.", "“The grave keeps sending me back. I've stopped arguing.”");
 
-  base("ts_elite_alwen", "Alwen", { cost: 2, atk: 3, hp: 5 }, "Deploy: choose a relic — +1 energy, heal your captain 4, or 2 Armor to all allies.");
+  base("ts_elite_alwen", "Alwen", { cost: 2, atk: 3, hp: 5, guard: false }, "Deploy: choose a relic — +1 energy, heal your captain 4, or 2 Armor to all allies.");
   path("ts_elite_alwen", "saint", "Alwen, Relic-Saint", 3, 3, 5, "Deploy: choose two relics. While she lives, the first tactic you play each turn costs 0.", {},
     "Rite · The offering: at an Inn, give her one of your trinkets. It is gone for good.", "“A true relic is given, never kept.”");
   path("ts_elite_alwen", "keeper", "Alwen, Keeper of Relics", 3, 3, 6, "Choose a relic on Deploy and again at the start of each of your turns.", {},
@@ -975,7 +975,7 @@
         const can = c.tsRise === "always" || ((c.tsRise === "once" || peace) && !uses[tag]);
         if (can && !d.tsToken) {
           uses[tag] = (uses[tag] || 0) + 1;
-          (B.tsRising ??= []).push({ card: K(d), slot: d.slot, origin: d.tsOrigin || d.uid, n: (d.tsRiseN || 0) + 1 });
+          window.tsHoldRise(d);
           log(nm(d) + " will rise again.");
         }
         if (base === "ts_elite_mirelle" || f.death) again = true;
@@ -1164,9 +1164,8 @@
       // Rise
       if (B.tsRising?.length) {
         for (const r0 of B.tsRising.splice(0)) {
-          if (B.allies.length >= 6) continue;
-          const at = B.discard.lastIndexOf(r0.card);
-          if (at >= 0) B.discard.splice(at, 1);
+          if (alive().length >= 6) { B.tsRising.push(r0); continue; } // no field free: it waits for the next turn
+          if (!r0.held) { const at = B.discard.lastIndexOf(r0.card); if (at >= 0) B.discard.splice(at, 1); }
           const u = silentSummon(r0.card, r0.slot);
           if (!u) continue;
           u.hp = 1;
@@ -1272,17 +1271,39 @@
     R.tsSpend.shop += n;
     riteEvent("buy");
   };
+  // a unit that will rise is in the ground, not in the discard pile: otherwise it could be drawn before it rises
+  window.tsHoldRise = function (d) {
+    const at = B.discard.lastIndexOf(K(d));
+    if (at >= 0) B.discard.splice(at, 1);
+    (B.tsRising ??= []).push({ card: K(d), slot: d.slot, origin: d.tsOrigin || d.uid, n: (d.tsRiseN || 0) + 1, held: true });
+  };
   const inDeck = (b) => R.deck.includes(b);
   const anyForm = (b) => R.deck.some((id) => baseCardId(id) === b);
   const capName = () => CO[R.company]?.caps?.[R.captain]?.[0] || "";
-  function offer(b, p, note) {
+  // pay: what the new path costs ({ gold, wages, cards: [ids], trinket }). It is taken only when the path is.
+  function offer(b, p, note, pay) {
     if (!inDeck(b)) return;
     const s = rs(b);
     if (s.done || s.declined[p]) return;
     R.tsRiteQueue = R.tsRiteQueue || [];
     if (R.tsRiteQueue.some((q) => q.b === b)) return;
-    R.tsRiteQueue.push({ b, p, note });
+    R.tsRiteQueue.push({ b, p, note, ...(pay ? { pay } : {}) });
     save();
+  }
+  const priceText = (pay) =>
+    [pay.gold && pay.gold + " gold", ...(pay.cards || []).map((id) => C[id]?.name || id), pay.trinket && (T[pay.trinket]?.name || "a trinket")].filter(Boolean).join(" and ");
+  function takePrice(q) {
+    const pay = q.pay;
+    if (!pay) return true;
+    if (pay.gold && R.gold < pay.gold) return false;
+    if (pay.trinket && !R.trinkets.includes(pay.trinket)) return false;
+    const deck = R.deck.slice();
+    for (const id of pay.cards || []) { const i = deck.indexOf(id); if (i < 0) return false; deck.splice(i, 1); }
+    if (pay.gold) { R.gold -= pay.gold; spent(pay.gold); }
+    if (pay.wages) rs(q.b).paid.push(R.active?.id);
+    if (pay.trinket) { R.trinkets.splice(R.trinkets.indexOf(pay.trinket), 1); R.journal.push("Offered " + (T[pay.trinket]?.name || pay.trinket) + " to Alwen's reliquary."); }
+    if (pay.cards) { R.deck = deck; if (q.b === "ts_elite_motherwax") R.journal.push("Mother Wax poured " + C[pay.cards[0]].name + " into wax."); }
+    return true;
   }
   function showOffer() {
     const q = R?.tsRiteQueue?.[0];
@@ -1298,7 +1319,7 @@
       `<div class="tsro2"><div class="tsro2-head"><small>AN ELITE STEPS FORWARD</small><h2>${C[key].name}</h2><p class="tsr-line">${E[q.b].line[q.p]}</p></div>` +
         `<div class="tsro2-row"><div class="tsro2-col">${card(q.b)}<span>As they are</span></div><div class="tsro2-arrow" aria-hidden="true">→</div>` +
         `<div class="tsro2-col tsro2-new">${card(key)}<span>${pathName}</span></div>` +
-        `<div class="tsro2-info">${q.note ? `<small>What happened</small><p class="tsr-note">${q.note}</p>` : ""}<small>The new path</small><p class="tsr-note">${E[q.b].rite[q.p]}</p>` +
+        `<div class="tsro2-info">${q.note ? `<small>What happened</small><p class="tsr-note">${q.note}</p>` : ""}<small>The new path</small><p class="tsr-note">${E[q.b].rite[q.p]}</p>${q.pay ? `<small>The price</small><p class="tsr-note">${priceText(q.pay)}. Paid only if you take the path.</p>` : ""}` +
         `<div class="actions"><button class="primary" onclick="tsRiteAnswer(true)">Take the new path</button><button onclick="tsRiteAnswer(false)">Keep ${E[q.b].short} as they are</button></div></div></div></div>`,
       true,
     );
@@ -1310,8 +1331,13 @@
     const q = R?.tsRiteQueue?.shift();
     if (!q) return closeModal();
     const s = rs(q.b);
-    if (yes) upgrade(q.b, q.p);
-    else s.declined[q.p] = true;
+    if (yes) {
+      if (takePrice(q)) upgrade(q.b, q.p);
+      else toast("You can't pay that any more.");
+    } else {
+      if (!q.pay) s.declined[q.p] = true; // a path with a price stays on offer: nothing was paid
+      if (q.b === "ts_elite_othren" && q.p === "colossus") unsyncColossus();
+    }
     save();
     closeModal();
     if (!showOffer() && screen === "map") map();
@@ -1333,6 +1359,11 @@
     if (i >= 0) R.deck.splice(i, 1);
     rs(b).gone = true;
     R.journal.push(why);
+  }
+  function unsyncColossus() {
+    const key = tk("ts_elite_othren", "colossus"), plain = cardUpgradePaths.ts_elite_othren?.colossus;
+    delete rs("ts_elite_othren").stitched;
+    if (C[key] && plain) Object.assign(C[key], { atk: plain.atk, hp: plain.hp, text: plain.text });
   }
   function syncColossus() {
     const key = tk("ts_elite_othren", "colossus");
@@ -1908,12 +1939,15 @@
   window.tsInn = function (what) {
     if (R?.active?.type !== "camp") return;
     if (what === "garran" && R.gold >= 50) {
-      R.gold -= 50;
-      spent(50);
       const s = rs("garran_vale");
-      (s.paid = s.paid || []).push(R.active.id);
-      R.journal.push("Paid Garran 50 gold of his old wages (" + s.paid.length + "/3).");
-      if (s.paid.length >= 3) offer("garran_vale", "paid");
+      s.paid = s.paid || [];
+      if (s.paid.length >= 2) offer("garran_vale", "paid", "", { gold: 50, wages: true }); // the last of the three: paid with the choice
+      else {
+        R.gold -= 50;
+        spent(50);
+        s.paid.push(R.active.id);
+        R.journal.push("Paid Garran 50 gold of his old wages (" + s.paid.length + "/3).");
+      }
     }
     if (what === "tamsin" && R.gold >= 150) {
       R.gold -= 150;
@@ -1934,41 +1968,33 @@
       R.deck.push(tk("ts_elite_bram", "bitter"));
       R.journal.push("You bought Bram back. He's bitter about it: Bram, the Bitter.");
     }
-    if (what === "torren" && R.gold >= 150) {
-      R.gold -= 150;
-      spent(150);
-      offer("torren_grey", "sold");
-    }
+    if (what === "torren" && R.gold >= 150) offer("torren_grey", "sold", "", { gold: 150 });
     if (what === "grond") {
       const s = rs("ts_elite_halvek");
       leave("ts_elite_halvek", "Grond settled into a cave to hibernate. He'll wake when the next act begins.");
       s.gone = false;
       s.sleep = R.act + 1;
     }
-    if (what === "wax") return chooseCards(1, "Mother Wax: choose a unit card to pour into wax. It is gone for good.", (ids) => {
-      R.journal.push("Mother Wax poured " + C[ids[0]].name + " into wax.");
-      offer("ts_elite_motherwax", "effigy");
+    if (what === "wax") return chooseCards(1, "Mother Wax: choose a unit card to pour into wax. It is gone for good if you take the path.", (ids) => {
+      offer("ts_elite_motherwax", "effigy", "", { cards: ids });
     });
-    if (what === "othren") return chooseCards(2, "Othren: choose two unit cards to stitch into him. Both are gone for good.", (ids) => {
+    if (what === "othren") return chooseCards(2, "Othren: choose two unit cards to stitch into him. Both are gone for good if you take the path.", (ids) => {
       const s = rs("ts_elite_othren");
       s.stitched = { atk: ids.reduce((n, id) => n + (C[id].atk || 0), 0), hp: ids.reduce((n, id) => n + (C[id].hp || 0), 0), names: ids.map((id) => C[id].name) };
       syncColossus();
-      offer("ts_elite_othren", "colossus");
+      offer("ts_elite_othren", "colossus", "", { cards: ids });
     });
     if (what === "alwen") {
-      modal(`<h2>Offer Alwen a trinket</h2><p>It is gone for good.</p><div class="trinket-grid">${R.trinkets.map((id) => `<div>${typeof trinketCard === "function" ? trinketCard(id) : T[id].name}<button onclick="tsAlwenTake('${id}')">Offer</button></div>`).join("")}</div><button onclick="closeModal()">Not now</button>`, true);
+      modal(`<h2>Offer Alwen a trinket</h2><p>It is gone for good if you take the path.</p><div class="trinket-grid">${R.trinkets.map((id) => `<div>${typeof trinketCard === "function" ? trinketCard(id) : T[id].name}<button onclick="tsAlwenTake('${id}')">Offer</button></div>`).join("")}</div><button onclick="closeModal()">Not now</button>`, true);
       return;
     }
     save();
     showOffer() || showStop();
   };
   window.tsAlwenTake = function (id) {
-    const i = R.trinkets.indexOf(id);
-    if (i < 0) return;
-    R.trinkets.splice(i, 1);
-    R.journal.push("Offered " + (T[id]?.name || id) + " to Alwen's reliquary.");
+    if (!R.trinkets.includes(id)) return;
     closeModal();
-    offer("ts_elite_alwen", "saint");
+    offer("ts_elite_alwen", "saint", "", { trinket: id });
     save();
     showOffer() || showStop();
   };
@@ -1990,11 +2016,8 @@
     el?.classList.add("chosen");
     if (chosen.length < chooseN) return;
     const ids = chosen.map((j) => R.deck[j]);
-    chosen
-      .sort((a, b) => b - a)
-      .forEach((j) => R.deck.splice(j, 1));
     closeModal();
-    chooseCb?.(ids);
+    chooseCb?.(ids); // the cards leave the deck when the path is taken (takePrice)
     save();
     showOffer() || showStop();
   };

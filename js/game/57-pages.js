@@ -290,7 +290,7 @@
         `<div class="tsop-links"><button type="button" data-act="saves">Back up your saves <span>▸</span></button></div>` +
       `</section><section><h3>Battle</h3>` +
         lever("tsop-motion", "Combat animations", "Cards lunge, hits shake.", !O.motion, "motion") +
-        `<div class="tsop-row tsop-seg-row"><div><b>Enemy turn</b><span>How the enemy plays out its turn.</span></div><div class="tsop-seg" role="radiogroup" aria-label="Enemy turn">` +
+        `<div class="tsop-row tsop-seg-row"><div><b>Battle speed</b><span>Enemy turns and your own attacks.</span></div><div class="tsop-seg" role="radiogroup" aria-label="Battle speed">` +
           [[1, "1×"], [2, "2×"], [0, "Skip"]].map(([v, t]) => `<button type="button" role="radio" aria-checked="${sp === v}" class="${sp === v ? "on" : ""}" data-speed="${v}">${t}</button>`).join("") + `</div></div>` +
         lever("ts-turn-animation-toggle", "Turn animations", "The banner when a turn begins.", O.turnAnimations !== false, "turns") +
         lever("tsop-bigcards", "Large hand cards", "Bigger cards in your hand and bigger Attack and Health numbers.", !!O.bigCards, "bigCards") +
@@ -380,6 +380,16 @@
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape" || e.defaultPrevented || !dialogEl()?.classList.contains("tsop") || document.getElementById("modal")?.classList.contains("hidden")) return;
     if (page === "main") closeModal(); else { page = "main"; render(); }
+    e.preventDefault();
+  });
+  // Escape closes every other window too, the way its ✕ does. A window without a ✕ wants an answer and stays.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    const m = document.getElementById("modal");
+    if (!m || m.classList.contains("hidden")) return;
+    const x = m.querySelector(".dialog > .close, .dialog .close");
+    if (!x || !x.offsetWidth) return;
+    x.click();
     e.preventDefault();
   });
   // the old option() re-opened the dialog; keep it pointing here

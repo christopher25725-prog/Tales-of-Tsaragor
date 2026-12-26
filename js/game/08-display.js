@@ -877,7 +877,7 @@
       const k = (i - (n - 1) / 2).toFixed(2);
       if (c.style.getPropertyValue("--k") !== k) {
         c.style.setProperty("--k", k);
-        c.style.setProperty("--kz", Math.round(Math.abs(i - (n - 1) / 2)));
+        c.style.setProperty("--kz", i); // left to right, so every card's cost (top left) stays visible
       }
     });
 
@@ -912,6 +912,9 @@
       const hz = Math.max(0.6, Math.min(big ? 1.5 : 1.25, hw / need, window.innerHeight / (window.tsZoomOf?.(handBox) || 1) / (big ? 760 : 960))).toFixed(3);
       // set on the hand itself: a value set on the whole battle section restyled every element on it
       if (handBox.style.getPropertyValue("--tsx-hand-zoom") !== hz) handBox.style.setProperty("--tsx-hand-zoom", hz);
+      // spread the cards over the room there is, and overlap them only when there isn't enough
+      const gap = Math.max(-26, Math.min(4, (hw / hz - 24 - n * 136) / (2 * n))).toFixed(1) + "px";
+      if (handBox.style.getPropertyValue("--tsx-hand-gap") !== gap) handBox.style.setProperty("--tsx-hand-gap", gap);
       }
     }
 

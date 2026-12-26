@@ -491,7 +491,7 @@
       for (const d of before) {
         if (B.allies.includes(d) || d.hp > 0 || !d.tsWrapped || d.tsToken || cd(d).tsRise) continue;
         d.tsWrapped = false;
-        (B.tsRising ??= []).push({ card: K(d), slot: d.slot, origin: d.tsOrigin || d.uid, n: (d.tsRiseN || 0) + 1 });
+        window.tsHoldRise(d);
         log(nm(d) + " will rise again.");
       }
     } catch (e) {

@@ -875,6 +875,7 @@
   // Draghul's own) fire whatever raised it; only Draghul's own pacts count towards his limit of 4
   function corrupt(n, pact = true) {
     R.tsCorruption = corr() + n;
+    window.tsFieldNote?.("corruption");
     if (pact) R.tsPacts = (R.tsPacts || 0) + 1;
     if (corr() >= 3 && !R.tsIronBlooded) {
       R.tsIronBlooded = true;
@@ -947,7 +948,7 @@
   window.header = header = function () {
     const r = priorHeader.apply(this, arguments);
     const st = document.getElementById("stats");
-    if (st && R && corr() > 0 && !st.querySelector(".tsd-corr")) st.insertAdjacentHTML("beforeend", ` · <span class="tsd-corr" title="Corruption: Draghul's pacts, and the deals you take on the road">✠ ${corr()}</span>`);
+    if (st && R && corr() > 0 && !st.querySelector(".tsd-corr")) st.insertAdjacentHTML("beforeend", ` · <span class="tsd-corr" title="Corruption: Draghul's iron in your company. At 3 your units gain +1 Attack and your captain loses 5 maximum health. What you end a run with stays with you.">✠ ${corr()}</span>`);
     return r;
   };
 

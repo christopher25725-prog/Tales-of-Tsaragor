@@ -302,7 +302,7 @@ const cardUpgradePaths = {
       atk: 4,
       hp: 4,
       entry: "maraSoldOut",
-      text: "Make all enemy units Vulnerable this turn.",
+      text: "Deploy: make all enemy units Vulnerable this turn.",
       art: "assets/fc964b15df5d.webp",
     },
     standard: {
@@ -321,7 +321,7 @@ const cardUpgradePaths = {
       atk: 3,
       hp: 1,
       entry: "maraHeartless",
-      text: "Make a chosen enemy unit Vulnerable this turn.",
+      text: "Deploy: make a chosen enemy unit Vulnerable this turn.",
       art: "assets/ea271a80822d.webp",
     },
   },
@@ -356,7 +356,7 @@ const cardUpgradePaths = {
       guard: true,
       entry: null,
       heartMoves: true,
-      text: "Each turn, you may move up to two different allied units to empty allied fields.",
+      text: "Guard. Each turn, you may move up to two different allied units to empty allied fields.",
       art: "assets/a4f70d9de3fb.webp",
     },
     revolt: {

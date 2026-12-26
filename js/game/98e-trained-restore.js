@@ -15,6 +15,27 @@
       if (!C[id]) registerTrainedCard(base, path);
     } catch (e) { console.warn("trained card not restored", id, e); }
   }
+  /* A very old save can hold a card or trinket the game no longer has. It steps out of the run quietly:
+     otherwise the deck, the battle or the reward it sits in would stop the game. */
+  const gone = new Set();
+  const isCard = (id) => typeof id !== "string" || !!C[id] || (gone.add(id), false);
+  const isTrinket = (id) => typeof id !== "string" || !!T[id] || (gone.add(id), false);
+  try {
+    if (Array.isArray(R.deck)) R.deck = R.deck.filter(isCard);
+    if (Array.isArray(R.trinkets)) R.trinkets = R.trinkets.filter(isTrinket);
+    for (const k of ["ids"]) if (Array.isArray(R.reward?.[k])) R.reward[k] = R.reward[k].filter(isCard);
+    if (Array.isArray(R.reward?.trinkets)) R.reward.trinkets = R.reward.trinkets.filter(isTrinket);
+    const S = R.battleSnapshot;
+    if (S) {
+      for (const k of ["hand", "pile", "discard", "exhausted", "retained"]) if (Array.isArray(S[k])) S[k] = S[k].filter(isCard);
+      for (const k of ["allies", "foes"]) if (Array.isArray(S[k])) S[k] = S[k].filter((u) => isCard(u?.cardId || u?.id) && isCard(u?.id));
+      if (Array.isArray(S.tsRising)) S.tsRising = S.tsRising.filter((x) => isCard(x?.card));
+    }
+    if (gone.size) {
+      (R.journal ||= []).push(gone.size === 1 ? "One card or trinket of this run isn't in the game any more. It's gone from your things." : gone.size + " cards or trinkets of this run aren't in the game any more. They're gone from your things.");
+      save();
+    }
+  } catch (e) { console.warn("old save", e); }
   window.tsSyncColossus?.(); // Othren's colossus carries the units stitched into him
 })();
 /* ── end ts-trained-restore ── */

@@ -1502,8 +1502,12 @@
     if (i >= 0 && !defender) return resolveAttack.apply(this, arguments);
     if (!unitSneaks(attacker) && B.foes.some(unitGuard) && (i < 0 || !defender || !unitGuard(defender)))
       return resolveAttack.apply(this, arguments);
+    // Options › Battle speed covers your own attacks too: 1x, 2x, or Skip (no strike shown)
+    const pace = typeof O === "undefined" ? 1 : O.enemySpeed === 0 ? 0 : O.enemySpeed === 2 ? 0.5 : 1;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms * pace));
     const enabled =
       typeof O !== "undefined" &&
+      pace > 0 &&
       !O.motion &&
       !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
     if (!enabled) return resolveAttack.apply(this, arguments);
@@ -1542,6 +1546,7 @@
         stage.appendChild(target);
         const card = document.createElement("div");
         card.className = "ts-pc-card";
+        card.style.transitionDuration = 0.48 * pace + "s";
         card.style.left = from.x + "px";
         card.style.top = from.y + "px";
         if (art) {

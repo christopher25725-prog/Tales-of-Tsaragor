@@ -229,11 +229,11 @@ body.ts-battle-screen { overflow: hidden; }
 }
 #app section.battle.tsx > .hand > .hand-card {
   --k: 0;
-  position: relative;  margin: 0 -16px;
+  position: relative;  margin: 0 var(--tsx-hand-gap, -16px);
   transform-origin: 50% 120%;
   transform: translateY(calc(var(--k) * var(--k) * 2px)) rotate(calc(var(--k) * 2deg));
   transition: transform .18s ease, filter .18s ease;
-  z-index: calc(10 - var(--kz, 0));
+  z-index: calc(1 + var(--kz, 0));
 }
 #app section.battle.tsx > .hand > .hand-card:hover,
 #app section.battle.tsx > .hand > .hand-card:focus-within {

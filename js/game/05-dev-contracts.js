@@ -631,9 +631,14 @@
     return `<article class="ts-contract-offer tsc-${kind}"><small>${label}</small><h2>${c[1]}</h2>${meta[1] ? `<p class="tsc-patron">${meta[1]}</p>` : ""}${meta[2] ? `<p class="tsc-quote">${meta[2]}</p>` : ""}${art}${monArt}<p>${c[2]}</p>${chain}<p><strong>PAY:</strong> ${payLabel(c)}</p><button onclick="tsAcceptContract('${c[0]}')">Accept commission →</button></article>`;
   }
   const s0 = () => state();
-  window.tsAcceptContract = function (id) {
+  // signing can't be undone, so it asks once
+  window.tsAcceptContract = function (id, sure) {
     const s = state();
     if (s.id || !s.offers.includes(id)) return;
+    if (!sure) {
+      const c = BYID[id];
+      return modal(`<small>ONE CONTRACT PER ACT</small><h2>Sign “${c[1]}”?</h2><p>${c[2]}</p><p><strong>PAY:</strong> ${payLabel(c)}</p><p>Once it's signed, it can't be changed until the next act.</p><div class="actions"><button class="primary" onclick="closeModal();tsAcceptContract('${id}',true)">Sign it</button><button onclick="closeModal()">Not yet</button></div>`);
+    }
     s.id = id;
     if (id === "account1") R.tsCampaign = { alive: true, stage: 0 };
     try { JOBS()[id]?.accept?.(); } catch (e) { console.error("contract accept", e); }
@@ -1137,7 +1142,10 @@ CARD_ART["veska_thorn"] = "assets/a1948a43475c.jpg";
       /\bSneak\b/,
       '<span class="ts-keyword ts-keyword-sneak" title="Ignores enemy Guard when attacking">Sneak</span>',
     );
-    const deploy = c.type === "unit" && c.entry && c.entry !== "ready";
+    // the word Deploy stands on a card exactly when its text has it (an older step cuts it off after "Guard.")
+    const says = c.type === "unit" && /\bDeploy(ment)?\s*:/.test(c.text || "") && !/\bDeploy(ment)?\b/.test(description || "");
+    const deploy = says && !!c.entry && c.entry !== "ready";
+    if (says && !deploy) description = "Deploy: " + (description || "");
     const death = c.type === "unit" && !!c.death;
     let html = '<div class="ts-card-info">' + badges;
     if (deploy) {

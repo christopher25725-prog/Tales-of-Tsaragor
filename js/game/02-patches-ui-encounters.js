@@ -57,7 +57,7 @@
       "handler",
       "handler",
       "maraPack",
-      "Handler. Deployment: strengthen each allied beast by +1 attack.",
+      "Handler. Deploy: your beasts gain +1 Attack.",
       "Nara trusts the wolves that follow her more than any contract written by men.",
     ],
   ];
@@ -312,7 +312,7 @@ function tsRewardClick(event, kind, id) {
     6,
     "vow",
     "support",
-    "Guard. Deployment: summon a Recruit immediately left and right, only if those positions are empty.",
+    "Guard. Deploy: summon a Recruit immediately left and right, only if those positions are empty.",
     { guard: true, entry: "recruits" },
   );
   tactic(

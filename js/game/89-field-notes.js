@@ -24,6 +24,7 @@
     rot: ["Rot", "Rot hurts a unit at the start of every turn and doesn't go away on its own. Stack it, and let it work.", "Slow. Patient. It always gets there."],
     answer: ["They've heard about you", "Word of how you fight travels ahead. This enemy was hired against your strongest style. It only pushes back: beat it for 10 gold.", "You fight the same way twice, somebody starts taking notes."],
     elite: ["Elites", "Elite fights are harder and their commander can join your company. Elites don't train like other cards: each one has rites, things to do in a run that open their paths. Nobody tells you the rites. Listen on the road.", "They've all sat at my bar. Each of them wants something. Find out what."],
+    corruption: ["Corruption", "Draghul's iron is in your company now (✠). At Corruption 3 your units gain +1 Attack and your captain loses 5 maximum health. Some choices on the road wash it out. Whatever you end the run with stays with you.", "It doesn't hurt. That's how you know."],
     rite: ["A rite revealed", "You've learned how one of an elite's paths is earned. It's marked in the Codex and on the map panel now, and the road leans that way.", "Somebody told you something they shouldn't. Use it."],
     inn: ["The inn", "You always rest, and your Ready cards always train. On top of that you get one thing for the evening. Talking at the fire is free.", "Beds upstairs, fire down here. Don't try to do everything. Nobody can."],
     stop: ["Road stops", "Road stops are small stories. Who rides with you changes what's said, and sometimes what's on offer.", "Same road, different company, different story."],
@@ -105,3 +106,58 @@
   ev("modal:closed", () => setTimeout(pump, 400));
 })();
 /* ── end ts-field-notes ── */
+
+/* ── ts-free-corner (2026-12-27): in a battle, notes stand where nothing important is ──
+   Field notes, "New keyword" notes and the lines spoken over a battle look for the emptiest spot
+   on the screen: never on your hand, on units, on Energy or on the buttons if there's room elsewhere.
+   They move out of the way when a unit is placed under them. */
+(function () {
+  const NOTES = ".tsfn, .kwh-first, .tsn-caption";
+  // what must stay readable, and how much covering it costs
+  const KEEP = [
+    [".battle .hand > .hand-card", 6], [".battle .formation-slot.occupied, .battle .tsx-intent", 6],
+    [".battle .tsx-energy", 6], [".battle .battle-actions > button, .battle .ts-cap-actions", 6],
+    [".battle .player-vitals, .battle .player-commander, .battle .enemy-plan, .battle .tsx-mid, .battle .tsx-icons", 5],
+    [".battle .ts-cap-panel, .battle .war-preparations-control, .battle .ts-pile-dock", 3],
+    [".battle .formation-slot:not(.occupied)", 0.15], [".tsr-ach-toast", 4],
+  ];
+  const inBattle = () => typeof screen !== "undefined" && B && innerWidth > 900 && !!document.querySelector("#app section.battle");
+  const over = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.y, b.y));
+  const box = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom }; };
+  function place(el) {
+    if (!el.isConnected || !inBattle()) return;
+    const size = el.getBoundingClientRect(), w = size.width, h = size.height;
+    if (!w || !h) return;
+    const keep = [];
+    for (const [q, cost] of KEEP) document.querySelectorAll(q).forEach((x) => { const b = box(x); if (b.r > b.x && b.b > b.y) keep.push([b, cost]); });
+    document.querySelectorAll(NOTES).forEach((x) => { if (x !== el && x.dataset.tsFree) keep.push([box(x), 9]); });
+    const cost = (x, y) => { const me = { x, y, r: x + w, b: y + h }; return keep.reduce((s, [b, c]) => s + over(me, b) * c, 0) / (w * h); };
+    // stay put unless something important is underneath by now
+    if (el.dataset.tsFree) { const [x, y] = el.dataset.tsFree.split(",").map(Number); if (cost(x, y) < 0.3) return; }
+    let best = null;
+    const m = 12, stepX = Math.max(8, (innerWidth - w - 2 * m) / 48), stepY = Math.max(8, (innerHeight - h - 2 * m) / 36);
+    for (let y = m; y <= innerHeight - h - m + 1; y += stepY)
+      for (let x = m; x <= innerWidth - w - m + 1; x += stepX) {
+        // on a tie the lower and the more central spot wins
+        const c = cost(x, y) + Math.abs(x + w / 2 - innerWidth / 2) / innerWidth * 0.05 + (innerHeight - y) / innerHeight * 0.03;
+        if (!best || c < best.c) best = { c, x, y };
+      }
+    if (!best) return;
+    const z = window.tsZoomOf?.(el) || 1;
+    el.dataset.tsFree = Math.round(best.x) + "," + Math.round(best.y);
+    const set = (k, v) => el.style.setProperty(k, v, "important");
+    set("left", best.x / z + "px"); set("top", best.y / z + "px"); set("right", "auto"); set("bottom", "auto");
+    set("transform", "none"); set("animation", "none");
+  }
+  window.tsPlaceNote = place;
+  const all = () => document.querySelectorAll(NOTES).forEach((el) => { try { place(el); } catch (e) { console.warn("ts-free-corner", e); } });
+  new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && n.matches(NOTES)))) all(); }).observe(document.body, { childList: true });
+  let due = false;
+  TS_EVENTS.on("battle:rendered", () => {
+    if (due || !document.querySelector(NOTES)) return;
+    due = true;
+    setTimeout(() => { due = false; all(); }, 60);
+  });
+  addEventListener("resize", () => { document.querySelectorAll(NOTES).forEach((el) => delete el.dataset.tsFree); all(); });
+})();
+/* ── end ts-free-corner ── */

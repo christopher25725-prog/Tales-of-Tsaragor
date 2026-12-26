@@ -10,7 +10,7 @@ for(const h of HAPS) for(const seed of [11,23,47]) for(const co of [0,3]){
     await require('./coverage.js').start(p);
   await p.goto('file://'+require('path').join(__dirname,'..','index.html'));await p.waitForTimeout(600);
   const r=await p.evaluate(async(co)=>{O.motion=true;window.say=()=>{};TS_STORE.update("story",s=>{s.seen={...s.seen,prologue:true};});window.__tsBoarPass=true;newGame();closeModal();pickCompany(co);pickCaptain(0);beginRun();closeModal();
-    const acc=document.querySelector('[onclick^="tsAcceptContract"]');acc&&acc.click();closeModal();document.querySelectorAll('.tsb-talk').forEach(x=>x.remove());
+    const acc=document.querySelector('[onclick^="tsAcceptContract"]');acc&&acc.click();document.querySelector("#modal [onclick*='tsAcceptContract']")?.click();closeModal();document.querySelectorAll('.tsb-talk').forEach(x=>x.remove());
     const res={acts:[]};
     const snapMap=()=>{map();closeModal();return [...document.querySelectorAll('.campaign-node')].map(b=>[b.getAttribute('onclick'),b.className,b.querySelector('.campaign-marker')?.textContent,b.querySelector('.campaign-node-name')?.textContent,b.title].join('|'))};
     const FL=/^ts(Anders|Cellar|GreyCloaks|Crimson|Red|Tigress|Beast|TigLair|Gold|Shep|Msg|Grave|Job|Brakkus|Warned)/;

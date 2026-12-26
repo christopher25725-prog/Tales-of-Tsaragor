@@ -489,7 +489,7 @@
             log("Roll of the Missing: a Recruit steps into the gap.");
           }
           if (own("ts_token_rhett") && !(B.tsRising || []).some((x) => x.origin === (d.tsOrigin || d.uid))) {
-            (B.tsRising ??= []).push({ card: K(d), slot: d.slot, origin: d.tsOrigin || d.uid, n: 1 });
+            window.tsHoldRise(d);
             log("Grave Iron: " + (C[d.id]?.name || "the fallen") + " will rise.");
           }
           if (own("ts_token_motherwax") && B.allies.length < 6) {
