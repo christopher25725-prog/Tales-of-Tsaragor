@@ -414,10 +414,10 @@
   };
   T.ts_wren_seal = { name: "Wren's Seal", rare: true, eventOnly: true, text: "Every battle you win pays 15 more gold. You're one of his now." };
   PORTRAIT_ART.t_ts_wren_seal = WART.seal;
-  T.ts_broken_seal = { name: "The Broken Seal", rare: true, eventOnly: true, text: "At the start of every battle, your captain gains 4 Armor." };
+  T.ts_broken_seal = { name: "The Broken Seal", rare: true, eventOnly: true, text: "The first unit you deploy in every battle gets 4 Armor." };
   PORTRAIT_ART.t_ts_broken_seal = WART.broken;
   TS_EVENTS.on("battle:won", () => { if (R?.trinkets?.includes("ts_wren_seal")) R.gold += 15; });
-  TS_EVENTS.on("battle:start", () => { if (B && R?.trinkets?.includes("ts_broken_seal")) { B.armor = (B.armor || 0) + 4; addLog("THE BROKEN SEAL: your captain gains 4 Armor."); } });
+  TS_EVENTS.on("battle:start", () => { if (B && R?.trinkets?.includes("ts_broken_seal")) { tsGrantArmor(4); addLog("THE BROKEN SEAL: 4 Armor waits for your first unit."); } });
 
   JOBS.wren1 = {
     ...wcommon(1), name: "A Sealed Wagon", goal: 1,

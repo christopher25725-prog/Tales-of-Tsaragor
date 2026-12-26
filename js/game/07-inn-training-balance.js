@@ -252,7 +252,7 @@ const cardUpgradePaths = {
       name: "City Council",
       cost: 1,
       effect: "cityCouncil",
-      text: "Deploy a Farmer for each distinct soldier role you control, up to three.",
+      text: "Deploy a Recruit for each distinct soldier role you control, up to three.",
       art: "assets/48115891cdef.webp",
     },
     bells: {

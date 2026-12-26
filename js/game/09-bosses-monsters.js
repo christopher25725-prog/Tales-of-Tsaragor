@@ -757,7 +757,7 @@
     ts_t_compass: ["Mapmaker's Compass", "Fog never hides your road, and every encounter pays 12 gold.", "t_paybook"],
     ts_t_hook: ["The Pit-Master's Hook", "Each enemy unit you defeat pays 1 gold.", "t_blackcoin"],
     ts_t_ring: ["Swift Blade Signet", "The first unit you deploy each turn gains +1 Attack.", "t_heirloom"],
-    ts_t_satchel: ["Quartermaster's Satchel", "Gain 1 extra cycle every turn.", "t_pennant"],
+    ts_t_satchel: ["Quartermaster's Satchel", "Cycle 1 extra card on the first turn of each battle.", "t_pennant"],
   };
   for (const [id, [nm, text, artKey]] of Object.entries(TR)) {
     T[id] = { name: nm, text, rare: true, contract: true };

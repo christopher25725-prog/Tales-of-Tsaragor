@@ -550,7 +550,8 @@
     const id = pool[Math.floor(Math.random() * pool.length)];
     const t = strongest();
     const slot = t ? t.slot : 2;
-    B.tsOrder = { id, act, slot, due: B.turn + 1 };
+    // at Toll 6 it is carried out this very turn, or there could never be one every turn
+    B.tsOrder = { id, act, slot, due: B.turn + ((R.toll || 0) >= 6 ? 0 : 1) };
   }
   const fieldsOf = (o) => (o.id === "pin" ? [o.slot, o.slot < 5 ? o.slot + 1 : o.slot - 1] : ["mark", "volley"].includes(o.id) ? [o.slot] : []);
   function orderText(o) {
