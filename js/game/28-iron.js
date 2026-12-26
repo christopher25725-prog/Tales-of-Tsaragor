@@ -196,7 +196,7 @@
     if (t !== seen) {
       setIron({ reinerSeen: t });
       const lines = t > seen ? REINER[t] : [["narrator", "My hands are steady tonight, and there's some colour back in my face. I pour a full measure without thinking about it. Reiner notices. Reiner always notices free ale."], ["keeper", "Whatever you did out there, captain, do it again."]];
-      if (lines) (window.tsWhenDialogueIdle || ((f) => setTimeout(f, 1500)))(() => say(lines));
+      if (lines && !window.tsAfterMorning?.()) (window.tsWhenDialogueIdle || ((f) => setTimeout(f, 1500)))(() => say(lines));
     }
     return r;
   };

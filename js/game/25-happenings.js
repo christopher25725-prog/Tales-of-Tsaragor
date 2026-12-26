@@ -1321,7 +1321,6 @@
     "You again. How many times is this? I've stopped counting. You never start.",
     "I was nearly a god last time. Then the night came back and took it. Did you do that, or was it him?",
     "I know which road you'll take. You took it last time.",
-    "Every loop I buy a little more of heaven, and every loop the bar-room drunk takes it back. We should talk about him, you and I.",
   ];
   // after the Golden Captain ending he remembers dying on the abbey floor. He woke up anyway.
   const DEATH_LINES = [

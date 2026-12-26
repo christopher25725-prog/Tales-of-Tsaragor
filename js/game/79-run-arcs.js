@@ -69,7 +69,7 @@
       fell: "Nearest the door… and I still… ha. Typical.",
     },
     ts_elite_ysolda: {
-      I: ["laugh", [["me", "Forty-one spoons. We started with forty-four. Somebody in this company is eating with three spoons at once."], ["narrator", "She counts the dead the same way. Out loud. It's oddly comforting."]]],
+      I: ["laugh", [["me", "Forty-one spoons. We started with forty-four. Somebody in this company is eating with three spoons at once."], ["narrator", "He counts the dead the same way. Out loud. It's oddly comforting."]]],
       II: ["grim", [["me", "Counted again. We're down two people and up one spoon. I hate it when the numbers are wrong that way round."]]],
       III: ["warm", [["me", "Final count. Spoons: forty-four. Found them in Bram's coat. Company: alive, mostly."], ["me", "Balanced. I can sleep."]]],
       fell: "Count me… once. Don't count me twice.",
@@ -130,7 +130,7 @@
     },
     veska_thorn: {
       I: ["wary", [["me", "Bell didn't ring. It never rings. Except once. I'm waiting for twice."], ["narrator", "A bounty hunter with a silent bell. She polishes it every night like it might go off."]]],
-      II: ["grim", [["me", "It moved today. The clapper. When we fought near the abbey road. Not a ring. A breath."], ["me", "The bells under Tsaragor are waking. Mine knows its family."]]],
+      II: ["grim", [["me", "It moved today. The clapper. When we fought near the abbey road. Not a ring. A breath."], ["me", "The bells under Tsáragor are waking. Mine knows its family."]]],
       III: ["warm", [["me", "Rang. Once. Clear. Right when you landed the last blow."], ["me", "My mother told me it rings when you find who you're hunting. I always thought that meant a bounty."]]],
       fell: "Listen… is it… ringing…",
     },

@@ -411,7 +411,7 @@
     const art = document.querySelector("#app .journey-stop article");
     if (!ids.length || !art || art.querySelector(".tse-epilogue")) return;
     // it all happened inside the split. Run endings loop back; the bells close it and everyone goes home to their own life.
-    const closed = ending === "bells";
+    const closed = ending === "bells" && !!TS_STORE.get("story").loopBroken; // before that, the bells turn the night back too (91)
     const after = (id) => (closed && IN.afterSplit?.[id] ? ` <i class="tse-after">${esc(IN.afterSplit[id])}</i>` : "");
     const row = (id) => { const sp = SPK[speaker("elite:" + id, id)]; return `<li>${sp?.img ? `<img src="${sp.img}" alt="${esc(sp?.name || id)}" title="${esc(sp?.name || id)}">` : ""}<span>${esc(IN.epilogue[id][ending])}${after(id)}</span></li>`; };
     const head = closed ? "WHAT BECAME OF THEM, IN THE SPLIT" : "WHAT BECAME OF THEM, BEFORE THE NIGHT CAME BACK";

@@ -415,7 +415,7 @@
     }
     // the loop, made visible: after Expose or Sell, you wake on the same stool (the Keeper turned the night back)
     const lastH = hist()[0];
-    const wake = lastH?.win && ["expose", "sell"].includes(lastH.ending) && ST.seen.wakeAt !== hist().length
+    const wake = lastH?.win && !window.tsAfterMorning?.() && ["expose", "sell"].includes(lastH.ending) && ST.seen.wakeAt !== hist().length
       ? (ST.seen.wakeAt = hist().length, ST.seen.woke = (ST.seen.woke || 0) + 1, ST.seen.woke === 1
           ? [
               ["narrator", "I've seen that look before. It's the look of someone who finished something, and woke up before it started."],

@@ -40,7 +40,7 @@
     wagon: {
       "3.0": ["Tracks. Big ones. Whatever pulled this wagon ate the horse after.", "Tova follows the tracks · a trinket from the beast's den, lose 5 health", { hurt: 5, trinket: true }, "A den in the reeds. Bones, rope and one shining thing the beast was sleeping on."],
       "0.1": ["Somebody's luggage, somebody's boots, somebody's son hiding under it. Recruit!", "Hettie finds the stowaway · choose a recruit, +10 gold", { gold: 10, card: true }, "A boy under the canvas. She signs him before he's finished crying. Two silver. She pays him three."],
-      ts_elite_ysolda: ["Salt, rope, nails, nine spoons. Good spoons. Give me a minute with it.", "Let Ysolda count the cargo · +30 gold, heal 6, train Ysolda", { gold: 30, heal: 6, up: true }, "She counts everything twice. The spoons three times. The company eats properly tonight."],
+      ts_elite_ysolda: ["Salt, rope, nails, nine spoons. Good spoons. Give me a minute with it.", "Let Ysolda count the cargo · +30 gold, heal 6, train Ysolda", { gold: 30, heal: 6, up: true }, "He counts everything twice. The spoons three times. The company eats properly tonight."],
       ts_elite_hessa: ["My crows saw it tip. Two riders. Coming back with friends. We've an hour.", "Let Hessa's crows keep watch · open the strongbox safely: a trinket", { trinket: true }, "The crows scream when the riders turn the bend. You're long gone, strongbox open, by then."],
       veska_thorn: ["That's a bounty wagon. The bell on the door matches mine. Doesn't ring either.", "Let Veska read the bounty papers · +40 gold, the fog lifts", { gold: 40, fog: true }, "Wanted posters. Every face on the road ahead. She knows where each of them sleeps."],
     },

@@ -77,7 +77,7 @@ window.TS_DATA = {
     ysolda: { card: "ts_elite_ysolda", act: 0, bio: "Brisk. Practical. Always counting. Spoons, mostly.", tie: "He quartermastered Wren's escort, and he packed the chains and the wax." },
     corven: { card: "ts_elite_corven", act: 0, bio: "A hard, upright officer who hangs deserters and sleeps well.", tie: "Wren paid him per neck, and the Castellan was his old commander." },
     sereth: { card: "sereth_cinder", act: 1, bio: "A Scarlet Plague confessor. Smells of smoke. Speaks softly. You lean in, and wish you hadn't.", tie: "His confessors burn villages that sell to the abbey before the silence can take them. “A burned man can't be silenced.”" },
-    dorran: { card: "ts_elite_dorran", act: 1, bio: "A scarred shield-bearer who doesn't sit down in taverns.", tie: "Ashen Pike Square, where his unit held for nine days, was sold to the enemy on the tenth. The Reliquary Warden keeps his men's bones on a shelf." },
+    dorran: { card: "ts_elite_dorran", act: 1, bio: "A scarred shield-bearer who doesn't sit down in taverns.", tie: "Ashen Pike Square, where his unit held for nine days, was sold to the enemy on the first. The Reliquary Warden keeps his men's bones on a shelf." },
     kestrel: { card: "ts_elite_kestrel", act: 1, bio: "A soot-faced sapper with burnt fingertips and a nervous laugh.", tie: "Gideon Tarr, the Pitchmaster, was her captain. At Graincross he told her to light the fuse, and she lit it without checking who was still in the mill." },
     mirelle: { card: "ts_elite_mirelle", act: 1, bio: "A tall, proud standard-bearer with an empty pole.", tie: "She carried the Ash Marshal's banner on the night he marched his own army into the Collector's camp." },
     varric: { card: "ts_elite_varric", act: 1, bio: "An ash-grey wolf with a split muzzle and a mane of old scars, leader of the Red-Maw pack. He cannot speak; Nara, Tova Halden and the keeper tell his story.", tie: "The collectors breed Black-Maw wolves on abbey corpses, and Rimefang's pack is what they hunt to stock their kennels." },
@@ -532,7 +532,7 @@ TS_DATA.eliteArcs = [
     ends: [
       { if: ["path:ysolda:kitchen"], is: "bond", lines: [["narrator", "Rusk eats in Ysolda's camp kitchen now. He sits where his levy sat. Ysolda counts him in, twice a day."], ["elite:rusk", "One. He says it every time. One. It's the best thing anyone's ever counted me as."]] },
       { if: ["path:rusk:last"], is: "peace", lines: [["elite:rusk", "The last levy. That's me. He saved me a plate anyway. Forty-one plates, every night. Forty empty."]] },
-      { is: "peace", lines: [["keeper", "She cooks. He eats. They don't talk about the wagon. Some nights that's what friendship looks like, in the Boar."]] },
+      { is: "peace", lines: [["keeper", "Ysolda cooks. Rusk eats. They don't talk about the wagon. Some nights that's what friendship looks like, in the Boar."]] },
     ] },
 ];
 

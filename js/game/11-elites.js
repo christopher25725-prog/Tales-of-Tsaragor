@@ -3265,7 +3265,7 @@
     rusk: { waves: [["recruit", "free_recruit"], ["recruit", "cutpurse"], ["ts_cap_3", "marauder"]], rule: "Rusk's unpaid levy comes in numbers. Rusk himself shows up on the fifth turn, still owed." },
     hessa: { waves: [["raven", "slinger"], ["raven", "poacher"], ["falconer", "warhound"]], rule: "Crows and hunters strike your weakest first. Hessa slips in on the fifth turn." },
     bram: { waves: [["knife_runner", "cutpurse"], ["asharcher", "rider"], ["ts_forsaken_blade", "duelist"]], rule: "Deserters fight hard and leave early. Bram rides in on the fifth turn." },
-    ysolda: { waves: [["guard", "surgeon"], ["field_medic", "archer"], ["sentinel", "ts_cap_0"]], rule: "Ysolda's supply line patches its wounded. She takes the field on the fifth turn." },
+    ysolda: { waves: [["guard", "surgeon"], ["field_medic", "archer"], ["sentinel", "ts_cap_0"]], rule: "Ysolda's supply line patches its wounded. He takes the field on the fifth turn." },
     corven: { waves: [["guard", "archer"], ["sergeant", "tollguard"], ["ts_wing_vanguard", "standard"]], rule: "Corven's road wardens march in good order. Corven takes command on the fifth turn." },
     sereth: { waves: [["follower", "ts_abb_wither_devotee"], ["ts_cap_13", "acolyte"], ["ts_abb_wither_martyr", "ts_plague_revenant"]], rule: "Sereth's faithful burn as they fall. Sereth walks into the smoke on the fifth turn." },
     dorran: { waves: [["guard", "asharcher"], ["shieldwall", "warder"], ["ts_cap_18", "shieldwall"]], rule: "A wall of shields that barely moves. Dorran locks it shut on the fifth turn." },

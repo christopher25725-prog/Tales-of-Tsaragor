@@ -162,6 +162,8 @@
     "Nobody fights. On this road, that's a friendship.",
   ];
 
+  // "Garran Vale" is Garran at the fire, but "Sister Vale" or "The Last Penitent" keep the whole name
+  const short = (n) => (/^(The|Sister|Mother|Old|Father) /.test(n) ? String(n).split(",")[0] : String(n).split(/[ ,]/)[0]);
   const fill = (t, b) => t.replace(/\{b\}/g, b).replace(/\{e\}/g, b);
   function line(eid, text, nmOf) {
     if (text.startsWith("~")) return ["narrator", text.slice(1)];
@@ -182,7 +184,6 @@
     if (!captured) return;
     const [q0, then] = captured;
     const nmA = (window.tsStorySpeakers["elite:" + a] || {}).name || a, nmB = (window.tsStorySpeakers["elite:" + b] || {}).name || b;
-    const short = (n) => String(n).split(/[ ,]/)[0];
     const q = [q0[0]]; // the engine's opening frame (bond / rival / peace / none)
     q.push(line(a, fill(T[a].to[coOf(b)], short(nmB))));
     q.push(line(b, fill(T[b].re[coOf(a)], short(nmA))));
@@ -202,7 +203,7 @@
     if (!cap || !eid || window.__autoKeep || R?.active?.type !== "camp" || R.active.tsCapTalk) return priorEliteSay?.apply(this, arguments);
     R.active.tsCapTalk = true;
     (R.active.tsCapTold ||= []).push(eid);
-    const nm = String((window.tsStorySpeakers["elite:" + eid] || {}).name || eid).split(/[ ,]/)[0];
+    const nm = short((window.tsStorySpeakers["elite:" + eid] || {}).name || eid);
     const first = text.startsWith("~") ? ["narrator", text.slice(1)] : ["elite:" + eid, text];
     const go = () => say([first, ["captain", fill(cap[coOf(eid)], nm)]]);
     window.tsWhenDialogueIdle ? window.tsWhenDialogueIdle(go) : go();

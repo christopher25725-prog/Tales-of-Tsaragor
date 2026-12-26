@@ -68,7 +68,7 @@
       III: [["captain", "Grond carried me today, when I fell. Thirty years I've carried him."], ["captain", "Maybe that's the trick of old. You stop carrying, and someone carries you."]],
     },
     "3.2": {
-      I: [["captain", "The stream by the field said your name today. Kindly. That's rare."], ["narrator", "Sef walks into rivers to listen. He comes out with antlers dripping and answers nobody asked for."]],
+      I: [["captain", "The stream by the field said your name today. Kindly. That's rare."], ["narrator", "Sef walks into rivers to listen. She comes out with antlers dripping and answers nobody asked for."]],
       II: [["captain", "The water's afraid. All of it. Every stream between here and the Abbey says: turn back."], ["captain", "I'm not going to tell the company. I'm telling you."]],
       III: [["captain", "The water stopped being afraid today. It says the bells are listening now. To us."], ["captain", "I don't know if that's good. The water doesn't either."]],
     },
