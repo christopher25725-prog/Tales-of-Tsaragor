@@ -516,7 +516,7 @@
     s1: [["me", "Ysolda. Quartermaster. Rations, rope and receipts, captain. Keep all three and you'll outlive most heroes."], ["keeper", "He's counted my spoons twice. Found one missing. It was in Reiner's pocket. It's always in Reiner's pocket."], ["reiner", "Lies."]],
     s2: [["me", "I quartermastered Wren's escort. The one that went missing."], ["me", "Chains, wax, rations for forty, water for forty. I packed it all. I knew what wax in the ears meant."], ["me", "I fed them well, captain. Twice a day. Counted every one of them in and out. That's what I tell myself at night."]],
     s3: {
-      factor: [["me", "Wren's moving on. Faraday needs a new factor. I've applied."], ["me", "I'll run it honestly. Every caravan counted, every count true."], ["keeper", "He means it, too. Trouble is, honest books are still books. I give it a year."]],
+      factor: [["me", "Wren's moving on. Faraday needs a new factor. I've applied."], ["me", "I'll run it honestly. Every caravan counted, every count true."], ["keeper", "He means it, too. Trouble is, honest books are still books. And Wren's sitting right there, at my corner table. He hasn't been told."]],
       hoard: [["me", "Every coin I hoard buys somebody out of the ledger. I've bought eleven."], ["me", "I'll count them too. Eleven in, eleven out. That's the only sum I care about now."], ["keeper", "The Hoard-Keeper. Miser's habits, saint's arithmetic."]],
       kitchen: [["me", "Ten pots a night. Nobody in this company goes hungry again."], ["me", "And I don't count. Not portions, not heads. Nobody's a number at my fire."], ["keeper", "Father of the Camp. Threw his tally book in the stew. Best stew I've had in years. Better than mine."]],
     },

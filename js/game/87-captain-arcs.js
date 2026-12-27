@@ -78,10 +78,14 @@
     const a = ARC[key()];
     if (!a?.[beat]) return false;
     (R.tsCapArc ||= {})[beat] = R.act;
+    // the first run tells the story above, the next two tell the versions in 87b, and then it goes round
+    const nth = story().capArcN?.[key()]?.[beat] ?? (story().capArcs?.[key()]?.includes(beat) ? 1 : 0);
+    const scene = (nth % 3 && window.TS_CAPARC_AGAIN?.[key()]?.[(nth % 3) - 1]?.[beat]) || a[beat];
+    TS_STORE.update("story", (s) => { s.capArcN = s.capArcN || {}; const k = key(); (s.capArcN[k] = s.capArcN[k] || {})[beat] = nth + 1; });
     TS_STORE.update("story", (s) => { s.capArcs = s.capArcs || {}; const k = key(); s.capArcs[k] = [...new Set([...(s.capArcs[k] || []), beat])]; });
     R.journal?.push(`${window.tsCaptainName?.(R.company, R.captain) || "Your captain"}, part ${beat}.`);
     try { save(); } catch (e) {}
-    const go = () => say(a[beat]);
+    const go = () => say(scene);
     window.tsWhenDialogueIdle ? window.tsWhenDialogueIdle(go) : go();
     window.tsCheckAchievements?.();
     return true;

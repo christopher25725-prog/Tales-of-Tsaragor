@@ -230,7 +230,10 @@
       if (!a.fell) return;
       q = [[me, a.fell], capLine("grim")];
     } else {
-      const [mood, lines] = a[beat];
+      // told once already in an earlier run: the "again" version (79b), and from then on the two take turns
+      const nth = story().arcN?.[card]?.[beat] ?? (story().arcs?.[card]?.includes(beat) ? 1 : 0);
+      const [mood, lines] = (nth % 2 && window.TS_ARC_AGAIN?.[card]?.[beat]) || a[beat];
+      setStory((s) => { s.arcN = s.arcN || {}; (s.arcN[card] = s.arcN[card] || {})[beat] = nth + 1; });
       q = [...lines.map(([w, t]) => [w === "me" ? me : w, t]), capLine(mood)];
     }
     st[card] = { beat, act: R.act };

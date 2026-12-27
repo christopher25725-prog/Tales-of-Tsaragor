@@ -600,7 +600,7 @@
     setTimeout(() => {
       if (!B) return;
       const id = bossSpeaker();
-      if (kind === "boss" && BOSS[id]) say(bossBefore(id));
+      if (kind === "boss" && BOSS[id]) say([...bossBefore(id), ...(window.tsQuestEchoBoss?.(id) || [])]); // 95b: what a finished quest left behind
       else if (monster) caption(rnd(LINES.lair));
       else if (kind === "elite") caption(rnd(LINES.elite));
       else caption(rnd(LINES.start[act] || LINES.start[0]));
