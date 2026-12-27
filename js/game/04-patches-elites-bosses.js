@@ -852,7 +852,7 @@
     sistervale: "assets/d6745140efc3.jpg",
     pale: "assets/364998c82adc.jpg",
     rhett: "assets/b18e896fe191.jpg",
-    alwen: "assets/2bcd9c53a62d.jpg",
+    alwen: "assets/8caa1b40db2b.webp",
     penitent: "assets/67c83786b9aa.jpg",
   };
   const roster = window.tsEliteRoster || [];

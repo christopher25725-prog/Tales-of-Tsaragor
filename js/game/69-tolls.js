@@ -280,7 +280,7 @@
   card(3, 2, "tl_grave_oath", "spell", "The Grave Oath", 1, 0, 0, "Every wounded unit of yours gains +2 Attack for this battle.", { rw: { ops: [["custom", "tlGraveOath"]] } }, "the_unkillable");
   card(4, 2, "tl_bastion", "unit", "The Spiked Bastion", 4, 1, 8, "Guard. Spiked. Turn start: allies beside it become Spiked.", { guard: true, role: "veteran", tsSpiked: true, tsBastion: true }, "spiked_pavise");
   card(5, 2, "tl_hall_heads", "spell", "The Hall of Heads", 2, 0, 0, "Each Trophy on your units deals 2 damage to the enemy commander.", { rw: { ops: [["custom", "tlHallHeads"]] } }, "hang_trophies");
-  card(6, 2, "tl_refuses", "unit", "The One Who Refuses", 5, 4, 10, "Scarred. When it would die and your captain has more than 5 health, your captain loses 5 health and it stays with 5 Health.", { role: "veteran", tsScarred: true, tsRefuses: true }, "the_unkillable");
+  card(6, 2, "tl_refuses", "unit", "The One Who Refuses", 5, 4, 10, "Scarred. When it would die, your captain pays 5 health, if they have it, and it stays with 5 Health.", { role: "veteran", tsScarred: true, tsRefuses: true }, "the_unkillable");
   card(7, 2, "tl_forsaken_banner", "unit", "The Forsaken Banner", 3, 0, 6, "Your units have +1 Attack for every 2 Armor they carry.", { role: "veteran", tsFBanner: true, lore: "No name on it. Every man under it was struck off a list somewhere." }, "nameless_champion");
   // Beastmasters
   card(1, 3, "tl_blood_moon", "spell", "Blood Moon Howl", 1, 0, 0, "This turn every Wolf gains +1 Attack for each Wolf on the field.", { rw: { ops: [["custom", "tlBloodMoon"]] } }, "great_hunt");

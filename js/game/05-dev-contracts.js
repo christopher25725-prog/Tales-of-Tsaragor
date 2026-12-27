@@ -1145,7 +1145,7 @@ CARD_ART["veska_thorn"] = "assets/a1948a43475c.jpg";
     // the word Deploy stands on a card exactly when its text has it (an older step cuts it off after "Guard.")
     const says = c.type === "unit" && /\bDeploy(ment)?\s*:/.test(c.text || "") && !/\bDeploy(ment)?\b/.test(description || "");
     const deploy = says && !!c.entry && c.entry !== "ready";
-    if (says && !deploy) description = "Deploy: " + (description || "");
+    if (says && !deploy && !/^\s*Deploy/.test(c.text)) description = "Deploy: " + (description || "");
     const death = c.type === "unit" && !!c.death;
     let html = '<div class="ts-card-info">' + badges;
     if (deploy) {
