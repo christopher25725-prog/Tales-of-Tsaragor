@@ -40,9 +40,9 @@
   /* each freed elite's goodbye, in their own voice */
   const BYE = {
     garran_vale: "Going back to my toll. Lowering the price. Don't you dare pay it.",
-    ts_elite_maela: "My sister's waiting at the bottom of the mountain. I'm going to teach her a knot nobody else knows. Ha. Go on, before I cry and ruin it.",
+    ts_elite_maela: "Tobin's waiting at the bottom of the mountain. I'm going to teach him a knot nobody else knows. Ha. Go on, before I cry and ruin it.",
     ts_elite_orric: "Some gates you walk through. This one's yours. I'll stand in it till you're past.",
-    ts_elite_rusk: "Two hundred names. I can read eleven of them now. I'll find the rest. Then I'll find you, and you'll buy the first round.",
+    ts_elite_rusk: "Two hundred names. I read them slowly, but I read them myself. I'll find every one. Then I'll find you, and you'll buy the first round.",
     ts_elite_hessa: "Grey says you'll be fine. Grey's always right.",
     ts_elite_bram: "Door's open. Look at that. Wide open. And I'm walking, not running. Don't make it awkward.",
     ts_elite_ysolda: "Final count. Company: free. Spoons: still forty-four. Bram's coat: searched. Balanced.",
@@ -62,7 +62,7 @@
     ts_elite_pale: "A last question, courteously. Did you enjoy it? …I thought so. So did I.",
     ts_elite_rhett: "Third time's a fair bargain, Talora said. She was right. Keep the orange bit. No. Fine. I'll keep it.",
     ts_elite_alwen: "This one's genuine. Truly. *she presses something into your hand. It's a pebble.* Ruins the smile if you check.",
-    ts_elite_penitent: "You may use it now. My name. The third one. Say it when you need someone at your back.",
+    ts_elite_penitent: "You may use it now. My name. Hask. The other two can rest. Say it when you need someone at your back.",
     mara_vesk: "I'll fly whatever you give me. Even nothing. Even this. Go on.",
     isel_ash: "The happy verse has your name in it now. I'll sing it all the way down the mountain.",
     torren_grey: "Back to back, one more time. Then you go forward and I go home. Don't make me say it twice.",

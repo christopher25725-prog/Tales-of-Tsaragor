@@ -388,7 +388,7 @@
     iron: ["ally", "Old Brannoc, a retired drillmaster", "“Show me a company that holds together. I know someone who'd follow it.”"],
     vendetta: ["ally", "Lady Cressida Vane", "“Break the warband that shamed my house. Its rival will ride with you.”"],
     blade: ["ally", "The Widow of Harrowgate", "“My husband died alone on this road. Let no one else.”"],
-    silent: ["ally", "Brother Aldric of the roadside shrine", "“Walk the road without bleeding for it, and a pilgrim-sword will join you.”"],
+    silent: ["ally", "Brother Anselm of the roadside shrine", "“Walk the road without bleeding for it, and a pilgrim-sword will join you.”"],
     road: ["map", "Merra the Pathfinder", "“Walk the old paths for me and I'll tell you what waits at the end of the next road.”", "informant"],
     shrine: ["map", "The Hermit of the Hollow Shrine", "“Pay the shrine its due. It sees further than any map.”", "informant"],
     escort: ["map", "The Wayhouse Guild", "“Keep our caravans whole and our doors will open for you on every road.”", "safehouse"],

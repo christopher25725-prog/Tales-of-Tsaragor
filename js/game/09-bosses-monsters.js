@@ -144,7 +144,7 @@
     "Silence isn't the absence of sound. It's a weapon, held very still.");
   bossUnit("ts_abbot_unit", "The Silent Abbot", 5, 26, art("confessor"),
     { text: "Silences two of your units each enemy turn; they lose 1 Attack. Unbreakable: while he stands, the boss cannot fall below 1 health." },
-    "His last sermon lasted nine years. Not one word in it.");
+    "His last sermon has lasted twenty years. Not one word in it.");
 
   /* ── boss definitions ─────────────────────────────────────────────── */
   const live = (list) => (list || []).filter((u) => u.hp > 0);

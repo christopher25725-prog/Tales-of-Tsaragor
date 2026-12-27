@@ -54,7 +54,7 @@
     ts_elite_pale: ["The Courteous Answer", "Turn 1: draw a card and gain 1 energy. Lose 3 health after each win.", { d1: 1, e1: 1, hurt: 3 }],
     ts_elite_rhett: ["Rhett's Orange Peel", "When one of your units falls, draw a card (once per battle); your units deploy with +1 Health. Your max health is 5 lower.", { fallDraw: 1, hp: 1, max: -5 }],
     ts_elite_alwen: ["Alwen's Genuine Relic", "Start each run with a random trinket. Your max health is 8 lower.", { trinket: 1, max: -8 }],
-    ts_elite_penitent: ["The Third Name", "Your first unit each battle gets +3 Health. Wins pay 6 less gold.", { first: { hp: 3 }, win: -6 }],
+    ts_elite_penitent: ["The Ringer's Name", "Your first unit each battle gets +3 Health. Wins pay 6 less gold.", { first: { hp: 3 }, win: -6 }],
     mara_vesk: ["Mara's Bare Pole", "Your first unit each battle can act at once and gets +1 Health. You have 1 less energy on turn 1.", { first: { ready: true, hp: 1 }, e1: -1 }],
     isel_ash: ["Isel's Happy Verse", "When one of your units falls, draw a card (once per battle). Your max health is 6 lower.", { fallDraw: 1, max: -6 }],
     torren_grey: ["Torren's Wall", "Your first unit each battle gets 3 Armor. Your max health is 4 lower.", { first: { arm: 3 }, max: -4 }],

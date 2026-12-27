@@ -20,6 +20,7 @@
   const story = () => TS_STORE.get("story");
   const abs = (p) => new URL(p, location.href).href;
   const JOBS = (window.tsJobs = window.tsJobs || {});
+  const roadHere = () => ["on the Riverside road", "in the Ashen March", "on the abbey road"][R?.act || 0] || "on the road";
   const PATRONS = (window.tsPatrons = window.tsPatrons || {});
 
   /* ── per run and across loops ── */
@@ -180,7 +181,7 @@
   };
 
   // II · the deserter captain: a bounty fight
-  enemy("ts_deserter_cpt", "Hask, the Deserter Captain", 4, 12, "soldier", { guard: true, text: "Guard. Carries the account book. When he falls, his deserters run." });
+  enemy("ts_deserter_cpt", "Brandt, the Deserter Captain", 4, 12, "soldier", { guard: true, text: "Guard. Carries the account book. When he falls, his deserters run." });
   CARD_ART.ts_deserter_cpt = ART.hask;
   CARD_LORE.ts_deserter_cpt = "He took the escort's pay and the escort's book. He still can't read.";
   JOBS.stravos2 = {
@@ -189,13 +190,13 @@
     pay: "A rare card · the book is yours. Next act: decide who gets it",
     accept() {
       begin("stravos", 2);
-      mark(3, 8, "battle", { tsJob: "stravos2", tsJobFight: true, tsJobMark: { icon: "✒", name: "The Deserter Captain", title: "Hask and his deserters. He has the account book" } });
+      mark(3, 8, "battle", { tsJob: "stravos2", tsJobFight: true, tsJobMark: { icon: "✒", name: "The Deserter Captain", title: "Brandt and his deserters. He has the account book" } });
     },
     encounter: () => ({
-      name: "Hask, the Deserter Captain",
+      name: "Brandt, the Deserter Captain",
       hp: 26 + 10 * R.act,
       plan: [wave(2), wave(2).concat("ts_deserter_cpt"), wave(2), wave(1)],
-      rule: "Hask carries the account book. When he falls, his deserters break and run.",
+      rule: "Brandt carries the account book. When he falls, his deserters break and run.",
       kind: "deserters",
     }),
     progress: () => (R.tsStravos?.book ? 1 : 0),
@@ -204,12 +205,12 @@
       const pool = (REWARDS[R.company] || []).filter((id) => C[id] && (C[id].rare || C[id].rarity === "rare"));
       const id = rnd(pool.length ? pool : REWARDS[R.company] || []);
       if (id) { R.deck.push(id); discover(id); }
-      R.journal.push("Took the sealed account book from Hask, the Deserter Captain.");
+      R.journal.push("Took the sealed account book from Brandt, the Deserter Captain.");
       advance("stravos", 2);
     },
     fail() { failed("stravos"); },
   };
-  // a bounty's target falls: the fight is won (Hask, Red Hob, Pell; both Ash Sisters)
+  // a bounty's target falls: the fight is won (Brandt, Red Hob, Pell; both Ash Sisters)
   const TARGETS = { ts_deserter_cpt: [1, "HASK FALLS. His deserters throw down their weapons and run. The account book is yours."] };
   window.tsJobTargets = TARGETS;
   TS_EVENTS.on("unit:died", ({ unit: u, side }) => {
@@ -549,7 +550,7 @@
     if (n === 1) {
       if (m.last === "purse") return "“I've got a feeling about you, captain. A bad one. Bring this one in alive, and maybe I'll stop having it.”";
       if (m.last === "pell") return "“Strange. I trust you, and I don't trust anyone. A bandit chief, Red Hob. Alive, please.”";
-      return "“Red Hob robs every caravan on the Riverside road. Bring him in alive and the Watch will owe you a sword.”";
+      return `“Red Hob robs every caravan ${roadHere()}. Bring him in alive and the Watch will owe you a sword.”`;
     }
     return n === 2 ? "“Two sisters have been burning waystations. Alive. I want to know who's paying them.”" : "“The sisters talked. Their paymaster keeps Wren's books. Bring me Orrin Pell, and every page he's carrying.”";
   };
@@ -657,7 +658,7 @@
     if (n === 1) {
       if (m.last === "burned") return "“You burned my ledger. I wrote it again. I always write it again. Three runaways, captain. Usual rate.”";
       if (m.last === "freed") return "“You let them go last time. I know. I know everything that's written down. Three more.”";
-      return prisoner() ? "“You look familiar. Never mind. Three runaways on the Riverside road. Thirty-five a head.”" : "“Three runaways on the Riverside road. Thirty-five a head, no questions. They won't be hard to find.”";
+      return prisoner() ? `“You look familiar. Never mind. Three runaways ${roadHere()}. Thirty-five a head.”` : `“Three runaways ${roadHere()}. Thirty-five a head, no questions. They won't be hard to find.”`;
     }
     return n === 2 ? "“A ferryman saw the camp burn. He talks too much. Bring him to me.”" : "“You've done good work. Come and see the ledger. There's a page in it you'll want to read.”";
   };
@@ -848,6 +849,8 @@
   TS_EVENTS.on("battle:won", () => { if (R?.trinkets?.includes("ts_orsound_tongue")) R.hp = Math.min(R.max, R.hp + 3); });
   JOBS.reiner1 = {
     ...rcommon(1), name: "A Clapper in the Reeds", goal: 1,
+    // these jobs give away who the Keeper is, so he only asks a captain who has already been told (chapter 9)
+    ok: () => !!window.tsChapterUnlocked?.(9, true),
     text: "Find the bell clapper in the reeds, at the stop marked on your map, and bring it back.",
     pay: "The Reed Clapper (rare trinket)",
     accept() { begin("reiner", 1); mark(3, 8, "event", { tsJob: "reiner1", tsJobMark: { icon: "🔔", name: "The Reeds", title: "A bell clapper, somewhere in the reeds" } }); },
@@ -856,7 +859,7 @@
       if (a.tsJobText) return scene(RA.reeds, "THE REEDS", "A Clapper in the Reeds", [a.tsJobText], cont);
       scene(RA.reeds, "THE REEDS", "A Clapper in the Reeds", [
         "Past the ford the river spreads out into reeds and black water. Stinks of rot. Half sunk in it, a little shrine without a roof. In the mud at its door, a bronze clapper as long as your arm.",
-        "When you lift it, it's warm. For a moment you'd swear you hear a bell. Very far away. And someone laughing at a bar.",
+        "When you lift it, it's warm. For a moment you'd swear you hear a bell. Very far away. And a cloth going round and round inside a glass.",
       ], `<button class="primary" onclick="tsReinerJob('take')">Take it to the Keeper · The Reed Clapper</button><button onclick="tsReinerJob('leave')">Leave it in the mud · the Keeper offers no more jobs this run</button>`);
     },
     reward() { advance("reiner", 1); },
@@ -901,7 +904,7 @@
       run("reiner").failed = true;
       setMem("reiner", { last: "silent" });
       const st = cur(); if (st && !st.done) st.failed = true;
-      a.tsJobText = "You leave it. On the way back to the road you can't shake the feeling that someone, somewhere, has put his cup down.";
+      a.tsJobText = "You leave it. On the way back to the road you can't shake the feeling that someone, somewhere, has stopped drying a glass.";
       R.journal.push("Left the Keeper's job undone.");
     } else if (k === "take") {
       RE().clapper = true; giveT("ts_reed_clapper");

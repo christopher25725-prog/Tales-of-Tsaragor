@@ -34,14 +34,14 @@
   const ARC = {
     garran_vale: {
       I: ["wary", [["me", "Twenty years at one toll. First time I've been the one on the road. Feels backwards."], ["narrator", "He keeps touching the side of his head where the ear was. Habit."]]],
-      II: ["grim", [["me", "The man who took my ear was a captain like that one. Same smile. I let him through the toll that day. Should've dropped the chain on him."], ["me", "Twenty years I've been telling myself I was being fair."]]],
-      III: ["warm", [["me", "There. That's the chain dropped, finally. On the right head."], ["me", "Might go back to my toll after this. Might charge less."]]],
+      II: ["grim", [["me", "They had their wounded on carts behind them. I counted before I knew I was counting. Mara was right to take the ear. She should've taken the hand that writes."], ["me", "Twenty years I told myself I was being fair."]]],
+      III: ["warm", [["me", "I went back for the wounded today. Ours. Nobody asked me to, and I didn't write down how many."], ["me", "Might go back to my toll after this. Might charge less."]]],
       fell: "Tell the next tollman… nothing. Let him earn it.",
     },
     ts_elite_maela: {
       I: ["laugh", [["me", "Ha! You see him step in my snare? Face first! I'll be laughing at that one in my grave."], ["narrator", "You hear Maela before you see her. That's the trick. While you're looking at her, the wire's already round your ankle."]]],
       II: ["wary", [["me", "Somebody's been laying my wire on this road. My knots. I taught exactly three people those knots. Two are dead."], ["me", "I'm going to find the third. And I'm going to stop laughing for that one."]]],
-      III: ["grim", [["me", "Found her. My sister. Laying snares for the Gold, for silver a yard."], ["me", "I cut her loose. Didn't laugh. First time I didn't laugh in a fight. Don't get used to it."]]],
+      III: ["grim", [["me", "Found her. Jessa. I taught her that knot when she was twelve, and she's been laying it for the Gold, for silver a yard."], ["me", "I cut her loose. Didn't laugh. First time I didn't laugh in a fight. Don't get used to it."]]],
       fell: "Ha… caught in my own… no. That's not funny. Is it?",
     },
     ts_elite_orric: {
@@ -51,10 +51,10 @@
       fell: "Knock twice for me. At the next door. Braz will know.",
     },
     ts_elite_rusk: {
-      I: ["laugh", [["me", "Ledger says I'm owed. Can't read the ledger. Don't need to. I know what owed feels like."], ["narrator", "He keeps the ledger in his shirt. Against his heart, he says. Against the knife-cut, I say."]]],
-      II: ["grim", [["me", "Had a boy read me the ledger tonight. My name's there, sure. Crossed out. \"Paid in kind.\""], ["me", "I didn't get paid in anything. Somebody got paid for me."]]],
-      III: ["warm", [["me", "Took it off the paymaster's corpse. The real ledger. My name, and two hundred more."], ["me", "I'll learn to read. Every name. Then I'll go find them. We're all owed."]]],
-      fell: "Cross it out, then. Paid in kind.",
+      I: ["laugh", [["me", "Roll says I'm owed. Can't read the roll. Don't need to. I know what owed feels like."], ["narrator", "He keeps the levy roll in his shirt. Against his heart, he says. Against the knife-cut, I say."]]],
+      II: ["grim", [["me", "Had a boy read me the roll tonight, all of it. Forty names, and my X underneath. And underneath the X, small, in somebody else's hand, there's me."], ["me", "I always said I sold forty men. I sold forty-one. I was the only one who didn't know it."]]],
+      III: ["warm", [["me", "Took it off the paymaster's corpse. The buyers' own book. My forty, and two hundred more from other men's levies."], ["me", "I'll go through it with my finger until I know every name. Then I'll go and find them. We're all owed."]]],
+      fell: "Forty-one… put me down with the forty.",
     },
     ts_elite_hessa: {
       I: ["warm", [["me", "Black says six of them. Grey says seven. Grey's always right. Black is always braver."], ["narrator", "She talks to her crows like they're old aunts. They answer like old aunts, too. Rudely."]]],
@@ -88,7 +88,7 @@
     },
     ts_elite_dorran: {
       I: ["warm", [["me", "Didn't sit down all fight. Never do."], ["narrator", "Dorran Ashshield has stood through every meal at my inn. Eats standing. Drinks standing. I've wondered about sleeping."]]],
-      II: ["grim", [["me", "Last time I sat down, the line broke. Twelve years ago. A bench at a wedding. They came through the door while I had my boots off."], ["me", "I don't sit."]]],
+      II: ["grim", [["me", "Nine days we stood at Ashen Pike. On the tenth morning somebody told us it was over, so I sat down to unlace my boots. That's when they came."], ["me", "I don't sit."]]],
       III: ["warm", [["me", "I sat down. Just now. On the boss's chair. Felt the line hold behind me without me holding it."], ["me", "Don't look at me like that. I'll stand again in a minute."]]],
       fell: "Still… standing… mostly…",
     },
@@ -100,8 +100,8 @@
     },
     ts_elite_mirelle: {
       I: ["warm", [["me", "The pole's empty. I know. The company it belonged to is gone. I carry it anyway."], ["narrator", "She plants it next to the fire every night. Nobody hangs their cloak on it. Nobody would dare."]]],
-      II: ["grim", [["me", "Saw our colours today. On their side. Somebody picked them out of the mud and sold them."]]],
-      III: ["warm", [["me", "Took them back. Washed them in the river. They're too torn to fly."], ["me", "I'll fly them anyway. Under yours. If you'll have it."]]],
+      II: ["grim", [["me", "Saw our colours today. The Marshal flies them over his own tent. He's had them gilded round the edges, as if they'd always been his."]]],
+      III: ["warm", [["me", "I dreamt I had them back, and they were too torn to fly. I woke up and you were standing watch, and your own rag was up on my pole."], ["me", "I didn't take it down. It can stay there until I've got mine. If you'll have me carry it."]]],
       fell: "Plant it… somewhere they'll see…",
     },
     ts_elite_varric: {
@@ -119,19 +119,19 @@
     ts_elite_halvek: {
       I: ["warm", [["narrator", "Grond lies down after a fight with his back to the company. Abram says that means trust. I say it means he's full."], ["narrator", "Old spearheads still in him. Twelve. He lets nobody count them but Abram."]]],
       II: ["grim", [["narrator", "Spearmen today. Grond went at them like they owed him something. They did. Twelve somethings."]]],
-      III: ["warm", [["narrator", "Abram pulled a spearhead out of him tonight. Number twelve. The last one."], ["narrator", "Grond slept on his front for the first time in years. Snored like a landslide."]]],
+      III: ["warm", [["narrator", "Abram pulled a spearhead out of him tonight. Number eleven. The twelfth sits too deep for him, so he left it, and stayed up with the bear until the shaking stopped."], ["narrator", "Grond slept on his front for the first time in years. Snored like a landslide."]]],
       fell: "",
     },
     ts_elite_edris: {
       I: ["wary", [["me", "Wrong. That formation was wrong. Worked, yes. Still wrong."], ["narrator", "Edris Flint argues doctrine with everyone. He argued with a horse once. Lost."]]],
-      II: ["grim", [["me", "Held the pass at Kerrow by the book. Lost everyone. The book was right. Everyone was still dead."]]],
+      II: ["grim", [["me", "The book says you lift your pikes when the papers are in order. I lifted mine three hundred and twelve times. The book was right, and the wagons were full of people."]]],
       III: ["warm", [["me", "Broke formation today. On purpose. Against doctrine. Saved three people."], ["me", "I'm writing a new book. Chapter one: the old book is wrong."]]],
       fell: "That… was not… in the book…",
     },
     veska_thorn: {
-      I: ["wary", [["me", "Bell didn't ring. It never rings. Except once. I'm waiting for twice."], ["narrator", "A bounty hunter with a silent bell. She polishes it every night like it might go off."]]],
-      II: ["grim", [["me", "It moved today. The clapper. When we fought near the abbey road. Not a ring. A breath."], ["me", "The bells under Tsáragor are waking. Mine knows its family."]]],
-      III: ["warm", [["me", "Rang. Once. Clear. Right when you landed the last blow."], ["me", "My mother told me it rings when you find who you're hunting. I always thought that meant a bounty."]]],
+      I: ["wary", [["me", "Bell didn't ring. Clapper's tied. I tied it myself, so nothing hears me coming. That's what I tell people."], ["narrator", "A bounty hunter with a silent bell. She polishes it every night like it might go off."]]],
+      II: ["grim", [["me", "It moved today. The clapper, in its cord. When we fought near the abbey road. Not a ring. A breath."], ["me", "The bells under Tsáragor are waking. Mine knows its family."]]],
+      III: ["warm", [["me", "I loosened the cord tonight, one turn, and let it ring. Once. Every dog in the valley answered, and something under the hill did too."], ["me", "I've tied it again. Not yet. It wants the others with it."]]],
       fell: "Listen… is it… ringing…",
     },
     ts_elite_motherwax: {
@@ -149,7 +149,7 @@
     ts_elite_sistervale: {
       I: ["warm", [["narrator", "Sister Vale sings after a fight. No sound. The wounded sleep. The dead, I like to think, do too."], ["narrator", "Her lips moved a long time tonight."]]],
       II: ["grim", [["narrator", "Today the enemy sang back. Same hymn. No sound either. She went white and stopped singing for the rest of the day."]]],
-      III: ["warm", [["narrator", "She sang aloud tonight. Just one word. A name. Hers, I think."], ["narrator", "Nobody in the company has ever heard her voice before. Nobody's said a word since."]]],
+      III: ["warm", [["narrator", "She sang their own hymn back at them tonight, without a sound, and the wounded slept through until morning. Theirs too."], ["narrator", "One of your men swears he heard a word in it, a name. I believe him. I've heard quieter things than her."]]],
       fell: "",
     },
     ts_elite_pale: {
@@ -173,7 +173,7 @@
     ts_elite_penitent: {
       I: ["wary", [["me", "Three names in the account book. I answer to none of them. They hit hard, today. Didn't they."], ["narrator", "He kneels after every fight. I think he's hoping someone will call one of the names."]]],
       II: ["grim", [["me", "A man called me \"Father\" today. One of the names. He was dying. I said yes. It seemed kind."]]],
-      III: ["warm", [["me", "I've picked one. The third name. Not because it's mine. Because I want it to be."], ["me", "You may use it. Not yet. Soon."]]],
+      III: ["warm", [["me", "I woke up with my hands closed round a rope that wasn't there. Left over right, and pull. A knight doesn't know how to do that."], ["me", "There's a ringer in the book. Hask. You may try it on me. Quietly, the first time."]]],
       fell: "Which… name… do they write…",
     },
     mara_vesk: {
@@ -185,7 +185,7 @@
     isel_ash: {
       I: ["grim", [["me", "Seven names tonight. Theirs. I sing everyone's. That's the deal I made."], ["narrator", "Isel of the Ash Choir. Last voice standing. The others are in her song."]]],
       II: ["wary", [["me", "Tonight I couldn't remember a name. One of my choir. First time. The song has a hole in it now."]]],
-      III: ["warm", [["me", "Remembered it. Wren. She sang the low parts. Got the song whole again."], ["me", "Put your name in it tonight, too. Don't worry. The happy verse."]]],
+      III: ["warm", [["me", "Remembered it. Linnet. She sang the low parts. Got the song whole again."], ["me", "Put your name in it tonight, too. Don't worry. The happy verse."]]],
       fell: "Sing… mine… the happy verse…",
     },
     torren_grey: {

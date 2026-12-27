@@ -125,7 +125,7 @@
     tamsin: { name: "Elin's Bond", want: "Buy back the bond the Collector holds on his daughter Elin, nine years old.", reward: { hp: 3 },
       steps: [
         ["boss:collector", "The Oath Collector holds Elin's bond. Tamsin has the exact sum.", [["me", "Elin Bloodledger. The bond. I'll pay it now. Exact sum. With interest. With a receipt."], ["narrator", "The Collector, beaten, laughs. 'Sold already, paymaster. Last month. You were late.'"], ["me", "Sold. To whom. To whom."]]],
-        ["with:ts_elite_rusk", "Rusk is owed forty wages by Tamsin. He also knows every buyer on the levy road.", [["e:rusk", "Sold on? The Collector sells his debts to the abbey's factor. Up the road. I've seen the wagons. I can read the lists now."], ["me", "You'd help me. After the forty."], ["e:rusk", "She's nine, paymaster. Nine. Shut up and pay me later."]]],
+        ["with:ts_elite_rusk", "Rusk is owed forty wages by Tamsin. He also knows every buyer on the levy road.", () => [["e:rusk", "Sold on? The Collector sells his debts to the abbey's factor. Up the road. I've seen the wagons" + (done("rusk") ? ", and I can read the lists now." : ". You don't need letters to know a wagon.")], ["me", "You'd help me. After the forty."], ["e:rusk", "She's nine, paymaster. Nine. Shut up and pay me later."]]],
         ["win", "The abbey's factor has the bond now. It'll take a whole company to get it back.", [["narrator", "A small girl with ink on her fingers is sitting on the bar of the Horned Boar, kicking her heels, counting the bottles."], ["narrator", "'Forty-one,' she says. 'Forty-two if you count the one under the bar.' The Keeper says nothing, and doesn't look under the bar."], ["me", "Elin. This is the captain. Say thank you."], ["keeper", "She audits my tab now. Found three errors. All in my favour. I've never been so frightened of a nine-year-old."]], "tamsin"],
       ] },
     halvek: { name: "The Last Spearhead", want: "Grond still carries one spearhead from the siege, too deep for the Beastmasters to reach. Get it out.", reward: { hp: 4 },
@@ -143,8 +143,8 @@
     veska: { name: "Where the Bells Are", want: "Find the bells the abbey melts down to pay its hunters, before they're all coins.", reward: { atk: 2 },
       steps: [
         ["stop:market", "Bell-bronze coins turn up at road markets. Veska stopped spending hers.", [["me", "That coin. And that one. And those. Bronze. Bell-metal. I'll buy them back. All of them."], ["narrator", "She pays in silver. It costs her everything she's carrying."], ["me", "Somebody's voice, captain. I've been drinking it. Not any more."]]],
-        ["with:ts_elite_penitent", "The Penitent remembers the night the bells came down. One of his three selves rang them.", [["e:penitent", "The cellar under the third chapel. They didn't melt the big ones. Too slow. They buried them."], ["me", "You remember?"], ["e:penitent", "One of me does. The monk. He rang them. He wants them rung again. Quietly, he wants it, the way monks want things."]]],
-        ["boss:saint", "The Saint Beneath the Bells sits on top of what's left.", [["narrator", "Under the third chapel, the cellar. Seven great bells, lying on their sides in the dirt."], ["narrator", "Veska cuts the cord on the little bell at her belt, the one whose clapper she tied years ago. It rings. Every bell in the cellar answers."], ["me", "Bells, you old witch. I found your bells. Now you can listen to them."], ["keeper", "Her bell rings when she walks now. You can hear her coming down the road. She says that's the point."]], "veska"],
+        ["with:ts_elite_penitent", "The Penitent remembers the night the bells came down. One of his three selves rang them.", [["e:penitent", "Under the old ringing-house, a fathom down. They didn't melt the big ones. Too slow. They buried them."], ["me", "You remember?"], ["e:penitent", "One of me does. The monk. He rang them. He wants them rung again. Quietly, he wants it, the way monks want things."]]],
+        ["boss:saint", "The Saint Beneath the Bells sits on top of what's left.", [["narrator", "Under the old ringing-house, a fathom down. Seven bells, lying on their sides in the dirt."], ["narrator", "Veska cuts the cord on the little bell at her belt, the one whose clapper she tied years ago. It rings. Every bell in the ground answers."], ["me", "Bells, you old witch. I found your bells. Now you can listen to them."], ["keeper", "Her bell rings when she walks now. You can hear her coming down the road. She says that's the point."]], "veska"],
       ] },
     motherwax: { name: "Her Own Candle", want: "Light her own candle, the one with her voice in it, instead of all the others.", reward: { hp: 3 },
       steps: [
@@ -160,7 +160,7 @@
       ] },
     sistervale: { name: "My Sisters", want: "Free the sisters the Silent Abbot kept after she gave her voice for them.", reward: { armor: 2 },
       steps: [
-        ["with:ts_elite_penitent", "The Penitent walked in the abbey's procession. He knows the cloister where the sisters are kept.", [["e:penitent", "The east cloister. Locked from outside. I carried the key once. One of me did."], ["narrator", "Sister Vale writes: HOW MANY."], ["e:penitent", "Nine. I counted them through the grille. Every morning. I didn't know why I was counting."]]],
+        ["with:ts_elite_penitent", "The Penitent walked in the abbey's procession. He knows the cloister where the sisters are kept.", [["e:penitent", "The east cloister. Locked from outside. I carried the key once. One of me did."], ["narrator", "Sister Vale writes: ARE THEY STILL NINE."], ["e:penitent", "Nine. I counted them through the grille. Every morning. I didn't know why I was counting."]]],
         ["with:isel_ash", "Isel of the Ash Choir has a way to sing without sound: hand-hymns, finger-songs. Vale's sisters would know it.", [["e:isel", "Like this. A shape for each name. The old choirs did it in plague years, when nobody could breathe to sing."], ["narrator", "Sister Vale copies the shapes. Slowly. Then fast. Then she writes: THEY KNOW THIS ONE. THEY TAUGHT IT TO ME."], ["e:isel", "Then you can call them. Without a sound. Through any wall."]]],
         ["boss:abbot", "The Silent Abbot took the vow himself and kept the sisters anyway.", [["narrator", "At the grille of the east cloister, Sister Vale lifts her hands and shapes nine names in the air."], ["narrator", "Nine pairs of hands answer from the dark. Then the lock breaks, because your company breaks it."], ["narrator", "She writes on her slate, and turns it to the Abbot: PROMISE KEPT. BY ONE SIDE. AS ALWAYS. MINE."], ["keeper", "Ten silent women at my bar. Loudest table I've ever had. All hands."]], "sistervale"],
       ] },
@@ -185,14 +185,16 @@
     mara: { name: "The Eleven", want: "Find out what became of the eleven wounded Garran sold.", reward: { hp: 2, atk: 1 },
       steps: [
         ["with:garran_vale", "Garran Vale knows what he did with her wounded. She's never let him tell it.", [["e:garran", "You want to hear it now? All of it?"], ["e:mara", "Every word. Don't make it kinder."], ["narrator", "He tells it. He doesn't make it kinder. At the end, she nods once, and goes outside, and doesn't come back until morning."]]],
-        ["boss:castellan", "The Castellan's fort received the eleven. Someone there will know where they ended.", [["narrator", "In the Castellan's record room: eleven entries, and beside each, in a different hand, a small cross. And a field's name."], ["e:mara", "Gallows Field. They're in the ground. All of them. Not sold on."], ["e:mara", "I thought I'd feel better knowing. I feel exactly the same, with a map."]]],
+        ["boss:castellan", "The Castellan's fort received the eleven. Someone there will know where they ended.", () => st("garran").step >= 2
+          ? [["narrator", "In the Castellan's record room: eleven entries, and beside each, in a different hand, a small cross."], ["e:mara", "I've stood in that field. I've had my hands in it. I didn't know there was a book."], ["e:mara", "Somebody in this fort went out there eleven times and came back and made eleven crosses, neatly. I'd like to know which of them it was."]]
+          : [["narrator", "In the Castellan's record room: eleven entries, and beside each, in a different hand, a small cross. And a field's name."], ["e:mara", "Gallows Field. They're in the ground. All of them. Not sold on."], ["e:mara", "I thought I'd feel better knowing. I feel exactly the same, with a map."]]],
         ["win", "Eleven names and one field. Somebody has to read them out there.", [["narrator", "Mara stands at Gallows Field with her colours in her hand, the ones she threw in the mud. Cleaned, now. Mended badly."], ["e:mara", "I threw these down rather than serve a company that sells its wounded. I'm picking them up for one that doesn't."], ["keeper", "She looks at your fallen differently now. Less watching. More counting. Fondly, I think. Hard to tell with Mara."]]],
       ] },
     isel: { name: "Twenty Names", want: "Sing the twenty names of the Ash Choir where the abbey will have to hear them.", reward: { hp: 3 },
       steps: [
         ["with:sereth_cinder", "Sereth burned the Ash Choir. He kept one of their hymn sheets.", [["e:sereth", "Here. I kept it. I don't know why."], ["e:isel", "You know why. Say it."], ["e:sereth", "Because they sang it well. Because it was the last thing I heard before the roof went."], ["e:isel", "Then you'll hear it again. Every night, if I have anything to do with it."]]],
         ["stop:shrine", "A shrine on the abbey road. The first place the twenty names could be sung aloud.", [["narrator", "Isel sings all twenty names at the shrine. A few pilgrims stop and listen. One of them knows the tune, and joins on the last verse."], ["e:isel", "Two voices. That's a choir, if you squint. It's a start."]]],
-        ["boss:saint", "Under the Saint are the abbey's bells. If the names are sung there, the bells will carry them.", [["narrator", "Under the Saint, in the bell cellar, Isel sings the twenty names, and on every one, a bell in the dark hums back."], ["e:isel", "They're not gone yet. That's the whole of the hymn. Sing their names and they're not gone yet."], ["keeper", "The Ash Choir rehearses at my bar on Tuesdays now. There are nine of them. They're terrible. I've never been happier."]], "isel"],
+        ["boss:saint", "Under the Saint are the abbey's bells. If the names are sung there, the bells will carry them.", [["narrator", "Where the Saint fell the floor sounds hollow. Isel kneels on it and sings the twenty names, and on every one a bell hums back from under the ground."], ["e:isel", "They're not gone yet. That's the whole of the hymn. Sing their names and they're not gone yet."], ["keeper", "The Ash Choir rehearses at my bar on Tuesdays now. There are nine of them. They're terrible. I've never been happier."]], "isel"],
       ] },
     torren: { name: "The Councilman", want: "Face the Faraday councilman who sold his company three miles past the bridge.", reward: { armor: 2, atk: 1 },
       steps: [
@@ -208,7 +210,7 @@
       ] },
     brakkus: { name: "All of Them", want: "Find all four who sold the camp: Skrall, Tigress, Anders, and Helion last.", reward: { atk: 2, hp: 1 },
       steps: [
-        ["with:ts_elite_rusk", "Rusk was owed wages by the same men who paid Helion. He knows where the money went.", [["e:rusk", "Helion's pay came through Faraday. Through Wren. I can read the lists now, waterboy."], ["e:brakkus", "Then read me where they are. All four."], ["e:rusk", "Skrall on the Riverside road. Tigress in the March. Anders… Anders drinks in your Boar, lad. Every night."]]],
+        ["with:ts_elite_rusk", "Rusk was owed wages by the same men who paid Helion. He knows where the money went.", () => [["e:rusk", "Helion's pay came through Faraday. Through Wren. " + (done("rusk") ? "I can read the lists now, waterboy." : "I can't read the lists, waterboy, but I had them read to me, and I forget nothing I'm told once.")], ["e:brakkus", "Then read me where they are. All four."], ["e:rusk", "Skrall on the Riverside road. Tigress in the March. Anders… Anders drinks in your Boar, lad. Every night."]]],
         ["with:ts_elite_othren", "Othren stitched iron into flesh for the abbey. Draghul's iron is in Helion's men. Brakkus needs to know how.", [["e:othren", "Iron out of flesh. I've done it. Gentle hands. It comes out if they want it out."], ["e:brakkus", "And if they don't?"], ["e:othren", "Then it's who they are now. You can't unstitch a man who's proud of the seams."], ["e:brakkus", "Helion's proud. Fine. Then I'll fight the seams."]]],
         ["bellroad", "Helion waits under the bells at the end of the Bell Road.", [["narrator", "Under the bells, Helion on one knee, and Brakkus standing over him with an empty water-bucket in one hand. He kept it. All these years."], ["e:brakkus", "Remember me? Nobody counts the waterboy."], ["e:brakkus", "I counted, though. All of them. Every name in the camp. I carried water to every one."], ["narrator", "He tips the empty bucket out over the floor. Nothing comes out. He sets it down beside Helion and walks away."], ["keeper", "He's stopped hunting. Says there's nothing left to carry. He works for me now. Carries the water. Insists on it."]], "brakkus"],
       ] },
@@ -232,7 +234,7 @@
     }
     return key;
   }
-  const lines = (eid, q) => q.map(([w, t]) => [w === "me" ? spk(eid) : w.startsWith("e:") ? spk(w.slice(2)) : w, t]);
+  const lines = (eid, q) => (typeof q === "function" ? q() : q).map(([w, t]) => [w === "me" ? spk(eid) : w.startsWith("e:") ? spk(w.slice(2)) : w, t]);
 
   /* ── a painting behind the last scene ── */
   function backdrop(key) {
@@ -322,7 +324,7 @@
     setStory((S) => { S.quests = { ...(S.quests || {}), [eid]: { step: s + 1, at: Date.now(), run: now } }; });
     if (s + 1 >= 3) texts();
     const names = [spk(eid), spk(other)].map((k) => (SPK[k] || {}).name).join(" and ");
-    pending.push({ eid, q, s, scene: [["keeper", `${names}, at the corner table by the fire. Between your runs, my bar is where they find each other.`], ...scene], art });
+    pending.push({ eid, q, s, scene: [["keeper", `${names}, at the corner table by the fire. Between your runs, my bar is where they find each other.`], ...(typeof scene === "function" ? scene() : scene)], art });
   });
 
   TS_EVENTS.on("battle:won", () => check({ ev: "won" }));

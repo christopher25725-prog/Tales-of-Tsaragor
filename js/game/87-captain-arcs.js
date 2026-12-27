@@ -54,7 +54,7 @@
     },
     "2.2": {
       I: [["captain", "Took an arrow through the lung. Coughed it out. Had a drink. Good day."], ["narrator", "Old Mercy can't die. He's tried more ways than I'd like to list. He keeps a list."]],
-      II: [["captain", "I felt it today. Something nearly took. A cold, under the ribs. Like the end was looking for me and missed by a hair."], ["captain", "First time in a hundred years. I was… glad? Don't repeat that."]],
+      II: [["captain", "I felt it today. Something nearly took. A cold, under the ribs. Like the end was looking for me and missed by a hair."], ["captain", "First time in fifteen years. I was… glad? Don't repeat that."]],
       III: [["captain", "I've stopped trying, you know. To die. Since I joined you."], ["captain", "Don't make it a whole thing. Pour me a drink. I've got time."]],
     },
     "3.0": {

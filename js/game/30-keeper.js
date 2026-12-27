@@ -328,7 +328,7 @@
   CUSTOM.tsIfKilledGold = (ctx, n) => ctx.target && ctx.target !== "commander" && ctx.target.hp <= 0 && gold(n);
   // Stravos
   spell("ts_pat_book", "Stravos's Account Book", 1, "Draw 2 cards. Gain 10 gold.", "rwSpell", "supplies", { target: "none", rw: { ops: [["draw", 2], ["custom", "tsGold", 10]] }, uncommon: true, tsPatron: "stravos" });
-  troop("ts_pat_deserters", "Hask's Deserters", 2, 3, 3, "soldier", "infantry", { entry: "ready", tsDesert: true, tsPatron: "stravos", text: "Charge. Desertion." });
+  troop("ts_pat_deserters", "Brandt's Deserters", 2, 3, 3, "soldier", "infantry", { entry: "ready", tsDesert: true, tsPatron: "stravos", text: "Charge. Desertion." });
   // Wren
   troop("ts_pat_wagonguard", "Wren's Wagon Guard", 3, 2, 6, "soldier", "infantry", { guard: true, tsToll: 1, uncommon: true, tsPatron: "wren", text: "Guard. Toll (1). Death: gain 15 gold.", rw: { death: [["custom", "tsGold", 15]] } });
   spell("ts_pat_seal", "The Factor's Seal", 1, "Give an allied unit 4 Armor and Guard.", "rwSpell", "vow", { target: "ally", rw: { ops: [["armorTarget", 4], ["guardTarget"]] }, tsPatron: "wren" });
@@ -350,7 +350,7 @@
   });
   Object.assign(CARD_LORE, {
     ts_pat_book: "Every debt in Riverside, in Stravos's own cramped hand. He keeps finding it again. You keep finding it for him.",
-    ts_pat_deserters: "Hask's men. They'll charge anything. They'll run from anything, too.",
+    ts_pat_deserters: "Brandt's men. They'll charge anything. They'll run from anything, too.",
     ts_pat_wagonguard: "Wren pays his guards well. A silver a day. And asks them never to look inside.",
     ts_pat_seal: "Nobody opens a wagon with Wren's seal on it. Nobody who wants to keep working.",
     ts_pat_warrant: "Signed by Ilsa of the Faraday Watch. She doesn't care if they come in standing.",
@@ -481,7 +481,7 @@
       called: S("Debts Called In", 1, "Draw 3 cards.", [["draw", 3]], { target: "none", lore: "Every name in the book, visited in one night." }),
     },
     ts_pat_deserters: {
-      loyal: U("Hask's Loyalists", 2, 3, 4, "Charge.", { tsDesert: false, lore: "The ones who stayed with Hask to the end. They don't run any more." }),
+      loyal: U("Brandt's Loyalists", 2, 3, 4, "Charge.", { tsDesert: false, lore: "The ones who stayed with Brandt to the end. They don't run any more." }),
       turncoats: U("The Turncoats", 2, 4, 3, "Charge. Sneak. Desertion.", { tsSneak: true, lore: "They know every gap in the line. They made most of them." }),
     },
     ts_pat_wagonguard: {

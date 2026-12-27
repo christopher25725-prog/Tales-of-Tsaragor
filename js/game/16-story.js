@@ -800,7 +800,7 @@
     const who = TS_STORE.get("story")?.origin?.who;
     if (who && !a.tsKnewYou) {
       a.tsKnewYou = true;
-      const where = { merc: "You stood the watch by Helion's tent. I used to bring you water.", prisoner: "You were in the cages. I brought you water when nobody was looking.", cult: "You were with the ones who wore wax in their ears. You scared me." }[who] || "You were in the camp. I carried water past you every day.";
+      const where = { merc: "You had the second watch, at the river gate. You flicked me a copper for the water, and I bit it, because you always did.", prisoner: "You were in the cage. I slipped you an extra ladle and told you not to tell.", cult: "You carried water with me. I sang the whole time, and you never did. I used to think you didn't like the songs." }[who] || "You were in the camp. I carried water past you every day.";
       setTimeout(() => say([["brakkus", "Wait. I know you. " + where], ["brakkus", "That was fifteen years ago. I was a boy, and look at me now. You haven't aged a day."]]), 300);
     }
   }

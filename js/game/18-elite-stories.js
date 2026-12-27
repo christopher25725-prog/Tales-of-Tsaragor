@@ -701,7 +701,7 @@
       cantor: [["narrator", "She leads the Last Penitent's procession, and for once the procession goes somewhere it chose."], ["keeper", "Cantor of the Procession. Silent, and still the best singer I've heard."]],
       unsung: [["narrator", "She writes: NOTHING CAN SILENCE ME NOW. I HAVE NOTHING LEFT TO TAKE."], ["narrator", "WHEN THEY RING THE BELLS, I WILL STAND UNDER THEM."], ["keeper", "The Unsung. Remember her, captain, when the bells come up."]],
     },
-    talk: [["(She writes: SING.)", "(She taps her slate, smiling.)"], ["(She writes: MY SISTERS. THREE. I STILL COUNT THEM.)", "(She wipes the slate before you can read it.)"], ["(She writes: LOUDER.)", "(She hums. You can't hear it. You feel it.)"]],
+    talk: [["(She writes: SING.)", "(She taps her slate, smiling.)"], ["(She writes: MY SISTERS. NINE. I STILL COUNT THEM.)", "(She wipes the slate before you can read it.)"], ["(She writes: LOUDER.)", "(She hums. You can't hear it. You feel it.)"]],
     react: { boss: { abbot: "(She writes one word on her slate and turns it towards him: FATHER.)" }, fall: { penitent: "(She writes nothing. She just holds the slate to her chest.)" } },
   };
   S.pale = {
@@ -749,7 +749,7 @@
     s1: [["me", "I was someone. The book says so."], ["keeper", "The account book has three names for him. He doesn't know which is his."], ["me", "Three times, captain. Three different men. I'd like to be one of them. Just one."]],
     s2: [["me", "I remember the bells. The night they came down."], ["me", "One of the men in the book was a knight who guarded them. One was a monk who rang them."], ["me", "One of them took them down, captain. I think it was me. I don't know which me."]],
     s3: {
-      aldric: [["me", "Ser Aldric of the Bellward. I remember the oath now."], ["me", "I buried the bells. To keep them safe from her. I swore to guard them until someone was brave enough to ring them."], ["keeper", "The knight. Remember him, captain."]],
+      aldric: [["me", "Ser Aldric of the Bellward. I remember the oath now."], ["me", "I buried the bells. To keep them safe from her. I swore to guard them until someone was brave enough to ring them."], ["keeper", "The knight. He wears it well, I'll say that. It was made for somebody else's shoulders."]],
       hask: [["me", "Brother Hask. I rang the bells. I'll ring them for you."], ["me", "I rang the last toll. She took my voice for it. My hands remember the rope."], ["keeper", "The ringer. When the time comes, captain, he's the one who knows how."]],
       nameless: [["me", "Then I am no one. No one has nothing to lose."], ["me", "No one has nothing left to sell, captain. Do you know how free that is?"], ["keeper", "The Nameless. He laughed when he said it. First time I've heard him laugh."]],
     },
@@ -818,7 +818,7 @@
     short: "Brakkus", doing: "turning his rune-arm towards the fire",
     deploy: ["He'll feel us coming.", "The runes are awake. So am I."],
     s1: [["me", "I knew him, captain. Skrall. Before he became what he is."], ["keeper", "The waterboy. I remember a boy who carried water for Helion's company. He's grown."], ["me", "I'll find all of them. Skrall, Tigress, Anders. Helion last."]],
-    s2: [["me", "You want to know about the abbey gates? Fine."], ["me", "Faraday sent us all up the road. Fighters, cooks, wives, children. Payment."], ["me", "Draghul offered a way out for anyone strong enough. Helion took it. They cut down the camp to pay."], ["me", "I hid under a wagon. I was the waterboy. Nobody counts the waterboy. That's the only reason I'm alive."]],
+    s2: [["me", "You want to know about the abbey gates? Fine."], ["me", "Helion sold us. Fighters, cooks, wives, children. One page, three hundred names, and he signed at the bottom."], ["me", "The buyers came in through the river gate and he walked out of the fire with gold on his shoulders. That's what Draghul paid him."], ["me", "I was at the water barrels, and then I was in the reeds. I was the waterboy. Nobody counts the waterboy. That's the only reason I'm alive."]],
     s3: {
       pupil: [["me", "The old man let me live. Said I wasn't ready."], ["me", "I'm learning his way, captain. Fast and low. I'll need it for Tigress."], ["keeper", "Skrall's Pupil. He fights like the man he hunts. I hope that's all he takes from him."]],
       avenged: [["me", "One name crossed off. Three to go."], ["me", "And I'm afraid of the last one, captain. Helion was kind to me. He taught me to swim."], ["keeper", "The Waterboy Avenged. Vengeance doesn't feel the way he hoped. It never does."]],

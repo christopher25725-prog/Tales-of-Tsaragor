@@ -31,7 +31,7 @@ window.TS_DATA = {
     [
       { name: "Greta Marl", who: "Grey and armoured. She keeps the paybook of her dead regiment.", why: "She owes the dead their wages.", reckoning: "The Field of Unburied Names is her regiment, and its paymaster sold them." },
       { name: "Tariq al-Sahir", who: "A young swordsman exiled from Basharra, who fights alone.", why: "He fled Ca'lestra's silencers at home, and found them here.", reckoning: "They are the same cult Khaled hunts. His old captain sold their company to it." },
-      { name: "Old Mercy", who: "Will not die. Doesn't know why. Drinks like he's trying.", why: "Looking for the thing that keeps refusing him.", reckoning: "Forty years ago Helion offered him Draghul's deal and he refused. Ca'lestra wouldn't take him either." }
+      { name: "Old Mercy", who: "Will not die. Doesn't know why. Drinks like he's trying.", why: "Looking for the thing that keeps refusing him.", reckoning: "The winter after he sold his camp, Helion offered him Draghul's deal, and he refused. Ca'lestra wouldn't take him either." }
     ],
     [
       { name: "Tova Halden", who: "A red-haired handler who raised the Black-Maw Matriarch from a cub.", why: "To bring her wolf home, or put her down.", reckoning: "The pack was fed on abbey corpses on purpose. The collectors breed them." },
@@ -49,7 +49,7 @@ window.TS_DATA = {
     collector: { before: [["boss", "Every fallen soldier is a promise. I am here to collect."]], after: [["narrator", "His ledger is heavier than his purse. Read it."]] },
     marshal: { before: [["boss", "The banner still stands. The men under it are paid for."]], after: [["narrator", "The banner's yours if you want it. It's seen enough owners."]] },
     pitchmaster: { before: [["boss", "Every fire has a buyer."]], after: [["narrator", "Chalk marks all over the hill. One for every field he burned, and somebody paid for each."]] },
-    abbot: { before: [["narrator", "He hasn't spoken in thirty years. He won't start for you."]], after: [["narrator", "He says one word as he falls. A woman's name. Then nothing at all."]] },
+    abbot: { before: [["narrator", "He hasn't spoken in twenty years. He won't start for you."]], after: [["narrator", "He says one word as he falls. A woman's name. Then nothing at all."]] },
     warden: { before: [["boss", "Everything here has a place. Yours is ready."]], after: [["narrator", "His shelves go on further than the light does. Some of the relics have labels you recognise."]] },
     saint: { before: [["narrator", "Listen. No. That's the point. Listen."], ["boss", "Hush. Hush now. I know your name, captain. I know all of them."]], after: [] },
   },
@@ -109,11 +109,11 @@ window.TS_DATA = {
     [
       { // Edric Murrow, the Commander
         why: [["captain", "Murrow's Wings. My grandfather raised the first banner in a barn outside Faraday. We've never once missed a payday."], ["captain", "Forty soldiers, and I know every one of their mothers. That's how you run a company. Like a household."], ["narrator", "He says household the way other captains say fortress."]],
-        reckoning: [["narrator", "The Oath Collector's ledger travels with the company now. Edric reads it at night, because somebody should."], ["captain", "'Aldric Murrow. Debtor. Sold on, Faraday to the abbey road.' Nine years ago."], ["captain", "We buried him. There was a coffin. My mother wore black for a year."], ["captain", "There was a coffin, and nobody looked inside it."]],
+        reckoning: [["narrator", "The Oath Collector's ledger travels with the company now. Edric reads it at night, because somebody should."], ["captain", "'Osmund Murrow. Debtor. Sold on, Faraday to the abbey road.' Nine years ago."], ["captain", "We buried him. There was a coffin. My mother wore black for a year."], ["captain", "There was a coffin, and nobody looked inside it."]],
         end: { at: "act3",
-          intro: [["narrator", "The black water under the abbey is still as glass. Edric kneels at the edge with a lantern."], ["captain", "Aldric."], ["narrator", "Something in the water turns its face towards the light. Its mouth opens. No sound comes out at all."], ["captain", "If anyone ever rang the bells, they'd all wake. Every one of them. Him too."]],
+          intro: [["narrator", "The black water under the abbey is still as glass. Edric kneels at the edge with a lantern."], ["captain", "Osmund."], ["narrator", "Something in the water turns its face towards the light. Its mouth opens. No sound comes out at all."], ["captain", "If anyone ever rang the bells, they'd all wake. Every one of them. Him too."]],
           choices: [
-            { label: "Promise him the bells", lines: [["captain", "I'll ring for you. I don't know how yet. I'll ring."], ["narrator", "Edric leaves the lantern burning at the water's edge."]], summary: "He promised Aldric the bells." },
+            { label: "Promise him the bells", lines: [["captain", "I'll ring for you. I don't know how yet. I'll ring."], ["narrator", "Edric leaves the lantern burning at the water's edge."]], summary: "He promised Osmund the bells." },
             { label: "Let him rest", lines: [["captain", "You were always the quiet one."], ["narrator", "Edric puts out the lantern and doesn't look back. He doesn't sleep that night, or the next."]], summary: "He let his brother rest in the silence." },
           ] } },
       { // Mother Hettie Pratt, the Recruiter
@@ -185,7 +185,7 @@ window.TS_DATA = {
           ] } },
       { // Old Mercy, the Undying
         why: [["captain", "Seventy-one years old. Stabbed nine times, hanged once, drowned twice. Still here."], ["captain", "Something keeps refusing me, captain. I'd like to meet it and ask why."]],
-        reckoning: [["captain", "Forty years ago a handsome young captain came to my camp. Golden hair. Offered me iron for blood."], ["captain", "Helion. I told him no. Then the abbey offered me silence, and I told it no as well."], ["captain", "Neither god wants a man who's said no to both. That's what keeps refusing me. Isn't that a joke."]],
+        reckoning: [["captain", "Fifteen winters ago a handsome captain came to my camp. Gold on his shoulders, not a scratch on him, and no company behind him. Offered me iron for blood."], ["captain", "Helion. He'd taken it himself that autumn, and he wanted somebody to tell him it was a good bargain. I told him no. Then the abbey offered me silence, and I told it no as well."], ["captain", "Neither god wants a man who's said no to both. That's what keeps refusing me. Isn't that a joke."]],
         end: { at: "act3",
           intro: [["narrator", "At the edge of the black water, Old Mercy wades in up to his knees. Nothing reaches for him. Nothing ever has."], ["captain", "Neither of them can touch me, so I can stand where they can't. If anyone ever rings those bells, you'll want a man in the water who can't drown."]],
           choices: [
@@ -264,13 +264,13 @@ TS_DATA.eliteArcs = [
       { is: "peace", lines: [["keeper", "They sit with their backs to the same wall now. Not friends. Two men who heard the same night from opposite sides of a gate."]] },
     ] },
 
-  { a: "maela", b: "motherwax", title: "Tobin's Candle",
-    meet: [["elite:maela", "Mother. You keep candles for the taken. A boy, called Tobin. Crooked tooth."], ["elite:motherwax", "Yes, dear. I know that candle. It's a small one."], ["narrator", "Mother Wax gives Maela a short, warm stub of candle. Maela holds it in both hands all night."]],
-    rift: [["elite:maela", "It gutters. Tobin's candle. Every time I light it, it gutters and won't stay lit."], ["elite:motherwax", "A candle only gutters if the voice is still somewhere, dear. Somewhere it can't get out."], ["elite:maela", "He's alive?"], ["elite:motherwax", "He's not dead. That isn't always the same thing. Not up at the abbey."]],
+  { a: "maela", b: "motherwax", title: "No Candle for Tobin",
+    meet: [["elite:maela", "Mother. You keep candles for the taken. A boy, called Tobin. Crooked tooth."], ["elite:motherwax", "There are a great many candles in that cart, dear. I'll look for him. It'll take me some nights."], ["narrator", "Maela sits up with her the first night and reads the names by their own light, and she doesn't say one of them out loud."]],
+    rift: [["elite:maela", "You're down to the last box."], ["elite:motherwax", "I am, and he isn't in it."], ["elite:maela", "Then he's dead."], ["elite:motherwax", "If the abbey had his voice, I'd have his candle. He still has it, dear. That isn't the same as being safe. Not up there."]],
     ends: [
-      { if: ["path:maela:queen"], is: "bond", lines: [["narrator", "Maela comes back from the Black Road with a grown man in tow. He has a crooked tooth, and he flinches at his own name."], ["elite:maela", "Mother. Here's your candle's owner."], ["elite:motherwax", "Blow it out yourself, Tobin. Go on. It's yours."], ["narrator", "He does. It's the first sound he's made in eleven years: a breath."]] },
+      { if: ["path:maela:queen"], is: "bond", lines: [["narrator", "Maela comes back from the Black Road with a grown man in tow. He has a crooked tooth, and he flinches at his own name."], ["elite:maela", "No candle, you said."], ["elite:motherwax", "Whenever you like, Tobin. There's no hurry here."], ["narrator", "It takes him the whole evening. Then he asks somebody to pass the salt, and for a while nobody at the table can answer him."]] },
       { if: ["path:maela:turncoat"], is: "rival", lines: [["narrator", "Maela sold the Black Road's routes to the abbey's collectors. Every one of them."], ["elite:motherwax", "I've lit a new candle, dear. A tall one."], ["elite:maela", "Whose?"], ["elite:motherwax", "Yours."]] },
-      { is: "peace", lines: [["narrator", "Maela keeps the stub burning in a tin by her bedroll. It gutters every night. Every night she lights it again."], ["elite:motherwax", "That's all a candle is, dear. Somebody refusing to let it go out."]] },
+      { is: "peace", lines: [["narrator", "Every night Maela asks her, and every night Mother Wax shakes her head. It's the only no that Maela Blackroad has ever been glad to hear."], ["elite:motherwax", "Ask me again tomorrow, dear. That's all hoping is."]] },
     ] },
 
   { a: "rusk", b: "tamsin", title: "Forty Names",
@@ -642,7 +642,7 @@ TS_DATA.eliteInStory = {
       bells: "Garran rings the fourth bell. He counts the strokes aloud, every one, the way he once counted heads. It's the only counting he can stand.",
     },
     maela: {
-      expose: "With Wren gone, Maela's Black Road ran wagons the other way for a year. She found Tobin on the second run.",
+      expose: "The hearing kept Wren's clerks busy for a month, and for a month Maela's Black Road ran wagons the other way. She found Tobin on the second run.",
       sell: "Maela took the silence money and spent all of it on forged papers. Three hundred people walked out of Faraday's debtors' rolls that winter.",
       helion: "Maela runs Draghul's road now. People still go missing on it. The difference is she knows where they go.",
       bells: "Maela smuggles nothing out of the abbey now. She smuggles bread in, for the ringers, and stays for the night shift.",
@@ -654,13 +654,13 @@ TS_DATA.eliteInStory = {
       bells: "Orric keeps the abbey's gate, open day and night, so the sound gets out. Nobody has asked him to close it.",
     },
     rusk: {
-      expose: "Rusk was paid at last, by the new council, from the old council's purses. He bought every man on his levy roll a headstone.",
+      expose: "Rusk was paid at last. The council found the money the same week it needed him quiet. He bought every man on his levy roll a headstone and told everybody who'd paid for them.",
       sell: "Rusk took his share of the silence money in coin, counted it twice, and drank it in a week. He said it tasted like the forty.",
       helion: "Rusk's wages come from Draghul now. He's never once been paid late. He's never once felt paid.",
       bells: "Rusk rings in the morning shift. Forty strokes, then one more. He doesn't say who the last one's for.",
     },
     hessa: {
-      expose: "Hessa's crows flew over the abbey for the first time the week the council fell. They came back. She cried.",
+      expose: "Hessa's crows flew over the abbey for the first time the week of the hearing. They came back. She cried.",
       sell: "Hessa scouts for caravans again. Her crows still circle the abbey and come back. She's stopped waiting for one of them not to.",
       helion: "Hessa's crows won't fly near the company now. She walks alone, and the crows follow at a distance.",
       bells: "Hessa sits by the black water between shifts. Some evenings she talks to someone there. The crows land on the bell-frame and listen.",
@@ -678,7 +678,7 @@ TS_DATA.eliteInStory = {
       bells: "Ysolda runs the abbey kitchen. He counts the ringers in, twice a day, and none of them is ever missing.",
     },
     corven: {
-      expose: "Corven arrested the council members himself, with his own rope. He didn't hang anyone. He wrote down every name.",
+      expose: "Faraday asked Corven to hang the three clerks. He handed back the rope and asked for the names above theirs, and he wrote every one of them down.",
       sell: "Corven went back to marshalling the road. He hangs no deserters now. He walks them to the border instead.",
       helion: "Corven keeps order on Draghul's road. It's very orderly. Nobody runs.",
       bells: "Corven keeps the ringing rota. Every shift, every name, in a neat hand. He's never once had to hang anyone for missing one.",
@@ -726,7 +726,7 @@ TS_DATA.eliteInStory = {
       bells: "Grond sleeps in the bell-loft. When the great bell rings, he rumbles along with it. The ringers swear he keeps better time than they do.",
     },
     edris: {
-      expose: "Edris went back to his pass and checked every wagon the old council had ever sent through. He found three hundred and twelve families. He's writing to all of them.",
+      expose: "Edris went back to his pass and checked every wagon the council had ever sent through. He found three hundred and twelve families. He's writing to all of them.",
       sell: "Edris holds his pass again. He checks every wagon now, every one. It takes a long time. Nobody complains.",
       helion: "Edris holds Draghul's pass now. Papers in order. Every one of them.",
       bells: "Edris stands at the abbey road's narrow point with his pikes. No collector's wagon has come up it since. None is coming.",
@@ -762,7 +762,7 @@ TS_DATA.eliteInStory = {
       bells: "The Pale Confessor sits in the ringing-house and writes down every name the dead call out. He has filled eleven books.",
     },
     rhett: {
-      expose: "Rhett sang at the council hall the day it fell. Badly. People paid him to stop. He gave the money to the widows.",
+      expose: "Rhett sang at the council hall on the day of the hearing. Badly. People paid him to stop. He gave the money to the widows.",
       sell: "Rhett went back to the field on the abbey road and put up twenty-two stones. He sings at them every evening. Nobody asks him to stop.",
       helion: "Rhett marches with Helion's company, and his dead march with him. They sing iron songs now. He says they're worse than his.",
       bells: "Rhett rings the night shift. His twenty-two came up out of the water and stood beside him, and for once, he sang in tune.",
@@ -777,7 +777,7 @@ TS_DATA.eliteInStory = {
       expose: "The Penitent testified as all three men, one after another. The council couldn't tell which one to believe. Neither could he.",
       sell: "The Penitent went back to the abbey to find the knight in himself. He didn't come back. Nobody's sure which of him chose that.",
       helion: "The Nameless walks with Helion's company. He doesn't remember why. He doesn't remember anything at all now.",
-      bells: "When the bells rang, the knight, the monk and the third man finally agreed on something. He rings the second bell, and his name is Aldric.",
+      bells: "When the bells rang, the knight, the monk and the third man finally agreed on something. He rings the second bell, and his name is Hask.",
     },
     mara: {
       expose: "Mara read the eleven names aloud in the council hall, in order, from memory. Then she raised her old standard again.",
@@ -798,7 +798,7 @@ TS_DATA.eliteInStory = {
       bells: "Torren rings beside Orric. The two of them stand at the same rope, one on each side, the way they once stood on each side of a gate.",
     },
     nara: {
-      expose: "Nara took her wolves into the hills when the council fell, and freed every beast in the collectors' kennels on the way.",
+      expose: "Nara took her wolves into the hills on the day of the hearing, while everybody was looking at Faraday, and freed every beast in the collectors' kennels on the way.",
       sell: "Nara hunts the collectors' wolves still, one by one, with the silence money paying for the arrows.",
       helion: "Nara wouldn't follow Helion. Her wolves wouldn't let her. She's out in the pines somewhere, with the pack, watching the road.",
       bells: "Nara's wolves howl when the bells ring. Out in the pines, the Black-Maw wolves answer. For the first time, it doesn't sound like hunting.",
