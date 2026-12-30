@@ -914,6 +914,7 @@
   });
   function offerPact() {
     if (!B || B.hp <= 0 || !document.getElementById("modal")?.classList.contains("hidden")) return;
+    R.tsPactActs = [...(R.tsPactActs || []), R.act || 0]; // he asks once per act (2026-12-31)
     const who = voice();
     const iron = corr() >= 3;
     const kind = B.tsLostName ? B.tsLostKind : "named";
@@ -945,7 +946,7 @@
     renderBattle();
   };
   TS_EVENTS.on("battle:rendered", () => {
-    if (B && R && !B.tsPactOffered && B.turn >= 2 && B.hp > 0 && B.hp <= R.max * 0.3 && (R.tsPacts || 0) < 4 && !window.__autoKeep) {
+    if (B && R && !B.tsPactOffered && !(R.tsPactActs || []).includes(R.act || 0) && B.turn >= 2 && B.hp > 0 && B.hp <= R.max * 0.3 && (R.tsPacts || 0) < 4 && !window.__autoKeep) {
       B.tsPactOffered = true;
       setTimeout(offerPact, 700);
     }

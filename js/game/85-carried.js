@@ -7,8 +7,8 @@
            the road from Act I), and each of his fights you win pays 10 gold more.
      bell  the Keeper drops hints: at the start of each run he tells you how one hidden elite
            path is earned (the same secret a road stop voice can reveal).
-     nail  Draghul's pacts come more often: he offers once your captain is at half health
-           (not at 30%), and up to five times a run (not four). */
+     nail  Draghul comes sooner: he offers once your captain is at half health
+           (not at 30%). Once per act, like for everyone else. */
 (function () {
   const story = () => TS_STORE.get("story");
   const carried = () => story().origin?.carried || null;
@@ -59,9 +59,9 @@
     ]), 1600);
   });
 
-  /* ── the nail: Draghul's pacts come more often ── */
+  /* ── the nail: Draghul comes sooner ── */
   TS_EVENTS.on("turn:start", () => {
-    if (off() || carried() !== "nail" || !B || B.tsPactOffered || B.turn < 2) return;
+    if (off() || carried() !== "nail" || !B || B.tsPactOffered || (R.tsPactActs || []).includes(R.act || 0) || B.turn < 2) return;
     if (B.hp > 0 && B.hp <= R.max * 0.5 && (R.tsPacts || 0) < 5) {
       B.tsPactOffered = true;
       setTimeout(() => window.tsOfferPact?.(), 700);
