@@ -318,3 +318,10 @@
   .ts-fx-layer { display: none; }
 }
 
+
+/* a unit that goes back to the hand glides down towards it, in colour */
+.ts-fx-ghost.ts-fx-slip { animation: tsFxSlip .6s ease-in both; }
+@keyframes tsFxSlip {
+  0% { opacity: .95; transform: none; }
+  100% { opacity: 0; transform: translateY(140px) scale(.6); }
+}

@@ -2871,3 +2871,5 @@ html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-dense .ts-ke
 html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-dense :is(.ts-card-rules, .ts-deploy-copy, .ts-deathrattle-copy) { font-size: 10.5px !important; line-height: 1.18 !important; }
 html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-dense .ts-kwref { font-size: 9.5px !important; }
 html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-tight > h3 { padding-left: 30px !important; padding-right: 4px !important; --tsf-name: 13px; }
+/* while a window is open in a battle, notes and the enemy turn's labels wait behind it */
+body.ts-modal-open:has(#modal:not(.hidden)):has(#app section.battle) :is(.kwh-first, .tsfn, .tset) { visibility: hidden; }

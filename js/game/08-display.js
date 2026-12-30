@@ -352,6 +352,7 @@
       const img = e && e.querySelector("img");
       return {
         uid: u.uid,
+        ref: u,
         id: u.id,
         card: C[u.cardId || u.id] || C[u.id] || {},
         side,
@@ -545,6 +546,11 @@
       if (u.hp <= 0 && !u.rect) continue;
       // Withdrawn units (moved back to hand) are not deaths.
       if (/withdraws/.test(text) && text.includes(u.card.name || "\u0000")) continue;
+      // Hit and Run and the like: it left the board alive, so it slips away instead of dying.
+      if (u.side === "ally" && u.ref?.hp > 0 && !ritual && !erased && !sacrificed) {
+        ghost(u, "ts-fx-slip", stagger);
+        continue;
+      }
       const how = ritual
         ? u.side === "foe" ? "sacrifice" : "wipe"
         : erased && u.side === "ally" ? "erase" : sacrificed && u.side === "ally" ? "sacrifice" : "fall";
@@ -825,7 +831,8 @@
     const mid = put(sec, "tsx-mid", () => el("div", "tsx-mid"));
     // the last two moves, under "versus" (click for the whole log)
     const plain = (h) => { const d = document.createElement("div"); d.innerHTML = String(h == null ? "" : h); return d.textContent.replace(/\s+/g, " ").trim(); };
-    const recent = (B.log || []).slice(0, 2).map(plain).filter(Boolean);
+    // spoken lines are left out: they already stand on the board as a caption
+    const recent = (B.log || []).slice(0, 8).map(plain).filter((t) => t && !/^([^:]{1,30}: )?“/.test(t)).slice(0, 2);
     setHTML(
       mid,
       // with the ticker below, a boss's phase name moves up into the first line to keep the header short

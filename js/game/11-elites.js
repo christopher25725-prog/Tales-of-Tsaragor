@@ -1317,10 +1317,10 @@
     const pathName = String(C[key].name || "").split(/,\s*/).slice(-1)[0];
     modal(
       `<div class="tsro2"><div class="tsro2-head"><small>AN ELITE STEPS FORWARD</small><h2>${C[key].name}</h2><p class="tsr-line">${E[q.b].line[q.p]}</p></div>` +
-        `<div class="tsro2-row"><div class="tsro2-col">${card(q.b)}<span>As they are</span></div><div class="tsro2-arrow" aria-hidden="true">→</div>` +
+        `<div class="tsro2-row"><div class="tsro2-col">${card(q.b)}<span>Now</span></div><div class="tsro2-arrow" aria-hidden="true">→</div>` +
         `<div class="tsro2-col tsro2-new">${card(key)}<span>${pathName}</span></div>` +
         `<div class="tsro2-info">${q.note ? `<small>What happened</small><p class="tsr-note">${q.note}</p>` : ""}<small>The new path</small><p class="tsr-note">${E[q.b].rite[q.p]}</p>${q.pay ? `<small>The price</small><p class="tsr-note">${priceText(q.pay)}. Paid only if you take the path.</p>` : ""}` +
-        `<div class="actions"><button class="primary" onclick="tsRiteAnswer(true)">Take the new path</button><button onclick="tsRiteAnswer(false)">Keep ${E[q.b].short} as they are</button></div></div></div></div>`,
+        `<div class="actions"><button class="primary" onclick="tsRiteAnswer(true)">Take the new path</button><button onclick="tsRiteAnswer(false)">Stay on the old path</button></div></div></div></div>`,
       true,
     );
     document.querySelector("#modal .dialog")?.classList.add("tsro2-wide");

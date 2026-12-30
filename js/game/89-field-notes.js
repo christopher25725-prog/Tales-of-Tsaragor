@@ -119,7 +119,7 @@
     [".battle .tsx-energy", 6], [".battle .battle-actions > button, .battle .ts-cap-actions", 6],
     [".battle .player-vitals, .battle .player-commander, .battle .enemy-plan, .battle .tsx-mid, .battle .tsx-icons", 5],
     [".battle .ts-cap-panel, .battle .war-preparations-control, .battle .ts-pile-dock", 3],
-    [".battle .formation-slot:not(.occupied)", 0.15], [".tsr-ach-toast", 4],
+    [".battle .formation-slot:not(.occupied)", 0.15], [".tsr-ach-toast", 4], ["#toast.ts-on", 9],
   ];
   const inBattle = () => typeof screen !== "undefined" && B && innerWidth > 900 && !!document.querySelector("#app section.battle");
   const over = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.y, b.y));
@@ -152,6 +152,7 @@
   window.tsPlaceNote = place;
   const all = () => document.querySelectorAll(NOTES).forEach((el) => { try { place(el); } catch (e) { console.warn("ts-free-corner", e); } });
   new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && n.matches(NOTES)))) all(); }).observe(document.body, { childList: true });
+  window.tsPlaceNotes = all;
   let due = false;
   TS_EVENTS.on("battle:rendered", () => {
     if (due || !document.querySelector(NOTES)) return;

@@ -143,7 +143,7 @@
     return rnd([
       `${name} led ${comp} out along ${place}. They met ${foe} there, and that was the end of it. I wrote the name in my book. Somebody else wrote it in theirs.`,
       `${Comp} made it as far as ${place} under ${name}, and then they ran into ${foe}. People say they fought well. People always say that.`,
-      `You want to hear about ${name}? They took ${comp} out on ${place} and met ${foe}. Not many walk away from that, and neither did they.`,
+      `You want to hear about ${name}? They took ${comp} out on ${place} and met ${foe}. Not many walk away from that. They didn't either.`,
       `${name}'s last night under my roof, they were laughing about ${foe}. Easy money, they said. ${Comp} lie buried somewhere on ${place} now.`,
     ]);
   }
@@ -907,16 +907,23 @@
     return "your mother";
   }
   TS_EVENTS.on("unit:died", ({ unit, side, sacrificed }) => {
-    if (B && side === "ally" && !sacrificed) B.tsLostName = C[unit.cardId || unit.id]?.name?.split(",")[0];
+    const c = C[unit.cardId || unit.id];
+    if (!B || side !== "ally" || sacrificed || !c?.name || c.tsGhost) return;
+    B.tsLostName = c.name.split(",")[0];
+    B.tsLostKind = c.beast ? "beast" : baseCardId(unit.id) in (window.tsEliteRites || {}) || /^(ts_elite_|mara_vesk|ts_brakkus|ts_anders)/.test(baseCardId(unit.id)) ? "named" : "soldier";
   });
   function offerPact() {
     if (!B || B.hp <= 0 || !document.getElementById("modal")?.classList.contains("hidden")) return;
     const who = voice();
     const iron = corr() >= 3;
+    const kind = B.tsLostName ? B.tsLostKind : "named";
+    const how = kind === "beast" ? `It growls the way your ${esc(who)} did, and there are words in the growl.`
+      : kind === "soldier" ? `It speaks in the voice of the ${esc(who)} you just lost, close enough to touch.`
+      : `It speaks in ${esc(who)}'s voice, close enough to touch.`;
     modal(
       `<div class="tsd-pact">${SPK.draghul?.img ? `<span class="tsb-face tsb-zoom tsd-voice" style="background-image:url('${SPK.draghul.img}')"></span>` : `<span class="tsb-face tsb-mono" style="--tone:#5c1414">✠</span>`}<div><small>A VOICE IN THE IRON · CORRUPTION ${corr()}</small>` +
         `<h2>${iron ? "\"Back again, captain.\"" : "\"You're bleeding, captain.\""}</h2>` +
-        `<p>It speaks in ${esc(who)}'s voice, close enough to touch. ${iron ? "\"You know my terms. You've read them in your own skin.\"" : "\"I can fix that. Faraday pays you in coin and sells you when you're spent. I pay in iron, and I always pay.\""}</p></div></div>` +
+        `<p>${how} ${iron ? "\"You know my terms. You've read them in your own skin.\"" : "\"I can fix that. Faraday pays you in coin and sells you when you're spent. I pay in iron, and I always pay.\""}</p></div></div>` +
         `<div class="actions tsd-choices">` +
         `<button onclick="tsPact('mend')">Mend me. <i>Heal your captain to full · Corruption +1</i></button>` +
         `<button onclick="tsPact('weapons')">Make them weapons. <i>Every ally gains +3 Attack this battle · Corruption +1</i></button>` +

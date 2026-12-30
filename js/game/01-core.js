@@ -332,12 +332,23 @@ const TYPES = {
   elite: ["◆", "Elite"],
   boss: ["♜", "Finale"],
 };
+// in a battle the message sits between the two rows: at the bottom it covered the hand you were reading
+function toastPlace() {
+  const el = $("#toast"), row = screen === "battle" && window.innerWidth > 900 && document.querySelector("#app .allied-formation .formation-slot");
+  if (!row) return void (el.style.top = el.style.bottom = "");
+  const z = document.body.classList.contains("tsz-on") && window.tsZoom ? window.tsZoom() : 1;
+  el.style.bottom = "auto";
+  el.style.top = Math.max(0, row.getBoundingClientRect().top - el.getBoundingClientRect().height - 6) / z + "px";
+}
 function toast(t) {
   $("#toast").textContent = t;
   $("#toast").style.opacity = 1;
+  toastPlace();
+  $("#toast").classList.add("ts-on");
+  window.tsPlaceNotes?.();
   // long enough to read: at least 4.5 seconds, more for longer messages
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => ($("#toast").style.opacity = 0), Math.min(9000, Math.max(4500, 1500 + String(t || "").split(/\s+/).length * 330)));
+  toast.timer = setTimeout(() => { $("#toast").style.opacity = 0; $("#toast").classList.remove("ts-on"); }, Math.min(9000, Math.max(4500, 1500 + String(t || "").split(/\s+/).length * 330)));
 }
 function tone(f = 160) {
   if (!O.sound) return;
@@ -727,7 +738,7 @@ function summonBase(id) {
   B.allies.push(u);
   if (C[u.cardId || id].entry === "reliefMove") (B.reliefOrders ??= []).push({ source: u.uid });
   if (C[u.cardId || id].entry === "royalCharge") B.royalChargeUntil = B.turn + 3;
-  addLog(C[id].name + " joins the field.");
+  addLog(C[u.cardId || id].name + " joins the field.");
   if (id === "archer" && B.foes.some((foe) => foe.hp > 0)) {
     B.archerDeployQueue ??= Array(B.archerShots || 0).fill("archer");
     B.archerDeployQueue.push(u.cardId || id);

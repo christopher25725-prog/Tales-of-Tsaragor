@@ -493,7 +493,17 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
      the last blow, on the same numbers the forecast showed. */
   let skip = false;
   const speed = () => (skip ? 0 : O.enemySpeed === 2 ? 0.5 : 1);
-  const pause = (ms) => (speed() ? wait(ms * speed()) : Promise.resolve());
+  // the enemy turn waits while a question is open: Draghul's offer comes at low health, and the
+  // hits used to land while you were still reading it (playtest 2026-12-30)
+  const asked = () => !!document.querySelector("#modal:not(.hidden) .tsd-pact");
+  async function answered() {
+    const b = B;
+    while (B === b && asked()) await wait(120);
+  }
+  const pause = async (ms) => {
+    if (speed()) await wait(ms * speed());
+    if (asked()) await answered();
+  };
   const slotEl = (kind, slot) =>
     document.querySelectorAll((kind === "enemy" ? ".enemy-formation" : ".allied-formation") + " .formation-slot")[slot] || null;
   const cardIn = (slot) => slot?.querySelector(".card") || null;
@@ -621,7 +631,10 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
     let resolved = false;
     try {
       const actions = capture();
+      const b = B;
       await cinematic(actions, []);
+      await answered();
+      if (B !== b) return void (resolved = true);
       const before = new Set(B.foes.map((u) => u));
       // Earlier animation implementations replay after resolving combat. Suppress that
       // queue, because this version displays enemy actions before state changes.

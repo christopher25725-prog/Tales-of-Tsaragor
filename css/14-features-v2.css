@@ -250,6 +250,8 @@ html :is(#app, body) .card.tsf.tsf.tsf.tsf .ts-kw-retain, .ts-manual-kw.ts-kw-re
 #modal .tsr-chron p { margin: 2px 0; }
 
 .tsr-ach-toast { position: fixed; right: 24px; bottom: 24px; z-index: 9999; display: flex; gap: 14px; align-items: center; padding: 14px 20px; max-width: 360px; background: #efe2c8; color: #1d1710; border: 1.5px solid #1d1710; box-shadow: 0 0 0 4px #efe2c8, 0 0 0 5.5px #b8913f, 0 14px 34px rgba(0,0,0,.6); font-family: "TS Crimson", Georgia, serif; animation: tsrIn .4s ease-out; transition: opacity .5s, transform .5s; }
+/* outside a battle the bottom right holds the button you press next (Take the road, the deck): show it at the top */
+@media (min-width: 901px) { body:not(:has(#app section.battle)) .tsr-ach-toast { bottom: auto; top: 84px; } }
 .tsr-ach-toast.out { opacity: 0; transform: translateY(16px); }
 .tsr-ach-toast > span { font-size: 30px; color: #8a2116; }
 .tsr-ach-toast small { letter-spacing: .16em; font-size: 10.5px; color: #6b1a12; }
