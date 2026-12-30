@@ -2861,3 +2861,13 @@ html, body { scrollbar-width: none !important; }
 /* ── Sneak and Hunt labels under your units: beside the Withdraw button, never on top of it ── */
 html body #app section.battle.tsx .allied-formation .formation-slot.occupied > .wing-field-effect.ts-keyword-sneak { left: 4px; right: auto; transform: none; }
 html body #app section.battle.tsx .allied-formation .formation-slot.occupied > .wing-field-effect.neutral-hunt { left: auto; right: 4px; transform: none; }
+/* on enemies the tag sits by the stats: on top it hid whom they are about to hit (2026-12-30) */
+html body #app section.battle.tsx .enemy-formation .formation-slot.wing-vulnerable > .wing-field-effect { top: auto; bottom: 14px; left: 12px; transform: none; }
+
+/* full cards in the hand: tags share one row, one line for the type, smaller text (playtest 2026-12-30) */
+html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-dense > .type { white-space: nowrap; overflow: hidden; letter-spacing: .04em !important; }
+html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-dense .ts-keywords { gap: 2px; margin-bottom: 2px !important; }
+html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-dense .ts-keyword { font-size: 9.5px !important; padding: 1px 4px !important; margin: 0 !important; }
+html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-dense :is(.ts-card-rules, .ts-deploy-copy, .ts-deathrattle-copy) { font-size: 10.5px !important; line-height: 1.18 !important; }
+html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-dense .ts-kwref { font-size: 9.5px !important; }
+html body #app section.battle.tsx > .hand .card.tsf.tsf.tsf.tsf.tsx-tight > h3 { padding-left: 30px !important; padding-right: 4px !important; --tsf-name: 13px; }

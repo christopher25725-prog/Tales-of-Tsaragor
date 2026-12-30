@@ -722,6 +722,8 @@
       return renderBattle();
     }
     settle(B.tsKeepSel || []);
+    // the enemy's turn plays out before the next redraw: don't leave the question over the board
+    document.querySelectorAll(".tsr-keep-bar").forEach((x) => x.remove());
     B.tsKeepMode = false;
     B.tsKeepSel = [];
     B.tsKeepDone = B.turn;

@@ -894,11 +894,46 @@
       if (dense === undefined) {
         if (hidden(info)) return; // measured on the real screen right after
         dense = info.scrollHeight > info.clientHeight + 2;
+        // a unit's attack and health sit on top of the text box, and a pushed-up name slides under the cost
+        if (!dense) {
+          const power = card.querySelector(":scope > .power"), last = info.lastElementChild;
+          const name = card.querySelector(":scope > h3"), cost = card.querySelector(":scope > .cost");
+          if (power && last && power.offsetHeight) {
+            // only a real overlap counts: the middle of the bottom row, between the two numbers, is free
+            const t = document.createRange();
+            t.selectNodeContents(last);
+            const nums = [...power.querySelectorAll(".tsf-atk, .tsf-hp")].map((x) => x.getBoundingClientRect());
+            dense = [...t.getClientRects()].some((l) => nums.some((q) => l.bottom > q.top + 3 && l.right > q.left + 1 && l.left < q.right - 1))
+              || t.getBoundingClientRect().bottom > power.getBoundingClientRect().bottom - 4;
+          }
+          if (!dense && name && cost && name.offsetHeight) {
+            const r = document.createRange();
+            r.selectNodeContents(name);
+            const nb = r.getBoundingClientRect(), cb = cost.getBoundingClientRect();
+            dense = nb.top < cb.bottom - 4 && nb.left < cb.right - 2;
+          }
+        }
         denseSeen.set(key, dense);
       }
       if (dense) denseCards.push(card);
     });
     denseCards.forEach((card) => card.classList.add("tsx-dense"));
+    // still under the cost after that: the name moves over beside it
+    const tight = denseCards.filter((card) => {
+      const key = "name|" + card.dataset.entry + "|" + zkey;
+      let t = denseSeen.get(key);
+      if (t === undefined) {
+        const name = card.querySelector(":scope > h3"), cost = card.querySelector(":scope > .cost");
+        if (!name || !cost || hidden(card)) return false;
+        const r = document.createRange();
+        r.selectNodeContents(name);
+        const cb = cost.getBoundingClientRect();
+        t = [...r.getClientRects()].some((l) => l.top < cb.bottom - 4 && l.left < cb.right - 2);
+        denseSeen.set(key, t);
+      }
+      return t;
+    });
+    tight.forEach((card) => card.classList.add("tsx-tight"));
 
     // ── hand size: shrink the fan to fit narrow or short windows
     const handBox = sec.querySelector(":scope > .hand");

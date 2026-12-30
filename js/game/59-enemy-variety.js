@@ -553,7 +553,7 @@
     // at Toll 6 it is carried out this very turn, or there could never be one every turn
     B.tsOrder = { id, act, slot, due: B.turn + ((R.toll || 0) >= 6 ? 0 : 1) };
   }
-  const fieldsOf = (o) => (o.id === "pin" ? [o.slot, o.slot < 5 ? o.slot + 1 : o.slot - 1] : ["mark", "volley"].includes(o.id) ? [o.slot] : []);
+  const fieldsOf = (o) => (o.id === "pin" ? [o.slot, o.slot < 5 ? o.slot + 1 : o.slot - 1] : o.id === "volley" ? [o.slot - 1, o.slot, o.slot + 1].filter((x) => x >= 0 && x < 6) : o.id === "mark" ? [o.slot] : []);
   function orderText(o) {
     const f = (o.slot ?? 0) + 1;
     const span = [Math.max(1, f - 1), Math.min(6, f + 1)];
