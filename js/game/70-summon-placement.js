@@ -8,7 +8,7 @@
      - the card says where they go (left and right, beside it, every empty
        field, takes its field…);
      - there is no other empty field to move to;
-     - the summon happens on its own (turn start, a death, a trinket, the enemy's turn);
+     - the summon happens during the enemy's turn;
      - the test bot is playing (window.__autoKeep).
    Moving the unit counts as a move (Formation coaches react), and a field with
    "Charge on entry" readies it like a normal deploy there.
@@ -44,7 +44,7 @@
       try { r = fn.apply(this, arguments); } finally { depth--; }
       if (!B || R?.over) return r;
       if (src && C[src] && positional(C[src].text || "")) return r;
-      const fresh = B.allies.filter((u) => u.hp > 0 && !before.has(u.uid) && !(kept != null && u.slot === kept));
+      const fresh = B.allies.filter((u) => u.hp > 0 && !before.has(u.uid) && !u.tsFixedSlot && !(kept != null && u.slot === kept));
       if (fresh.length && freeFields().length) {
         (B.tsPlace ??= []).push(...fresh.map((u) => u.uid));
         renderBattle();
@@ -53,7 +53,18 @@
     };
   }
   const handId = (i) => (B && Number.isInteger(i) ? B.hand[i] : null);
-  const targetCard = () => (typeof targeting !== "undefined" && targeting && Number.isInteger(targeting.i) ? B.hand[targeting.i] : null);
+  const targetCard = () => (typeof targeting !== "undefined" && targeting && Number.isInteger(targeting.i) ? B.hand[targeting.i]
+    : B && !targeting && attack !== null && B.allies[attack] ? B.allies[attack].cardId || B.allies[attack].id : null);
+
+  // a unit its effect puts into a certain field stays there
+  const priorSummon = summon;
+  window.summon = summon = function () {
+    const at = tsRequestedSlot, had = B ? new Set(B.allies) : null;
+    const r = priorSummon.apply(this, arguments);
+    // only the unit itself: what its own Deploy summons is still yours to place
+    if (at != null && B && had) for (const u of B.allies) if (!had.has(u) && u.slot === at) u.tsFixedSlot = true;
+    return r;
+  };
 
   // what you do in a battle
   play = watch(play, (i) => handId(i));
@@ -62,6 +73,16 @@
   enemyTarget = watch(enemyTarget, targetCard);
   if (typeof window.tsCaptainPower === "function") window.tsCaptainPower = watch(window.tsCaptainPower);
   Object.assign(window, { play, tsSelectDeployment, allyTarget, enemyTarget });
+
+  // for blows that land after the click is over (the strike animation, Hunt at the end of the turn)
+  window.tsWatchSummons = watch;
+
+  // actions defined in later files, or answered with a button of their own
+  window.addEventListener("load", () => {
+    newTurn = window.newTurn = watch(newTurn); // later files (71, 72, 74) wrap it once more
+    for (const f of ["tsHelionCall", "tsChooseCard", "withdraw", "cycleCard"])
+      if (typeof window[f] === "function") window[f] = watch(window[f]);
+  });
 
   // moving it
   window.tsPlaceSummon = function (slot) {
@@ -109,6 +130,7 @@
       if (!u) return;
       const name = C[u.cardId || u.id].name;
       const label = document.querySelector(".allied-formation-label span");
+      label?.classList.add("tsp-label");
       if (label) label.innerHTML = `Place ${name}: choose an empty field. <button type="button" onclick="tsKeepSummon()">Keep it here</button>`;
       const free = freeFields();
       document.querySelectorAll(".allied-formation .formation-slot").forEach((el, i) => {
@@ -116,8 +138,10 @@
           el.classList.add("ts-deploy-open", "tsp-open");
           el.setAttribute("role", "button");
           el.tabIndex = 0;
-          el.onclick = () => tsPlaceSummon(i);
-          el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tsPlaceSummon(i); } };
+          // as attributes: a handler set as a property was lost when the redraw was merged into the
+          // page (99), so the field glowed but couldn't be clicked (2026-12-30)
+          el.setAttribute("onclick", `tsPlaceSummon(${i})`);
+          el.setAttribute("onkeydown", `if(event.key==='Enter'||event.key===' '){event.preventDefault();tsPlaceSummon(${i})}`);
         }
         if (i === u.slot) el.classList.add("tsp-placing");
       });

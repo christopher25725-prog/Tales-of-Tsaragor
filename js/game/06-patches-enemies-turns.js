@@ -703,7 +703,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
   if (typeof enemyTarget === "function") {
     const originalEnemyTarget = enemyTarget;
     enemyTarget = function (i) {
-      targetHint = { side: "enemy", index: i };
+      targetHint = { side: "enemy", index: i, slot: B?.foes?.[i]?.slot };
       try {
         return originalEnemyTarget.apply(this, arguments);
       } finally {
@@ -714,7 +714,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
   if (typeof allyTarget === "function") {
     const originalAllyTarget = allyTarget;
     allyTarget = function (i) {
-      targetHint = { side: "ally", index: i };
+      targetHint = { side: "ally", index: i, slot: B?.allies?.[i]?.slot };
       try {
         return originalAllyTarget.apply(this, arguments);
       } finally {
@@ -737,6 +737,11 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
     const effects = pending.splice(0);
     const friendly = document.querySelectorAll(".allied-formation .unit-button:not(.ts-empty-slot)");
     const enemies = document.querySelectorAll(".battle .board:not(.allied-formation) .unit-button");
+    // by field, not by list position: the page shows units by field, the battle keeps them in the order they came
+    const at = (t) => {
+      const el = document.querySelectorAll((t.side === "ally" ? ".allied-formation" : ".enemy-formation") + " .formation-slot")[t.slot];
+      return el?.querySelector(".unit-button") || el;
+    };
     const captain = document.querySelector(".battlebar strong");
     const enemyCaptain = document.querySelector(".battle .portrait button");
     function show(el, type, symbol) {
@@ -760,7 +765,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
         show(captain, "heal", "✚");
       } else if (effect === "damage" || effect === "drain") {
         if (fx.target?.side === "enemy") {
-          show(fx.target.index < 0 ? enemyCaptain : enemies[fx.target.index], "damage", "✦");
+          show(fx.target.index < 0 ? enemyCaptain : at(fx.target), "damage", "✦");
         } else {
           show(enemyCaptain, "damage", "✦");
         }
@@ -769,7 +774,7 @@ CARD_ART["silent_executioner"] = "assets/92a765cf25c4.jpg";
         for (const el of enemies) show(el, "damage", "✦");
         show(enemyCaptain, "damage", "✦");
       } else if (["buff", "command", "bond", "rally", "armor", "sacrifice"].includes(effect)) {
-        if (fx.target?.side === "ally") show(friendly[fx.target.index], "buff", "✧");
+        if (fx.target?.side === "ally") show(at(fx.target), "buff", "✧");
         else for (const el of friendly) show(el, "buff", "✧");
       } else if (["draw", "supplies"].includes(effect)) {
         show(captain, "draw", "✧");

@@ -18,7 +18,12 @@
     for (const el of document.elementsFromPoint(x, y)) {
       if (el.closest(".hand, #modal")) return null;
       const t = el.closest("[onclick]");
-      if (t && VALID.test(t.getAttribute("onclick"))) return t;
+      if (t && VALID.test(t.getAttribute("onclick"))) {
+        // a card that only hits units doesn't light up the commander
+        const c = d && C[d.id];
+        const unitsOnly = c && (c.unitOnly || c.target === "foeUnit" || ["targetShot", "decisiveStrike", "wideSwing"].includes(c.effect));
+        return unitsOnly && /^enemyTarget\(-1\)/.test(t.getAttribute("onclick")) ? null : t;
+      }
     }
     return null;
   };

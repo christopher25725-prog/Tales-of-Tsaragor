@@ -276,11 +276,11 @@
 
   spellBase("command", { name: "Sic Them!", cost: 1, ...CMD(), ...RAR("common"), text: "Command. Ready a beast next to a Handler and give it +1 Attack.", rw: { ops: [["custom", "bCommandBoost", { ready: true, atk: 1 }]] } });
   P("command", "kill", SP({ name: "Kill Order!", ...CMD(), cost: 1, text: "Command. Ready a beast next to a Handler and give it +2 Attack.", rw: { ops: [["custom", "bCommandBoost", { ready: true, atk: 2 }]] }, keep: "kill" }));
-  P("command", "loose", SP({ name: "Loose the Hounds", cost: 1, target: "beast", text: "Ready any beast and give it +1 Attack. Needs no Handler.", rw: { ops: [["custom", "bCommandBoost", { ready: true, atk: 1 }]] }, keep: "loose" }));
+  P("command", "loose", SP({ name: "Loose the Hounds", needs: null, tsCommand: null, cost: 1, target: "beast", text: "Ready any beast and give it +1 Attack. Needs no Handler.", rw: { ops: [["custom", "bCommandBoost", { ready: true, atk: 1 }]] }, keep: "loose" }));
 
   spellBase("bond", { name: "Strengthen the Bond", cost: 1, ...CMD(), ...RAR("common"), text: "Command. Give a beast next to a Handler +1 Attack and +3 Health.", rw: { ops: [["custom", "bCommandBoost", { atk: 1, hp: 3 }]] } });
   P("bond", "unbreakable", SP({ name: "Unbreakable Bond", cost: 1, ...CMD(), text: "Command. Give a beast next to a Handler +2 Attack and +3 Health.", rw: { ops: [["custom", "bCommandBoost", { atk: 2, hp: 3 }]] }, keep: "unbreakable" }));
-  P("bond", "instinct", SP({ name: "Shared Instinct", cost: 1, target: "beast", text: "Give any beast +1 Attack, +3 Health and 2 Armor. Needs no Handler.", rw: { ops: [["custom", "bCommandBoost", { atk: 1, hp: 3, armor: 2 }]] }, keep: "instinct" }));
+  P("bond", "instinct", SP({ name: "Shared Instinct", needs: null, tsCommand: null, cost: 1, target: "beast", text: "Give any beast +1 Attack, +3 Health and 2 Armor. Needs no Handler.", rw: { ops: [["custom", "bCommandBoost", { atk: 1, hp: 3, armor: 2 }]] }, keep: "instinct" }));
 
   spellBase("cmd_maul", { name: "Maul!", cost: 1, ...CMD("bear"), ...RAR("common"), text: "Command. A bear next to a Handler hits the enemy across from it for its Attack, and those beside it for half. It keeps its attack.", rw: { ops: [["custom", "bMaul", {}]] } });
   P("cmd_maul", "savage", SP({ name: "Savage Maul!", cost: 1, ...CMD("bear"), text: "Command. A bear next to a Handler strikes the enemy unit across from it for its Attack +2, and the units beside that one for half.", rw: { ops: [["custom", "bMaul", { plus: 2 }]] } }));

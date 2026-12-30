@@ -175,7 +175,8 @@ troop("wolf", "March Wolf", 2, 3, 3, "hound", "beast", { beast: true, wolf: true
 troop("bear", "Great Bear", 4, 4, 8, "hound", "beast", { beast: true, guard: true, subtype: "Bear" });
 troop("handler", "Beast Handler", 1, 1, 3, "soldier", "handler", { handler: true });
 troop("raven", "Carrion Raven", 1, 2, 2, "hound", "beast", { beast: true, subtype: "Raven" });
-spell("strike", "Measured Strike", 1, "Deal 4 damage to an enemy.", "damage");
+spell("strike", "Measured Strike", 1, "Deal 4 damage to an enemy unit.", "damage");
+C.strike.unitOnly = true; // Christopher 2026-12-30: units only, not the commander
 spell("rally", "Rally the Ranks", 1, "Give every ally +1 attack this battle.", "rally", "vow");
 spell(
   "reinforce",
@@ -1993,7 +1994,7 @@ function play(i) {
   if (c.effect === "holdTogether" && B.allies.filter((unit) => unit.hp > 0).length < 2)
     return toast("You need two allied units.");
   if (
-    ["duelingStrike", "targetShot", "decisiveStrike"].includes(c.effect) &&
+    (c.unitOnly || ["duelingStrike", "targetShot", "decisiveStrike"].includes(c.effect)) &&
     !B.foes.some((enemy) => enemy.hp > 0)
   )
     return toast("You need an enemy unit.");
@@ -2189,7 +2190,7 @@ function enemyTarget(i) {
   if (targeting) {
     const c = C[B.hand[targeting.i]];
     if (!isEnemyEffect(c)) return toast("Choose an allied unit.");
-    if (["targetShot", "decisiveStrike", "wideSwing"].includes(c.effect) && (i < 0 || !(B.foes[i]?.hp > 0)))
+    if ((c.unitOnly || ["targetShot", "decisiveStrike", "wideSwing"].includes(c.effect)) && (i < 0 || !(B.foes[i]?.hp > 0)))
       return toast("Choose an enemy unit.");
     if (c.effect === "wideSwing")
       return chooseNeutralPair(B.foes[i], B.foes, (targets) =>

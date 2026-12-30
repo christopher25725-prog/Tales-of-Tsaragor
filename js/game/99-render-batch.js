@@ -101,6 +101,13 @@
     mirrorObs.observe(root, { subtree: true, attributes: true, attributeOldValue: true, childList: true });
     mirrorTimer = setTimeout(stopMirror, 3000);
   }
+  // the morph copies attributes, not click handlers set from code (el.onclick = …): bring those over
+  // too, and drop the ones the new screen no longer has (2026-12-30)
+  const HANDLERS = ["onclick", "onkeydown", "onchange", "oninput", "onmouseenter", "onmouseleave"];
+  function handlers(oldNode, newNode) {
+    if (oldNode === newNode) return;
+    for (const h of HANDLERS) if (!newNode.hasAttribute(h) && oldNode[h] !== newNode[h]) oldNode[h] = newNode[h];
+  }
   window.tsRenderHidden = (el) => !!(temp && el && temp.contains(el));
   function finish() {
     // let the layout helpers that normally decorate the screen after a redraw do it on the copy
@@ -114,7 +121,7 @@
     while (t.firstChild) frag.appendChild(t.firstChild);
     const pair = new WeakMap();
     try {
-      Idiomorph.morph(app, frag, { morphStyle: "innerHTML", callbacks: { afterNodeMorphed: (oldNode, newNode) => { if (newNode && newNode.nodeType === 1) pair.set(newNode, oldNode); } } });
+      Idiomorph.morph(app, frag, { morphStyle: "innerHTML", callbacks: { afterNodeMorphed: (oldNode, newNode) => { if (newNode && newNode.nodeType === 1) { pair.set(newNode, oldNode); handlers(oldNode, newNode); } } } });
       mirror(frag, pair);
     } catch (e) {
       // something the morph can't handle: draw the old way from now on

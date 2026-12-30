@@ -171,7 +171,7 @@
       if (targeting && Number.isInteger(targeting.i)) {
         const el = document.querySelectorAll("#app section.battle .hand .hand-card")[targeting.i];
         const c = C[B.hand[targeting.i]];
-        return el ? { el: el.querySelector(".card") || el, ally: c && (c.target === "ally" || c.target === "beast" || (typeof isAllyEffect === "function" && isAllyEffect(c))) } : null;
+        return el ? { el: el.querySelector(".card") || el, unitsOnly: !!(c && (c.unitOnly || c.target === "foeUnit" || ["targetShot", "decisiveStrike", "wideSwing"].includes(c.effect))), ally: c && (c.target === "ally" || c.target === "beast" || (typeof isAllyEffect === "function" && isAllyEffect(c))) } : null;
       }
       // units attacking already draw their own arrow (08-display), so only tactics get this one
     } catch (e) {}
@@ -184,7 +184,7 @@
     const x1 = r.left + r.width / 2, y1 = r.top + Math.min(40, r.height / 4);
     let [x2, y2] = mouse;
     // snap to the card under the mouse
-    const hit = document.elementFromPoint(x2, y2)?.closest?.(".formation-slot .card, .tsx-enemy-commander, .enemy-commander, .commander");
+    const hit = document.elementFromPoint(x2, y2)?.closest?.(s.unitsOnly ? ".formation-slot .card" : ".formation-slot .card, .tsx-enemy-commander, .enemy-commander, .commander");
     if (hit) { const h = hit.getBoundingClientRect(); x2 = h.left + h.width / 2; y2 = h.top + h.height / 2; }
     const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - Math.max(60, Math.abs(x2 - x1) * 0.25);
     const d = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;

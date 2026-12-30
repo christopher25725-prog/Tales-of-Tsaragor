@@ -2585,6 +2585,9 @@ html body #modal .tsbk.tsbk-manual .tsbk-page .tsbk-kw.kwh-row p { font-size: 15
 /* ts-summon-placement: the unit you're placing glows, the open fields invite a click */
 html body .battle .allied-formation .formation-slot.tsp-placing { outline: 3px solid #d8b25a; outline-offset: 2px; border-radius: 10px; box-shadow: 0 0 24px rgba(216, 178, 90, .6); }
 html body .battle .allied-formation .formation-slot.tsp-open { cursor: pointer; }
+/* the question itself: bright, and above the "Grows in" tags (2026-12-30) */
+html body .battle .allied-formation-label:has(.tsp-label) { position: relative; z-index: 30; }
+html body .battle .allied-formation-label .tsp-label { display: inline-flex; align-items: center; gap: 12px; padding: 5px 8px 5px 14px; font-size: 15px; color: #ffe9b0; background: rgba(20, 13, 8, .94); border: 1px solid #d8b25a; border-radius: 6px; }
 /* Codex binder: the style stamps (42) fit one row */
 html body #modal .cxt-filters .cxt-chip.cxt-stamp[data-chip="styles"] { padding: 5px 6px; font-size: 13px; white-space: nowrap; }
 html body #modal .cxt-filters .cxt-chips:has([data-chip="styles"]) { flex-wrap: nowrap; gap: 4px; }
@@ -2824,7 +2827,9 @@ html, body { scrollbar-width: none !important; }
 #app .tsbw-box p, #app .tsbw-box i { font-family: "Crimson Text", Georgia, serif; }
 
 /* rules running for the rest of the battle (97) */
-#app section.battle .player-vitals .tsbk-on { order: 5; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+/* beside the captain's name: under the passive it covered "Enemy formation" (2026-12-30) */
+#app section.battle .player-vitals { position: relative; }
+#app section.battle .player-vitals .tsbk-on { position: absolute; right: 0; top: 4px; max-width: 58%; justify-content: flex-end; display: flex; flex-wrap: wrap; gap: 5px; }
 #app section.battle .player-vitals .tsbk-on span { padding: 2px 8px; font: 600 11px Inter, Arial, sans-serif; color: #f3dfb0; background: rgba(110, 30, 22, .72); border: 1px solid rgba(224, 160, 90, .6); border-radius: 3px; }
 #app .hand .cost.tsbk-blood { background: #7c1410 !important; color: #ffe9d8 !important; }
 /* the hired banner (98b) */

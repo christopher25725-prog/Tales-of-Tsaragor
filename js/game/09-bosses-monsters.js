@@ -1160,7 +1160,7 @@
     const a = rectOf(hunterEl);
     const targetEl = foe ? slotEl(false, foe.slot) : captainEl();
     const b = rectOf(targetEl);
-    const show = a && b;
+    const show = a && b && enabled();
     let line = null, mark = null, tag = null;
     if (show) {
       tag = el("tsh-tag", `left:${a.cx}px;top:${a.t - 6}px`, "Hunt");
@@ -1184,9 +1184,13 @@
     const amount = effectiveAttack(u);
     u.ready = false;
     if (foe) {
-      hitAllyFromEnemy(foe, u, enemyAttack(foe));
-      hitEnemyWithDevour(u, foe, amount);
-      addLog(C[u.cardId || u.id].name + " hunts " + C[foe.id].name + ".");
+      const blow = () => {
+        hitAllyFromEnemy(foe, u, enemyAttack(foe));
+        hitEnemyWithDevour(u, foe, amount);
+        addLog(C[u.cardId || u.id].name + " hunts " + C[foe.id].name + ".");
+        cleanup();
+      };
+      (window.tsWatchSummons?.(blow, () => u.cardId || u.id) || blow)();
     } else {
       B.enemy -= amount;
       addLog(C[u.cardId || u.id].name + " hunts the enemy captain for " + amount + " damage.");
@@ -1207,7 +1211,14 @@
       setTimeout(() => { line?.remove(); mark?.remove(); tag?.remove(); }, 260);
       await wait(520);
     }
-    return over;
+    // a kill that summoned something: you choose its field before the next hunter goes
+    if (!over && window.tsPlacingUnit?.()) {
+      const battle = B;
+      document.body.classList.remove("tsh-busy");
+      while (B === battle && window.tsPlacingUnit?.()) await wait(80);
+      document.body.classList.add("tsh-busy");
+    }
+    return over || !B;
   }
 
   const priorEnd = window.endTurn;
@@ -1217,7 +1228,7 @@
       !B || targeting || (typeof tsDeployChoice !== "undefined" && tsDeployChoice !== null) ||
       B.rwCapPick || B.commanderRedeploy || B.tsRecruitRallyPending || (B.archerShots > 0 && B.foes.some((f) => f.hp > 0));
     const hunters = blocked ? [] : [...B.allies].sort((a, b) => a.slot - b.slot).filter((u) => unitHunts(u) && u.ready && u.hp > 0);
-    if (!hunters.length || !enabled()) return priorEnd.apply(this, arguments);
+    if (!hunters.length || (!enabled() && window.__autoKeep)) return priorEnd.apply(this, arguments);
     busy = true;
     document.body.classList.add("tsh-busy");
     attack = null;

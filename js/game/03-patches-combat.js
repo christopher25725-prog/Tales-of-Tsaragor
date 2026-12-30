@@ -1282,10 +1282,14 @@
   document.addEventListener(
     "click",
     function (e) {
-      const btn = e.target.closest(".allied-formation .unit-button, .enemy-formation .unit-button");
-      if (!btn) return;
+      // only when you pick a ready unit up to attack: not when a tactic, an ability or a summon
+      // is being aimed at it (2026-12-30: it lunged for those too)
+      const btn = e.target.closest('.allied-formation .unit-button[onclick^="allyTarget("]');
+      if (!btn || !B) return;
+      const u = B.allies[+/\((\d+)\)/.exec(btn.getAttribute("onclick"))?.[1]];
+      const aiming = targeting || tsDeployChoice != null || B.rwCapPick || B.tsPicks?.length || B.tsPending || B.commanderRedeploy || window.tsPlacingUnit?.();
+      if (!u?.ready || aiming) return;
       flash(btn.closest(".formation-slot, .unit-slot, .occupied") || btn, "ts-combat-lunge");
-      if (btn.closest(".enemy-formation")) flash(btn, "ts-combat-impact");
     },
     true,
   );
@@ -1337,86 +1341,9 @@
    ts-cinematic-combat-v2-script
    ════════════════════════════════════════════════════════════════════ */
 (function () {
-  let layer = null;
-  const enabled = () =>
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    !(typeof O !== "undefined" && (O.motion || O.turnAnimations === false));
-  function getLayer() {
-    if (!layer || !layer.isConnected) {
-      layer = document.createElement("div");
-      layer.className = "ts-cinematic-layer";
-      document.body.appendChild(layer);
-    }
-    return layer;
-  }
-  function clean(el, ms = 1300) {
-    setTimeout(() => el.remove(), ms);
-  }
-  function rect(el) {
-    return el?.getBoundingClientRect();
-  }
-
-  function effect(a, b, label, enemy = false, heal = false) {
-    if (!enabled() || !b) return;
-    const L = getLayer(),
-      r = rect(b);
-    if (!r || !r.width) return;
-    if (a) {
-      const q = rect(a);
-      if (q && q.width) {
-        const ghost = document.createElement("div");
-        ghost.className = "ts-cinematic-ghost";
-        ghost.style.cssText = `left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;--dx:${r.left + r.width / 2 - q.left - q.width / 2}px;--dy:${r.top + r.height / 2 - q.top - q.height / 2}px`;
-        const img = a.querySelector?.("img") || (a.tagName === "IMG" ? a : null);
-        if (img) {
-          const pic = document.createElement("img");
-          pic.src = img.src;
-          ghost.appendChild(pic);
-        }
-        L.appendChild(ghost);
-        clean(ghost, 850);
-      }
-    }
-    const hit = document.createElement("div");
-    hit.className = "ts-cinematic-hit" + (enemy ? " enemy" : "");
-    hit.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
-    L.appendChild(hit);
-    clean(hit, 750);
-    if (label) {
-      const n = document.createElement("div");
-      n.className = "ts-cinematic-number" + (heal ? " heal" : "");
-      n.textContent = label;
-      n.style.cssText = `left:${r.left + r.width * 0.55}px;top:${r.top + r.height * 0.25}px`;
-      L.appendChild(n);
-      clean(n);
-    }
-    const flash = document.createElement("div");
-    flash.className = "ts-cinematic-screen";
-    flash.style.setProperty("--fx-x", r.left + r.width / 2 + "px");
-    flash.style.setProperty("--fx-y", r.top + r.height / 2 + "px");
-    L.appendChild(flash);
-    clean(flash, 500);
-  }
-  // Keep combat calculations immediate; animate the visual result after the state updates.
-  let selectedAlly = null;
-  document.addEventListener(
-    "click",
-    (e) => {
-      const b = e.target.closest(".allied-formation .unit-button");
-      if (b) {
-        selectedAlly = b.closest(".formation-slot") || b;
-        return;
-      }
-      const foe = e.target.closest(".enemy-formation .unit-button, .enemy-plan .ts-attack-commander");
-      if (foe && selectedAlly) {
-        const src = selectedAlly;
-        const dest = foe.closest(".formation-slot") || foe;
-        effect(src, dest, "HIT", true);
-        selectedAlly = null;
-      }
-    },
-    true,
-  );
+  // The strike picture that used to live here flew the last unit you had clicked at the next
+  // enemy you clicked, also when a tactic was aimed at it. Attacks have their own strike
+  // (ts-player-attack-cinematic), so it is gone (2026-12-30).
 
   // Remove the obsolete report from every render (including resumed battles).
   TS_RENDER.battle.step("cinematic-combat-v2-script", {
@@ -1510,7 +1437,7 @@
       pace > 0 &&
       !O.motion &&
       !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-    if (!enabled) return resolveAttack.apply(this, arguments);
+    if (!enabled || window.tsStrikeShown) return resolveAttack.apply(this, arguments);
     const attackIndex = attack,
       attackerName = C[attacker.cardId || attacker.id]?.name || attacker.id,
       targetName = defender ? C[defender.id]?.name || defender.id : "enemy commander";
@@ -1580,8 +1507,12 @@
       }
       // Resolve after the visual strike; preserve existing attack, counterattack, Guard, armor and death logic.
       if (B && B.allies.includes(attacker) && attacker.ready) {
-        resolveAttack.call(window, i);
-        window.tsAfterAllyAttack?.(attacker); // Last Stand, Last Charge … (11-elites.js)
+        const land = () => {
+          resolveAttack.call(window, i);
+          window.tsAfterAllyAttack?.(attacker); // Last Stand, Last Charge … (11-elites.js)
+        };
+        // the blow lands after the click is over: units it summons still ask for a field (70)
+        (window.tsWatchSummons?.(land, () => attacker.cardId || attacker.id) || land)();
       }
     })();
   };
@@ -2108,7 +2039,14 @@
         layer.remove();
         busy = false;
       }
-      if (B === run && B.allies.includes(attacker) && attacker.ready) original.apply(ctx, args);
+      if (B === run && B.allies.includes(attacker) && attacker.ready) {
+        const land = () => {
+          window.tsStrikeShown = true; // the breakthrough was the strike: no second one
+          try { original.apply(ctx, args); } finally { window.tsStrikeShown = false; }
+          window.tsAfterAllyAttack?.(attacker);
+        };
+        (window.tsWatchSummons?.(land, () => attacker.cardId || attacker.id) || land)();
+      }
     })();
   };
 })();
@@ -2168,16 +2106,17 @@
       if (!B || B.tsCaptainUsed || B.energy < 2) return;
       window.tsCaptainPower();
     };
-    panel.addEventListener("click", (e) => {
+    // as properties: the redraw (99) carries those over, listeners it loses (2026-12-30)
+    panel.onclick = (e) => {
       if (e.target.closest("button")) return;
       activate();
-    });
-    panel.addEventListener("keydown", (e) => {
+    };
+    panel.onkeydown = (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         activate();
       }
-    });
+    };
     return result;
   }
   });
